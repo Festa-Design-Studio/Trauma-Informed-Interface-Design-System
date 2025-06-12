@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In - Dr. G's Lab Trauma-Informed Learning</title>
+    <link href="/src/output.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Playfair+Display:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-selenite-white-50 font-montserrat min-h-screen">
+    <!-- Emergency Safe Space Button - Always visible -->
+    <div class="fixed bottom-4 right-4 z-50">
+      <button
+        id="emergencySafeSpace"
+        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-lg sm:text-base"
+        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+      >
+        Exit to Safe Space ✕
+      </button>
+    </div>
+
+    <!-- Full Screen Layout Container -->
+    <div class="min-h-screen flex flex-col">
+      <!-- Header with Logo - Minimal for Focus -->
+      <header class="bg-selenite-white-50 border-b border-grey-200 py-6">
+        <div class="container mx-auto px-4">
+          <div class="flex items-center justify-center">
+            <a
+              href="/src/index.html"
+              class="flex items-center"
+              aria-label="Dr. G's Lab - Return to homepage"
+            >
+              <img
+                src="/src/assets/dgl-logomark.svg"
+                alt="Dr. G's Lab"
+                class="h-12 w-auto"
+              />
+              <span
+                class="ml-3 text-azurite-blue-900 font-playfair text-xl font-bold"
+              >
+                Dr. G's Lab
+              </span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main
+        class="flex-grow flex items-center justify-center p-4 sm:p-6 lg:p-8"
+      >
+        <div class="w-full max-w-6xl mx-auto">
+          <!-- Two-Column Layout Card -->
+          <div
+            class="bg-selenite-white-100 border border-grey-200 rounded-xl overflow-hidden shadow-soft"
+          >
+            <div class="flex flex-col lg:flex-row min-h-[600px]">
+              <!-- Left Side: Welcome & Visual Comfort -->
+              <div
+                class="w-full lg:w-1/2 bg-gradient-to-br from-azurite-blue-50 to-chrysocolla-green-50 p-8 lg:p-12 flex flex-col justify-center"
+              >
+                <div class="max-w-md mx-auto lg:mx-0">
+                  <h1
+                    class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-6"
+                  >
+                    Welcome Back
+                  </h1>
+                  <p
+                    class="font-montserrat text-azurite-blue-700 text-body mb-8 leading-relaxed"
+                  >
+                    Sign in to continue your journey with trauma-informed design
+                    learning. Take your time—there's no rush here.
+                  </p>
+
+                  <!-- Calming Visual Element -->
+                  <div class="flex justify-center lg:justify-start mb-8">
+                    <div class="relative">
+                      <svg
+                        class="w-64 h-32"
+                        viewBox="0 0 400 200"
+                        aria-hidden="true"
+                      >
+                        <defs>
+                          <linearGradient
+                            id="calmGradient"
+                            x1="0%"
+                            y1="0%"
+                            x2="100%"
+                            y2="100%"
+                          >
+                            <stop
+                              offset="0%"
+                              style="stop-color: #86dad9; stop-opacity: 0.4"
+                            />
+                            <stop
+                              offset="50%"
+                              style="stop-color: #d4a18c; stop-opacity: 0.3"
+                            />
+                            <stop
+                              offset="100%"
+                              style="stop-color: #b9dfe8; stop-opacity: 0.5"
+                            />
+                          </linearGradient>
+                        </defs>
+                        <!-- Gentle, rounded organic shapes -->
+                        <ellipse
+                          cx="120"
+                          cy="100"
+                          rx="80"
+                          ry="50"
+                          fill="url(#calmGradient)"
+                          opacity="0.7"
+                        >
+                          <animate
+                            attributeName="rx"
+                            values="80;85;80"
+                            dur="6s"
+                            repeatCount="indefinite"
+                          />
+                        </ellipse>
+                        <ellipse
+                          cx="280"
+                          cy="80"
+                          rx="60"
+                          ry="40"
+                          fill="url(#calmGradient)"
+                          opacity="0.6"
+                        >
+                          <animate
+                            attributeName="ry"
+                            values="40;45;40"
+                            dur="4s"
+                            repeatCount="indefinite"
+                          />
+                        </ellipse>
+                        <ellipse
+                          cx="200"
+                          cy="130"
+                          rx="40"
+                          ry="30"
+                          fill="url(#calmGradient)"
+                          opacity="0.8"
+                        >
+                          <animate
+                            attributeName="opacity"
+                            values="0.8;0.5;0.8"
+                            dur="5s"
+                            repeatCount="indefinite"
+                          />
+                        </ellipse>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- Supportive Message Panel -->
+                  <div
+                    class="bg-selenite-white-50 rounded-lg p-6 border border-azurite-blue-200"
+                  >
+                    <div class="flex items-start space-x-3">
+                      <div class="flex-shrink-0 mt-1">
+                        <svg
+                          class="w-5 h-5 text-chrysocolla-green"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
+                          <path
+                            fill-rule="evenodd"
+                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                            clip-rule="evenodd"
+                          />
+                        </svg>
+                      </div>
+                      <div>
+                        <p
+                          class="font-montserrat text-azurite-blue-800 text-sm font-medium mb-1"
+                        >
+                          A Safe Learning Space
+                        </p>
+                        <p
+                          class="font-montserrat text-azurite-blue-700 text-sm leading-relaxed"
+                        >
+                          Our platform is designed with your wellbeing in mind.
+                          You have complete control over your learning pace and
+                          experience.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Side: Sign In Form -->
+              <div
+                class="w-full lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center"
+              >
+                <div class="max-w-md mx-auto w-full">
+                  <h2
+                    class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet mb-8"
+                  >
+                    Sign In
+                  </h2>
+
+                  <!-- Sign In Form -->
+                  <form action="#" method="POST" class="space-y-6" novalidate>
+                    <!-- Email Field -->
+                    <div>
+                      <label
+                        for="email"
+                        class="block font-montserrat font-medium text-grey-800 text-sm mb-2"
+                      >
+                        Email Address
+                      </label>
+                      <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="w-full rounded-md border border-grey-300 bg-selenite-white-50 py-3 px-4 font-montserrat text-body focus:ring-2 focus:ring-azurite-blue-300 focus:border-azurite-blue-300 transition-all duration-300"
+                        placeholder="Enter your email"
+                        required
+                        autocomplete="email"
+                        aria-describedby="email-help"
+                      />
+                      <p
+                        id="email-help"
+                        class="mt-1 text-xs text-grey-600 font-montserrat"
+                      >
+                        We'll never share your email with anyone else
+                      </p>
+                    </div>
+
+                    <!-- Password Field with Show/Hide Toggle -->
+                    <div>
+                      <label
+                        for="password"
+                        class="block font-montserrat font-medium text-grey-800 text-sm mb-2"
+                      >
+                        Password
+                      </label>
+                      <div class="relative">
+                        <input
+                          type="password"
+                          id="password"
+                          name="password"
+                          class="w-full rounded-md border border-grey-300 bg-selenite-white-50 py-3 px-4 pr-12 font-montserrat text-body focus:ring-2 focus:ring-azurite-blue-300 focus:border-azurite-blue-300 transition-all duration-300"
+                          placeholder="Enter your password"
+                          required
+                          autocomplete="current-password"
+                        />
+                        <button
+                          type="button"
+                          class="absolute inset-y-0 right-0 px-3 flex items-center text-grey-600 hover:text-grey-800 transition-colors duration-300"
+                          aria-label="Toggle password visibility"
+                          onclick="togglePasswordVisibility()"
+                        >
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            class="h-5 w-5"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            id="eyeIcon"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                            />
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                            />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Remember Me and Forgot Password -->
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center">
+                        <input
+                          id="remember-me"
+                          name="remember-me"
+                          type="checkbox"
+                          class="h-4 w-4 rounded border-grey-300 text-chrysocolla-green focus:ring-2 focus:ring-chrysocolla-green-200 focus:ring-offset-0"
+                        />
+                        <label
+                          for="remember-me"
+                          class="ml-2 block font-montserrat text-sm text-grey-700"
+                        >
+                          Remember me
+                        </label>
+                      </div>
+                      <div>
+                        <a
+                          href="/src/components/templates/password-reset.html"
+                          class="font-montserrat text-sm font-medium text-chrysocolla-green hover:text-chrysocolla-green-600 transition-all duration-300 underline underline-offset-2"
+                        >
+                          Forgot password?
+                        </a>
+                      </div>
+                    </div>
+
+                    <!-- Sign In Button -->
+                    <div class="pt-2">
+                      <button
+                        type="submit"
+                        class="w-full bg-chrysocolla-green text-selenite-white-50 font-medium py-4 px-6 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base font-montserrat"
+                      >
+                        Sign In to Continue Learning
+                      </button>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="relative my-8">
+                      <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-grey-200"></div>
+                      </div>
+                      <div class="relative flex justify-center">
+                        <span
+                          class="bg-selenite-white-100 px-4 font-montserrat text-sm text-grey-500"
+                        >
+                          or continue with
+                        </span>
+                      </div>
+                    </div>
+
+                    <!-- OAuth Provider Buttons -->
+                    <div class="space-y-3">
+                      <button
+                        type="button"
+                        class="w-full border-2 border-grey-300 bg-selenite-white-50 text-grey-700 font-medium py-3 px-4 rounded-md transition-all duration-300 hover:bg-grey-50 hover:border-grey-400 focus:outline-none focus:ring-4 focus:ring-grey-200 flex items-center justify-center"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 48 48"
+                          class="h-5 w-5 mr-3"
+                        >
+                          <path
+                            fill="#FFC107"
+                            d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"
+                          />
+                          <path
+                            fill="#FF3D00"
+                            d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"
+                          />
+                          <path
+                            fill="#4CAF50"
+                            d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"
+                          />
+                          <path
+                            fill="#1976D2"
+                            d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"
+                          />
+                        </svg>
+                        <span class="font-montserrat text-sm"
+                          >Continue with Google</span
+                        >
+                      </button>
+
+                      <button
+                        type="button"
+                        class="w-full border-2 border-grey-300 bg-selenite-white-50 text-grey-700 font-medium py-3 px-4 rounded-md transition-all duration-300 hover:bg-grey-50 hover:border-grey-400 focus:outline-none focus:ring-4 focus:ring-grey-200 flex items-center justify-center"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          class="h-5 w-5 mr-3"
+                          fill="#0078d4"
+                        >
+                          <path
+                            d="M11.4,24H0V12.6h11.4V24z M12.6,24H24V12.6H12.6V24z M11.4,11.4H0V0h11.4V11.4z M12.6,11.4H24V0H12.6V11.4z"
+                          />
+                        </svg>
+                        <span class="font-montserrat text-sm"
+                          >Continue with Microsoft</span
+                        >
+                      </button>
+                    </div>
+                  </form>
+
+                  <!-- Account Creation Link -->
+                  <div class="text-center mt-8 pt-6 border-t border-grey-200">
+                    <p class="font-montserrat text-sm text-grey-600">
+                      New to Dr. G's Lab?
+                      <a
+                        href="/src/components/templates/multi-step-account-creation.html"
+                        class="font-medium text-chrysocolla-green hover:text-chrysocolla-green-600 transition-all duration-300 underline underline-offset-2 ml-1"
+                      >
+                        Create your account
+                      </a>
+                    </p>
+                  </div>
+
+                  <!-- Help Section -->
+                  <div
+                    class="mt-6 p-4 bg-azurite-blue-50 rounded-lg border border-azurite-blue-200"
+                  >
+                    <p class="font-montserrat text-sm text-azurite-blue-800">
+                      <strong class="font-medium">Need support?</strong>
+                      Contact us at
+                      <a
+                        href="mailto:support@drglab.com"
+                        class="text-chrysocolla-green hover:text-chrysocolla-green-600 transition-colors duration-300 underline underline-offset-2"
+                      >
+                        support@drglab.com
+                      </a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="bg-selenite-white-50 border-t border-grey-200 py-6 mt-8">
+        <div class="container mx-auto px-4">
+          <div
+            class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0"
+          >
+            <p class="font-montserrat text-sm text-grey-500">
+              © 2025 Dr. G's Lab. Trauma-informed interfaces is a project of Dr.
+              G's Lab in collaboration with Festa Design Studio.
+            </p>
+            <div class="flex items-center space-x-6">
+              <a
+                href="#"
+                class="font-montserrat text-sm text-grey-500 hover:text-azurite-blue-600 transition-all duration-300"
+              >
+                Privacy Policy
+              </a>
+              <a
+                href="#"
+                class="font-montserrat text-sm text-grey-500 hover:text-azurite-blue-600 transition-all duration-300"
+              >
+                Terms of Service
+              </a>
+              <img
+                src="/src/assets/dgl-logomark.svg"
+                alt="Dr. G's Lab Logomark"
+                class="h-6"
+              />
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Emergency Safe Space JavaScript and CSS -->
+    <style>
+      /* Safe Mode Styles */
+      .safe-mode {
+        background-color: #fefcfa !important;
+      }
+
+      .safe-mode *,
+      .safe-mode *::before,
+      .safe-mode *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .safe-mode main {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: 70vh !important;
+      }
+
+      .safe-mode .signin-container {
+        max-width: 28rem !important;
+        margin: 0 auto !important;
+        padding: 2rem !important;
+        background-color: #f6f0e9 !important;
+        border-radius: 0.5rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode .signin-container h1 {
+        font-size: 1.5rem !important;
+        color: #284251 !important;
+        margin-bottom: 1rem !important;
+      }
+
+      .safe-mode .signin-container p {
+        font-size: 1rem !important;
+        color: #264c52 !important;
+        line-height: 1.6 !important;
+        margin-bottom: 1.5rem !important;
+      }
+
+      .safe-mode .safe-space-button button {
+        background-color: #264c52 !important;
+      }
+
+      .safe-mode .safe-space-button button:hover {
+        background-color: #1e3d42 !important;
+      }
+
+      /* Hide unnecessary elements in safe mode */
+      .safe-mode .visual-elements,
+      .safe-mode .oauth-buttons,
+      .safe-mode .decorative-svg {
+        display: none !important;
+      }
+    </style>
+
+    <script>
+      // Password visibility toggle
+      function togglePasswordVisibility() {
+        const passwordInput = document.getElementById("password");
+        const eyeIcon = document.getElementById("eyeIcon");
+
+        if (passwordInput.type === "password") {
+          passwordInput.type = "text";
+          eyeIcon.innerHTML = `
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+          `;
+        } else {
+          passwordInput.type = "password";
+          eyeIcon.innerHTML = `
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          `;
+        }
+      }
+
+      // Emergency Safe Space Implementation
+      class EmergencySafeSpace {
+        constructor() {
+          this.isActive = localStorage.getItem("safeSpaceActive") === "true";
+          this.init();
+        }
+
+        init() {
+          this.bindEvents();
+          if (this.isActive) {
+            this.activateSafeSpace();
+            this.updateButtonState();
+          }
+        }
+
+        bindEvents() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+
+          emergencyButton.addEventListener("click", () => {
+            if (this.isActive) {
+              this.deactivateSafeSpace();
+            } else {
+              this.activateSafeSpace();
+            }
+          });
+
+          // Emergency shortcut (Ctrl/Cmd + Shift + S)
+          document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "S") {
+              e.preventDefault();
+              this.activateSafeSpace();
+            }
+          });
+        }
+
+        activateSafeSpace() {
+          document.body.classList.add("safe-mode");
+          this.isActive = true;
+          localStorage.setItem("safeSpaceActive", "true");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Emergency Safe Space activated. Interface simplified. You are in control."
+          );
+        }
+
+        deactivateSafeSpace() {
+          document.body.classList.remove("safe-mode");
+          this.isActive = false;
+          localStorage.setItem("safeSpaceActive", "false");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Safe Space deactivated. Full interface restored."
+          );
+        }
+
+        updateButtonState() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+          if (this.isActive) {
+            emergencyButton.textContent = "✓ Safe Space Active";
+          } else {
+            emergencyButton.textContent = "Exit to Safe Space ✕";
+          }
+        }
+
+        announceStateChange(message) {
+          const announcement = document.createElement("div");
+          announcement.setAttribute("aria-live", "assertive");
+          announcement.setAttribute("aria-atomic", "true");
+          announcement.className = "sr-only";
+          announcement.textContent = message;
+          document.body.appendChild(announcement);
+
+          setTimeout(() => {
+            if (document.body.contains(announcement)) {
+              document.body.removeChild(announcement);
+            }
+          }, 2000);
+        }
+      }
+
+      // Initialize Emergency Safe Space
+      document.addEventListener("DOMContentLoaded", () => {
+        new EmergencySafeSpace();
+      });
+
+      // Form validation and enhancement
+      document.addEventListener("DOMContentLoaded", () => {
+        const form = document.querySelector("form");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+
+        // Gentle form validation
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          // Basic validation with gentle messaging
+          if (!emailInput.value) {
+            emailInput.focus();
+            return;
+          }
+
+          if (!passwordInput.value) {
+            passwordInput.focus();
+            return;
+          }
+
+          // Here you would typically submit the form to your authentication endpoint
+          console.log("Form submission would happen here");
+        });
+
+        // Remove validation styling on input
+        [emailInput, passwordInput].forEach((input) => {
+          input.addEventListener("input", () => {
+            input.classList.remove("border-red-300");
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

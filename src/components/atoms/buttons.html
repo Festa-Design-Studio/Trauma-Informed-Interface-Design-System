@@ -1,0 +1,3050 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Button System - Trauma-Informed Interface</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Alpine.js for interactivity -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="/src/js/button-components.js"></script>
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/index.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Main
+          </a>
+        </nav>
+      </div>
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Button System
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          Our trauma-informed button system prioritizes emotional safety, clear
+          communication, and user control through gentle interactions and
+          predictable behavior patterns.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md px-md py-sm shadow-soft"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="/src/components/atoms/design-foundations.html"
+            class="hover:underline text-azurite-blue-600"
+            >Design Foundations</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Button System</li>
+      </ol>
+    </nav>
+
+    <main class="max-w-4xl mx-auto space-y-16">
+      <!-- Button System Overview -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          id="overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- System Introduction -->
+          <div
+            class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6"
+          >
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Design Philosophy
+            </h3>
+            <p class="font-montserrat text-body text-azurite-blue-800 mb-4">
+              Our button system is built on trauma-informed design principles
+              that prioritize user safety, autonomy, and emotional well-being.
+              Every button interaction is designed to reduce anxiety, provide
+              clear choices, and maintain user control throughout their learning
+              journey.
+            </p>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-md p-4"
+            >
+              <p class="font-montserrat text-sm text-azurite-blue-800">
+                <strong>Core Principle:</strong> Buttons should feel inviting,
+                not demanding. They provide opportunities rather than
+                obligations, always respecting the user's agency and emotional
+                state.
+              </p>
+            </div>
+          </div>
+
+          <!-- Button Hierarchy Overview -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div
+              class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-lg p-6"
+            >
+              <div class="flex items-center space-x-3 mb-4">
+                <div
+                  class="h-8 w-8 bg-rhodochrosite-rose rounded-md flex items-center justify-center"
+                >
+                  <span class="text-selenite-white-50 text-sm font-bold"
+                    >1</span
+                  >
+                </div>
+                <h4
+                  class="font-playfair font-bold text-lg text-rhodochrosite-rose-900"
+                >
+                  Emergency Exit
+                </h4>
+              </div>
+              <p
+                class="font-montserrat text-sm text-rhodochrosite-rose-800 mb-3"
+              >
+                Immediate escape from potentially triggering content. Always
+                visible, never requires confirmation.
+              </p>
+              <div class="bg-selenite-white-50 rounded-md p-3">
+                <p class="font-montserrat text-xs text-rhodochrosite-rose-700">
+                  <strong>When to use:</strong> Content warnings, difficult
+                  topics, overwhelming situations
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-lg p-6"
+            >
+              <div class="flex items-center space-x-3 mb-4">
+                <div
+                  class="h-8 w-8 bg-chrysocolla-green rounded-md flex items-center justify-center"
+                >
+                  <span class="text-selenite-white-50 text-sm font-bold"
+                    >2</span
+                  >
+                </div>
+                <h4
+                  class="font-playfair font-bold text-lg text-chrysocolla-green-900"
+                >
+                  Primary Actions
+                </h4>
+              </div>
+              <p
+                class="font-montserrat text-sm text-chrysocolla-green-800 mb-3"
+              >
+                Main pathways that guide users forward in their learning
+                journey. Uses invitational language.
+              </p>
+              <div class="bg-selenite-white-50 rounded-md p-3">
+                <p class="font-montserrat text-xs text-chrysocolla-green-700">
+                  <strong>When to use:</strong> Continue learning, start
+                  modules, save progress
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6"
+            >
+              <div class="flex items-center space-x-3 mb-4">
+                <div
+                  class="h-8 w-8 bg-azurite-blue rounded-md flex items-center justify-center"
+                >
+                  <span class="text-selenite-white-50 text-sm font-bold"
+                    >3</span
+                  >
+                </div>
+                <h4
+                  class="font-playfair font-bold text-lg text-azurite-blue-900"
+                >
+                  Secondary & Tertiary
+                </h4>
+              </div>
+              <p class="font-montserrat text-sm text-azurite-blue-800 mb-3">
+                Alternative pathways and supplementary actions that provide
+                choice without pressure.
+              </p>
+              <div class="bg-selenite-white-50 rounded-md p-3">
+                <p class="font-montserrat text-xs text-azurite-blue-700">
+                  <strong>When to use:</strong> Browse content, view details,
+                  optional actions
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trauma-Informed Button Principles -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-6"
+            >
+              Trauma-Informed Design Principles
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-4">
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-chrysocolla-green rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Emotional Safety:</span> Calming
+                    colors and gentle transitions that don't startle or
+                    overwhelm users
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-azurite-blue rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Clear Communication:</span>
+                    Supportive language that invites rather than demands action
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-rhodochrosite-rose rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">User Control:</span> Always
+                    provide escape routes and optional pathways
+                  </p>
+                </div>
+              </div>
+              <div class="space-y-4">
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-sunstone-orange rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Accessibility:</span> High
+                    contrast, keyboard navigation, and adequate touch targets
+                    (44x44px minimum)
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-grey-600 rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Predictability:</span> Consistent
+                    behavior and visual patterns across all interactions
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-selenite-white-200 border border-grey-300 rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Gentle Feedback:</span> Subtle
+                    visual states that confirm actions without overwhelming
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Button Language Guidelines -->
+          <div
+            class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+          >
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Trauma-Informed Button Language
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4
+                  class="font-montserrat font-semibold text-sm text-chrysocolla-green-800 mb-3"
+                >
+                  ✅ Supportive & Invitational
+                </h4>
+                <div class="space-y-2">
+                  <p
+                    class="font-montserrat text-xs text-grey-800 bg-chrysocolla-green-50 rounded px-2 py-1"
+                  >
+                    "Continue when you're ready"
+                  </p>
+                  <p
+                    class="font-montserrat text-xs text-grey-800 bg-chrysocolla-green-50 rounded px-2 py-1"
+                  >
+                    "Explore this topic"
+                  </p>
+                  <p
+                    class="font-montserrat text-xs text-grey-800 bg-chrysocolla-green-50 rounded px-2 py-1"
+                  >
+                    "Save your progress"
+                  </p>
+                  <p
+                    class="font-montserrat text-xs text-grey-800 bg-chrysocolla-green-50 rounded px-2 py-1"
+                  >
+                    "Take a break"
+                  </p>
+                  <p
+                    class="font-montserrat text-xs text-grey-800 bg-chrysocolla-green-50 rounded px-2 py-1"
+                  >
+                    "Return to safe space"
+                  </p>
+                </div>
+              </div>
+              <div>
+                <h4
+                  class="font-montserrat font-semibold text-sm text-rhodochrosite-rose-800 mb-3"
+                >
+                  ❌ Demanding & Pressuring
+                </h4>
+                <div class="space-y-2">
+                  <p
+                    class="font-montserrat text-xs text-grey-600 bg-grey-100 rounded px-2 py-1 line-through"
+                  >
+                    "You must complete this"
+                  </p>
+                  <p
+                    class="font-montserrat text-xs text-grey-600 bg-grey-100 rounded px-2 py-1 line-through"
+                  >
+                    "Don't skip this step"
+                  </p>
+                  <p
+                    class="font-montserrat text-xs text-grey-600 bg-grey-100 rounded px-2 py-1 line-through"
+                  >
+                    "Submit now"
+                  </p>
+                  <p
+                    class="font-montserrat text-xs text-grey-600 bg-grey-100 rounded px-2 py-1 line-through"
+                  >
+                    "Click here immediately"
+                  </p>
+                  <p
+                    class="font-montserrat text-xs text-grey-600 bg-grey-100 rounded px-2 py-1 line-through"
+                  >
+                    "Required action"
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Emergency Exit Button System -->
+      <section aria-labelledby="emergency-buttons-heading">
+        <h2
+          id="emergency-buttons-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          1. Emergency Exit Button System
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Emergency exit buttons provide immediate escape from potentially
+            triggering content without confirmation dialogs. They use
+            rhodochrosite-rose color for instant recognition and are always
+            visible.
+          </p>
+
+          <!-- Live Emergency Exit Button Demo -->
+          <div class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-lg p-6">
+            <h3 class="font-montserrat font-semibold text-rhodochrosite-rose-900 mb-4">
+              Live Demo - Fixed Position Emergency Exit
+            </h3>
+            <p class="font-montserrat text-sm text-rhodochrosite-rose-800 mb-4">
+              This button is fixed to the bottom-right corner. Hover to see the tooltip, click to exit to Google.
+            </p>
+            <!-- Emergency Exit Component -->
+            <div class="fixed bottom-4 right-4 z-50" x-data="emergencyExit()">
+              <div x-data="{ hover: false }" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="hover = true"
+                  @blur="hover = false"
+                  @click="exit()"
+                  class="bg-rhodochrosite-rose hover:bg-rhodochrosite-rose-600 text-selenite-white-50 font-medium transition-all duration-300 flex items-center space-x-2 rounded-md shadow-soft"
+                  :class="{
+                    'px-sm py-xs text-small': window.innerWidth < 768,
+                    'px-md py-sm': window.innerWidth >= 768
+                  }"
+                  aria-label="Emergency exit - Click to leave immediately"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    :class="{
+                      'h-4 w-4': window.innerWidth < 768,
+                      'h-5 w-5': window.innerWidth >= 768 && window.innerWidth < 1024,
+                      'h-6 w-6': window.innerWidth >= 1024 && window.innerWidth < 1440,
+                      'h-7 w-7': window.innerWidth >= 1440
+                    }"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  <span
+                    :class="{
+                      'hidden sm:inline': window.innerWidth < 768,
+                      'inline': window.innerWidth >= 768
+                    }"
+                    >Emergency Exit</span
+                  >
+                  <!-- Right-side arrow that slides in on hover -->
+                  <svg
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-1"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    :class="{
+                      'h-4 w-4': window.innerWidth < 768,
+                      'h-5 w-5': window.innerWidth >= 768 && window.innerWidth < 1024,
+                      'h-6 w-6': window.innerWidth >= 1024 && window.innerWidth < 1440,
+                      'h-7 w-7': window.innerWidth >= 1440
+                    }"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                </button>
+                <!-- Tooltip -->
+                <div
+                  x-show="hover"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap"
+                >
+                  Click to exit immediately
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Size Variations -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Size Variations
+            </h3>
+            <div
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-4"
+            >
+              <!-- Small Emergency Exit -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
+                >
+                  Small (40px)
+                </h4>
+                <div x-data="{ hover: false }" class="relative inline-block">
+                  <button
+                    @mouseenter="hover = true"
+                    @mouseleave="hover = false"
+                    @focus="hover = true"
+                    @blur="hover = false"
+                    class="bg-rhodochrosite-rose hover:bg-rhodochrosite-rose-600 text-selenite-white-50 font-medium px-sm py-xs text-small rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-soft flex items-center space-x-1 min-h-[40px]"
+                  >
+                    <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Exit</span>
+                    <!-- Right-side arrow that slides in on hover -->
+                    <svg
+                      x-show="hover"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 transform translate-x-1"
+                      x-transition:enter-end="opacity-100 transform translate-x-0"
+                      class="h-4 w-4"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                  </button>
+                  <!-- Tooltip -->
+                  <div
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform -translate-y-2"
+                    x-transition:enter-end="opacity-100 transform translate-y-0"
+                    class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                  >
+                    Click to exit immediately
+                  </div>
+                </div>
+                <p class="font-montserrat text-xs text-grey-600 mt-3">
+                  Compact for tight spaces
+                </p>
+              </div>
+
+              <!-- Medium Emergency Exit -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
+                >
+                  Medium (44px) - Default
+                </h4>
+                <div x-data="{ hover: false }" class="relative inline-block">
+                  <button
+                    @mouseenter="hover = true"
+                    @mouseleave="hover = false"
+                    @focus="hover = true"
+                    @blur="hover = false"
+                    class="bg-rhodochrosite-rose hover:bg-rhodochrosite-rose-600 text-selenite-white-50 font-medium px-md py-sm rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-soft flex items-center space-x-2 min-h-[44px]"
+                  >
+                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Emergency Exit</span>
+                    <!-- Right-side arrow that slides in on hover -->
+                    <svg
+                      x-show="hover"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 transform translate-x-1"
+                      x-transition:enter-end="opacity-100 transform translate-x-0"
+                      class="h-5 w-5"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                  </button>
+                  <!-- Tooltip -->
+                  <div
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform -translate-y-2"
+                    x-transition:enter-end="opacity-100 transform translate-y-0"
+                    class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                  >
+                    Click to exit immediately
+                  </div>
+                </div>
+                <p class="font-montserrat text-xs text-grey-600 mt-3">
+                  Standard touch target
+                </p>
+              </div>
+
+              <!-- Large Emergency Exit -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
+                >
+                  Large (48px)
+                </h4>
+                <div x-data="{ hover: false }" class="relative inline-block">
+                  <button
+                    @mouseenter="hover = true"
+                    @mouseleave="hover = false"
+                    @focus="hover = true"
+                    @blur="hover = false"
+                    class="bg-rhodochrosite-rose hover:bg-rhodochrosite-rose-600 text-selenite-white-50 font-medium px-lg py-md rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-soft flex items-center space-x-2 text-h4-mobile md:text-h4-tablet lg:text-h4-desktop min-h-[48px]"
+                  >
+                    <svg class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Exit to Safe Space</span>
+                    <!-- Right-side arrow that slides in on hover -->
+                    <svg
+                      x-show="hover"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 transform translate-x-1"
+                      x-transition:enter-end="opacity-100 transform translate-x-0"
+                      class="h-6 w-6"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                  </button>
+                  <!-- Tooltip -->
+                  <div
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform -translate-y-2"
+                    x-transition:enter-end="opacity-100 transform translate-y-0"
+                    class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                  >
+                    Click to exit immediately
+                  </div>
+                </div>
+                <p class="font-montserrat text-xs text-grey-600 mt-3">
+                  Enhanced visibility
+                </p>
+              </div>
+
+              <!-- Extra Large Emergency Exit -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
+                >
+                  Extra Large (52px)
+                </h4>
+                <div x-data="{ hover: false }" class="relative inline-block">
+                  <button
+                    @mouseenter="hover = true"
+                    @mouseleave="hover = false"
+                    @focus="hover = true"
+                    @blur="hover = false"
+                    class="bg-rhodochrosite-rose hover:bg-rhodochrosite-rose-600 text-selenite-white-50 font-medium px-xl py-lg rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-soft flex items-center space-x-2 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop min-h-[52px]"
+                  >
+                    <svg class="h-7 w-7" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Exit to Safe Space</span>
+                    <!-- Right-side arrow that slides in on hover -->
+                    <svg
+                      x-show="hover"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 transform translate-x-1"
+                      x-transition:enter-end="opacity-100 transform translate-x-0"
+                      class="h-7 w-7"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                  </button>
+                  <!-- Tooltip -->
+                  <div
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform -translate-y-2"
+                    x-transition:enter-end="opacity-100 transform translate-y-0"
+                    class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                  >
+                    Click to exit immediately
+                  </div>
+                </div>
+                <p class="font-montserrat text-xs text-grey-600 mt-3">
+                  Maximum visibility
+                </p>
+              </div>
+
+              <!-- Full Width Emergency Exit -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 md:col-span-2"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-4 text-center"
+                >
+                  Full Width
+                </h4>
+                <div x-data="{ hover: false }" class="relative">
+                  <button
+                    @mouseenter="hover = true"
+                    @mouseleave="hover = false"
+                    @focus="hover = true"
+                    @blur="hover = false"
+                    class="w-full bg-rhodochrosite-rose hover:bg-rhodochrosite-rose-600 text-selenite-white-50 font-medium px-lg py-md rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-soft flex items-center justify-center space-x-2 text-h4-mobile md:text-h4-tablet lg:text-h4-desktop min-h-[48px]"
+                  >
+                    <svg class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Exit to Safe Space - Immediate Escape Available</span>
+                    <!-- Right-side arrow that slides in on hover -->
+                    <svg
+                      x-show="hover"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 transform translate-x-1"
+                      x-transition:enter-end="opacity-100 transform translate-x-0"
+                      class="h-6 w-6"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                  </button>
+                  <!-- Tooltip -->
+                  <div
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform -translate-y-2"
+                    x-transition:enter-end="opacity-100 transform translate-y-0"
+                    class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                  >
+                    Click to exit immediately
+                  </div>
+                </div>
+                <p
+                  class="font-montserrat text-xs text-grey-600 mt-3 text-center"
+                >
+                  Ideal for mobile interfaces and critical situations
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Emergency Button States -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Interactive States
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <!-- Default State -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
+              >
+                <p class="font-montserrat text-xs text-grey-600 mb-3">
+                  Default
+                </p>
+                <button
+                  class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-2 px-4 rounded-md shadow-gentle text-sm"
+                >
+                  Exit ✕
+                </button>
+              </div>
+
+              <!-- Hover State -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
+              >
+                <p class="font-montserrat text-xs text-grey-600 mb-3">Hover</p>
+                <button
+                  class="bg-rhodochrosite-rose-600 text-selenite-white-50 font-medium py-2 px-4 rounded-md shadow-gentle text-sm"
+                >
+                  Exit ✕
+                </button>
+              </div>
+
+              <!-- Focus State -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
+              >
+                <p class="font-montserrat text-xs text-grey-600 mb-3">Focus</p>
+                <button
+                  class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-2 px-4 rounded-md ring-4 ring-rhodochrosite-rose-200 shadow-gentle text-sm"
+                >
+                  Exit ✕
+                </button>
+              </div>
+
+              <!-- Active State -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
+              >
+                <p class="font-montserrat text-xs text-grey-600 mb-3">Active</p>
+                <button
+                  class="bg-rhodochrosite-rose-700 text-selenite-white-50 font-medium py-2 px-4 rounded-md shadow-sm text-sm transform scale-95"
+                >
+                  Exit ✕
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Code Example -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Implementation Example
+            </h3>
+            <div
+              class="bg-grey-900 text-grey-100 p-6 rounded-lg text-sm overflow-x-auto"
+            >
+              <pre><code>&lt;!-- Emergency Exit Button with Alpine.js --&gt;
+&lt;div class="fixed bottom-4 right-4 z-50" x-data="emergencyExit()"&gt;
+  &lt;div x-data="{ hover: false }" class="relative"&gt;
+    &lt;button
+      @mouseenter="hover = true"
+      @mouseleave="hover = false"
+      @focus="hover = true"
+      @blur="hover = false"
+      @click="exit()"
+      class="bg-rhodochrosite-rose hover:bg-rhodochrosite-rose-600 text-selenite-white-50 transition-all duration-300 flex items-center space-x-2 rounded-md shadow-soft"
+      :class="{
+        'px-sm py-xs text-small': window.innerWidth &lt; 768,
+        'px-md py-sm': window.innerWidth &gt;= 768
+      }"
+      aria-label="Emergency exit - Click to leave immediately"
+    &gt;
+      &lt;svg :class="{...}" viewBox="0 0 20 20" fill="currentColor"&gt;
+        &lt;!-- X icon path --&gt;
+      &lt;/svg&gt;
+      &lt;span&gt;Emergency Exit&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;!-- Tooltip --&gt;
+    &lt;div x-show="hover" x-transition:enter="..." class="..."&gt;
+      Click to exit immediately
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Initialize in JavaScript --&gt;
+&lt;script&gt;
+Alpine.data('emergencyExit', () => ({
+  exit() {
+    window.location.href = 'https://www.google.com';
+  }
+}));
+&lt;/script&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Primary Button System -->
+      <section aria-labelledby="primary-buttons-heading">
+        <h2
+          id="primary-buttons-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          2. Primary Button System
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Primary buttons guide users through main actions and navigation
+            paths. They use calming chrysocolla-green color to reduce anxiety
+            and feature invitational rather than demanding language.
+          </p>
+
+          <!-- Live Primary Button Demo -->
+          <div class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-lg p-6">
+            <h3 class="font-montserrat font-semibold text-chrysocolla-green-900 mb-4">
+              Live Demo - Interactive Primary Button
+            </h3>
+            <p class="font-montserrat text-sm text-chrysocolla-green-800 mb-6">
+              Click the button to see loading states, success feedback, and error handling. Hover for tooltips.
+            </p>
+            <div class="flex flex-wrap gap-4 items-center justify-center">
+              <!-- Standard Primary Button -->
+              <div x-data="primaryButton({ label: 'Continue Learning', tooltip: 'Click to proceed to next module' })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="hover = true"
+                  @blur="hover = false"
+                  @click="primaryAction()"
+                  class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 rounded-md shadow-soft transition-all duration-300 flex items-center justify-center space-x-2 px-md py-sm text-base min-h-[44px] min-w-[160px]"
+                  :class="{
+                    'opacity-75 cursor-wait': loading,
+                    'bg-chrysocolla-green-700': success,
+                    'bg-sunstone-orange': error
+                  }"
+                  :disabled="loading"
+                >
+                  <!-- Loading spinner -->
+                  <svg x-show="loading" class="animate-spin h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 714 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                  <span x-text="getButtonLabel()"></span>
+                  <!-- Right-side arrow that slides in on hover -->
+                  <svg
+                    x-show="hover && !loading"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-1"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-5 w-5"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                </button>
+                <!-- Tooltip -->
+                <div
+                  x-show="hover && !loading"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+
+              <!-- Primary Button with Icon -->
+              <div x-data="primaryButton({ label: 'Start Journey', tooltip: 'Begin your learning path', icon: 'arrow-right' })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="hover = true"
+                  @blur="hover = false"
+                  @click="primaryAction()"
+                  class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 rounded-md shadow-soft transition-all duration-300 flex items-center justify-center space-x-2 px-lg py-md text-h4-mobile md:text-h4-tablet lg:text-h4-desktop min-h-[52px]"
+                  :class="{
+                    'opacity-75 cursor-wait': loading,
+                    'bg-chrysocolla-green-700': success,
+                    'bg-sunstone-orange': error
+                  }"
+                  :disabled="loading"
+                >
+                  <!-- Loading spinner -->
+                  <svg x-show="loading" class="animate-spin h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                  <span x-text="getButtonLabel()"></span>
+                  <!-- Right-side arrow that slides in on hover -->
+                  <svg
+                    x-show="hover && !loading"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-1"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-6 w-6"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                  </svg>
+                </button>
+                <!-- Tooltip -->
+                <div
+                  x-show="hover && !loading"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Size Variations -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Size Variations
+            </h3>
+            <div
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-4"
+            >
+              <!-- Small Primary -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
+                >
+                  Small (44px min)
+                </h4>
+                <div x-data="primaryButton({ size: 'sm', label: 'Continue', tooltip: 'Proceed to next step' })" class="relative inline-block">
+                  <button
+                    @mouseenter="hover = true"
+                    @mouseleave="hover = false"
+                    @focus="hover = true"
+                    @blur="hover = false"
+                    @click="primaryAction()"
+                    class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 font-medium px-sm py-xs text-small rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-soft flex items-center justify-center space-x-2 min-h-[44px]"
+                    :class="{'opacity-75 cursor-wait': loading}"
+                    :disabled="loading"
+                  >
+                    <svg x-show="loading" class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span x-show="!loading" x-text="label"></span>
+                    <!-- Right-side arrow that slides in on hover -->
+                    <svg
+                      x-show="hover && !loading"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 transform translate-x-1"
+                      x-transition:enter-end="opacity-100 transform translate-x-0"
+                      class="h-4 w-4"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                  </button>
+                  <!-- Tooltip -->
+                  <div
+                    x-show="hover && !loading"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform -translate-y-2"
+                    x-transition:enter-end="opacity-100 transform translate-y-0"
+                    class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                  >
+                    <span x-text="tooltip"></span>
+                  </div>
+                </div>
+                <p class="font-montserrat text-xs text-grey-600 mt-3">
+                  Compact actions
+                </p>
+              </div>
+
+              <!-- Medium Primary -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
+                >
+                  Medium (44px) - Default
+                </h4>
+                <div x-data="primaryButton({ size: 'md', label: 'Continue Learning', tooltip: 'Continue to next module' })" class="relative inline-block">
+                  <button
+                    @mouseenter="hover = true"
+                    @mouseleave="hover = false"
+                    @focus="hover = true"
+                    @blur="hover = false"
+                    @click="primaryAction()"
+                    class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 font-medium px-md py-sm text-base rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-soft flex items-center justify-center space-x-2 min-h-[44px]"
+                    :class="{'opacity-75 cursor-wait': loading}"
+                    :disabled="loading"
+                  >
+                    <svg x-show="loading" class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span x-show="!loading" x-text="label"></span>
+                    <!-- Right-side arrow that slides in on hover -->
+                    <svg
+                      x-show="hover && !loading"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 transform translate-x-1"
+                      x-transition:enter-end="opacity-100 transform translate-x-0"
+                      class="h-5 w-5"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                  </button>
+                  <!-- Tooltip -->
+                  <div
+                    x-show="hover && !loading"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform -translate-y-2"
+                    x-transition:enter-end="opacity-100 transform translate-y-0"
+                    class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                  >
+                    <span x-text="tooltip"></span>
+                  </div>
+                </div>
+                <p class="font-montserrat text-xs text-grey-600 mt-3">
+                  Standard actions
+                </p>
+              </div>
+
+              <!-- Large Primary -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
+                >
+                  Large (52px)
+                </h4>
+                <div x-data="primaryButton({ size: 'lg', label: 'Continue Learning', tooltip: 'Continue your journey' })" class="relative inline-block">
+                  <button
+                    @mouseenter="hover = true"
+                    @mouseleave="hover = false"
+                    @focus="hover = true"
+                    @blur="hover = false"
+                    @click="primaryAction()"
+                    class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 font-medium px-lg py-md text-h4-mobile md:text-h4-tablet lg:text-h4-desktop rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-soft flex items-center justify-center space-x-2 min-h-[52px]"
+                    :class="{'opacity-75 cursor-wait': loading}"
+                    :disabled="loading"
+                  >
+                    <svg x-show="loading" class="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span x-show="!loading" x-text="label"></span>
+                    <!-- Right-side arrow that slides in on hover -->
+                    <svg
+                      x-show="hover && !loading"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 transform translate-x-1"
+                      x-transition:enter-end="opacity-100 transform translate-x-0"
+                      class="h-6 w-6"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                  </button>
+                  <!-- Tooltip -->
+                  <div
+                    x-show="hover && !loading"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform -translate-y-2"
+                    x-transition:enter-end="opacity-100 transform translate-y-0"
+                    class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                  >
+                    <span x-text="tooltip"></span>
+                  </div>
+                </div>
+                <p class="font-montserrat text-xs text-grey-600 mt-3">
+                  Enhanced prominence
+                </p>
+              </div>
+
+              <!-- Extra Large Primary -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
+                >
+                  Extra Large (60px)
+                </h4>
+                <div x-data="primaryButton({ size: 'xl', label: 'Start Your Journey', tooltip: 'Begin your learning adventure' })" class="relative inline-block">
+                  <button
+                    @mouseenter="hover = true"
+                    @mouseleave="hover = false"
+                    @focus="hover = true"
+                    @blur="hover = false"
+                    @click="primaryAction()"
+                    class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 font-medium px-xl py-lg text-h3-mobile md:text-h3-tablet lg:text-h3-desktop rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-soft flex items-center justify-center space-x-2 min-h-[60px]"
+                    :class="{'opacity-75 cursor-wait': loading}"
+                    :disabled="loading"
+                  >
+                    <svg x-show="loading" class="animate-spin h-6 w-6" fill="none" viewBox="0 0 24 24">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span x-show="!loading" x-text="label"></span>
+                    <!-- Right-side arrow that slides in on hover -->
+                    <svg
+                      x-show="hover && !loading"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 transform translate-x-1"
+                      x-transition:enter-end="opacity-100 transform translate-x-0"
+                      class="h-7 w-7"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                  </button>
+                  <!-- Tooltip -->
+                  <div
+                    x-show="hover && !loading"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform -translate-y-2"
+                    x-transition:enter-end="opacity-100 transform translate-y-0"
+                    class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                  >
+                    <span x-text="tooltip"></span>
+                  </div>
+                </div>
+                <p class="font-montserrat text-xs text-grey-600 mt-3">
+                  Hero actions
+                </p>
+              </div>
+
+              <!-- Full Width Primary -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 md:col-span-2"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-4 text-center"
+                >
+                  Full Width
+                </h4>
+                <div x-data="primaryButton({ label: 'Complete Course Registration', tooltip: 'Submit your registration form', fullWidth: true })" class="relative">
+                  <button
+                    @mouseenter="hover = true"
+                    @mouseleave="hover = false"
+                    @focus="hover = true"
+                    @blur="hover = false"
+                    @click="primaryAction()"
+                    class="w-full bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 font-medium px-lg py-md text-h4-mobile md:text-h4-tablet lg:text-h4-desktop rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-soft flex items-center justify-center space-x-2 min-h-[52px]"
+                    :class="{'opacity-75 cursor-wait': loading}"
+                    :disabled="loading"
+                  >
+                    <svg x-show="loading" class="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span x-show="!loading" x-text="label"></span>
+                    <!-- Right-side arrow that slides in on hover -->
+                    <svg
+                      x-show="hover && !loading"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 transform translate-x-1"
+                      x-transition:enter-end="opacity-100 transform translate-x-0"
+                      class="h-6 w-6"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                  </button>
+                  <!-- Tooltip -->
+                  <div
+                    x-show="hover && !loading"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform -translate-y-2"
+                    x-transition:enter-end="opacity-100 transform translate-y-0"
+                    class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                  >
+                    <span x-text="tooltip"></span>
+                  </div>
+                </div>
+                <p
+                  class="font-montserrat text-xs text-grey-600 mt-3 text-center"
+                >
+                  Perfect for forms and mobile interfaces
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Button States -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Interactive States
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+              <!-- Default State -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
+              >
+                <p class="font-montserrat text-xs text-grey-600 mb-3">
+                  Default
+                </p>
+                <button
+                  class="bg-chrysocolla-green text-selenite-white-50 font-medium py-2 px-4 rounded-md shadow-gentle text-sm"
+                >
+                  Continue
+                </button>
+              </div>
+
+              <!-- Hover State -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
+              >
+                <p class="font-montserrat text-xs text-grey-600 mb-3">Hover</p>
+                <button
+                  class="bg-chrysocolla-green-600 text-selenite-white-50 font-medium py-2 px-4 rounded-md shadow-gentle text-sm"
+                >
+                  Continue
+                </button>
+              </div>
+
+              <!-- Focus State -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
+              >
+                <p class="font-montserrat text-xs text-grey-600 mb-3">Focus</p>
+                <button
+                  class="bg-chrysocolla-green text-selenite-white-50 font-medium py-2 px-4 rounded-md ring-4 ring-azurite-blue-200 shadow-gentle text-sm"
+                >
+                  Continue
+                </button>
+              </div>
+
+              <!-- Active State -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
+              >
+                <p class="font-montserrat text-xs text-grey-600 mb-3">Active</p>
+                <button
+                  class="bg-chrysocolla-green-700 text-selenite-white-50 font-medium py-2 px-4 rounded-md shadow-sm text-sm transform scale-95"
+                >
+                  Continue
+                </button>
+              </div>
+
+              <!-- Disabled State -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
+              >
+                <p class="font-montserrat text-xs text-grey-600 mb-3">
+                  Disabled
+                </p>
+                <button
+                  disabled
+                  class="bg-grey-300 text-grey-500 font-medium py-2 px-4 rounded-md shadow-gentle text-sm cursor-not-allowed opacity-60"
+                >
+                  Continue
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Code Example -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Implementation Example
+            </h3>
+            <div
+              class="bg-grey-900 text-grey-100 p-6 rounded-lg text-sm overflow-x-auto"
+            >
+              <pre><code>&lt;!-- Primary Button with Alpine.js --&gt;
+&lt;div x-data="primaryButton({ 
+  label: 'Continue Learning',
+  tooltip: 'Proceed to next section',
+  onClick: async () => {
+    // Custom action handler
+    await submitForm();
+  }
+})" class="relative"&gt;
+  &lt;button
+    @mouseenter="hover = true"
+    @mouseleave="hover = false"
+    @click="primaryAction()"
+    class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 rounded-md shadow-soft transition-all duration-300 flex items-center justify-center space-x-2"
+    :class="{
+      'px-md py-sm text-base min-h-[44px]': size === 'md',
+      'opacity-75 cursor-wait': loading
+    }"
+    :disabled="loading"
+  &gt;
+    &lt;!-- Loading spinner --&gt;
+    &lt;svg x-show="loading" class="animate-spin h-4 w-4" ...&gt;&lt;/svg&gt;
+    &lt;span x-text="getButtonLabel()"&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;!-- Tooltip --&gt;
+  &lt;div x-show="hover && !loading" ...&gt;
+    &lt;span x-text="tooltip"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Secondary Button System -->
+      <section aria-labelledby="secondary-buttons-heading">
+        <h2
+          id="secondary-buttons-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          3. Secondary Button System
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Secondary buttons support alternative actions and pathways. They use
+            outlined styling to provide clear visual hierarchy without
+            aggressive styling, maintaining brand consistency through gentle
+            hover states.
+          </p>
+
+          <!-- Live Secondary Button Demo -->
+          <div class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-lg p-6">
+            <h3 class="font-montserrat font-semibold text-chrysocolla-green-900 mb-4">
+              Live Demo - Interactive Secondary Button
+            </h3>
+            <p class="font-montserrat text-sm text-chrysocolla-green-800 mb-6">
+              Secondary buttons provide alternative options with subtle hover effects and processing states.
+            </p>
+            <div class="flex flex-wrap gap-4 items-center justify-center">
+              <!-- Standard Secondary Button -->
+              <div x-data="secondaryButton({ label: 'Browse Options', tooltip: 'View alternative choices' })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="focused = true"
+                  @blur="focused = false"
+                  @click="secondaryAction()"
+                  class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent rounded-md transition-all duration-300 flex items-center justify-center space-x-2 px-md py-sm text-base min-h-[44px]"
+                  :class="{
+                    'bg-chrysocolla-green-100': hover || focused,
+                    'opacity-75 cursor-wait': processing,
+                    'border-chrysocolla-green-300': processing
+                  }"
+                  :disabled="processing"
+                >
+                  <!-- Processing indicator -->
+                  <svg x-show="processing" class="animate-pulse h-4 w-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                    <circle cx="10" cy="10" r="2"></circle>
+                  </svg>
+                  <span x-text="label"></span>
+                  <!-- Right-side arrow that slides in on hover -->
+                  <svg
+                    x-show="hover && !processing"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-1"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-5 w-5"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                </button>
+                <!-- Tooltip -->
+                <div
+                  x-show="(hover || focused) && !processing"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+
+              <!-- Secondary Button with Different Size -->
+              <div x-data="secondaryButton({ size: 'lg', label: 'Save for Later', tooltip: 'Save your progress without submitting' })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="focused = true"
+                  @blur="focused = false"
+                  @click="secondaryAction()"
+                  class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent rounded-md transition-all duration-300 flex items-center justify-center space-x-2 px-lg py-md text-h4-mobile md:text-h4-tablet lg:text-h4-desktop min-h-[52px]"
+                  :class="{
+                    'bg-chrysocolla-green-100': hover || focused,
+                    'opacity-75 cursor-wait': processing,
+                    'border-chrysocolla-green-300': processing
+                  }"
+                  :disabled="processing"
+                >
+                  <!-- Processing indicator -->
+                  <svg x-show="processing" class="animate-pulse h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                    <circle cx="10" cy="10" r="2"></circle>
+                  </svg>
+                  <span x-text="label"></span>
+                  <!-- Right-side arrow that slides in on hover -->
+                  <svg
+                    x-show="hover && !processing"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-1"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-6 w-6"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                </button>
+                <!-- Tooltip -->
+                <div
+                  x-show="(hover || focused) && !processing"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Size Variations -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Size Variations
+            </h3>
+            <div
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-4"
+            >
+              <!-- Small Secondary -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
+                >
+                  Small (44px min)
+                </h4>
+                <div x-data="secondaryButton({ size: 'sm', label: 'Browse', tooltip: 'View options' })" class="relative inline-block">
+                  <button
+                    @mouseenter="hover = true"
+                    @mouseleave="hover = false"
+                    @focus="focused = true"
+                    @blur="focused = false"
+                    @click="secondaryAction()"
+                    class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium px-sm py-xs text-small rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle flex items-center justify-center space-x-1 min-h-[44px] min-w-[44px]"
+                    :class="{
+                      'bg-chrysocolla-green-100': hover || focused,
+                      'opacity-75 cursor-wait': processing,
+                      'border-chrysocolla-green-300': processing
+                    }"
+                    :disabled="processing"
+                  >
+                    <svg x-show="processing" class="animate-pulse h-3 w-3" fill="currentColor" viewBox="0 0 20 20">
+                      <circle cx="10" cy="10" r="2"></circle>
+                    </svg>
+                    <span x-show="!processing" x-text="label"></span>
+                    <!-- Right-side arrow that slides in on hover -->
+                    <svg
+                      x-show="hover && !processing"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 transform translate-x-1"
+                      x-transition:enter-end="opacity-100 transform translate-x-0"
+                      class="h-4 w-4"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                  </button>
+                  <!-- Tooltip -->
+                  <div
+                    x-show="(hover || focused) && !processing"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform -translate-y-2"
+                    x-transition:enter-end="opacity-100 transform translate-y-0"
+                    class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                  >
+                    <span x-text="tooltip"></span>
+                  </div>
+                </div>
+                <p class="font-montserrat text-xs text-grey-600 mt-3">
+                  Compact alternatives
+                </p>
+              </div>
+
+              <!-- Medium Secondary -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
+                >
+                  Medium (44px) - Default
+                </h4>
+                <div x-data="secondaryButton({ size: 'md', label: 'Browse Materials', tooltip: 'View available materials' })" class="relative inline-block">
+                  <button
+                    @mouseenter="hover = true"
+                    @mouseleave="hover = false"
+                    @focus="focused = true"
+                    @blur="focused = false"
+                    @click="secondaryAction()"
+                    class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium px-md py-sm text-base rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle flex items-center justify-center space-x-2 min-h-[44px]"
+                    :class="{
+                      'bg-chrysocolla-green-100': hover || focused,
+                      'opacity-75 cursor-wait': processing,
+                      'border-chrysocolla-green-300': processing
+                    }"
+                    :disabled="processing"
+                  >
+                    <svg x-show="processing" class="animate-pulse h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                      <circle cx="10" cy="10" r="2"></circle>
+                    </svg>
+                    <span x-show="!processing" x-text="label"></span>
+                    <!-- Right-side arrow that slides in on hover -->
+                    <svg
+                      x-show="hover && !processing"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 transform translate-x-1"
+                      x-transition:enter-end="opacity-100 transform translate-x-0"
+                      class="h-5 w-5"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                  </button>
+                  <!-- Tooltip -->
+                  <div
+                    x-show="(hover || focused) && !processing"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform -translate-y-2"
+                    x-transition:enter-end="opacity-100 transform translate-y-0"
+                    class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                  >
+                    <span x-text="tooltip"></span>
+                  </div>
+                </div>
+                <p class="font-montserrat text-xs text-grey-600 mt-3">
+                  Standard alternatives
+                </p>
+              </div>
+
+              <!-- Large Secondary -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
+                >
+                  Large (52px)
+                </h4>
+                <div x-data="secondaryButton({ size: 'lg', label: 'Browse Materials', tooltip: 'Explore all available materials' })" class="relative inline-block">
+                  <button
+                    @mouseenter="hover = true"
+                    @mouseleave="hover = false"
+                    @focus="focused = true"
+                    @blur="focused = false"
+                    @click="secondaryAction()"
+                    class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium px-lg py-md text-h4-mobile md:text-h4-tablet lg:text-h4-desktop rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle flex items-center justify-center space-x-2 min-h-[52px]"
+                    :class="{
+                      'bg-chrysocolla-green-100': hover || focused,
+                      'opacity-75 cursor-wait': processing,
+                      'border-chrysocolla-green-300': processing
+                    }"
+                    :disabled="processing"
+                  >
+                    <svg x-show="processing" class="animate-pulse h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+                      <circle cx="10" cy="10" r="2"></circle>
+                    </svg>
+                    <span x-show="!processing" x-text="label"></span>
+                    <!-- Right-side arrow that slides in on hover -->
+                    <svg
+                      x-show="hover && !processing"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 transform translate-x-1"
+                      x-transition:enter-end="opacity-100 transform translate-x-0"
+                      class="h-6 w-6"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                  </button>
+                  <!-- Tooltip -->
+                  <div
+                    x-show="(hover || focused) && !processing"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform -translate-y-2"
+                    x-transition:enter-end="opacity-100 transform translate-y-0"
+                    class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                  >
+                    <span x-text="tooltip"></span>
+                  </div>
+                </div>
+                <p class="font-montserrat text-xs text-grey-600 mt-3">
+                  Prominent alternatives
+                </p>
+              </div>
+
+              <!-- Extra Large Secondary -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
+                >
+                  Extra Large (60px)
+                </h4>
+                <div x-data="secondaryButton({ size: 'xl', label: 'Explore All Options', tooltip: 'View comprehensive alternatives' })" class="relative inline-block">
+                  <button
+                    @mouseenter="hover = true"
+                    @mouseleave="hover = false"
+                    @focus="focused = true"
+                    @blur="focused = false"
+                    @click="secondaryAction()"
+                    class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium px-xl py-lg text-h3-mobile md:text-h3-tablet lg:text-h3-desktop rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle flex items-center justify-center space-x-2 min-h-[60px]"
+                    :class="{
+                      'bg-chrysocolla-green-100': hover || focused,
+                      'opacity-75 cursor-wait': processing,
+                      'border-chrysocolla-green-300': processing
+                    }"
+                    :disabled="processing"
+                  >
+                    <svg x-show="processing" class="animate-pulse h-6 w-6" fill="currentColor" viewBox="0 0 20 20">
+                      <circle cx="10" cy="10" r="2"></circle>
+                    </svg>
+                    <span x-show="!processing" x-text="label"></span>
+                    <!-- Right-side arrow that slides in on hover -->
+                    <svg
+                      x-show="hover && !processing"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 transform translate-x-1"
+                      x-transition:enter-end="opacity-100 transform translate-x-0"
+                      class="h-7 w-7"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                  </button>
+                  <!-- Tooltip -->
+                  <div
+                    x-show="(hover || focused) && !processing"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform -translate-y-2"
+                    x-transition:enter-end="opacity-100 transform translate-y-0"
+                    class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                  >
+                    <span x-text="tooltip"></span>
+                  </div>
+                </div>
+                <p class="font-montserrat text-xs text-grey-600 mt-3">
+                  Maximum alternative prominence
+                </p>
+              </div>
+
+              <!-- Full Width Secondary -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 md:col-span-2"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-4 text-center"
+                >
+                  Full Width
+                </h4>
+                <div x-data="secondaryButton({ label: 'Browse All Course Materials', tooltip: 'Explore comprehensive course catalog', fullWidth: true })" class="relative">
+                  <button
+                    @mouseenter="hover = true"
+                    @mouseleave="hover = false"
+                    @focus="focused = true"
+                    @blur="focused = false"
+                    @click="secondaryAction()"
+                    class="w-full border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium px-lg py-md text-h4-mobile md:text-h4-tablet lg:text-h4-desktop rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle flex items-center justify-center space-x-2 min-h-[52px]"
+                    :class="{
+                      'bg-chrysocolla-green-100': hover || focused,
+                      'opacity-75 cursor-wait': processing,
+                      'border-chrysocolla-green-300': processing
+                    }"
+                    :disabled="processing"
+                  >
+                    <svg x-show="processing" class="animate-pulse h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+                      <circle cx="10" cy="10" r="2"></circle>
+                    </svg>
+                    <span x-show="!processing" x-text="label"></span>
+                    <!-- Right-side arrow that slides in on hover -->
+                    <svg
+                      x-show="hover && !processing"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 transform translate-x-1"
+                      x-transition:enter-end="opacity-100 transform translate-x-0"
+                      class="h-6 w-6"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                  </button>
+                  <!-- Tooltip -->
+                  <div
+                    x-show="(hover || focused) && !processing"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform -translate-y-2"
+                    x-transition:enter-end="opacity-100 transform translate-y-0"
+                    class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                  >
+                    <span x-text="tooltip"></span>
+                  </div>
+                </div>
+                <p
+                  class="font-montserrat text-xs text-grey-600 mt-3 text-center"
+                >
+                  Ideal for secondary CTAs and mobile interfaces
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary Button States -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Interactive States
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+              <!-- Default State -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
+              >
+                <p class="font-montserrat text-xs text-grey-600 mb-3">
+                  Default
+                </p>
+                <button
+                  class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-2 px-4 rounded-md shadow-gentle text-sm"
+                >
+                  Browse
+                </button>
+              </div>
+
+              <!-- Hover State -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
+              >
+                <p class="font-montserrat text-xs text-grey-600 mb-3">Hover</p>
+                <button
+                  class="border-2 border-chrysocolla-green text-chrysocolla-green bg-chrysocolla-green-100 font-medium py-2 px-4 rounded-md shadow-gentle text-sm"
+                >
+                  Browse
+                </button>
+              </div>
+
+              <!-- Focus State -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
+              >
+                <p class="font-montserrat text-xs text-grey-600 mb-3">Focus</p>
+                <button
+                  class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-2 px-4 rounded-md ring-4 ring-chrysocolla-green-200 shadow-gentle text-sm"
+                >
+                  Browse
+                </button>
+              </div>
+
+              <!-- Active State -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
+              >
+                <p class="font-montserrat text-xs text-grey-600 mb-3">Active</p>
+                <button
+                  class="border-2 border-chrysocolla-green text-chrysocolla-green bg-chrysocolla-green-100 font-medium py-2 px-4 rounded-md shadow-sm text-sm transform scale-95"
+                >
+                  Browse
+                </button>
+              </div>
+
+              <!-- Disabled State -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
+              >
+                <p class="font-montserrat text-xs text-grey-600 mb-3">
+                  Disabled
+                </p>
+                <button
+                  disabled
+                  class="border-2 border-grey-300 text-grey-400 bg-transparent font-medium py-2 px-4 rounded-md shadow-gentle text-sm cursor-not-allowed opacity-60"
+                >
+                  Browse
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Code Example -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Implementation Example
+            </h3>
+            <div
+              class="bg-grey-900 text-grey-100 p-6 rounded-lg text-sm overflow-x-auto"
+            >
+              <pre><code>&lt;!-- Secondary Button with Alpine.js --&gt;
+&lt;div x-data="secondaryButton({ 
+  label: 'Save for Later',
+  tooltip: 'Save your progress without submitting',
+  onClick: async () => {
+    // Custom action handler
+    await saveProgress();
+  }
+})" class="relative"&gt;
+  &lt;button
+    @mouseenter="hover = true"
+    @mouseleave="hover = false"
+    @focus="focused = true"
+    @blur="focused = false"
+    @click="secondaryAction()"
+    class="border-2 border-chrysocolla-green text-chrysocolla-green rounded-md transition-all duration-300 flex items-center justify-center"
+    :class="{
+      'bg-chrysocolla-green-50': hover || focused,
+      'opacity-75 cursor-wait': processing
+    }"
+    :disabled="processing"
+  &gt;
+    &lt;!-- Processing indicator --&gt;
+    &lt;svg x-show="processing" class="animate-pulse h-4 w-4 mr-2" ...&gt;&lt;/svg&gt;
+    &lt;span x-text="label"&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;!-- Tooltip --&gt;
+  &lt;div x-show="(hover || focused) && !processing" ...&gt;
+    &lt;span x-text="tooltip"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tertiary/Text Button System -->
+      <section aria-labelledby="tertiary-buttons-heading">
+        <h2
+          id="tertiary-buttons-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          4. Tertiary/Text Button System
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Tertiary buttons provide subtle actions and navigational elements
+            with minimal visual weight. They reduce cognitive load through
+            gentle styling while maintaining accessible touch targets and clear
+            interaction feedback.
+          </p>
+
+          <!-- Live Tertiary Button Demo -->
+          <div class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6">
+            <h3 class="font-montserrat font-semibold text-azurite-blue-900 mb-4">
+              Live Demo - Interactive Tertiary Button
+            </h3>
+            <p class="font-montserrat text-sm text-azurite-blue-800 mb-6">
+              Tertiary buttons provide minimal visual weight for optional actions. Some may require confirmation.
+            </p>
+            <div class="flex flex-wrap gap-4 items-center justify-center">
+              <!-- Standard Tertiary Button -->
+              <div x-data="tertiaryButton({ label: 'Learn More', tooltip: 'Additional information available' })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="focused = true"
+                  @blur="focused = false"
+                  @click="tertiaryAction()"
+                  class="text-azurite-blue-600 transition-all duration-300 flex items-center justify-center space-x-2 focus:outline-none focus:ring-2 focus:ring-azurite-blue-400 focus:ring-opacity-50 rounded-sm px-md py-sm text-base min-h-[44px]"
+                  :class="{
+                    'text-azurite-blue-700': hover || focused,
+                    'opacity-75': confirming
+                  }"
+                  :disabled="confirming"
+                >
+                  <!-- Left-side skip arrow that slides in on hover -->
+                  <svg
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-[-0.25rem]"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-5 w-5"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                  <span x-show="confirming" class="text-xs opacity-75 mr-1">Confirm?</span>
+                  <span x-text="confirming ? confirmLabel : label"></span>
+                </button>
+                <!-- Tooltip -->
+                <div
+                  x-show="(hover || focused) && !confirming"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+
+              <!-- Tertiary Button with Confirmation -->
+              <div x-data="tertiaryButton({ 
+                label: 'Skip This Step', 
+                tooltip: 'Continue without completing this section',
+                requiresConfirmation: true,
+                confirmLabel: 'Click to confirm skip'
+              })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="focused = true"
+                  @blur="focused = false"
+                  @click="tertiaryAction()"
+                  class="text-azurite-blue-600 transition-all duration-300 flex items-center justify-center space-x-2 focus:outline-none focus:ring-2 focus:ring-azurite-blue-400 focus:ring-opacity-50 rounded-sm px-lg py-md text-h4-mobile md:text-h4-tablet lg:text-h4-desktop min-h-[52px]"
+                  :class="{
+                    'text-azurite-blue-700': hover || focused,
+                    'opacity-75': confirming
+                  }"
+                  :disabled="confirming"
+                >
+                  <!-- Left-side skip arrow that slides in on hover -->
+                  <svg
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-[-0.25rem]"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-6 w-6"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                  <span x-show="confirming" class="text-xs opacity-75 mr-1">Confirm?</span>
+                  <span x-text="confirming ? confirmLabel : label"></span>
+                </button>
+                <!-- Tooltip -->
+                <div
+                  x-show="(hover || focused) && !confirming"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Size Variations -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Size Variations
+            </h3>
+            <div
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-4"
+            >
+              <!-- Small Tertiary -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
+                >
+                  Small (44px min)
+                </h4>
+                <div x-data="tertiaryButton({ size: 'sm', label: 'Learn More', tooltip: 'View additional details' })" class="relative inline-block">
+                  <button
+                    @mouseenter="hover = true"
+                    @mouseleave="hover = false"
+                    @focus="focused = true"
+                    @blur="focused = false"
+                    @click="tertiaryAction()"
+                    class="text-azurite-blue-600 bg-transparent font-medium px-sm py-xs text-small rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-2 focus:ring-azurite-blue-400 focus:ring-opacity-50 active:bg-azurite-blue-100 underline underline-offset-2 min-h-[44px] min-w-[44px] flex items-center justify-center space-x-2"
+                    :class="{
+                      'text-azurite-blue-700': hover || focused,
+                      'opacity-75': confirming
+                    }"
+                    :disabled="confirming"
+                  >
+                    <!-- Left-side skip arrow that slides in on hover -->
+                    <svg
+                      x-show="hover"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 transform translate-x-[-0.25rem]"
+                      x-transition:enter-end="opacity-100 transform translate-x-0"
+                      class="h-4 w-4"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                    <span x-text="label"></span>
+                  </button>
+                  <!-- Tooltip -->
+                  <div
+                    x-show="(hover || focused) && !confirming"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform -translate-y-2"
+                    x-transition:enter-end="opacity-100 transform translate-y-0"
+                    class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                  >
+                    <span x-text="tooltip"></span>
+                  </div>
+                </div>
+                <p class="font-montserrat text-xs text-grey-600 mt-3">
+                  Subtle links
+                </p>
+              </div>
+
+              <!-- Medium Tertiary -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
+                >
+                  Medium (44px) - Default
+                </h4>
+                <div x-data="tertiaryButton({ size: 'md', label: 'Show Transcript', tooltip: 'View text version of content' })" class="relative inline-block">
+                  <button
+                    @mouseenter="hover = true"
+                    @mouseleave="hover = false"
+                    @focus="focused = true"
+                    @blur="focused = false"
+                    @click="tertiaryAction()"
+                    class="text-azurite-blue-600 bg-transparent font-medium px-md py-sm text-base rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-2 focus:ring-azurite-blue-400 focus:ring-opacity-50 active:bg-azurite-blue-100 underline underline-offset-2 min-h-[44px] flex items-center justify-center space-x-2"
+                    :class="{
+                      'text-azurite-blue-700': hover || focused,
+                      'opacity-75': confirming
+                    }"
+                    :disabled="confirming"
+                  >
+                    <!-- Left-side skip arrow that slides in on hover -->
+                    <svg
+                      x-show="hover"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 transform translate-x-[-0.25rem]"
+                      x-transition:enter-end="opacity-100 transform translate-x-0"
+                      class="h-5 w-5"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                    <span x-show="confirming" class="text-xs opacity-75 mr-1">Confirm?</span>
+                    <span x-text="confirming ? confirmLabel : label"></span>
+                  </button>
+                  <!-- Tooltip -->
+                  <div
+                    x-show="(hover || focused) && !confirming"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform -translate-y-2"
+                    x-transition:enter-end="opacity-100 transform translate-y-0"
+                    class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                  >
+                    <span x-text="tooltip"></span>
+                  </div>
+                </div>
+                <p class="font-montserrat text-xs text-grey-600 mt-3">
+                  Standard text actions
+                </p>
+              </div>
+
+              <!-- Large Tertiary -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
+                >
+                  Large (52px)
+                </h4>
+                <div x-data="tertiaryButton({ size: 'lg', label: 'View All Resources', tooltip: 'Access comprehensive resource library' })" class="relative inline-block">
+                  <button
+                    @mouseenter="hover = true"
+                    @mouseleave="hover = false"
+                    @focus="focused = true"
+                    @blur="focused = false"
+                    @click="tertiaryAction()"
+                    class="text-azurite-blue-600 bg-transparent font-medium px-lg py-md text-h4-mobile md:text-h4-tablet lg:text-h4-desktop rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-2 focus:ring-azurite-blue-400 focus:ring-opacity-50 active:bg-azurite-blue-100 underline underline-offset-2 min-h-[52px] flex items-center justify-center space-x-2"
+                    :class="{
+                      'text-azurite-blue-700': hover || focused,
+                      'opacity-75': confirming
+                    }"
+                    :disabled="confirming"
+                  >
+                    <!-- Left-side skip arrow that slides in on hover -->
+                    <svg
+                      x-show="hover"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 transform translate-x-[-0.25rem]"
+                      x-transition:enter-end="opacity-100 transform translate-x-0"
+                      class="h-6 w-6"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                    <span x-show="confirming" class="text-xs opacity-75 mr-1">Confirm?</span>
+                    <span x-text="confirming ? confirmLabel : label"></span>
+                  </button>
+                  <!-- Tooltip -->
+                  <div
+                    x-show="(hover || focused) && !confirming"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform -translate-y-2"
+                    x-transition:enter-end="opacity-100 transform translate-y-0"
+                    class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                  >
+                    <span x-text="tooltip"></span>
+                  </div>
+                </div>
+                <p class="font-montserrat text-xs text-grey-600 mt-3">
+                  Prominent text actions
+                </p>
+              </div>
+
+              <!-- Extra Large Tertiary -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
+                >
+                  Extra Large (60px)
+                </h4>
+                <div x-data="tertiaryButton({ size: 'xl', label: 'Explore Additional Content', tooltip: 'Discover supplementary materials' })" class="relative inline-block">
+                  <button
+                    @mouseenter="hover = true"
+                    @mouseleave="hover = false"
+                    @focus="focused = true"
+                    @blur="focused = false"
+                    @click="tertiaryAction()"
+                    class="text-azurite-blue-600 bg-transparent font-medium px-xl py-lg text-h3-mobile md:text-h3-tablet lg:text-h3-desktop rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-2 focus:ring-azurite-blue-400 focus:ring-opacity-50 active:bg-azurite-blue-100 underline underline-offset-2 min-h-[60px] flex items-center justify-center space-x-2"
+                    :class="{
+                      'text-azurite-blue-700': hover || focused,
+                      'opacity-75': confirming
+                    }"
+                    :disabled="confirming"
+                  >
+                    <!-- Left-side skip arrow that slides in on hover -->
+                    <svg
+                      x-show="hover"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 transform translate-x-[-0.25rem]"
+                      x-transition:enter-end="opacity-100 transform translate-x-0"
+                      class="h-7 w-7"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                    <span x-show="confirming" class="text-xs opacity-75 mr-1">Confirm?</span>
+                    <span x-text="confirming ? confirmLabel : label"></span>
+                  </button>
+                  <!-- Tooltip -->
+                  <div
+                    x-show="(hover || focused) && !confirming"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform -translate-y-2"
+                    x-transition:enter-end="opacity-100 transform translate-y-0"
+                    class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                  >
+                    <span x-text="tooltip"></span>
+                  </div>
+                </div>
+                <p class="font-montserrat text-xs text-grey-600 mt-3">
+                  Maximum text prominence
+                </p>
+              </div>
+
+              <!-- Full Width Tertiary -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 md:col-span-2"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-4 text-center"
+                >
+                  Full Width
+                </h4>
+                <div x-data="tertiaryButton({ label: 'View Complete Learning Resources Library', tooltip: 'Access full resource collection', fullWidth: true })" class="relative">
+                  <button
+                    @mouseenter="hover = true"
+                    @mouseleave="hover = false"
+                    @focus="focused = true"
+                    @blur="focused = false"
+                    @click="tertiaryAction()"
+                    class="w-full text-azurite-blue-600 bg-transparent font-medium px-lg py-md text-h4-mobile md:text-h4-tablet lg:text-h4-desktop rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-2 focus:ring-azurite-blue-400 focus:ring-opacity-50 active:bg-azurite-blue-100 underline underline-offset-2 min-h-[52px] flex items-center justify-center space-x-2"
+                    :class="{
+                      'text-azurite-blue-700': hover || focused,
+                      'opacity-75': confirming
+                    }"
+                    :disabled="confirming"
+                  >
+                    <!-- Left-side skip arrow that slides in on hover -->
+                    <svg
+                      x-show="hover"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 transform translate-x-[-0.25rem]"
+                      x-transition:enter-end="opacity-100 transform translate-x-0"
+                      class="h-6 w-6"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                    <span x-show="confirming" class="text-xs opacity-75 mr-1">Confirm?</span>
+                    <span x-text="confirming ? confirmLabel : label"></span>
+                  </button>
+                  <!-- Tooltip -->
+                  <div
+                    x-show="(hover || focused) && !confirming"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform -translate-y-2"
+                    x-transition:enter-end="opacity-100 transform translate-y-0"
+                    class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                  >
+                    <span x-text="tooltip"></span>
+                  </div>
+                </div>
+                <p
+                  class="font-montserrat text-xs text-grey-600 mt-3 text-center"
+                >
+                  Perfect for information disclosure and progressive enhancement
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tertiary Button States -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Interactive States
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+              <!-- Default State -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
+              >
+                <p class="font-montserrat text-xs text-grey-600 mb-3">
+                  Default
+                </p>
+                <button
+                  class="text-azurite-blue bg-transparent font-medium py-2 px-4 rounded-md text-sm underline underline-offset-2"
+                >
+                  Learn More
+                </button>
+              </div>
+
+              <!-- Hover State -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
+              >
+                <p class="font-montserrat text-xs text-grey-600 mb-3">Hover</p>
+                <button
+                  class="text-azurite-blue-700 bg-azurite-blue-50 font-medium py-2 px-4 rounded-md text-sm underline underline-offset-2"
+                >
+                  Learn More
+                </button>
+              </div>
+
+              <!-- Focus State -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
+              >
+                <p class="font-montserrat text-xs text-grey-600 mb-3">Focus</p>
+                <button
+                  class="text-azurite-blue bg-transparent font-medium py-2 px-4 rounded-md ring-4 ring-azurite-blue-200 text-sm underline underline-offset-2"
+                >
+                  Learn More
+                </button>
+              </div>
+
+              <!-- Active State -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
+              >
+                <p class="font-montserrat text-xs text-grey-600 mb-3">Active</p>
+                <button
+                  class="text-azurite-blue-800 bg-azurite-blue-100 font-medium py-2 px-4 rounded-md text-sm underline underline-offset-2 transform scale-95"
+                >
+                  Learn More
+                </button>
+              </div>
+
+              <!-- Disabled State -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
+              >
+                <p class="font-montserrat text-xs text-grey-600 mb-3">
+                  Disabled
+                </p>
+                <button
+                  disabled
+                  class="text-grey-400 bg-transparent font-medium py-2 px-4 rounded-md text-sm underline underline-offset-2 cursor-not-allowed opacity-60"
+                >
+                  Learn More
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Code Example -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Implementation Example
+            </h3>
+            <div
+              class="bg-grey-900 text-grey-100 p-6 rounded-lg text-sm overflow-x-auto"
+            >
+              <pre><code>&lt;!-- Tertiary Button with Alpine.js --&gt;
+&lt;div x-data="tertiaryButton({ 
+  label: 'Skip This Step',
+  tooltip: 'Continue without completing this section',
+  requiresConfirmation: true,
+  confirmLabel: 'Click to confirm',
+  onClick: () => {
+    // Navigate to next step
+    navigateToNext();
+  }
+})" class="relative"&gt;
+  &lt;button
+    @mouseenter="hover = true"
+    @mouseleave="hover = false"
+    @focus="focused = true"
+    @blur="focused = false"
+    @click="tertiaryAction()"
+    class="text-azurite-blue-600 transition-all duration-300 flex items-center justify-center space-x-2 focus:outline-none focus:ring-2 focus:ring-azurite-blue-400 focus:ring-opacity-50 rounded-sm"
+    :class="{
+      'text-azurite-blue-700': hover || focused,
+      'opacity-75': confirming
+    }"
+    :disabled="confirming"
+  &gt;
+    &lt;!-- Left-side skip arrow that slides in on hover --&gt;
+    &lt;svg
+      x-show="hover"
+      x-transition:enter="transition ease-out duration-300"
+      x-transition:enter-start="opacity-0 transform translate-x-[-0.25rem]"
+      x-transition:enter-end="opacity-100 transform translate-x-0"
+      class="h-5 w-5"
+      viewBox="0 0 20 20"
+      fill="currentColor"
+    &gt;
+      &lt;path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/&gt;
+    &lt;/svg&gt;
+    &lt;span x-show="confirming" class="text-xs opacity-75 mr-1"&gt;Confirm?&lt;/span&gt;
+    &lt;span x-text="confirming ? confirmLabel : label"&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;!-- Tooltip --&gt;
+  &lt;div x-show="(hover || focused) && !confirming" ...&gt;
+    &lt;span x-text="tooltip"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Practical Implementation Guidelines -->
+      <section aria-labelledby="implementation-guidelines-heading">
+        <h2
+          id="implementation-guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Implementation Guidelines & Best Practices
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- Button Combination Patterns -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-6"
+            >
+              Trauma-Informed Button Combinations
+            </h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <!-- Learning Module Pattern -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+                x-data="{
+                  moduleTitle: 'Understanding Trauma Responses',
+                  moduleDescription: 'This module covers how trauma affects learning and memory...'
+                }"
+              >
+                <h4
+                  class="font-montserrat font-semibold text-base text-azurite-blue-900 mb-4"
+                >
+                  Interactive Learning Module Actions
+                </h4>
+                <div class="space-y-4">
+                  <!-- Emergency Exit Always Present -->
+                  <div class="flex justify-end">
+                    <div x-data="{ hover: false }" class="relative">
+                      <button
+                        @mouseenter="hover = true"
+                        @mouseleave="hover = false"
+                        @click="alert('In production, this would immediately redirect to safety')"
+                        class="bg-rhodochrosite-rose hover:bg-rhodochrosite-rose-600 text-selenite-white-50 font-medium px-sm py-xs text-small rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle flex items-center space-x-1"
+                      >
+                        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                          <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                        <span>Exit to Safe Space</span>
+                        <!-- Right-side arrow that slides in on hover -->
+                        <svg
+                          x-show="hover"
+                          x-transition:enter="transition ease-out duration-300"
+                          x-transition:enter-start="opacity-0 transform translate-x-1"
+                          x-transition:enter-end="opacity-100 transform translate-x-0"
+                          class="h-4 w-4"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                      </button>
+                      <div
+                        x-show="hover"
+                        x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 transform -translate-y-2"
+                        x-transition:enter-end="opacity-100 transform translate-y-0"
+                        class="absolute bottom-full right-0 transform -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                      >
+                        Click to exit immediately
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Main Content Area -->
+                  <div class="bg-azurite-blue-50 rounded-md p-4 mb-6">
+                    <h5
+                      class="font-playfair font-bold text-lg text-azurite-blue-900 mb-2"
+                      x-text="moduleTitle"
+                    ></h5>
+                    <p class="font-montserrat text-sm text-azurite-blue-800" x-text="moduleDescription"></p>
+                  </div>
+
+                  <!-- Primary and Secondary Actions -->
+                  <div class="flex flex-col sm:flex-row gap-3">
+                    <!-- Primary Button -->
+                    <div x-data="primaryButton({ label: 'Continue Learning', tooltip: 'Proceed to next section' })" class="relative flex-1">
+                      <button
+                        @mouseenter="hover = true"
+                        @mouseleave="hover = false"
+                        @click="primaryAction()"
+                        class="w-full bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 font-medium px-md py-sm rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-soft flex items-center justify-center space-x-2"
+                        :class="{'opacity-75 cursor-wait': loading}"
+                        :disabled="loading"
+                      >
+                        <svg x-show="loading" class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                          <path class="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <span x-text="getButtonLabel()"></span>
+                        <!-- Right-side arrow that slides in on hover -->
+                        <svg
+                          x-show="hover && !loading"
+                          x-transition:enter="transition ease-out duration-300"
+                          x-transition:enter-start="opacity-0 transform translate-x-1"
+                          x-transition:enter-end="opacity-100 transform translate-x-0"
+                          class="h-5 w-5"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                      </button>
+                      <div
+                        x-show="hover && !loading"
+                        x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 transform -translate-y-2"
+                        x-transition:enter-end="opacity-100 transform translate-y-0"
+                        class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                      >
+                        <span x-text="tooltip"></span>
+                      </div>
+                    </div>
+                    
+                    <!-- Secondary Button -->
+                    <div x-data="secondaryButton({ label: 'Save for Later', tooltip: 'Save progress without continuing' })" class="relative">
+                      <button
+                        @mouseenter="hover = true"
+                        @mouseleave="hover = false"
+                        @focus="focused = true"
+                        @blur="focused = false"
+                        @click="secondaryAction()"
+                        class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium px-md py-sm rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle flex items-center justify-center space-x-2"
+                        :class="{
+                          'bg-chrysocolla-green-100': hover || focused,
+                          'opacity-75 cursor-wait': processing
+                        }"
+                        :disabled="processing"
+                      >
+                        <svg x-show="processing" class="animate-pulse h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                          <circle cx="10" cy="10" r="2"></circle>
+                        </svg>
+                        <span x-text="label"></span>
+                        <!-- Right-side arrow that slides in on hover -->
+                        <svg
+                          x-show="hover && !processing"
+                          x-transition:enter="transition ease-out duration-300"
+                          x-transition:enter-start="opacity-0 transform translate-x-1"
+                          x-transition:enter-end="opacity-100 transform translate-x-0"
+                          class="h-5 w-5"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                      </button>
+                      <div
+                        x-show="(hover || focused) && !processing"
+                        x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 transform -translate-y-2"
+                        x-transition:enter-end="opacity-100 transform translate-y-0"
+                        class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                      >
+                        <span x-text="tooltip"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tertiary Options -->
+                  <div class="flex justify-center space-x-6 pt-2">
+                    <div x-data="tertiaryButton({ label: 'View Transcript', tooltip: 'Read text version' })" class="relative">
+                      <button
+                        @mouseenter="hover = true"
+                        @mouseleave="hover = false"
+                        @click="tertiaryAction()"
+                        class="text-azurite-blue-600 bg-transparent font-medium px-sm py-xs rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-2 focus:ring-azurite-blue-400 active:bg-azurite-blue-100 underline underline-offset-2 flex items-center space-x-2"
+                        :class="{'text-azurite-blue-700': hover || focused}"
+                      >
+                        <!-- Left-side skip arrow that slides in on hover -->
+                        <svg
+                          x-show="hover"
+                          x-transition:enter="transition ease-out duration-300"
+                          x-transition:enter-start="opacity-0 transform translate-x-[-0.25rem]"
+                          x-transition:enter-end="opacity-100 transform translate-x-0"
+                          class="h-4 w-4"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                        <span x-text="label"></span>
+                      </button>
+                      <div
+                        x-show="hover && !confirming"
+                        x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 transform -translate-y-2"
+                        x-transition:enter-end="opacity-100 transform translate-y-0"
+                        class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                      >
+                        <span x-text="tooltip"></span>
+                      </div>
+                    </div>
+                    
+                    <div x-data="tertiaryButton({ label: 'Additional Resources', tooltip: 'Explore related materials' })" class="relative">
+                      <button
+                        @mouseenter="hover = true"
+                        @mouseleave="hover = false"
+                        @click="tertiaryAction()"
+                        class="text-azurite-blue-600 bg-transparent font-medium px-sm py-xs rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-2 focus:ring-azurite-blue-400 active:bg-azurite-blue-100 underline underline-offset-2 flex items-center space-x-2"
+                        :class="{'text-azurite-blue-700': hover || focused}"
+                      >
+                        <!-- Left-side skip arrow that slides in on hover -->
+                        <svg
+                          x-show="hover"
+                          x-transition:enter="transition ease-out duration-300"
+                          x-transition:enter-start="opacity-0 transform translate-x-[-0.25rem]"
+                          x-transition:enter-end="opacity-100 transform translate-x-0"
+                          class="h-4 w-4"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                        <span x-text="label"></span>
+                      </button>
+                      <div
+                        x-show="hover && !confirming"
+                        x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 transform -translate-y-2"
+                        x-transition:enter-end="opacity-100 transform translate-y-0"
+                        class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                      >
+                        <span x-text="tooltip"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Form Submission Pattern -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-semibold text-base text-azurite-blue-900 mb-4"
+                >
+                  Safe Form Submission
+                </h4>
+                <div class="space-y-4">
+                  <!-- Form Content Simulation -->
+                  <div class="bg-selenite-white-100 rounded-md p-4">
+                    <h5
+                      class="font-montserrat font-medium text-sm text-grey-800 mb-2"
+                    >
+                      Share Your Learning Goals (Optional)
+                    </h5>
+                    <div
+                      class="h-20 bg-selenite-white-200 rounded border-2 border-grey-200 mb-3"
+                    ></div>
+                    <p class="font-montserrat text-xs text-grey-600">
+                      This information helps us personalize your experience. You
+                      can skip this and add it later.
+                    </p>
+                  </div>
+
+                  <!-- Form Actions with Choice Architecture -->
+                  <div class="space-y-3">
+                    <div x-data="{ hover: false }" class="relative">
+                      <button
+                        @mouseenter="hover = true"
+                        @mouseleave="hover = false"
+                        @focus="hover = true"
+                        @blur="hover = false"
+                        class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm w-full flex items-center justify-center space-x-2"
+                      >
+                        <span>Save and Continue</span>
+                        <!-- Right-side arrow that slides in on hover -->
+                        <svg
+                          x-show="hover"
+                          x-transition:enter="transition ease-out duration-300"
+                          x-transition:enter-start="opacity-0 transform translate-x-1"
+                          x-transition:enter-end="opacity-100 transform translate-x-0"
+                          class="h-5 w-5"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                      <div x-data="{ hover: false }" class="relative">
+                        <button
+                          @mouseenter="hover = true"
+                          @mouseleave="hover = false"
+                          @focus="hover = true"
+                          @blur="hover = false"
+                          class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-2 px-4 sm:py-1.5 sm:px-3 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-100 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-base sm:text-sm flex items-center justify-center space-x-2 w-full"
+                        >
+                          <span>Save Draft</span>
+                          <!-- Right-side arrow that slides in on hover -->
+                          <svg
+                            x-show="hover"
+                            x-transition:enter="transition ease-out duration-300"
+                            x-transition:enter-start="opacity-0 transform translate-x-1"
+                            x-transition:enter-end="opacity-100 transform translate-x-0"
+                            class="h-4 w-4"
+                            viewBox="0 0 20 20"
+                            fill="currentColor"
+                          >
+                            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                          </svg>
+                        </button>
+                      </div>
+                      <div x-data="{ hover: false }" class="relative">
+                        <button
+                          @mouseenter="hover = true"
+                          @mouseleave="hover = false"
+                          @focus="hover = true"
+                          @blur="hover = false"
+                          class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2 flex items-center justify-center space-x-2 w-full"
+                        >
+                          <!-- Left-side skip arrow that slides in on hover -->
+                          <svg
+                            x-show="hover"
+                            x-transition:enter="transition ease-out duration-300"
+                            x-transition:enter-start="opacity-0 transform translate-x-[-0.25rem]"
+                            x-transition:enter-end="opacity-100 transform translate-x-0"
+                            class="h-4 w-4"
+                            viewBox="0 0 20 20"
+                            fill="currentColor"
+                          >
+                            <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                          </svg>
+                          <span>Skip for Now</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Reassurance Text -->
+                  <p
+                    class="font-montserrat text-xs text-grey-600 text-center mt-3"
+                  >
+                    You can always come back to complete this later
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessibility & Testing Guidelines -->
+          <div
+            class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6"
+          >
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-6"
+            >
+              Accessibility & Testing Checklist
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4
+                  class="font-montserrat font-semibold text-sm text-azurite-blue-800 mb-4"
+                >
+                  Technical Accessibility
+                </h4>
+                <div class="space-y-3">
+                  <label class="flex items-start space-x-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="mt-1 text-chrysocolla-green focus:ring-azurite-blue-200 rounded"
+                    />
+                    <span class="font-montserrat text-xs text-azurite-blue-800"
+                      >Touch targets are minimum 44x44px (WCAG 2.2 AA)</span
+                    >
+                  </label>
+                  <label class="flex items-start space-x-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="mt-1 text-chrysocolla-green focus:ring-azurite-blue-200 rounded"
+                    />
+                    <span class="font-montserrat text-xs text-azurite-blue-800"
+                      >Color contrast meets 4.5:1 ratio minimum</span
+                    >
+                  </label>
+                  <label class="flex items-start space-x-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="mt-1 text-chrysocolla-green focus:ring-azurite-blue-200 rounded"
+                    />
+                    <span class="font-montserrat text-xs text-azurite-blue-800"
+                      >Focus states are visible and clear (4px ring)</span
+                    >
+                  </label>
+                  <label class="flex items-start space-x-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="mt-1 text-chrysocolla-green focus:ring-azurite-blue-200 rounded"
+                    />
+                    <span class="font-montserrat text-xs text-azurite-blue-800"
+                      >Keyboard navigation works for all buttons</span
+                    >
+                  </label>
+                  <label class="flex items-start space-x-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="mt-1 text-chrysocolla-green focus:ring-azurite-blue-200 rounded"
+                    />
+                    <span class="font-montserrat text-xs text-azurite-blue-800"
+                      >Screen reader announces button purpose clearly</span
+                    >
+                  </label>
+                </div>
+              </div>
+              <div>
+                <h4
+                  class="font-montserrat font-semibold text-sm text-azurite-blue-800 mb-4"
+                >
+                  Trauma-Informed Testing
+                </h4>
+                <div class="space-y-3">
+                  <label class="flex items-start space-x-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="mt-1 text-chrysocolla-green focus:ring-azurite-blue-200 rounded"
+                    />
+                    <span class="font-montserrat text-xs text-azurite-blue-800"
+                      >Emergency exit is always visible and accessible</span
+                    >
+                  </label>
+                  <label class="flex items-start space-x-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="mt-1 text-chrysocolla-green focus:ring-azurite-blue-200 rounded"
+                    />
+                    <span class="font-montserrat text-xs text-azurite-blue-800"
+                      >Button language is supportive, not demanding</span
+                    >
+                  </label>
+                  <label class="flex items-start space-x-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="mt-1 text-chrysocolla-green focus:ring-azurite-blue-200 rounded"
+                    />
+                    <span class="font-montserrat text-xs text-azurite-blue-800"
+                      >Users have clear choices and control</span
+                    >
+                  </label>
+                  <label class="flex items-start space-x-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="mt-1 text-chrysocolla-green focus:ring-azurite-blue-200 rounded"
+                    />
+                    <span class="font-montserrat text-xs text-azurite-blue-800"
+                      >No accidental submissions or irreversible actions</span
+                    >
+                  </label>
+                  <label class="flex items-start space-x-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="mt-1 text-chrysocolla-green focus:ring-azurite-blue-200 rounded"
+                    />
+                    <span class="font-montserrat text-xs text-azurite-blue-800"
+                      >Transitions are gentle (300ms, no sudden changes)</span
+                    >
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Responsive Button Behavior -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-6"
+            >
+              Responsive Button Behavior
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4"
+              >
+                <h4
+                  class="font-montserrat font-semibold text-sm text-chrysocolla-green-800 mb-3"
+                >
+                  📱 Mobile (320px+)
+                </h4>
+                <div class="space-y-2">
+                  <p class="font-montserrat text-xs text-grey-800">
+                    • <strong>Larger touch targets:</strong> py-3 px-6 (48px
+                    height)
+                  </p>
+                  <p class="font-montserrat text-xs text-grey-800">
+                    • <strong>Full-width buttons</strong> for primary actions
+                  </p>
+                  <p class="font-montserrat text-xs text-grey-800">
+                    • <strong>Stacked layout</strong> for multiple buttons
+                  </p>
+                  <p class="font-montserrat text-xs text-grey-800">
+                    • <strong>Emergency exit</strong> always accessible
+                  </p>
+                </div>
+              </div>
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4"
+              >
+                <h4
+                  class="font-montserrat font-semibold text-sm text-chrysocolla-green-800 mb-3"
+                >
+                  📱 Tablet (768px+)
+                </h4>
+                <div class="space-y-2">
+                  <p class="font-montserrat text-xs text-grey-800">
+                    • <strong>Balanced sizing:</strong> py-2.5 px-5 (42px
+                    height)
+                  </p>
+                  <p class="font-montserrat text-xs text-grey-800">
+                    • <strong>Side-by-side</strong> primary & secondary
+                  </p>
+                  <p class="font-montserrat text-xs text-grey-800">
+                    • <strong>Flexible widths</strong> based on content
+                  </p>
+                  <p class="font-montserrat text-xs text-grey-800">
+                    • <strong>Generous spacing</strong> between actions
+                  </p>
+                </div>
+              </div>
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4"
+              >
+                <h4
+                  class="font-montserrat font-semibold text-sm text-chrysocolla-green-800 mb-3"
+                >
+                  💻 Desktop (1024px+)
+                </h4>
+                <div class="space-y-2">
+                  <p class="font-montserrat text-xs text-grey-800">
+                    • <strong>Compact sizing:</strong> py-2 px-4 (36px height)
+                  </p>
+                  <p class="font-montserrat text-xs text-grey-800">
+                    • <strong>Inline grouping</strong> for related actions
+                  </p>
+                  <p class="font-montserrat text-xs text-grey-800">
+                    • <strong>Hover states</strong> more prominent
+                  </p>
+                  <p class="font-montserrat text-xs text-grey-800">
+                    • <strong>Keyboard shortcuts</strong> supported
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CSS Implementation Reference -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              CSS Implementation Reference
+            </h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div>
+                <h4
+                  class="font-montserrat font-semibold text-sm text-azurite-blue-800 mb-3"
+                >
+                  Base Button Classes
+                </h4>
+                <div
+                  class="bg-grey-900 text-grey-100 p-4 rounded-lg text-xs overflow-x-auto"
+                >
+                  <pre><code>/* Base button foundation */
+.btn-base {
+  @apply font-medium rounded-md transition-all duration-300
+         focus:outline-none shadow-gentle;
+}
+
+/* Responsive sizing */
+.btn-sm { @apply py-1.5 px-3 sm:py-1 sm:px-2 text-sm sm:text-xs; }
+.btn-md { @apply py-3 px-6 sm:py-2 sm:px-4 text-base sm:text-sm; }
+.btn-lg { @apply py-4 px-8 sm:py-3 sm:px-6 text-lg sm:text-base; }</code></pre>
+                </div>
+              </div>
+              <div>
+                <h4
+                  class="font-montserrat font-semibold text-sm text-azurite-blue-800 mb-3"
+                >
+                  Button Variants
+                </h4>
+                <div
+                  class="bg-grey-900 text-grey-100 p-4 rounded-lg text-xs overflow-x-auto"
+                >
+                  <pre><code>/* Emergency Exit */
+.btn-emergency {
+  @apply bg-rhodochrosite-rose text-selenite-white-50
+         hover:bg-rhodochrosite-rose-600
+         focus:ring-4 focus:ring-rhodochrosite-rose-200;
+}
+
+/* Primary Action */
+.btn-primary {
+  @apply bg-chrysocolla-green text-selenite-white-50
+         hover:bg-chrysocolla-green-600
+         focus:ring-4 focus:ring-azurite-blue-200;
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Structure -->
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab Logomark"
+          class="h-6"
+        />
+      </div>
+    </footer>
+  </body>
+</html>

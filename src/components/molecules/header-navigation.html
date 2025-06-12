@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Header Navigation - Trauma-Informed Interface</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;900&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen">
+    <!-- Header Structure: Systematic, reusable header navigation component -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8 p-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/components/atomic-structure.html"
+            class="text-azurite-blue-600 hover:text-azurite-blue-700 transition-all duration-300"
+          >
+            ← Back to Components
+          </a>
+        </nav>
+      </div>
+      <!-- Page Title Section -->
+      <div class="max-w-xl px-8">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Header Navigation System
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          A comprehensive, trauma-informed header navigation system with
+          desktop, tablet, and mobile responsive states. Includes public,
+          logged-in, and learning dashboard variations.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md shadow-soft p-2 mx-8"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="/src/components/atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+            >Atomic Structure</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a
+            href="/src/components/molecules/molecules.html"
+            class="hover:underline text-azurite-blue-600"
+            >Molecules</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Header Navigation</li>
+      </ol>
+    </nav>
+
+    <!-- Main content -->
+    <main class="max-w-6xl mx-auto space-y-16 px-8">
+      <!-- Section 1: Default Header Navigation (Public View) -->
+      <section aria-labelledby="public-header-heading" class="space-y-8">
+        <div>
+          <h2
+            id="public-header-heading"
+            class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-4"
+          >
+            Default Header Navigation (Public View)
+          </h2>
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            The default navigation for public visitors prioritizes exploration
+            and enrollment. Features clear pathways to courses, resources, and
+            support with an always-visible emergency exit.
+          </p>
+        </div>
+
+        <!-- Header Navigation Component - Public -->
+        <div
+          class="bg-selenite-white-100 rounded-lg shadow-soft overflow-hidden"
+        >
+          <header class="header-navigation" role="banner">
+            <!-- Skip to content link for accessibility -->
+            <a
+              href="#main-content"
+              class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-chrysocolla-green text-selenite-white-50 px-4 py-2 rounded-md"
+            >
+              Skip to main content
+            </a>
+
+            <div class="bg-selenite-white-50 border-b border-grey-200">
+              <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16 lg:h-20">
+                  <!-- Logo and Brand -->
+                  <div class="flex items-center">
+                    <a href="/" class="flex items-center space-x-3 group">
+                      <img
+                        src="/src/assets/dgl-logomark.svg"
+                        alt=""
+                        class="h-8 w-8 lg:h-10 lg:w-10"
+                      />
+                      <span
+                        class="font-playfair font-bold text-h4-mobile lg:text-h4-desktop text-azurite-blue-900 group-hover:text-azurite-blue-700 transition-colors duration-300"
+                      >
+                        Dr. G's Lab
+                      </span>
+                    </a>
+                  </div>
+
+                  <!-- Desktop Navigation -->
+                  <nav
+                    class="hidden lg:flex items-center space-x-8"
+                    aria-label="Main navigation"
+                  >
+                    <a
+                      href="/courses"
+                      class="font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 border-b-2 border-transparent hover:border-chrysocolla-green-900 pb-1 transition-all duration-300"
+                    >
+                      Courses
+                    </a>
+                    <a
+                      href="/about"
+                      class="font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 border-b-2 border-transparent hover:border-chrysocolla-green-900 pb-1 transition-all duration-300"
+                    >
+                      About
+                    </a>
+                    <a
+                      href="/resources"
+                      class="font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 border-b-2 border-transparent hover:border-chrysocolla-green-900 pb-1 transition-all duration-300"
+                    >
+                      Resources
+                    </a>
+                    <a
+                      href="/support"
+                      class="font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 border-b-2 border-transparent hover:border-chrysocolla-green-900 pb-1 transition-all duration-300"
+                    >
+                      Support
+                    </a>
+                  </nav>
+
+                  <!-- Desktop Actions -->
+                  <div class="hidden lg:flex items-center space-x-4">
+                    <a
+                      href="/signin"
+                      class="font-montserrat font-medium text-body text-azurite-blue-700 hover:text-azurite-blue-900 transition-colors duration-300"
+                    >
+                      Sign In
+                    </a>
+                    <a
+                      href="/enroll"
+                      class="bg-chrysocolla-green text-selenite-white-50 font-medium py-2 px-4 sm:py-1.5 sm:px-3 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 text-sm"
+                    >
+                      Start Learning
+                    </a>
+                  </div>
+
+                  <!-- Mobile/Tablet Menu Button -->
+                  <button
+                    type="button"
+                    class="lg:hidden inline-flex items-center justify-center p-2 rounded-md text-grey-700 hover:text-grey-900 hover:bg-grey-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-azurite-blue-300 transition-all duration-300"
+                    aria-expanded="false"
+                    aria-controls="mobile-menu"
+                    id="mobile-menu-button"
+                  >
+                    <span class="sr-only">Open main menu</span>
+                    <!-- Hamburger icon -->
+                    <svg
+                      class="h-6 w-6 menu-open-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 6h16M4 12h16M4 18h16"
+                      />
+                    </svg>
+                    <!-- Close icon -->
+                    <svg
+                      class="h-6 w-6 menu-close-icon hidden"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M6 18L18 6M6 6l12 12"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Mobile/Tablet Navigation Panel -->
+              <div class="lg:hidden hidden" id="mobile-menu">
+                <div
+                  class="bg-selenite-white-50 border-t border-grey-200 px-4 pt-4 pb-6 space-y-1"
+                >
+                  <nav class="space-y-1" aria-label="Mobile navigation">
+                    <a
+                      href="/courses"
+                      class="block font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                    >
+                      Courses
+                    </a>
+                    <a
+                      href="/about"
+                      class="block font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                    >
+                      About
+                    </a>
+                    <a
+                      href="/resources"
+                      class="block font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                    >
+                      Resources
+                    </a>
+                    <a
+                      href="/support"
+                      class="block font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                    >
+                      Support
+                    </a>
+                  </nav>
+
+                  <div class="pt-4 pb-2 border-t border-grey-200">
+                    <div class="flex flex-col space-y-3">
+                      <a
+                        href="/signin"
+                        class="font-montserrat font-medium text-body text-azurite-blue-700 hover:text-azurite-blue-900 px-3 py-2 transition-colors duration-300"
+                      >
+                        Sign In
+                      </a>
+                      <a
+                        href="/enroll"
+                        class="bg-chrysocolla-green text-selenite-white-50 font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 text-center"
+                      >
+                        Start Learning
+                      </a>
+                      <button
+                        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 w-full flex items-center justify-center space-x-2"
+                        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+                      >
+                        <span>Exit to Safe Space</span>
+                        <span aria-hidden="true">✕</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </header>
+        </div>
+      </section>
+
+      <!-- Section 2: Logged-In Header Navigation -->
+      <section aria-labelledby="loggedin-header-heading" class="space-y-8">
+        <div>
+          <h2
+            id="loggedin-header-heading"
+            class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-4"
+          >
+            Logged-In Header Navigation
+          </h2>
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            For enrolled users, the navigation emphasizes course access,
+            personal progress, and support resources. User avatar and progress
+            indicators provide positive reinforcement.
+          </p>
+        </div>
+
+        <!-- Header Navigation Component - Logged In -->
+        <div
+          class="bg-selenite-white-100 rounded-lg shadow-soft overflow-hidden"
+        >
+          <header class="header-navigation logged-in" role="banner">
+            <a
+              href="#main-content"
+              class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-chrysocolla-green text-selenite-white-50 px-4 py-2 rounded-md"
+            >
+              Skip to main content
+            </a>
+
+            <div class="bg-selenite-white-50 border-b border-grey-200">
+              <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16 lg:h-20">
+                  <!-- Logo and Brand -->
+                  <div class="flex items-center">
+                    <a
+                      href="/dashboard"
+                      class="flex items-center space-x-3 group"
+                    >
+                      <img
+                        src="/src/assets/dgl-logomark.svg"
+                        alt=""
+                        class="h-8 w-8 lg:h-10 lg:w-10"
+                      />
+                      <span
+                        class="font-playfair font-bold text-h4-mobile lg:text-h4-desktop text-azurite-blue-900 group-hover:text-azurite-blue-700 transition-colors duration-300"
+                      >
+                        Dr. G's Lab
+                      </span>
+                    </a>
+                  </div>
+
+                  <!-- Desktop Navigation -->
+                  <nav
+                    class="hidden lg:flex items-center space-x-8"
+                    aria-label="Main navigation"
+                  >
+                    <a
+                      href="/dashboard"
+                      class="font-montserrat font-medium text-body text-chrysocolla-green-900 border-b-2 border-chrysocolla-green-900 pb-1 transition-all duration-300"
+                      aria-current="page"
+                    >
+                      Dashboard
+                    </a>
+                    <a
+                      href="/my-courses"
+                      class="font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 border-b-2 border-transparent hover:border-chrysocolla-green-900 pb-1 transition-all duration-300"
+                    >
+                      My Courses
+                    </a>
+                    <a
+                      href="/resources"
+                      class="font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 border-b-2 border-transparent hover:border-chrysocolla-green-900 pb-1 transition-all duration-300"
+                    >
+                      Resources
+                    </a>
+                    <a
+                      href="/community"
+                      class="font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 border-b-2 border-transparent hover:border-chrysocolla-green-900 pb-1 transition-all duration-300"
+                    >
+                      Community
+                    </a>
+                  </nav>
+
+                  <!-- Desktop User Actions -->
+                  <div class="hidden lg:flex items-center space-x-4">
+                    <!-- Notifications -->
+                    <button
+                      class="relative p-2 text-grey-600 hover:text-grey-800 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300 rounded-md transition-all duration-300"
+                      aria-label="View notifications"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-6 w-6"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v0.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+                        />
+                      </svg>
+                      <span
+                        class="absolute top-1 right-1 h-2 w-2 bg-sunstone-orange rounded-full"
+                      ></span>
+                    </button>
+
+                    <!-- User Menu -->
+                    <div class="relative">
+                      <button
+                        type="button"
+                        class="flex items-center space-x-3 p-2 rounded-md hover:bg-grey-100 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300 transition-all duration-300"
+                        aria-expanded="false"
+                        aria-controls="user-menu"
+                        id="user-menu-button"
+                      >
+                        <div
+                          class="h-8 w-8 rounded-full bg-chrysocolla-green-200 flex items-center justify-center text-chrysocolla-green-800"
+                        >
+                          <span class="font-medium text-sm">JS</span>
+                        </div>
+                        <span
+                          class="hidden xl:block font-montserrat font-medium text-sm text-grey-800"
+                          >Jamie Smith</span
+                        >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          class="h-4 w-4 text-grey-600"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7"
+                          />
+                        </svg>
+                      </button>
+
+                      <!-- User Dropdown Menu -->
+                      <div
+                        id="user-menu"
+                        class="hidden absolute right-0 mt-2 w-48 bg-selenite-white-50 border border-grey-200 rounded-lg shadow-lg py-1 z-50"
+                      >
+                        <a
+                          href="/profile"
+                          class="block px-4 py-2 text-sm text-grey-700 hover:bg-selenite-white-100 hover:text-chrysocolla-green-900 transition-all duration-300"
+                        >
+                          Your Profile
+                        </a>
+                        <a
+                          href="/settings"
+                          class="block px-4 py-2 text-sm text-grey-700 hover:bg-selenite-white-100 hover:text-chrysocolla-green-900 transition-all duration-300"
+                        >
+                          Settings
+                        </a>
+                        <a
+                          href="/progress"
+                          class="block px-4 py-2 text-sm text-grey-700 hover:bg-selenite-white-100 hover:text-chrysocolla-green-900 transition-all duration-300"
+                        >
+                          Progress Report
+                        </a>
+                        <hr class="my-1 border-grey-200" />
+                        <button
+                          class="block w-full text-left px-4 py-2 text-sm text-grey-700 hover:bg-selenite-white-100 hover:text-chrysocolla-green-900 transition-all duration-300"
+                        >
+                          Sign Out
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Mobile/Tablet Menu Button -->
+                  <button
+                    type="button"
+                    class="lg:hidden inline-flex items-center justify-center p-2 rounded-md text-grey-700 hover:text-grey-900 hover:bg-grey-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-azurite-blue-300 transition-all duration-300"
+                    aria-expanded="false"
+                    aria-controls="mobile-menu-loggedin"
+                    id="mobile-menu-button-loggedin"
+                  >
+                    <span class="sr-only">Open main menu</span>
+                    <svg
+                      class="h-6 w-6 menu-open-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 6h16M4 12h16M4 18h16"
+                      />
+                    </svg>
+                    <svg
+                      class="h-6 w-6 menu-close-icon hidden"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M6 18L18 6M6 6l12 12"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Mobile/Tablet Navigation Panel - Logged In -->
+              <div class="lg:hidden hidden" id="mobile-menu-loggedin">
+                <div
+                  class="bg-selenite-white-50 border-t border-grey-200 px-4 pt-4 pb-6 space-y-1"
+                >
+                  <!-- User Info -->
+                  <div
+                    class="flex items-center space-x-3 px-3 py-3 border-b border-grey-200 mb-4"
+                  >
+                    <div
+                      class="h-10 w-10 rounded-full bg-chrysocolla-green-200 flex items-center justify-center text-chrysocolla-green-800"
+                    >
+                      <span class="font-medium">JS</span>
+                    </div>
+                    <div>
+                      <p
+                        class="font-montserrat font-medium text-sm text-grey-900"
+                      >
+                        Jamie Smith
+                      </p>
+                      <p class="font-montserrat text-xs text-grey-600">
+                        Level 2 Learner
+                      </p>
+                    </div>
+                  </div>
+
+                  <nav class="space-y-1" aria-label="Mobile navigation">
+                    <a
+                      href="/dashboard"
+                      class="block font-montserrat font-medium text-body text-chrysocolla-green-900 bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                      aria-current="page"
+                    >
+                      Dashboard
+                    </a>
+                    <a
+                      href="/my-courses"
+                      class="block font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                    >
+                      My Courses
+                    </a>
+                    <a
+                      href="/resources"
+                      class="block font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                    >
+                      Resources
+                    </a>
+                    <a
+                      href="/community"
+                      class="block font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                    >
+                      Community
+                    </a>
+                    <a
+                      href="/notifications"
+                      class="block font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                    >
+                      Notifications
+                      <span
+                        class="inline-block ml-2 h-2 w-2 bg-sunstone-orange rounded-full"
+                      ></span>
+                    </a>
+                  </nav>
+
+                  <div class="pt-4 pb-2 border-t border-grey-200">
+                    <nav class="space-y-1 mb-4">
+                      <a
+                        href="/profile"
+                        class="block font-montserrat text-sm text-grey-700 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                      >
+                        Your Profile
+                      </a>
+                      <a
+                        href="/settings"
+                        class="block font-montserrat text-sm text-grey-700 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                      >
+                        Settings
+                      </a>
+                      <a
+                        href="/progress"
+                        class="block font-montserrat text-sm text-grey-700 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                      >
+                        Progress Report
+                      </a>
+                    </nav>
+                    <div class="flex flex-col space-y-3">
+                      <button
+                        class="bg-grey-200 text-grey-800 font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-grey-300 focus:outline-none focus:ring-4 focus:ring-grey-400 text-center"
+                      >
+                        Sign Out
+                      </button>
+                      <button
+                        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 w-full flex items-center justify-center space-x-2"
+                        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+                      >
+                        <span>Exit to Safe Space</span>
+                        <span aria-hidden="true">✕</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </header>
+        </div>
+      </section>
+
+      <!-- Section 3: Learning Dashboard Header -->
+      <section aria-labelledby="learning-header-heading" class="space-y-8">
+        <div>
+          <h2
+            id="learning-header-heading"
+            class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-4"
+          >
+            Learning Dashboard Header
+          </h2>
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            Within active courses, the header includes progress indicators and
+            quick access to course content. This variation minimizes
+            distractions while maintaining safety features.
+          </p>
+        </div>
+
+        <!-- Header Navigation Component - Learning Dashboard -->
+        <div
+          class="bg-selenite-white-100 rounded-lg shadow-soft overflow-hidden"
+        >
+          <header class="header-navigation learning-dashboard" role="banner">
+            <a
+              href="#main-content"
+              class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-chrysocolla-green text-selenite-white-50 px-4 py-2 rounded-md"
+            >
+              Skip to main content
+            </a>
+
+            <div class="bg-selenite-white-50 border-b border-grey-200">
+              <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16 lg:h-20">
+                  <!-- Course Info and Progress -->
+                  <div class="flex items-center space-x-6 flex-1">
+                    <a
+                      href="/dashboard"
+                      class="flex items-center space-x-3 group flex-shrink-0"
+                    >
+                      <img
+                        src="/src/assets/dgl-logomark.svg"
+                        alt=""
+                        class="h-8 w-8"
+                      />
+                      <span class="sr-only">Return to Dashboard</span>
+                    </a>
+
+                    <!-- Course Progress Bar -->
+                    <div
+                      class="hidden md:flex items-center space-x-4 flex-1 max-w-md"
+                    >
+                      <div class="flex-1">
+                        <div class="flex justify-between items-center mb-1">
+                          <h1
+                            class="font-montserrat font-medium text-sm text-grey-900 truncate"
+                          >
+                            Introduction to Trauma-Informed Design
+                          </h1>
+                          <span
+                            class="font-montserrat text-xs text-grey-600 ml-2"
+                            >60%</span
+                          >
+                        </div>
+                        <div
+                          class="h-2 bg-grey-200 rounded-full overflow-hidden"
+                        >
+                          <div
+                            class="h-full bg-chrysocolla-green rounded-full transition-all duration-500"
+                            style="width: 60%"
+                          ></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Learning Actions -->
+                  <div class="flex items-center space-x-4">
+                    <!-- Desktop Only Actions -->
+                    <div class="hidden lg:flex items-center space-x-4">
+                      <button
+                        class="text-grey-600 hover:text-grey-800 p-2 rounded-md hover:bg-grey-100 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300 transition-all duration-300"
+                        aria-label="Course resources"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          class="h-5 w-5"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                          />
+                        </svg>
+                      </button>
+
+                      <button
+                        class="text-grey-600 hover:text-grey-800 p-2 rounded-md hover:bg-grey-100 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300 transition-all duration-300"
+                        aria-label="Course settings"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          class="h-5 w-5"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+                          />
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                          />
+                        </svg>
+                      </button>
+                    </div>
+
+                    <!-- Exit Course -->
+                    <a
+                      href="/dashboard"
+                      class="hidden sm:flex border-2 border-grey-300 text-grey-700 font-medium py-2 px-4 sm:py-1.5 sm:px-3 rounded-md transition-all duration-300 hover:bg-grey-100 focus:outline-none focus:ring-4 focus:ring-grey-400 text-sm items-center space-x-2"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-4 w-4"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M11 17l-5-5m0 0l5-5m-5 5h12"
+                        />
+                      </svg>
+                      <span>Exit Course</span>
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button
+                      type="button"
+                      class="lg:hidden inline-flex items-center justify-center p-2 rounded-md text-grey-700 hover:text-grey-900 hover:bg-grey-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-azurite-blue-300 transition-all duration-300"
+                      aria-expanded="false"
+                      aria-controls="mobile-menu-learning"
+                      id="mobile-menu-button-learning"
+                    >
+                      <span class="sr-only">Open course menu</span>
+                      <svg
+                        class="h-6 w-6"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M4 6h16M4 12h16M4 18h16"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mobile Learning Menu -->
+              <div class="lg:hidden hidden" id="mobile-menu-learning">
+                <div
+                  class="bg-selenite-white-50 border-t border-grey-200 px-4 pt-4 pb-6 space-y-4"
+                >
+                  <!-- Mobile Progress -->
+                  <div class="md:hidden">
+                    <h2
+                      class="font-montserrat font-medium text-sm text-grey-900 mb-2"
+                    >
+                      Introduction to Trauma-Informed Design
+                    </h2>
+                    <div class="flex justify-between items-center mb-1">
+                      <span class="font-montserrat text-xs text-grey-600"
+                        >Course Progress</span
+                      >
+                      <span class="font-montserrat text-xs text-grey-600"
+                        >60%</span
+                      >
+                    </div>
+                    <div class="h-2 bg-grey-200 rounded-full overflow-hidden">
+                      <div
+                        class="h-full bg-chrysocolla-green rounded-full"
+                        style="width: 60%"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <nav class="space-y-1" aria-label="Course navigation">
+                    <a
+                      href="/course/resources"
+                      class="block font-montserrat text-body text-grey-800 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                    >
+                      Course Resources
+                    </a>
+                    <a
+                      href="/course/settings"
+                      class="block font-montserrat text-body text-grey-800 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                    >
+                      Course Settings
+                    </a>
+                    <a
+                      href="/dashboard"
+                      class="block font-montserrat text-body text-grey-800 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                    >
+                      Exit to Dashboard
+                    </a>
+                  </nav>
+
+                  <div class="pt-4 border-t border-grey-200">
+                    <button
+                      class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 w-full flex items-center justify-center space-x-2"
+                      aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+                    >
+                      <span>Exit to Safe Space</span>
+                      <span aria-hidden="true">✕</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </header>
+        </div>
+      </section>
+
+      <!-- Implementation Notes -->
+      <section aria-labelledby="implementation-heading" class="space-y-8">
+        <div>
+          <h2
+            id="implementation-heading"
+            class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-4"
+          >
+            Implementation Guidelines
+          </h2>
+        </div>
+
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <h3
+            class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4 text-azurite-blue-900"
+          >
+            Trauma-Informed Design Decisions
+          </h3>
+          <div class="space-y-4 text-grey-800">
+            <div>
+              <h4 class="font-montserrat font-medium mb-2">
+                Visual Hierarchy & Orientation
+              </h4>
+              <ul class="list-disc pl-6 space-y-2 text-sm">
+                <li>
+                  Clear logo placement provides constant orientation and
+                  grounding
+                </li>
+                <li>
+                  Consistent navigation patterns across all states reduce
+                  cognitive load
+                </li>
+                <li>
+                  Current location indicators (border underlines, aria-current)
+                  maintain user awareness
+                </li>
+                <li>
+                  Progress bars in learning mode provide positive reinforcement
+                  without pressure
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-montserrat font-medium mb-2">Safety & Control</h4>
+              <ul class="list-disc pl-6 space-y-2 text-sm">
+                <li>
+                  Emergency exit button always visible and consistent in
+                  position
+                </li>
+                <li>
+                  Rhodochrosite-rose color provides recognition without alarm
+                </li>
+                <li>
+                  Multiple exit pathways (course exit, dashboard return) respect
+                  user autonomy
+                </li>
+                <li>
+                  No time-based elements or countdown timers to reduce pressure
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-montserrat font-medium mb-2">
+                Responsive Behavior
+              </h4>
+              <ul class="list-disc pl-6 space-y-2 text-sm">
+                <li>
+                  Mobile menu uses slide animation rather than abrupt appearance
+                </li>
+                <li>
+                  Touch targets exceed 44x44px minimum for reduced precision
+                  stress
+                </li>
+                <li>
+                  Generous padding creates breathing room on all screen sizes
+                </li>
+                <li>
+                  Progressive disclosure prevents overwhelming mobile users
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-montserrat font-medium mb-2">
+                Accessibility Features
+              </h4>
+              <ul class="list-disc pl-6 space-y-2 text-sm">
+                <li>
+                  Skip links provide quick content access for screen reader
+                  users
+                </li>
+                <li>Semantic HTML structure with proper heading hierarchy</li>
+                <li>ARIA labels and states for all interactive elements</li>
+                <li>Focus indicators meet WCAG 2.1 Level AA requirements</li>
+                <li>Color contrast ratios exceed 4.5:1 for all text</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <h3
+            class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4 text-azurite-blue-900"
+          >
+            JavaScript Implementation
+          </h3>
+          <div
+            class="bg-grey-900 text-grey-100 p-6 rounded-lg text-sm overflow-x-auto"
+          >
+            <pre><code>// Trauma-Informed Navigation JavaScript
+class TraumaInformedNav {
+    constructor() {
+        this.init();
+    }
+
+    init() {
+        // Mobile menu toggles
+        this.setupMobileMenus();
+        
+        // Dropdown menus
+        this.setupDropdowns();
+        
+        // Responsive behavior
+        this.handleResize();
+        
+        // Focus management
+        this.setupFocusManagement();
+    }
+
+    setupMobileMenus() {
+        const mobileButtons = document.querySelectorAll('[id^="mobile-menu-button"]');
+        
+        mobileButtons.forEach(button => {
+            const menuId = button.getAttribute('aria-controls');
+            const menu = document.getElementById(menuId);
+            const openIcon = button.querySelector('.menu-open-icon');
+            const closeIcon = button.querySelector('.menu-close-icon');
+            
+            button.addEventListener('click', () => {
+                const isExpanded = button.getAttribute('aria-expanded') === 'true';
+                
+                // Gentle slide animation
+                if (!isExpanded) {
+                    menu.classList.remove('hidden');
+                    menu.style.maxHeight = '0px';
+                    menu.style.overflow = 'hidden';
+                    menu.style.transition = 'max-height 0.3s ease-in-out';
+                    
+                    // Force reflow
+                    menu.offsetHeight;
+                    
+                    menu.style.maxHeight = menu.scrollHeight + 'px';
+                    
+                    setTimeout(() => {
+                        menu.style.overflow = 'visible';
+                    }, 300);
+                } else {
+                    menu.style.overflow = 'hidden';
+                    menu.style.maxHeight = menu.scrollHeight + 'px';
+                    
+                    // Force reflow
+                    menu.offsetHeight;
+                    
+                    menu.style.maxHeight = '0px';
+                    
+                    setTimeout(() => {
+                        menu.classList.add('hidden');
+                        menu.style.maxHeight = '';
+                        menu.style.overflow = '';
+                        menu.style.transition = '';
+                    }, 300);
+                }
+                
+                // Update button state
+                button.setAttribute('aria-expanded', !isExpanded);
+                openIcon.classList.toggle('hidden');
+                closeIcon.classList.toggle('hidden');
+                
+                // Focus management
+                if (!isExpanded) {
+                    this.trapFocus(menu);
+                }
+            });
+        });
+    }
+
+    setupDropdowns() {
+        const dropdownButtons = document.querySelectorAll('[id$="-menu-button"]');
+        
+        dropdownButtons.forEach(button => {
+            const menuId = button.getAttribute('aria-controls');
+            const menu = document.getElementById(menuId);
+            
+            if (!menu) return;
+            
+            // Click handler
+            button.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isExpanded = button.getAttribute('aria-expanded') === 'true';
+                
+                // Close other dropdowns
+                this.closeAllDropdowns();
+                
+                if (!isExpanded) {
+                    button.setAttribute('aria-expanded', 'true');
+                    menu.classList.remove('hidden');
+                    
+                    // Position menu
+                    this.positionDropdown(button, menu);
+                    
+                    // Focus first item
+                    const firstLink = menu.querySelector('a, button');
+                    if (firstLink) firstLink.focus();
+                }
+            });
+            
+            // Keyboard navigation
+            menu.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    button.setAttribute('aria-expanded', 'false');
+                    menu.classList.add('hidden');
+                    button.focus();
+                }
+            });
+        });
+        
+        // Click outside to close
+        document.addEventListener('click', () => {
+            this.closeAllDropdowns();
+        });
+    }
+
+    closeAllDropdowns() {
+        const dropdowns = document.querySelectorAll('[aria-expanded="true"]');
+        dropdowns.forEach(button => {
+            const menuId = button.getAttribute('aria-controls');
+            const menu = document.getElementById(menuId);
+            if (menu && menu.classList.contains('absolute')) {
+                button.setAttribute('aria-expanded', 'false');
+                menu.classList.add('hidden');
+            }
+        });
+    }
+
+    positionDropdown(button, menu) {
+        const buttonRect = button.getBoundingClientRect();
+        const menuRect = menu.getBoundingClientRect();
+        
+        // Check if menu would overflow viewport
+        if (buttonRect.right - menuRect.width < 0) {
+            menu.style.left = '0';
+            menu.style.right = 'auto';
+        }
+    }
+
+    handleResize() {
+        let resizeTimer;
+        
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            
+            resizeTimer = setTimeout(() => {
+                // Close mobile menus on resize to desktop
+                if (window.innerWidth >= 1024) {
+                    const mobileMenus = document.querySelectorAll('[id^="mobile-menu"]');
+                    mobileMenus.forEach(menu => {
+                        menu.classList.add('hidden');
+                        menu.style.maxHeight = '';
+                        menu.style.overflow = '';
+                        menu.style.transition = '';
+                    });
+                    
+                    // Reset button states
+                    const buttons = document.querySelectorAll('[id^="mobile-menu-button"]');
+                    buttons.forEach(button => {
+                        button.setAttribute('aria-expanded', 'false');
+                        button.querySelector('.menu-open-icon')?.classList.remove('hidden');
+                        button.querySelector('.menu-close-icon')?.classList.add('hidden');
+                    });
+                }
+            }, 250);
+        });
+    }
+
+    trapFocus(element) {
+        const focusableElements = element.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        
+        if (focusableElements.length === 0) return;
+        
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+        
+        element.addEventListener('keydown', (e) => {
+            if (e.key !== 'Tab') return;
+            
+            if (e.shiftKey) {
+                if (document.activeElement === firstElement) {
+                    e.preventDefault();
+                    lastElement.focus();
+                }
+            } else {
+                if (document.activeElement === lastElement) {
+                    e.preventDefault();
+                    firstElement.focus();
+                }
+            }
+        });
+    }
+
+    setupFocusManagement() {
+        // Skip link functionality
+        const skipLinks = document.querySelectorAll('a[href^="#"]');
+        
+        skipLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const target = document.getElementById(targetId);
+                
+                if (target) {
+                    target.setAttribute('tabindex', '-1');
+                    target.focus();
+                    
+                    // Remove tabindex after focus
+                    target.addEventListener('blur', () => {
+                        target.removeAttribute('tabindex');
+                    }, { once: true });
+                }
+            });
+        });
+    }
+}
+
+// Initialize on DOM ready
+document.addEventListener('DOMContentLoaded', () => {
+    new TraumaInformedNav();
+});</code></pre>
+          </div>
+        </div>
+
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <h3
+            class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4 text-azurite-blue-900"
+          >
+            Component Naming Convention
+          </h3>
+          <div class="space-y-4 text-grey-800">
+            <div>
+              <h4 class="font-montserrat font-medium mb-2">CSS Classes</h4>
+              <ul class="list-disc pl-6 space-y-2 text-sm">
+                <li>
+                  <code class="bg-grey-100 px-2 py-1 rounded"
+                    >header-navigation</code
+                  >
+                  - Base component class
+                </li>
+                <li>
+                  <code class="bg-grey-100 px-2 py-1 rounded"
+                    >header-navigation.logged-in</code
+                  >
+                  - Logged-in state modifier
+                </li>
+                <li>
+                  <code class="bg-grey-100 px-2 py-1 rounded"
+                    >header-navigation.learning-dashboard</code
+                  >
+                  - Learning state modifier
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-montserrat font-medium mb-2">JavaScript Hooks</h4>
+              <ul class="list-disc pl-6 space-y-2 text-sm">
+                <li>
+                  <code class="bg-grey-100 px-2 py-1 rounded"
+                    >[id^="mobile-menu-button"]</code
+                  >
+                  - Mobile menu toggles
+                </li>
+                <li>
+                  <code class="bg-grey-100 px-2 py-1 rounded"
+                    >[id$="-menu-button"]</code
+                  >
+                  - Dropdown menu buttons
+                </li>
+                <li>
+                  <code class="bg-grey-100 px-2 py-1 rounded"
+                    >[aria-controls]</code
+                  >
+                  - Menu relationships
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-montserrat font-medium mb-2">ARIA Attributes</h4>
+              <ul class="list-disc pl-6 space-y-2 text-sm">
+                <li>
+                  <code class="bg-grey-100 px-2 py-1 rounded"
+                    >aria-expanded</code
+                  >
+                  - Menu open/closed state
+                </li>
+                <li>
+                  <code class="bg-grey-100 px-2 py-1 rounded"
+                    >aria-controls</code
+                  >
+                  - Associates button with menu
+                </li>
+                <li>
+                  <code class="bg-grey-100 px-2 py-1 rounded"
+                    >aria-current="page"</code
+                  >
+                  - Current page indicator
+                </li>
+                <li>
+                  <code class="bg-grey-100 px-2 py-1 rounded">aria-label</code>
+                  - Descriptive labels for icons
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Structure -->
+    <footer
+      class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200 px-8 pb-8"
+    >
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab Logomark"
+          class="h-6"
+        />
+      </div>
+    </footer>
+
+    <script>
+      // Initialize the navigation
+      document.addEventListener("DOMContentLoaded", () => {
+        // Demo functionality for this documentation page
+        const demoButtons = document.querySelectorAll(
+          '[id^="mobile-menu-button"]'
+        );
+
+        demoButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const menuId = button.getAttribute("aria-controls");
+            const menu = document.getElementById(menuId);
+            const isExpanded = button.getAttribute("aria-expanded") === "true";
+
+            button.setAttribute("aria-expanded", !isExpanded);
+            menu.classList.toggle("hidden");
+
+            // Toggle icons
+            const openIcon = button.querySelector(".menu-open-icon");
+            const closeIcon = button.querySelector(".menu-close-icon");
+            if (openIcon && closeIcon) {
+              openIcon.classList.toggle("hidden");
+              closeIcon.classList.toggle("hidden");
+            }
+          });
+        });
+
+        // Demo user menu
+        const userMenuButton = document.getElementById("user-menu-button");
+        const userMenu = document.getElementById("user-menu");
+
+        if (userMenuButton && userMenu) {
+          userMenuButton.addEventListener("click", () => {
+            const isExpanded =
+              userMenuButton.getAttribute("aria-expanded") === "true";
+            userMenuButton.setAttribute("aria-expanded", !isExpanded);
+            userMenu.classList.toggle("hidden");
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

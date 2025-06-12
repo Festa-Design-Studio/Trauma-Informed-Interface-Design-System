@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Design Foundation - Trauma-Informed Interface</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/index.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Main
+          </a>
+        </nav>
+      </div>
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Design Foundations
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          Explore the foundational atomic components of our trauma-informed
+          design system. Each card below links to a detailed demo or
+          documentation for that atomic category.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md px-md py-sm shadow-soft"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="/src/components/atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+            >Interface Design Structure</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Design Foundations</li>
+      </ol>
+    </nav>
+
+    <main class="max-w-4xl mx-auto space-y-16">
+      <!-- Section 1: Design Tokens -->
+      <section aria-labelledby="design-tokens-heading">
+        <h2
+          id="design-tokens-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-2"
+        >
+          Design Tokens
+        </h2>
+        <p class="font-montserrat text-grey-700 text-base mb-8">
+          Reusable values that style components: Typography, Color, and Layout.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Typography Card -->
+          <div
+            class="bg-selenite-white-100 rounded-lg border border-grey-200 p-8 hover:shadow-soft transition-all duration-300"
+          >
+            <div class="flex flex-col items-center text-center space-y-6">
+              <div class="bg-azurite-blue-50 p-6 rounded-full">
+                <svg
+                  class="w-16 h-16 text-azurite-blue-600"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <text
+                    x="4"
+                    y="18"
+                    font-size="14"
+                    fill="currentColor"
+                    font-family="Montserrat, Arial"
+                  >
+                    Aa
+                  </text>
+                </svg>
+              </div>
+              <h3
+                class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop"
+              >
+                Typography
+              </h3>
+              <p class="font-montserrat text-grey-800 text-body">
+                Font families, sizes, weights, and line heights for accessible,
+                trauma-informed text hierarchy.
+              </p>
+              <div class="w-full">
+                <a href="/src/components/atoms/typography.html">
+                  <button
+                    class="w-full text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+                  >
+                    Explore Typography
+                  </button>
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- Color Card -->
+          <div
+            class="bg-selenite-white-100 rounded-lg border border-grey-200 p-8 hover:shadow-soft transition-all duration-300"
+          >
+            <div class="flex flex-col items-center text-center space-y-6">
+              <div class="bg-chrysocolla-green-50 p-6 rounded-full">
+                <svg
+                  class="w-16 h-16 text-chrysocolla-green"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect
+                    x="4"
+                    y="4"
+                    width="16"
+                    height="16"
+                    rx="4"
+                    fill="currentColor"
+                  />
+                  <circle cx="12" cy="12" r="6" fill="#fff" />
+                </svg>
+              </div>
+              <h3
+                class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop"
+              >
+                Color
+              </h3>
+              <p class="font-montserrat text-grey-800 text-body">
+                Semantic color palette and tokens for backgrounds, text, and UI
+                states. Ensures clarity, contrast, and emotional safety.
+              </p>
+              <div class="w-full">
+                <a href="/src/components/atoms/color.html">
+                  <button
+                    class="w-full text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+                  >
+                    View Color System
+                  </button>
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- Layout Card -->
+          <div
+            class="bg-selenite-white-100 rounded-lg border border-grey-200 p-8 hover:shadow-soft transition-all duration-300"
+          >
+            <div class="flex flex-col items-center text-center space-y-6">
+              <div class="bg-grey-100 p-6 rounded-full">
+                <svg
+                  class="w-16 h-16 text-grey-600"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect
+                    x="4"
+                    y="10"
+                    width="16"
+                    height="4"
+                    rx="2"
+                    fill="currentColor"
+                  />
+                  <rect x="4" y="4" width="16" height="2" rx="1" fill="#fff" />
+                  <rect x="4" y="18" width="16" height="2" rx="1" fill="#fff" />
+                </svg>
+              </div>
+              <h3
+                class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop"
+              >
+                Layout
+              </h3>
+              <p class="font-montserrat text-grey-800 text-body">
+                Spacing, grid, and responsive layout tokens for consistent,
+                trauma-informed structure and rhythm.
+              </p>
+              <div class="w-full">
+                <a href="/src/components/atoms/layout.html">
+                  <button
+                    class="w-full text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+                  >
+                    View Layout & Spacing
+                  </button>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Atomic Design (Component Hierarchy) -->
+      <section aria-labelledby="atomic-design-heading">
+        <h2
+          id="atomic-design-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-2 mt-16"
+        >
+          Atomic Components
+        </h2>
+        <p class="font-montserrat text-grey-700 text-base mb-8">
+          Smallest UI elements built using design tokens. These are the
+          foundational building blocks of the system.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Buttons Card -->
+          <div
+            class="bg-selenite-white-100 rounded-lg border border-grey-200 p-8 hover:shadow-soft transition-all duration-300"
+          >
+            <div class="flex flex-col items-center text-center space-y-6">
+              <div class="bg-chrysocolla-green-50 p-6 rounded-full">
+                <svg
+                  class="w-16 h-16 text-chrysocolla-green"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect
+                    x="4"
+                    y="10"
+                    width="16"
+                    height="4"
+                    rx="2"
+                    fill="currentColor"
+                  />
+                </svg>
+              </div>
+              <h3
+                class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop"
+              >
+                Buttons
+              </h3>
+              <p class="font-montserrat text-grey-800 text-body">
+                All trauma-informed button components: Emergency Exit, Primary,
+                Secondary, Tertiary, with accessible states and size variations.
+              </p>
+              <div class="w-full">
+                <a href="/src/components/atoms/buttons.html">
+                  <button
+                    class="w-full text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+                  >
+                    Explore Button System
+                  </button>
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- Form Elements Card -->
+          <div
+            class="bg-selenite-white-100 rounded-lg border border-grey-200 p-8 hover:shadow-soft transition-all duration-300 opacity-50"
+          >
+            <div class="flex flex-col items-center text-center space-y-6">
+              <div class="bg-rhodochrosite-rose-50 p-6 rounded-full">
+                <svg
+                  class="w-16 h-16 text-rhodochrosite-rose"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect
+                    x="4"
+                    y="4"
+                    width="16"
+                    height="16"
+                    rx="4"
+                    fill="currentColor"
+                  />
+                </svg>
+              </div>
+              <h3
+                class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop"
+              >
+                Form Elements
+              </h3>
+              <p class="font-montserrat text-grey-800 text-body">
+                Accessible text inputs, checkboxes, radio buttons, and selects
+                with gentle feedback and clear states.
+              </p>
+              <div class="w-full">
+                <button
+                  disabled
+                  class="w-full border-2 border-grey-300 text-grey-400 bg-transparent font-medium py-2.5 px-5 sm:py-1.5 sm:px-3.5 rounded-md shadow-gentle text-base sm:text-sm cursor-not-allowed opacity-60"
+                >
+                  Coming Soon
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Status Indicators Card -->
+          <div
+            class="bg-selenite-white-100 rounded-lg border border-grey-200 p-8 hover:shadow-soft transition-all duration-300"
+          >
+            <div class="flex flex-col items-center text-center space-y-6">
+              <div class="bg-grey-100 p-6 rounded-full">
+                <svg
+                  class="w-16 h-16 text-grey-600"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="8"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill="none"
+                  />
+                  <path
+                    d="M12 8v4l3 3"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <h3
+                class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop"
+              >
+                Status Indicators
+              </h3>
+              <p class="font-montserrat text-grey-800 text-body">
+                Progress bars, badges, and loading states for clear, gentle
+                feedback.
+              </p>
+              <div class="w-full">
+                <a href="/src/components/atoms/status-indicators.html">
+                  <button
+                    class="w-full text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+                  >
+                    View Status Indicators
+                  </button>
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- Safe Mode Toggle Card -->
+          <div
+            class="bg-selenite-white-100 rounded-lg border border-grey-200 p-8 hover:shadow-soft transition-all duration-300"
+          >
+            <div class="flex flex-col items-center text-center space-y-6">
+              <div class="bg-rhodochrosite-rose-50 p-6 rounded-full">
+                <svg
+                  class="w-16 h-16 text-rhodochrosite-rose-600"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </div>
+              <h3
+                class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop"
+              >
+                Emergency Safe Space
+              </h3>
+              <p class="font-montserrat text-grey-800 text-body">
+                Emergency exit button that immediately simplifies interfaces
+                during overwhelming moments, providing instant emotional safety
+                without cognitive load.
+              </p>
+              <div class="w-full">
+                <a href="/src/components/atoms/safe-mode-toggle.html">
+                  <button
+                    class="w-full text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+                  >
+                    Explore Safe Space
+                  </button>
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- Icon Card -->
+          <div
+            class="bg-selenite-white-100 rounded-lg border border-grey-200 p-8 hover:shadow-soft transition-all duration-300"
+          >
+            <div class="flex flex-col items-center text-center space-y-6">
+              <div class="bg-sunstone-orange-50 p-6 rounded-full">
+                <svg
+                  class="w-16 h-16 text-sunstone-orange-600"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle cx="12" cy="12" r="10" fill="currentColor" />
+                  <path
+                    d="M8 12h8M12 8v8"
+                    stroke="#fff"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <h3
+                class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop"
+              >
+                Icons
+              </h3>
+              <p class="font-montserrat text-grey-800 text-body">
+                Trauma-informed icon system with gentle, supportive visuals
+                organized by accessibility, emotional support, safety, and
+                content categories.
+              </p>
+              <div class="w-full">
+                <a href="/src/components/atoms/icons.html">
+                  <button
+                    class="w-full text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+                  >
+                    Explore Icon System
+                  </button>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

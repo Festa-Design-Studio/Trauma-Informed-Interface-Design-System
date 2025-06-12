@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Media Controls - Trauma-Informed Interface</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;900&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Safe Space Button -->
+    <div class="safe-space-button fixed bottom-6 right-6 z-50">
+      <button
+        id="emergencySafeSpace"
+        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-lg sm:text-base"
+        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+      >
+        Exit to Safe Space ✕
+      </button>
+    </div>
+    <!-- Header Structure: Systematic, reusable for all component pages -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/index.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Main
+          </a>
+        </nav>
+      </div>
+      <!-- Page Title Section -->
+
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Media Controls
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          Comprehensive media control components designed for trauma-informed learning experiences. Provides user control, accessibility features, and gentle interactions for video and audio content.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-16 max-w-4xl mx-auto px-8"
+    >
+      <div
+        class="inline-block bg-selenite-white-100 rounded-md shadow-soft p-2"
+      >
+        <ol
+          class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+        >
+          <li>
+            <a
+              href="/src/index.html"
+              class="hover:underline text-azurite-blue-600"
+              >Home</a
+            >
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <a
+              href="/src/components"
+              class="hover:underline text-azurite-blue-600"
+              >Building Blocks</a
+            >
+          </li>
+          <li aria-hidden="true">/</li>
+          <li class="text-grey-500" aria-current="page">Media Controls</li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="max-w-4xl mx-auto space-y-16 px-8">
+      <!-- Media Controls Overview -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          id="overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Media Controls Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            Our media controls system prioritizes user agency and accessibility in learning environments. Each control provides clear feedback, supports diverse learning preferences, and maintains trauma-informed principles through predictable interactions and user empowerment.
+          </p>
+
+          <!-- Media Controls Anatomy -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="text-center">
+              <div class="bg-azurite-blue-50 p-6 rounded-lg mb-4">
+                <div class="flex items-center justify-center space-x-2 mb-2">
+                  <div class="h-8 w-8 bg-azurite-blue-200 rounded"></div>
+                  <div class="h-6 w-16 bg-azurite-blue-200 rounded"></div>
+                  <div class="h-8 w-8 bg-azurite-blue-200 rounded"></div>
+                </div>
+                <div
+                  class="text-azurite-blue-700 font-montserrat font-medium text-sm"
+                >
+                  Video Controls
+                </div>
+              </div>
+              <p class="font-montserrat text-small text-grey-700">
+                Playback, volume, progress, and accessibility controls
+              </p>
+            </div>
+            <div class="text-center">
+              <div class="bg-chrysocolla-green-50 p-6 rounded-lg mb-4">
+                <div class="space-y-2">
+                  <div class="h-3 w-full bg-chrysocolla-green-200 rounded"></div>
+                  <div class="h-3 w-3/4 bg-chrysocolla-green-200 rounded"></div>
+                  <div class="h-3 w-full bg-chrysocolla-green-200 rounded"></div>
+                </div>
+                <div
+                  class="text-chrysocolla-green-700 font-montserrat font-medium text-sm mt-2"
+                >
+                  Format Selector
+                </div>
+              </div>
+              <p class="font-montserrat text-small text-grey-700">
+                Audio, video, transcript, and speed options
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Video Controls Components -->
+      <section aria-labelledby="video-controls-heading">
+        <h2
+          id="video-controls-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Video Controls Components
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Video controls provide learners with full agency over their media experience. Each control includes clear visual feedback and supports keyboard navigation for accessibility.
+          </p>
+
+          <!-- Vimeo Player with Trauma-Informed Controls -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Vimeo Player Integration
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-3xl"
+            >
+              <!-- Content Warning Banner -->
+              <div class="bg-rhodochrosite-rose-50 border-b border-rhodochrosite-rose-200 px-6 py-3">
+                <div class="flex items-center">
+                  <svg class="h-4 w-4 text-rhodochrosite-rose mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                  </svg>
+                  <span class="font-montserrat text-small text-rhodochrosite-rose-800">
+                    Content Notice: This lesson discusses research methods with vulnerable populations
+                  </span>
+                </div>
+              </div>
+
+              <!-- Vimeo Player Container -->
+              <div class="relative bg-grey-900" style="aspect-ratio: 16/9;">
+                <!-- Video Placeholder/Thumbnail -->
+                <div class="absolute inset-0 bg-gradient-to-br from-azurite-blue-800 to-azurite-blue-900 flex items-center justify-center">
+                  <div class="text-center text-selenite-white-50">
+                    <div class="bg-selenite-white-50 bg-opacity-20 rounded-lg p-8 backdrop-blur-sm">
+                      <svg class="h-16 w-16 mx-auto mb-4 text-selenite-white-50" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M8 5v10l7-5-7-5z"/>
+                      </svg>
+                      <h4 class="font-montserrat font-medium text-lg mb-2">Trauma-Informed Interview Techniques</h4>
+                      <p class="font-montserrat text-small opacity-90">Module 2: Building Trust and Safety</p>
+                      <p class="font-montserrat text-caption mt-2 opacity-75">Duration: 8:42</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Vimeo Controls Overlay -->
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-grey-900 via-grey-900/80 to-transparent p-4">
+                  <!-- Progress Bar -->
+                  <div class="mb-4">
+                    <div class="h-1 bg-grey-600 rounded-full overflow-hidden cursor-pointer">
+                      <div class="h-full bg-chrysocolla-green rounded-full transition-all duration-300" style="width: 30%"></div>
+                    </div>
+                    <div class="flex justify-between mt-1 text-selenite-white-50 font-montserrat text-caption">
+                      <span>2:34</span>
+                      <span>8:42</span>
+                    </div>
+                  </div>
+
+                  <!-- Control Bar -->
+                  <div class="flex items-center justify-between">
+                    <!-- Left Controls -->
+                    <div class="flex items-center space-x-3">
+                      <!-- Play/Pause -->
+                      <button
+                        class="bg-chrysocolla-green text-selenite-white-50 h-10 w-10 rounded-full flex items-center justify-center hover:bg-chrysocolla-green-600 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200"
+                        aria-label="Play video"
+                      >
+                        <svg class="h-5 w-5 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
+                          <path d="M8 5v10l7-5-7-5z"/>
+                        </svg>
+                      </button>
+
+                      <!-- Volume -->
+                      <div class="flex items-center space-x-2">
+                        <button
+                          class="text-selenite-white-50 hover:text-chrysocolla-green-200 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 focus:text-chrysocolla-green-200"
+                          aria-label="Mute volume"
+                        >
+                          <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.617.817L4.477 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.477l3.906-3.817a1 1 0 011 .893zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z" clip-rule="evenodd"/>
+                          </svg>
+                        </button>
+                        <div class="w-16 h-1 bg-grey-600 rounded-full overflow-hidden">
+                          <div class="h-full bg-selenite-white-50 rounded-full" style="width: 70%"></div>
+                        </div>
+                      </div>
+
+                      <!-- Time Display -->
+                      <span class="text-selenite-white-50 font-montserrat text-small">
+                        2:34 / 8:42
+                      </span>
+                    </div>
+
+                    <!-- Center Controls -->
+                    <div class="flex items-center space-x-2">
+                      <!-- Speed -->
+                      <div class="relative">
+                        <button
+                          class="text-selenite-white-50 hover:text-chrysocolla-green-200 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 focus:text-chrysocolla-green-200 bg-grey-700 bg-opacity-50 px-3 py-1 rounded text-small"
+                          aria-label="Playbook speed: 1x"
+                        >
+                          1x
+                        </button>
+                      </div>
+
+                      <!-- Chapters -->
+                      <button
+                        class="text-selenite-white-50 hover:text-chrysocolla-green-200 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 focus:text-chrysocolla-green-200"
+                        aria-label="Video chapters"
+                      >
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+                        </svg>
+                      </button>
+                    </div>
+
+                    <!-- Right Controls -->
+                    <div class="flex items-center space-x-3">
+                      <!-- Closed Captions -->
+                      <button
+                        class="text-chrysocolla-green-200 hover:text-chrysocolla-green-100 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 focus:text-chrysocolla-green-100"
+                        aria-label="Closed captions (enabled)"
+                      >
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M7 4V2a1 1 0 011-1h4a1 1 0 011 1v2h3a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2h3zM9 3v1h2V3H9zm6 4H5v8h10V7z" clip-rule="evenodd"/>
+                        </svg>
+                      </button>
+
+                      <!-- Picture-in-Picture -->
+                      <button
+                        class="text-selenite-white-50 hover:text-chrysocolla-green-200 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 focus:text-chrysocolla-green-200"
+                        aria-label="Picture in picture"
+                      >
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4V2a1 1 0 011-1h4a1 1 0 011 1v2M7 4H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2h-3M7 4v10a2 2 0 002 2h6a2 2 0 002-2V4"/>
+                        </svg>
+                      </button>
+
+                      <!-- Fullscreen -->
+                      <button
+                        class="text-selenite-white-50 hover:text-chrysocolla-green-200 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 focus:text-chrysocolla-green-200"
+                        aria-label="Fullscreen"
+                      >
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h4a1 1 0 010 2H6.414l2.293 2.293a1 1 0 11-1.414 1.414L5 6.414V8a1 1 0 01-2 0V4zm9 1a1 1 0 010-2h4a1 1 0 011 1v4a1 1 0 01-2 0V6.414l-2.293 2.293a1 1 0 11-1.414-1.414L13.586 5H12zm-9 7a1 1 0 012 0v1.586l2.293-2.293a1 1 0 111.414 1.414L6.414 15H8a1 1 0 010 2H4a1 1 0 01-1-1v-4zm13-1a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 010-2h1.586l-2.293-2.293a1 1 0 111.414-1.414L15 13.586V12a1 1 0 011-1z" clip-rule="evenodd"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Vimeo Branding -->
+                <div class="absolute top-4 right-4">
+                  <div class="bg-grey-900 bg-opacity-50 backdrop-blur-sm rounded px-2 py-1">
+                    <span class="text-selenite-white-50 font-montserrat text-caption">vimeo</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Video Meta Information -->
+              <div class="p-6 bg-selenite-white-50">
+                <div class="flex items-start justify-between">
+                  <div class="flex-1">
+                    <h4 class="font-montserrat font-medium text-azurite-blue-900 mb-1">
+                      Module 2: Building Trust and Safety in Research
+                    </h4>
+                    <p class="font-montserrat text-small text-grey-600 mb-3">
+                      Learn evidence-based techniques for establishing psychological safety during user research with trauma-affected populations.
+                    </p>
+                    <div class="flex items-center space-x-4 text-caption text-grey-500">
+                      <span>Dr. Sarah Martinez</span>
+                      <span>•</span>
+                      <span>8:42 duration</span>
+                      <span>•</span>
+                      <span>Closed captions available</span>
+                    </div>
+                  </div>
+                  <div class="ml-4">
+                    <button class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-2.5 px-5 sm:py-1.5 sm:px-3.5 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-base sm:text-sm">
+                      Download transcript
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Content Warning Banner --&gt;
+&lt;div class="bg-rhodochrosite-rose-50 border-b border-rhodochrosite-rose-200 px-6 py-3"&gt;
+  &lt;div class="flex items-center"&gt;
+    &lt;svg class="h-4 w-4 text-rhodochrosite-rose mr-2"&gt;...&lt;/svg&gt;
+    &lt;span class="font-montserrat text-small text-rhodochrosite-rose-800"&gt;
+      Content Notice: This lesson discusses research methods with vulnerable populations
+    &lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Vimeo Player Container --&gt;
+&lt;div class="relative bg-grey-900" style="aspect-ratio: 16/9;"&gt;
+  &lt;!-- Vimeo Controls Overlay --&gt;
+  &lt;div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-grey-900 via-grey-900/80 to-transparent p-4"&gt;
+    &lt;!-- Progress Bar --&gt;
+    &lt;div class="mb-4"&gt;
+      &lt;div class="h-1 bg-grey-600 rounded-full overflow-hidden cursor-pointer"&gt;
+        &lt;div class="h-full bg-chrysocolla-green rounded-full transition-all duration-300" style="width: 30%"&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;!-- Control Bar with Play, Volume, Speed, Captions, Fullscreen --&gt;
+    &lt;div class="flex items-center justify-between"&gt;
+      &lt;!-- Left, Center, Right control groups --&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Accessible Video Controls -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Enhanced Accessibility Controls
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-2xl"
+            >
+              <div class="p-6">
+                <!-- Enhanced Controls with Descriptions -->
+                <div class="space-y-4">
+                  <!-- Playback Speed Control -->
+                  <div class="bg-azurite-blue-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-3">
+                      <label class="font-montserrat font-medium text-azurite-blue-900 text-small">
+                        Playback Speed
+                      </label>
+                      <span class="bg-azurite-blue-100 text-azurite-blue-800 px-2 py-1 rounded text-caption">
+                        1.0x
+                      </span>
+                    </div>
+                    <div class="flex space-x-2">
+                      <button class="bg-azurite-blue-200 text-azurite-blue-800 px-3 py-1 rounded text-small hover:bg-azurite-blue-300 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200">0.5x</button>
+                      <button class="bg-azurite-blue text-selenite-white-50 px-3 py-1 rounded text-small">1.0x</button>
+                      <button class="bg-azurite-blue-200 text-azurite-blue-800 px-3 py-1 rounded text-small hover:bg-azurite-blue-300 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200">1.25x</button>
+                      <button class="bg-azurite-blue-200 text-azurite-blue-800 px-3 py-1 rounded text-small hover:bg-azurite-blue-300 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200">1.5x</button>
+                    </div>
+                  </div>
+
+                  <!-- Caption Settings -->
+                  <div class="bg-chrysocolla-green-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-3">
+                      <label class="font-montserrat font-medium text-chrysocolla-green-900 text-small">
+                        Closed Captions
+                      </label>
+                      <span class="bg-chrysocolla-green-100 text-chrysocolla-green-800 px-2 py-1 rounded text-caption">
+                        On
+                      </span>
+                    </div>
+                    <div class="space-y-2">
+                      <select class="w-full bg-selenite-white-50 border border-chrysocolla-green-200 rounded px-3 py-2 text-small focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 transition-all duration-300">
+                        <option>English</option>
+                        <option>Spanish</option>
+                        <option>French</option>
+                      </select>
+                      <div class="flex space-x-2">
+                        <button class="bg-chrysocolla-green-200 text-chrysocolla-green-800 px-3 py-1 rounded text-small hover:bg-chrysocolla-green-300 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200">Small</button>
+                        <button class="bg-chrysocolla-green text-selenite-white-50 px-3 py-1 rounded text-small">Medium</button>
+                        <button class="bg-chrysocolla-green-200 text-chrysocolla-green-800 px-3 py-1 rounded text-small hover:bg-chrysocolla-green-300 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200">Large</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Audio Description -->
+                  <div class="bg-sunstone-orange-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                      <label class="font-montserrat font-medium text-sunstone-orange-900 text-small">
+                        Audio Description
+                      </label>
+                      <button class="bg-sunstone-orange text-selenite-white-50 px-3 py-1 rounded text-small hover:bg-sunstone-orange-600 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-sunstone-orange-200">
+                        Enable
+                      </button>
+                    </div>
+                    <p class="font-montserrat text-caption text-sunstone-orange-700">
+                      Provides spoken narration of visual elements
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;div class="bg-azurite-blue-50 rounded-lg p-4"&gt;
+  &lt;div class="flex items-center justify-between mb-3"&gt;
+    &lt;label class="font-montserrat font-medium text-azurite-blue-900 text-small"&gt;Playback Speed&lt;/label&gt;
+    &lt;span class="bg-azurite-blue-100 text-azurite-blue-800 px-2 py-1 rounded text-caption"&gt;1.0x&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="flex space-x-2"&gt;
+    &lt;button class="bg-azurite-blue-200 text-azurite-blue-800 px-3 py-1 rounded text-small"&gt;0.5x&lt;/button&gt;
+    &lt;!-- Additional speed options --&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Content Format Selector Components -->
+      <section aria-labelledby="format-selector-heading">
+        <h2
+          id="format-selector-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Content Format Selector Components
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Format selectors empower learners to choose how they consume content. This supports diverse learning preferences and accessibility needs while maintaining user agency and control.
+          </p>
+
+          <!-- Basic Format Selector -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Basic Format Selector
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md"
+            >
+              <div class="p-6">
+                <div class="space-y-4">
+                  <div>
+                    <h4 class="font-montserrat font-medium text-azurite-blue-900 mb-2">
+                      Choose Your Learning Format
+                    </h4>
+                    <p class="font-montserrat text-small text-grey-600 mb-4">
+                      Select how you'd like to experience this content
+                    </p>
+                  </div>
+
+                  <div class="space-y-3">
+                    <!-- Video Option -->
+                    <label class="flex items-center p-3 border border-grey-200 rounded-lg hover:bg-azurite-blue-50 hover:border-azurite-blue-200 transition-all duration-300 cursor-pointer">
+                      <input type="radio" name="format" value="video" class="sr-only" checked>
+                      <div class="flex items-center w-full">
+                        <div class="bg-azurite-blue text-selenite-white-50 h-8 w-8 rounded-full flex items-center justify-center mr-3">
+                          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M8 5v10l7-5-7-5z"/>
+                          </svg>
+                        </div>
+                        <div class="flex-1">
+                          <div class="font-montserrat font-medium text-grey-800">Video</div>
+                          <div class="font-montserrat text-caption text-grey-600">Watch with visuals and audio</div>
+                        </div>
+                        <div class="h-4 w-4 border-2 border-azurite-blue rounded-full bg-azurite-blue flex items-center justify-center">
+                          <div class="h-2 w-2 bg-selenite-white-50 rounded-full"></div>
+                        </div>
+                      </div>
+                    </label>
+
+                    <!-- Audio Option -->
+                    <label class="flex items-center p-3 border border-grey-200 rounded-lg hover:bg-chrysocolla-green-50 hover:border-chrysocolla-green-200 transition-all duration-300 cursor-pointer">
+                      <input type="radio" name="format" value="audio" class="sr-only">
+                      <div class="flex items-center w-full">
+                        <div class="bg-chrysocolla-green text-selenite-white-50 h-8 w-8 rounded-full flex items-center justify-center mr-3">
+                          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.617.817L4.477 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.477l3.906-3.817a1 1 0 011 .893z" clip-rule="evenodd"/>
+                          </svg>
+                        </div>
+                        <div class="flex-1">
+                          <div class="font-montserrat font-medium text-grey-800">Audio Only</div>
+                          <div class="font-montserrat text-caption text-grey-600">Listen without visuals</div>
+                        </div>
+                        <div class="h-4 w-4 border-2 border-grey-300 rounded-full"></div>
+                      </div>
+                    </label>
+
+                    <!-- Transcript Option -->
+                    <label class="flex items-center p-3 border border-grey-200 rounded-lg hover:bg-sunstone-orange-50 hover:border-sunstone-orange-200 transition-all duration-300 cursor-pointer">
+                      <input type="radio" name="format" value="transcript" class="sr-only">
+                      <div class="flex items-center w-full">
+                        <div class="bg-sunstone-orange text-selenite-white-50 h-8 w-8 rounded-full flex items-center justify-center mr-3">
+                          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 0h8v12H6V4z" clip-rule="evenodd"/>
+                          </svg>
+                        </div>
+                        <div class="flex-1">
+                          <div class="font-montserrat font-medium text-grey-800">Read Transcript</div>
+                          <div class="font-montserrat text-caption text-grey-600">Text-based content</div>
+                        </div>
+                        <div class="h-4 w-4 border-2 border-grey-300 rounded-full"></div>
+                      </div>
+                    </label>
+                  </div>
+
+                  <button class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm w-full">
+                    Continue with Video
+                  </button>
+                </div>
+              </div>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;label class="flex items-center p-3 border border-grey-200 rounded-lg hover:bg-azurite-blue-50 hover:border-azurite-blue-200 transition-all duration-300 cursor-pointer"&gt;
+  &lt;input type="radio" name="format" value="video" class="sr-only" checked&gt;
+  &lt;div class="flex items-center w-full"&gt;
+    &lt;div class="bg-azurite-blue text-selenite-white-50 h-8 w-8 rounded-full flex items-center justify-center mr-3"&gt;
+      &lt;svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20"&gt;
+        &lt;path d="M8 5v10l7-5-7-5z"/&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;div class="flex-1"&gt;
+      &lt;div class="font-montserrat font-medium text-grey-800"&gt;Video&lt;/div&gt;
+      &lt;div class="font-montserrat text-caption text-grey-600"&gt;Watch with visuals and audio&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="h-4 w-4 border-2 border-azurite-blue rounded-full bg-azurite-blue"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/label&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Advanced Format Selector with Preferences -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Advanced Format Selector with Preferences
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-lg"
+            >
+              <div class="p-6">
+                <div class="space-y-6">
+                  <!-- Content Warning -->
+                  <div class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-lg p-4">
+                    <div class="flex items-center mb-2">
+                      <svg class="h-4 w-4 text-rhodochrosite-rose mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                      </svg>
+                      <span class="font-montserrat font-medium text-small text-rhodochrosite-rose-800">Content Notice</span>
+                    </div>
+                    <p class="font-montserrat text-caption text-rhodochrosite-rose-700">
+                      This lesson discusses research with vulnerable populations
+                    </p>
+                  </div>
+
+                  <!-- Format Selection -->
+                  <div>
+                    <h4 class="font-montserrat font-medium text-azurite-blue-900 mb-4">
+                      Learning Format & Preferences
+                    </h4>
+                    
+                    <!-- Primary Format -->
+                    <div class="mb-4">
+                      <label class="font-montserrat text-small text-grey-700 mb-2 block">Primary Format</label>
+                      <div class="grid grid-cols-3 gap-2">
+                        <button class="bg-azurite-blue text-selenite-white-50 py-2 px-3 rounded text-small font-medium">Video</button>
+                        <button class="bg-grey-200 text-grey-700 py-2 px-3 rounded text-small hover:bg-grey-300 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-grey-200">Audio</button>
+                        <button class="bg-grey-200 text-grey-700 py-2 px-3 rounded text-small hover:bg-grey-300 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-grey-200">Text</button>
+                      </div>
+                    </div>
+
+                    <!-- Additional Options -->
+                    <div class="space-y-3">
+                      <label class="flex items-center">
+                        <input type="checkbox" checked class="sr-only">
+                        <div class="h-4 w-4 bg-chrysocolla-green border border-chrysocolla-green rounded flex items-center justify-center mr-3">
+                          <svg class="h-3 w-3 text-selenite-white-50" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                          </svg>
+                        </div>
+                        <span class="font-montserrat text-small text-grey-700">Include closed captions</span>
+                      </label>
+
+                      <label class="flex items-center">
+                        <input type="checkbox" class="sr-only">
+                        <div class="h-4 w-4 bg-selenite-white-50 border border-grey-300 rounded mr-3"></div>
+                        <span class="font-montserrat text-small text-grey-700">Provide transcript alongside video</span>
+                      </label>
+
+                      <label class="flex items-center">
+                        <input type="checkbox" class="sr-only">
+                        <div class="h-4 w-4 bg-selenite-white-50 border border-grey-300 rounded mr-3"></div>
+                        <span class="font-montserrat text-small text-grey-700">Include navigation timestamps</span>
+                      </label>
+                    </div>
+
+                    <!-- Speed Preference -->
+                    <div class="mt-4">
+                      <label class="font-montserrat text-small text-grey-700 mb-2 block">Preferred Speed</label>
+                      <select class="w-full bg-selenite-white-50 border border-grey-200 rounded px-3 py-2 text-small focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 transition-all duration-300">
+                        <option>0.75x (Slower)</option>
+                        <option selected>1.0x (Normal)</option>
+                        <option>1.25x (Faster)</option>
+                        <option>1.5x (Much Faster)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="flex space-x-3">
+                    <button class="flex-1 bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm">
+                      Start Learning
+                    </button>
+                    <button class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-2.5 px-5 sm:py-1.5 sm:px-3.5 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-base sm:text-sm">
+                      Preview
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;div class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-lg p-4"&gt;
+  &lt;div class="flex items-center mb-2"&gt;
+    &lt;svg class="h-4 w-4 text-rhodochrosite-rose mr-2"&gt;...&lt;/svg&gt;
+    &lt;span class="font-montserrat font-medium text-small text-rhodochrosite-rose-800"&gt;Content Notice&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;p class="font-montserrat text-caption text-rhodochrosite-rose-700"&gt;
+    This lesson discusses research with vulnerable populations
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Implementation Guidelines -->
+      <section aria-labelledby="guidelines-heading">
+        <h2
+          id="guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- Trauma-Informed Principles -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Trauma-Informed Design Decisions
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div
+                class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-chrysocolla-green-800 mb-3 flex items-center"
+                >
+                  <svg
+                    class="w-5 h-5 mr-2"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    />
+                  </svg>
+                  User Control & Agency
+                </h4>
+                <ul class="space-y-2 text-sm text-chrysocolla-green-700">
+                  <li>• Multiple format options reduce forced interactions</li>
+                  <li>• Playback speed control accommodates processing needs</li>
+                  <li>• Pause/resume anytime supports self-regulation</li>
+                  <li>• Clear progress indicators provide orientation</li>
+                </ul>
+              </div>
+
+              <div
+                class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-azurite-blue-800 mb-3 flex items-center"
+                >
+                  <svg
+                    class="w-5 h-5 mr-2"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    />
+                  </svg>
+                  Predictable Interactions
+                </h4>
+                <ul class="space-y-2 text-sm text-azurite-blue-700">
+                  <li>• Consistent control placement across all media</li>
+                  <li>• Clear visual feedback for all button states</li>
+                  <li>• Gentle transitions prevent startling changes</li>
+                  <li>• Standard keyboard shortcuts for accessibility</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessibility Considerations -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Accessibility Implementation
+            </h3>
+            <div
+              class="bg-selenite-white-200 border border-grey-300 rounded-lg p-6"
+            >
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <h4 class="font-montserrat font-medium text-grey-800 mb-3">
+                    WCAG 2.1 AA Compliance
+                  </h4>
+                  <ul class="space-y-2 text-sm text-grey-700">
+                    <li>• Minimum 44px touch targets for mobile</li>
+                    <li>• 4.5:1 contrast ratio for all text and controls</li>
+                    <li>• Focus indicators visible for keyboard navigation</li>
+                    <li>• Alternative text for all media content</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="font-montserrat font-medium text-grey-800 mb-3">
+                    Media Accessibility Features
+                  </h4>
+                  <ul class="space-y-2 text-sm text-grey-700">
+                    <li>• Closed captions for all video content</li>
+                    <li>• Audio descriptions for visual elements</li>
+                    <li>• Transcript alternatives available</li>
+                    <li>• Screen reader compatible controls</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Usage Best Practices -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Usage Best Practices
+            </h3>
+            <div class="space-y-4">
+              <div class="bg-grey-50 border border-grey-200 rounded-lg p-4">
+                <h4 class="font-montserrat font-medium text-grey-800 mb-2">
+                  Video Controls
+                </h4>
+                <p class="font-montserrat text-small text-grey-700">
+                  Always provide content warnings for sensitive material. Include multiple speed options and ensure all controls remain accessible during fullscreen mode.
+                </p>
+              </div>
+              <div class="bg-grey-50 border border-grey-200 rounded-lg p-4">
+                <h4 class="font-montserrat font-medium text-grey-800 mb-2">
+                  Format Selection
+                </h4>
+                <p class="font-montserrat text-small text-grey-700">
+                  Present format options as choices rather than defaults. Explain the benefits of each format and allow users to switch at any time.
+                </p>
+              </div>
+              <div class="bg-grey-50 border border-grey-200 rounded-lg p-4">
+                <h4 class="font-montserrat font-medium text-grey-800 mb-2">
+                  Accessibility Settings
+                </h4>
+                <p class="font-montserrat text-small text-grey-700">
+                  Remember user preferences across sessions. Provide easy access to accessibility features without requiring navigation through complex menus.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Structure: Systematic, reusable for all component pages -->
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200 px-8">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab Logomark"
+          class="h-6"
+        />
+      </div>
+    </footer>
+
+    <!-- Emergency Safe Space JavaScript and CSS -->
+    <style>
+      /* Safe Mode Styles */
+      .safe-mode {
+        background-color: #fefcfa !important; /* selenite-white-50 - warm, calming */
+      }
+
+      .safe-mode *,
+      .safe-mode *::before,
+      .safe-mode *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .safe-mode main {
+        max-width: 42rem !important; /* narrower content */
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .safe-mode h1 {
+        font-size: 1.75rem !important;
+        color: #284251 !important; /* azurite-blue */
+        margin-bottom: 1.5rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode p {
+        font-size: 1.125rem !important;
+        color: #264c52 !important; /* chrysocolla-green */
+        line-height: 1.8 !important;
+        margin-bottom: 2rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode .safe-space-button button {
+        background-color: #264c52 !important; /* Chrysocolla green when active */
+        animation: none !important; /* Stop pulsing when active */
+      }
+
+      .safe-mode .safe-space-button button:hover {
+        background-color: #1e3d42 !important; /* Darker green on hover */
+      }
+    </style>
+
+    <script>
+      // Emergency Safe Space Implementation
+      class EmergencySafeSpace {
+        constructor() {
+          this.isActive = localStorage.getItem("safeSpaceActive") === "true";
+          this.init();
+        }
+
+        init() {
+          this.bindEvents();
+          if (this.isActive) {
+            this.activateSafeSpace();
+            this.updateButtonState();
+          }
+        }
+
+        bindEvents() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+
+          emergencyButton.addEventListener("click", () => {
+            if (this.isActive) {
+              this.deactivateSafeSpace();
+            } else {
+              this.activateSafeSpace();
+            }
+          });
+
+          // Emergency activation shortcut (Ctrl/Cmd + Shift + S)
+          document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "S") {
+              e.preventDefault();
+              this.activateSafeSpace();
+            }
+          });
+        }
+
+        activateSafeSpace() {
+          document.body.classList.add("safe-mode");
+          this.isActive = true;
+          localStorage.setItem("safeSpaceActive", "true");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Emergency Safe Space activated. Interface simplified immediately. You are in control."
+          );
+        }
+
+        deactivateSafeSpace() {
+          document.body.classList.remove("safe-mode");
+          this.isActive = false;
+          localStorage.setItem("safeSpaceActive", "false");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Safe Space deactivated. Full interface restored."
+          );
+        }
+
+        updateButtonState() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+          if (this.isActive) {
+            emergencyButton.textContent = "✓ Safe Space Active";
+          } else {
+            emergencyButton.textContent = "Exit to Safe Space ✕";
+          }
+        }
+
+        announceStateChange(message) {
+          // Create screen reader announcement
+          const announcement = document.createElement("div");
+          announcement.setAttribute("aria-live", "assertive");
+          announcement.setAttribute("aria-atomic", "true");
+          announcement.className = "sr-only";
+          announcement.textContent = message;
+          document.body.appendChild(announcement);
+
+          // Remove announcement after 2 seconds
+          setTimeout(() => {
+            if (document.body.contains(announcement)) {
+              document.body.removeChild(announcement);
+            }
+          }, 2000);
+        }
+      }
+
+      // Initialize Emergency Safe Space
+      document.addEventListener("DOMContentLoaded", () => {
+        new EmergencySafeSpace();
+      });
+    </script>
+  </body>
+</html>

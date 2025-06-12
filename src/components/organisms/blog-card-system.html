@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Blog Card System - Trauma-Informed Interface</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Safe Space Button -->
+    <div class="safe-space-button fixed bottom-6 right-6 z-50">
+      <button
+        id="emergencySafeSpace"
+        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-lg sm:text-base"
+        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+      >
+        Exit to Safe Space ✕
+      </button>
+    </div>
+
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/components/atomic-structure.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Components
+          </a>
+        </nav>
+      </div>
+
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Blog Card System
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          Trauma-informed blog card components that provide safe content preview
+          with clear warnings, gentle interactions, and supportive visual
+          hierarchy.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md shadow-soft p-2"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="/src/components/atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+            >Atomic Structure</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a href="#" class="hover:underline text-azurite-blue-600"
+            >Organisms</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Blog Cards</li>
+      </ol>
+    </nav>
+
+    <!-- Main content -->
+    <main class="max-w-4xl mx-auto space-y-16">
+      <!-- Blog Card System Overview -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          id="overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Blog Card System Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            Our blog card system provides safe content preview with
+            trauma-informed considerations. Each card includes clear content
+            warnings when needed, gentle hover effects, and predictable layouts
+            that help users make informed choices about content engagement.
+          </p>
+
+          <!-- Trauma-Informed Features Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+            >
+              <div
+                class="h-12 w-12 bg-rhodochrosite-rose-100 rounded-full flex items-center justify-center mb-4"
+              >
+                <svg
+                  class="h-6 w-6 text-rhodochrosite-rose"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </div>
+              <h3
+                class="font-montserrat font-medium text-sm text-rhodochrosite-rose-800 mb-2"
+              >
+                Content Warnings
+              </h3>
+              <p class="font-montserrat text-xs text-rhodochrosite-rose-700">
+                Clear, gentle alerts for potentially sensitive content
+              </p>
+            </div>
+
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+            >
+              <div
+                class="h-12 w-12 bg-chrysocolla-green-100 rounded-full flex items-center justify-center mb-4"
+              >
+                <svg
+                  class="h-6 w-6 text-chrysocolla-green"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </div>
+              <h3
+                class="font-montserrat font-medium text-sm text-chrysocolla-green-800 mb-2"
+              >
+                Safe Interactions
+              </h3>
+              <p class="font-montserrat text-xs text-chrysocolla-green-700">
+                Gentle hover effects and predictable behaviors
+              </p>
+            </div>
+
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+            >
+              <div
+                class="h-12 w-12 bg-azurite-blue-100 rounded-full flex items-center justify-center mb-4"
+              >
+                <svg
+                  class="h-6 w-6 text-azurite-blue-600"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </div>
+              <h3
+                class="font-montserrat font-medium text-sm text-azurite-blue-800 mb-2"
+              >
+                Clear Information
+              </h3>
+              <p class="font-montserrat text-xs text-azurite-blue-700">
+                Transparent content categorization and metadata
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Standard Blog Cards -->
+      <section aria-labelledby="standard-cards-heading">
+        <h2
+          id="standard-cards-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Standard Blog Cards
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Standard blog cards for general content without sensitive topics.
+            Features clear typography, gentle interactions, and supportive
+            visual hierarchy.
+          </p>
+
+          <!-- Standard Blog Card with Image -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Standard Card with Image
+            </h3>
+            <div class="max-w-md">
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow transition-all duration-300 group"
+              >
+                <!-- Blog image with gentle transition -->
+                <div class="relative aspect-w-16 aspect-h-9 overflow-hidden">
+                  <div
+                    class="w-full h-48 bg-gradient-to-br from-azurite-blue-100 to-chrysocolla-green-100 flex items-center justify-center transform group-hover:scale-105 transition-all duration-300"
+                  >
+                    <span class="font-montserrat text-sm text-azurite-blue-700"
+                      >Blog Image</span
+                    >
+                  </div>
+                </div>
+
+                <!-- Blog content -->
+                <div class="p-lg">
+                  <!-- Category badge -->
+                  <div class="mb-sm">
+                    <span
+                      class="bg-azurite-blue-50 text-azurite-blue-600 px-sm py-xs rounded-md text-caption"
+                    >
+                      Design Theory
+                    </span>
+                  </div>
+
+                  <!-- Title -->
+                  <h4
+                    class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"
+                  >
+                    Creating Accessible Design Systems
+                  </h4>
+
+                  <!-- Excerpt -->
+                  <p
+                    class="font-montserrat text-grey-800 text-body mb-md line-clamp-3"
+                  >
+                    Learn the foundational principles of building design systems
+                    that work for everyone, with focus on inclusivity and user
+                    empowerment.
+                  </p>
+
+                  <!-- Metadata -->
+                  <div
+                    class="flex items-center justify-between mt-md pt-md border-t border-grey-200"
+                  >
+                    <div class="flex items-center">
+                      <div
+                        class="h-8 w-8 rounded-full bg-chrysocolla-green-100 flex items-center justify-center"
+                      >
+                        <span
+                          class="font-montserrat text-xs text-chrysocolla-green-800 font-medium"
+                          >SJ</span
+                        >
+                      </div>
+                      <span
+                        class="font-montserrat text-small text-grey-600 ml-sm"
+                      >
+                        Dr. Sarah Johnson
+                      </span>
+                    </div>
+                    <span class="font-montserrat text-caption text-grey-500">
+                      May 15, 2025
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Code Example -->
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;div class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow transition-all duration-300 group"&gt;
+  &lt;div class="relative aspect-w-16 aspect-h-9 overflow-hidden"&gt;
+    &lt;img src="image.jpg" alt="Article title" class="w-full h-full object-cover transform group-hover:scale-105 transition-all duration-300" /&gt;
+  &lt;/div&gt;
+  
+  &lt;div class="p-lg"&gt;
+    &lt;div class="mb-sm"&gt;
+      &lt;span class="bg-azurite-blue-50 text-azurite-blue-600 px-sm py-xs rounded-md text-caption"&gt;
+        Category
+      &lt;/span&gt;
+    &lt;/div&gt;
+    
+    &lt;h4 class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile mb-sm"&gt;
+      Article Title
+    &lt;/h4&gt;
+    
+    &lt;p class="font-montserrat text-grey-800 text-body mb-md line-clamp-3"&gt;
+      Article excerpt that provides clear preview of content...
+    &lt;/p&gt;
+    
+    &lt;div class="flex items-center justify-between mt-md pt-md border-t border-grey-200"&gt;
+      &lt;div class="flex items-center"&gt;
+        &lt;img src="avatar.jpg" alt="Author" class="h-8 w-8 rounded-full object-cover" /&gt;
+        &lt;span class="font-montserrat text-small text-grey-600 ml-sm"&gt;Author Name&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;span class="font-montserrat text-caption text-grey-500"&gt;Date&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Text-Only Blog Card -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Text-Only Card
+            </h3>
+            <div class="max-w-md">
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft p-lg hover:shadow transition-all duration-300"
+              >
+                <!-- Category badge -->
+                <div class="mb-sm">
+                  <span
+                    class="bg-chrysocolla-green-50 text-chrysocolla-green px-sm py-xs rounded-md text-caption"
+                  >
+                    Research Insights
+                  </span>
+                </div>
+
+                <!-- Title -->
+                <h4
+                  class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"
+                >
+                  Understanding User Needs in Digital Spaces
+                </h4>
+
+                <!-- Excerpt -->
+                <p class="font-montserrat text-grey-800 text-body mb-md">
+                  Research findings on how users navigate digital environments
+                  and what makes them feel safe and supported throughout their
+                  journey.
+                </p>
+
+                <!-- Metadata -->
+                <div
+                  class="flex items-center justify-between pt-md border-t border-grey-200"
+                >
+                  <div class="flex items-center">
+                    <div
+                      class="h-8 w-8 rounded-full bg-azurite-blue-100 flex items-center justify-center"
+                    >
+                      <span
+                        class="font-montserrat text-xs text-azurite-blue-800 font-medium"
+                        >MR</span
+                      >
+                    </div>
+                    <span
+                      class="font-montserrat text-small text-grey-600 ml-sm"
+                    >
+                      Dr. Maria Rodriguez
+                    </span>
+                  </div>
+                  <span class="font-montserrat text-caption text-grey-500">
+                    May 10, 2025
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Code Example -->
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;div class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft p-lg hover:shadow transition-all duration-300"&gt;
+  &lt;div class="mb-sm"&gt;
+    &lt;span class="bg-chrysocolla-green-50 text-chrysocolla-green px-sm py-xs rounded-md text-caption"&gt;
+      Category
+    &lt;/span&gt;
+  &lt;/div&gt;
+  
+  &lt;h4 class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile mb-sm"&gt;
+    Article Title
+  &lt;/h4&gt;
+  
+  &lt;p class="font-montserrat text-grey-800 text-body mb-md"&gt;
+    Article excerpt content...
+  &lt;/p&gt;
+  
+  &lt;div class="flex items-center justify-between pt-md border-t border-grey-200"&gt;
+    &lt;div class="flex items-center"&gt;
+      &lt;div class="h-8 w-8 rounded-full bg-azurite-blue-100 flex items-center justify-center"&gt;
+        &lt;span class="font-montserrat text-xs text-azurite-blue-800 font-medium"&gt;Initials&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;span class="font-montserrat text-small text-grey-600 ml-sm"&gt;Author Name&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;span class="font-montserrat text-caption text-grey-500"&gt;Date&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Content Warning Cards -->
+      <section aria-labelledby="warning-cards-heading">
+        <h2
+          id="warning-cards-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Content Warning Cards
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Blog cards with integrated content warnings for articles containing
+            potentially sensitive or triggering material. Designed to give users
+            control and informed choice.
+          </p>
+
+          <!-- Card with Content Warning Overlay -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Card with Warning Overlay
+            </h3>
+            <div class="max-w-md">
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow transition-all duration-300 group"
+              >
+                <!-- Blog image with content warning overlay -->
+                <div class="relative aspect-w-16 aspect-h-9 overflow-hidden">
+                  <div
+                    class="w-full h-48 bg-gradient-to-br from-rhodochrosite-rose-100 to-sunstone-orange-100 flex items-center justify-center transform group-hover:scale-105 transition-all duration-300"
+                  >
+                    <span
+                      class="font-montserrat text-sm text-rhodochrosite-rose-700"
+                      >Sensitive Content Image</span
+                    >
+                  </div>
+
+                  <!-- Content warning overlay -->
+                  <div
+                    class="absolute bottom-0 left-0 right-0 bg-rhodochrosite-rose-50 bg-opacity-95 px-sm py-xs border-t-2 border-rhodochrosite-rose-200"
+                  >
+                    <p
+                      class="font-montserrat text-caption text-rhodochrosite-rose font-medium"
+                    >
+                      Contains discussion of trauma responses
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Blog content -->
+                <div class="p-lg">
+                  <!-- Category badge -->
+                  <div class="mb-sm">
+                    <span
+                      class="bg-rhodochrosite-rose-50 text-rhodochrosite-rose px-sm py-xs rounded-md text-caption"
+                    >
+                      Research & Insights
+                    </span>
+                  </div>
+
+                  <!-- Title -->
+                  <h4
+                    class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"
+                  >
+                    Building Trust Through Transparent Design
+                  </h4>
+
+                  <!-- Excerpt -->
+                  <p
+                    class="font-montserrat text-grey-800 text-body mb-md line-clamp-3"
+                  >
+                    Explore how transparency in design processes can help create
+                    more trustworthy digital experiences for trauma-affected
+                    users.
+                  </p>
+
+                  <!-- Metadata -->
+                  <div
+                    class="flex items-center justify-between mt-md pt-md border-t border-grey-200"
+                  >
+                    <div class="flex items-center">
+                      <div
+                        class="h-8 w-8 rounded-full bg-rhodochrosite-rose-100 flex items-center justify-center"
+                      >
+                        <span
+                          class="font-montserrat text-xs text-rhodochrosite-rose-800 font-medium"
+                          >SJ</span
+                        >
+                      </div>
+                      <span
+                        class="font-montserrat text-small text-grey-600 ml-sm"
+                      >
+                        Dr. Sarah Johnson
+                      </span>
+                    </div>
+                    <span class="font-montserrat text-caption text-grey-500">
+                      May 2, 2025
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Code Example -->
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;div class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow transition-all duration-300 group"&gt;
+  &lt;div class="relative aspect-w-16 aspect-h-9 overflow-hidden"&gt;
+    &lt;img src="image.jpg" alt="Article title" class="w-full h-full object-cover transform group-hover:scale-105 transition-all duration-300" /&gt;
+    
+    &lt;!-- Content warning overlay --&gt;
+    &lt;div class="absolute bottom-0 left-0 right-0 bg-rhodochrosite-rose-50 bg-opacity-95 px-sm py-xs border-t-2 border-rhodochrosite-rose-200"&gt;
+      &lt;p class="font-montserrat text-caption text-rhodochrosite-rose font-medium"&gt;
+        Contains discussion of trauma responses
+      &lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;div class="p-lg"&gt;
+    &lt;!-- Rest of card content --&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Card with Warning Badge -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Card with Warning Badge
+            </h3>
+            <div class="max-w-md">
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft p-lg hover:shadow transition-all duration-300"
+              >
+                <!-- Content warning notice -->
+                <div
+                  class="bg-rhodochrosite-rose-50 border-l-4 border-rhodochrosite-rose rounded-r-md p-sm mb-md"
+                >
+                  <div class="flex items-start">
+                    <svg
+                      class="h-4 w-4 text-rhodochrosite-rose mt-0.5 mr-2 flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <div>
+                      <p
+                        class="font-montserrat text-caption text-rhodochrosite-rose font-medium"
+                      >
+                        Content Notice
+                      </p>
+                      <p
+                        class="font-montserrat text-caption text-rhodochrosite-rose-700 mt-1"
+                      >
+                        This article discusses mental health challenges
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Category badge -->
+                <div class="mb-sm">
+                  <span
+                    class="bg-azurite-blue-50 text-azurite-blue-600 px-sm py-xs rounded-md text-caption"
+                  >
+                    Mental Health
+                  </span>
+                </div>
+
+                <!-- Title -->
+                <h4
+                  class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"
+                >
+                  Supporting Mental Wellness in Digital Design
+                </h4>
+
+                <!-- Excerpt -->
+                <p class="font-montserrat text-grey-800 text-body mb-md">
+                  Learn approaches for creating digital experiences that support
+                  mental wellness and provide resources for users who may be
+                  struggling.
+                </p>
+
+                <!-- Metadata -->
+                <div
+                  class="flex items-center justify-between pt-md border-t border-grey-200"
+                >
+                  <div class="flex items-center">
+                    <div
+                      class="h-8 w-8 rounded-full bg-azurite-blue-100 flex items-center justify-center"
+                    >
+                      <span
+                        class="font-montserrat text-xs text-azurite-blue-800 font-medium"
+                        >JL</span
+                      >
+                    </div>
+                    <span
+                      class="font-montserrat text-small text-grey-600 ml-sm"
+                    >
+                      Dr. Jennifer Lee
+                    </span>
+                  </div>
+                  <span class="font-montserrat text-caption text-grey-500">
+                    May 8, 2025
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Code Example -->
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;div class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft p-lg hover:shadow transition-all duration-300"&gt;
+  &lt;!-- Content warning notice --&gt;
+  &lt;div class="bg-rhodochrosite-rose-50 border-l-4 border-rhodochrosite-rose rounded-r-md p-sm mb-md"&gt;
+    &lt;div class="flex items-start"&gt;
+      &lt;svg class="h-4 w-4 text-rhodochrosite-rose mt-0.5 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"&gt;
+        &lt;!-- Warning icon path --&gt;
+      &lt;/svg&gt;
+      &lt;div&gt;
+        &lt;p class="font-montserrat text-caption text-rhodochrosite-rose font-medium"&gt;Content Notice&lt;/p&gt;
+        &lt;p class="font-montserrat text-caption text-rhodochrosite-rose-700 mt-1"&gt;
+          Brief description of sensitive content
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Rest of card content --&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Cards -->
+      <section aria-labelledby="interactive-cards-heading">
+        <h2
+          id="interactive-cards-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Interactive Blog Cards
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Enhanced blog cards with additional interactive elements like
+            reading time estimates, action buttons, and progressive disclosure
+            options.
+          </p>
+
+          <!-- Card with Reading Actions -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Card with Reading Actions
+            </h3>
+            <div class="max-w-md">
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow transition-all duration-300 group"
+              >
+                <!-- Blog image -->
+                <div class="relative aspect-w-16 aspect-h-9 overflow-hidden">
+                  <div
+                    class="w-full h-48 bg-gradient-to-br from-chrysocolla-green-100 to-azurite-blue-100 flex items-center justify-center transform group-hover:scale-105 transition-all duration-300"
+                  >
+                    <span
+                      class="font-montserrat text-sm text-chrysocolla-green-700"
+                      >UX Research Image</span
+                    >
+                  </div>
+
+                  <!-- Reading time badge -->
+                  <div
+                    class="absolute top-2 right-2 bg-selenite-white-50 bg-opacity-90 px-sm py-xs rounded-md"
+                  >
+                    <span
+                      class="font-montserrat text-caption text-grey-700 font-medium"
+                      >5 min read</span
+                    >
+                  </div>
+                </div>
+
+                <!-- Blog content -->
+                <div class="p-lg">
+                  <!-- Category badge -->
+                  <div class="mb-sm">
+                    <span
+                      class="bg-chrysocolla-green-50 text-chrysocolla-green px-sm py-xs rounded-md text-caption"
+                    >
+                      UX Research
+                    </span>
+                  </div>
+
+                  <!-- Title -->
+                  <h4
+                    class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"
+                  >
+                    Ethical Research with Vulnerable Populations
+                  </h4>
+
+                  <!-- Excerpt -->
+                  <p
+                    class="font-montserrat text-grey-800 text-body mb-md line-clamp-3"
+                  >
+                    Guidelines and best practices for conducting research with
+                    trauma-affected populations while maintaining ethical
+                    standards and participant safety.
+                  </p>
+
+                  <!-- Action buttons -->
+                  <div class="flex flex-wrap gap-xs mb-md">
+                    <button
+                      class="text-azurite-blue bg-transparent font-medium py-2 px-4 sm:py-1.5 sm:px-3 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-sm sm:text-xs underline underline-offset-2"
+                    >
+                      Read Article
+                    </button>
+                    <button
+                      class="text-grey-600 bg-transparent font-medium py-2 px-4 sm:py-1.5 sm:px-3 rounded-md transition-all duration-300 hover:bg-grey-100 hover:text-grey-700 focus:outline-none focus:ring-4 focus:ring-grey-200 active:bg-grey-150 text-sm sm:text-xs"
+                    >
+                      Save for Later
+                    </button>
+                  </div>
+
+                  <!-- Metadata -->
+                  <div
+                    class="flex items-center justify-between pt-md border-t border-grey-200"
+                  >
+                    <div class="flex items-center">
+                      <div
+                        class="h-8 w-8 rounded-full bg-chrysocolla-green-100 flex items-center justify-center"
+                      >
+                        <span
+                          class="font-montserrat text-xs text-chrysocolla-green-800 font-medium"
+                          >AK</span
+                        >
+                      </div>
+                      <span
+                        class="font-montserrat text-small text-grey-600 ml-sm"
+                      >
+                        Dr. Anna Kim
+                      </span>
+                    </div>
+                    <span class="font-montserrat text-caption text-grey-500">
+                      May 12, 2025
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Code Example -->
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;div class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow transition-all duration-300 group"&gt;
+  &lt;div class="relative aspect-w-16 aspect-h-9 overflow-hidden"&gt;
+    &lt;img src="image.jpg" alt="Article title" class="w-full h-full object-cover transform group-hover:scale-105 transition-all duration-300" /&gt;
+    
+    &lt;!-- Reading time badge --&gt;
+    &lt;div class="absolute top-2 right-2 bg-selenite-white-50 bg-opacity-90 px-sm py-xs rounded-md"&gt;
+      &lt;span class="font-montserrat text-caption text-grey-700 font-medium"&gt;5 min read&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;div class="p-lg"&gt;
+    &lt;!-- Content --&gt;
+    
+    &lt;!-- Action buttons --&gt;
+    &lt;div class="flex flex-wrap gap-xs mb-md"&gt;
+      &lt;button class="text-azurite-blue bg-transparent font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 text-sm underline"&gt;
+        Read Article
+      &lt;/button&gt;
+      &lt;button class="text-grey-600 bg-transparent font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-grey-100 text-sm"&gt;
+        Save for Later
+      &lt;/button&gt;
+    &lt;/div&gt;
+    
+    &lt;!-- Metadata --&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Implementation Guidelines -->
+      <section aria-labelledby="guidelines-heading">
+        <h2
+          id="guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- Trauma-Informed Principles -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Trauma-Informed Design Decisions
+            </h3>
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6"
+            >
+              <ul class="space-y-3">
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                  <span class="font-montserrat text-sm text-azurite-blue-800">
+                    <span class="font-medium">Content warnings</span> are
+                    clearly visible for articles containing potentially
+                    sensitive material
+                  </span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                  <span class="font-montserrat text-sm text-azurite-blue-800">
+                    <span class="font-medium">Gentle hover effects</span>
+                    provide feedback without jarring or startling users
+                  </span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                  <span class="font-montserrat text-sm text-azurite-blue-800">
+                    <span class="font-medium">Clear categorization</span> helps
+                    users make informed choices about content engagement
+                  </span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                  <span class="font-montserrat text-sm text-azurite-blue-800">
+                    <span class="font-medium">Author information</span> creates
+                    human connection and builds trust
+                  </span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                  <span class="font-montserrat text-sm text-azurite-blue-800">
+                    <span class="font-medium">Predictable layouts</span> reduce
+                    cognitive load and create emotional safety
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Accessibility Considerations -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Accessibility Implementation
+            </h3>
+            <div
+              class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-lg p-6"
+            >
+              <ul class="space-y-3">
+                <li class="flex items-start">
+                  <span class="text-azurite-blue mr-2 mt-0.5">•</span>
+                  <span
+                    class="font-montserrat text-sm text-chrysocolla-green-800"
+                  >
+                    All images include descriptive alt text that conveys content
+                    meaning
+                  </span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-azurite-blue mr-2 mt-0.5">•</span>
+                  <span
+                    class="font-montserrat text-sm text-chrysocolla-green-800"
+                  >
+                    Text contrast ratios meet WCAG AA standards (4.5:1 minimum)
+                  </span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-azurite-blue mr-2 mt-0.5">•</span>
+                  <span
+                    class="font-montserrat text-sm text-chrysocolla-green-800"
+                  >
+                    Interactive elements have clear focus states and are
+                    keyboard accessible
+                  </span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-azurite-blue mr-2 mt-0.5">•</span>
+                  <span
+                    class="font-montserrat text-sm text-chrysocolla-green-800"
+                  >
+                    Content warnings include semantic markup for screen readers
+                  </span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-azurite-blue mr-2 mt-0.5">•</span>
+                  <span
+                    class="font-montserrat text-sm text-chrysocolla-green-800"
+                  >
+                    Card structure uses proper heading hierarchy and semantic
+                    HTML
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Usage Best Practices -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Usage Best Practices
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-chrysocolla-green-800 mb-3 flex items-center"
+                >
+                  <svg
+                    class="w-4 h-4 mr-2"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  Do Use
+                </h4>
+                <ul class="space-y-2 text-sm">
+                  <li class="font-montserrat text-chrysocolla-green-800">
+                    Content warnings for sensitive material
+                  </li>
+                  <li class="font-montserrat text-chrysocolla-green-800">
+                    Clear, descriptive titles that set expectations
+                  </li>
+                  <li class="font-montserrat text-chrysocolla-green-800">
+                    Author credentials to build trust
+                  </li>
+                  <li class="font-montserrat text-chrysocolla-green-800">
+                    Reading time estimates for planning
+                  </li>
+                  <li class="font-montserrat text-chrysocolla-green-800">
+                    Consistent card spacing and layout
+                  </li>
+                </ul>
+              </div>
+
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-rhodochrosite-rose-800 mb-3 flex items-center"
+                >
+                  <svg
+                    class="w-4 h-4 mr-2"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  Avoid
+                </h4>
+                <ul class="space-y-2 text-sm">
+                  <li class="font-montserrat text-rhodochrosite-rose-800">
+                    Clickbait titles or misleading excerpts
+                  </li>
+                  <li class="font-montserrat text-rhodochrosite-rose-800">
+                    Images that could be triggering without warnings
+                  </li>
+                  <li class="font-montserrat text-rhodochrosite-rose-800">
+                    Aggressive or jarring hover animations
+                  </li>
+                  <li class="font-montserrat text-rhodochrosite-rose-800">
+                    Overwhelming visual elements or colors
+                  </li>
+                  <li class="font-montserrat text-rhodochrosite-rose-800">
+                    Inconsistent card layouts or spacing
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Color and Typography Guidelines -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Color and Typography Guidelines
+            </h3>
+            <div class="bg-grey-50 rounded-lg p-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <h5
+                    class="font-montserrat font-medium text-sm text-grey-800 mb-3"
+                  >
+                    Typography Usage
+                  </h5>
+                  <ul class="space-y-2 text-xs">
+                    <li class="font-montserrat text-grey-700">
+                      <span class="font-medium">Titles:</span> Playfair Display
+                      Bold, h3 sizing
+                    </li>
+                    <li class="font-montserrat text-grey-700">
+                      <span class="font-medium">Body:</span> Montserrat Regular,
+                      body sizing
+                    </li>
+                    <li class="font-montserrat text-grey-700">
+                      <span class="font-medium">Metadata:</span> Montserrat
+                      Regular, small/caption sizing
+                    </li>
+                    <li class="font-montserrat text-grey-700">
+                      <span class="font-medium">Badges:</span> Montserrat
+                      Medium, caption sizing
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h5
+                    class="font-montserrat font-medium text-sm text-grey-800 mb-3"
+                  >
+                    Color Applications
+                  </h5>
+                  <ul class="space-y-2 text-xs">
+                    <li class="font-montserrat text-grey-700">
+                      <span class="font-medium">Standard cards:</span>
+                      azurite-blue, chrysocolla-green
+                    </li>
+                    <li class="font-montserrat text-grey-700">
+                      <span class="font-medium">Content warnings:</span>
+                      rhodochrosite-rose family
+                    </li>
+                    <li class="font-montserrat text-grey-700">
+                      <span class="font-medium">Highlights:</span>
+                      sunstone-orange accents
+                    </li>
+                    <li class="font-montserrat text-grey-700">
+                      <span class="font-medium">Neutral elements:</span> grey
+                      family
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Structure -->
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab Logomark"
+          class="h-6"
+        />
+      </div>
+    </footer>
+
+    <!-- Emergency Safe Space JavaScript and CSS -->
+    <style>
+      /* Safe Mode Styles */
+      .safe-mode {
+        background-color: #fefcfa !important;
+      }
+
+      .safe-mode *,
+      .safe-mode *::before,
+      .safe-mode *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .safe-mode main {
+        max-width: 42rem !important;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .safe-mode h1 {
+        font-size: 1.75rem !important;
+        color: #284251 !important;
+        margin-bottom: 1.5rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode p {
+        font-size: 1.125rem !important;
+        color: #264c52 !important;
+        line-height: 1.8 !important;
+        margin-bottom: 2rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode .safe-space-button button {
+        background-color: #264c52 !important;
+        animation: none !important;
+      }
+
+      .safe-mode .safe-space-button button:hover {
+        background-color: #1e3d42 !important;
+      }
+    </style>
+
+    <script>
+      // Emergency Safe Space Implementation
+      class EmergencySafeSpace {
+        constructor() {
+          this.isActive = localStorage.getItem("safeSpaceActive") === "true";
+          this.init();
+        }
+
+        init() {
+          this.bindEvents();
+          if (this.isActive) {
+            this.activateSafeSpace();
+            this.updateButtonState();
+          }
+        }
+
+        bindEvents() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+
+          emergencyButton.addEventListener("click", () => {
+            if (this.isActive) {
+              this.deactivateSafeSpace();
+            } else {
+              this.activateSafeSpace();
+            }
+          });
+
+          document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "S") {
+              e.preventDefault();
+              this.activateSafeSpace();
+            }
+          });
+        }
+
+        activateSafeSpace() {
+          document.body.classList.add("safe-mode");
+          this.isActive = true;
+          localStorage.setItem("safeSpaceActive", "true");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Emergency Safe Space activated. Interface simplified immediately. You are in control."
+          );
+        }
+
+        deactivateSafeSpace() {
+          document.body.classList.remove("safe-mode");
+          this.isActive = false;
+          localStorage.setItem("safeSpaceActive", "false");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Safe Space deactivated. Full interface restored."
+          );
+        }
+
+        updateButtonState() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+          if (this.isActive) {
+            emergencyButton.textContent = "✓ Safe Space Active";
+          } else {
+            emergencyButton.textContent = "Exit to Safe Space ✕";
+          }
+        }
+
+        announceStateChange(message) {
+          const announcement = document.createElement("div");
+          announcement.setAttribute("aria-live", "assertive");
+          announcement.setAttribute("aria-atomic", "true");
+          announcement.className = "sr-only";
+          announcement.textContent = message;
+          document.body.appendChild(announcement);
+
+          setTimeout(() => {
+            if (document.body.contains(announcement)) {
+              document.body.removeChild(announcement);
+            }
+          }, 2000);
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        new EmergencySafeSpace();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Media Control Components - Trauma-Informed Interface</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      defer
+      src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Safe Space Button -->
+    <div class="safe-space-button fixed bottom-6 right-6 z-50">
+      <button
+        id="emergencySafeSpace"
+        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-lg sm:text-base"
+        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+      >
+        Exit to Safe Space ✕
+      </button>
+    </div>
+
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/components/atoms/design-foundations.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Design Foundations
+          </a>
+        </nav>
+      </div>
+
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Media Control Components
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          Trauma-informed media controls that prioritize user choice, clear
+          feedback, and accessible content alternatives for safe learning
+          experiences.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md shadow-soft p-2"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="/src/components/atoms/design-foundations.html"
+            class="hover:underline text-azurite-blue-600"
+            >Design Foundations</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Media Controls</li>
+      </ol>
+    </nav>
+
+    <!-- Main content -->
+    <main class="max-w-4xl mx-auto space-y-16">
+      <!-- Media Control System Overview -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          id="overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Media Control System Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            Our media control system prioritizes user choice and control,
+            offering multiple content formats and accessible controls. Every
+            media element includes options for video, audio-only, and text
+            transcript to accommodate different learning preferences and
+            accessibility needs.
+          </p>
+
+          <!-- Trauma-Informed Principles Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div
+              class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-lg p-4"
+            >
+              <h3
+                class="font-montserrat font-medium text-chrysocolla-green-800 mb-2"
+              >
+                User Choice
+              </h3>
+              <p class="font-montserrat text-sm text-chrysocolla-green-700">
+                Multiple content formats ensure users can choose their preferred
+                learning method
+              </p>
+            </div>
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-4"
+            >
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-800 mb-2"
+              >
+                Clear Feedback
+              </h3>
+              <p class="font-montserrat text-sm text-azurite-blue-700">
+                Visual and auditory feedback provides clear state information
+                without overwhelming
+              </p>
+            </div>
+            <div
+              class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-lg p-4"
+            >
+              <h3
+                class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-2"
+              >
+                Safety & Control
+              </h3>
+              <p class="font-montserrat text-sm text-rhodochrosite-rose-700">
+                Users can pause, adjust volume, or switch formats anytime for
+                comfort
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Complete Media Player Component -->
+      <section aria-labelledby="complete-player-heading">
+        <h2
+          id="complete-player-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Complete Media Player
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            This complete media player demonstrates all components working
+            together with full accessibility support and trauma-informed design
+            principles.
+          </p>
+
+          <!-- Complete Media Player Demo -->
+          <div
+            class="bg-selenite-white-50 border border-grey-200 rounded-lg overflow-hidden shadow-soft max-w-4xl"
+            x-data="mediaPlayer()"
+            x-init="init()"
+          >
+            <!-- Content Warning (when applicable) -->
+            <div
+              class="bg-rhodochrosite-rose-50 border-l-4 border-rhodochrosite-rose p-4"
+              x-show="showContentWarning"
+            >
+              <div class="flex items-start space-x-3">
+                <div class="flex-shrink-0">
+                  <svg
+                    class="h-5 w-5 text-rhodochrosite-rose-600 mt-0.5"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <h3
+                    class="font-montserrat font-medium text-rhodochrosite-rose-800"
+                  >
+                    Content Notice
+                  </h3>
+                  <p
+                    class="font-montserrat text-sm text-rhodochrosite-rose-700 mt-1"
+                  >
+                    This lesson discusses sensitive research topics. You can
+                    skip to the summary or access alternative content formats.
+                  </p>
+                  <div class="mt-3 flex space-x-3">
+                    <button
+                      @click="hideContentWarning()"
+                      class="bg-rhodochrosite-rose text-selenite-white-50 px-3 py-1.5 rounded text-sm font-medium hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-2 focus:ring-rhodochrosite-rose-300 transition-all duration-300"
+                    >
+                      Continue
+                    </button>
+                    <button
+                      @click="skipToSummary()"
+                      class="border border-rhodochrosite-rose text-rhodochrosite-rose px-3 py-1.5 rounded text-sm font-medium hover:bg-rhodochrosite-rose-50 focus:outline-none focus:ring-2 focus:ring-rhodochrosite-rose-200 transition-all duration-300"
+                    >
+                      Skip to Summary
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Content Format Selector -->
+            <div
+              class="bg-azurite-blue-50 border-b border-azurite-blue-100 p-4"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h3
+                    class="font-montserrat font-medium text-azurite-blue-800 mb-1"
+                  >
+                    Choose Your Learning Format
+                  </h3>
+                  <p class="font-montserrat text-sm text-azurite-blue-700">
+                    Select the format that works best for you
+                  </p>
+                </div>
+
+                <div
+                  role="tablist"
+                  aria-label="Content format selection"
+                  class="flex bg-selenite-white-50 rounded-lg p-1 shadow-sm"
+                >
+                  <button
+                    role="tab"
+                    :aria-selected="currentFormat === 'video'"
+                    :tabindex="currentFormat === 'video' ? 0 : -1"
+                    @click="switchFormat('video')"
+                    @keydown.arrow-right.prevent="switchFormat('audio')"
+                    @keydown.arrow-left.prevent="switchFormat('transcript')"
+                    :class="currentFormat === 'video' ? 'bg-azurite-blue text-selenite-white-50 shadow-sm' : 'text-azurite-blue-600 hover:bg-azurite-blue-50'"
+                    class="px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300"
+                  >
+                    <span class="flex items-center space-x-2">
+                      <svg
+                        class="h-4 w-4"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M2 6a2 2 0 012-2h6l2 2h6a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"
+                        />
+                      </svg>
+                      <span>Video</span>
+                    </span>
+                  </button>
+
+                  <button
+                    role="tab"
+                    :aria-selected="currentFormat === 'audio'"
+                    :tabindex="currentFormat === 'audio' ? 0 : -1"
+                    @click="switchFormat('audio')"
+                    @keydown.arrow-right.prevent="switchFormat('transcript')"
+                    @keydown.arrow-left.prevent="switchFormat('video')"
+                    :class="currentFormat === 'audio' ? 'bg-azurite-blue text-selenite-white-50 shadow-sm' : 'text-azurite-blue-600 hover:bg-azurite-blue-50'"
+                    class="px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300"
+                  >
+                    <span class="flex items-center space-x-2">
+                      <svg
+                        class="h-4 w-4"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                        aria-hidden="true"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.617.817L4.677 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.677l3.706-3.817z"
+                          clip-rule="evenodd"
+                        />
+                        <path
+                          d="M12.293 7.293a1 1 0 011.414 0L15 8.586l1.293-1.293a1 1 0 111.414 1.414L16.414 10l1.293 1.293a1 1 0 01-1.414 1.414L15 11.414l-1.293 1.293a1 1 0 01-1.414-1.414L13.586 10l-1.293-1.293a1 1 0 010-1.414z"
+                        />
+                      </svg>
+                      <span>Audio</span>
+                    </span>
+                  </button>
+
+                  <button
+                    role="tab"
+                    :aria-selected="currentFormat === 'transcript'"
+                    :tabindex="currentFormat === 'transcript' ? 0 : -1"
+                    @click="switchFormat('transcript')"
+                    @keydown.arrow-right.prevent="switchFormat('video')"
+                    @keydown.arrow-left.prevent="switchFormat('audio')"
+                    :class="currentFormat === 'transcript' ? 'bg-azurite-blue text-selenite-white-50 shadow-sm' : 'text-azurite-blue-600 hover:bg-azurite-blue-50'"
+                    class="px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300"
+                  >
+                    <span class="flex items-center space-x-2">
+                      <svg
+                        class="h-4 w-4"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                        aria-hidden="true"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                      <span>Transcript</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Video Content Panel -->
+            <div
+              role="tabpanel"
+              :aria-hidden="currentFormat !== 'video'"
+              x-show="currentFormat === 'video'"
+              class="relative"
+            >
+              <!-- Video Player Area -->
+              <div
+                class="relative bg-grey-900 aspect-video flex items-center justify-center"
+              >
+                <!-- Simulated Video Display -->
+                <div class="text-center text-selenite-white-50 p-8">
+                  <svg
+                    class="h-24 w-24 mx-auto mb-4 opacity-50"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      d="M2 6a2 2 0 012-2h6l2 2h6a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"
+                    />
+                  </svg>
+                  <p class="font-montserrat text-lg mb-2">
+                    Introduction to Trauma-Informed Research
+                  </p>
+                  <p class="font-montserrat text-sm opacity-75">
+                    Understanding ethical considerations in UX research
+                  </p>
+                </div>
+
+                <!-- Video Controls Overlay -->
+                <div
+                  class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4"
+                >
+                  <!-- Progress Bar -->
+                  <div class="mb-4">
+                    <div class="relative">
+                      <div class="h-1 bg-white/30 rounded-full">
+                        <div
+                          class="h-1 bg-chrysocolla-green rounded-full transition-all duration-300"
+                          :style="`width: ${progress}%`"
+                        ></div>
+                      </div>
+                      <button
+                        class="absolute top-0 w-3 h-3 bg-chrysocolla-green rounded-full -mt-1 -ml-1.5 shadow-sm transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-300"
+                        :style="`left: ${progress}%`"
+                        @mousedown="startSeeking"
+                        @touchstart="startSeeking"
+                        aria-label="Seek position"
+                      ></button>
+                    </div>
+                    <div
+                      class="flex justify-between text-xs text-white/75 mt-1"
+                    >
+                      <span
+                        x-text="formatTime(currentTime)"
+                        aria-label="Current time"
+                      ></span>
+                      <span
+                        x-text="formatTime(duration)"
+                        aria-label="Total duration"
+                      ></span>
+                    </div>
+                  </div>
+
+                  <!-- Main Controls -->
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                      <!-- Play/Pause Button -->
+                      <button
+                        @click="togglePlayback()"
+                        :aria-label="isPlaying ? 'Pause video' : 'Play video'"
+                        class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 p-3 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-300"
+                      >
+                        <svg
+                          x-show="!isPlaying"
+                          class="h-5 w-5"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
+                          <path
+                            fill-rule="evenodd"
+                            d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"
+                            clip-rule="evenodd"
+                          />
+                        </svg>
+                        <svg
+                          x-show="isPlaying"
+                          class="h-5 w-5"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
+                          <path
+                            fill-rule="evenodd"
+                            d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z"
+                            clip-rule="evenodd"
+                          />
+                        </svg>
+                      </button>
+
+                      <!-- Volume Control -->
+                      <div class="flex items-center space-x-2 group">
+                        <button
+                          @click="toggleMute()"
+                          :aria-label="isMuted ? 'Unmute' : 'Mute'"
+                          class="text-white/75 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-white/50 rounded p-1"
+                        >
+                          <svg
+                            x-show="!isMuted && volume > 0.5"
+                            class="h-5 w-5"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path
+                              fill-rule="evenodd"
+                              d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.617.817L4.677 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.677l3.706-3.817zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z"
+                              clip-rule="evenodd"
+                            />
+                          </svg>
+                          <svg
+                            x-show="!isMuted && volume <= 0.5 && volume > 0"
+                            class="h-5 w-5"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path
+                              fill-rule="evenodd"
+                              d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.617.817L4.677 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.677l3.706-3.817zM12.293 7.293a1 1 0 011.414 0L15 8.586l1.293-1.293a1 1 0 111.414 1.414L16.414 10l1.293 1.293a1 1 0 01-1.414 1.414L15 11.414l-1.293 1.293a1 1 0 01-1.414-1.414L13.586 10l-1.293-1.293a1 1 0 010-1.414z"
+                              clip-rule="evenodd"
+                            />
+                          </svg>
+                          <svg
+                            x-show="isMuted || volume === 0"
+                            class="h-5 w-5"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path
+                              fill-rule="evenodd"
+                              d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.617.817L4.677 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.677l3.706-3.817zM12.293 7.293a1 1 0 011.414 0L15 8.586l1.293-1.293a1 1 0 111.414 1.414L16.414 10l1.293 1.293a1 1 0 01-1.414 1.414L15 11.414l-1.293 1.293a1 1 0 01-1.414-1.414L13.586 10l-1.293-1.293a1 1 0 010-1.414z"
+                              clip-rule="evenodd"
+                            />
+                          </svg>
+                        </button>
+
+                        <div
+                          class="w-16 opacity-0 group-hover:opacity-100 transition-opacity"
+                        >
+                          <input
+                            type="range"
+                            min="0"
+                            max="1"
+                            step="0.1"
+                            x-model="volume"
+                            @input="updateVolume"
+                            aria-label="Volume control"
+                            class="w-full h-1 bg-white/30 rounded-lg appearance-none cursor-pointer slider"
+                          />
+                        </div>
+                      </div>
+
+                      <!-- Playback Speed -->
+                      <div class="relative" x-data="{ showSpeedMenu: false }">
+                        <button
+                          @click="showSpeedMenu = !showSpeedMenu"
+                          @keydown.escape="showSpeedMenu = false"
+                          class="text-white/75 hover:text-white text-sm px-2 py-1 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-white/50"
+                          :aria-expanded="showSpeedMenu"
+                        >
+                          <span x-text="playbackSpeed + 'x'"></span>
+                        </button>
+
+                        <div
+                          x-show="showSpeedMenu"
+                          @click.away="showSpeedMenu = false"
+                          x-transition:enter="transition ease-out duration-200"
+                          x-transition:enter-start="opacity-0 scale-95"
+                          x-transition:enter-end="opacity-100 scale-100"
+                          x-transition:leave="transition ease-in duration-150"
+                          x-transition:leave-start="opacity-100 scale-100"
+                          x-transition:leave-end="opacity-0 scale-95"
+                          class="absolute bottom-full mb-2 left-0 bg-grey-900 rounded-lg shadow-lg py-1 min-w-20"
+                        >
+                          <template
+                            x-for="speed in [0.5, 0.75, 1, 1.25, 1.5, 2]"
+                            :key="speed"
+                          >
+                            <button
+                              @click="setPlaybackSpeed(speed); showSpeedMenu = false"
+                              :class="playbackSpeed === speed ? 'bg-chrysocolla-green text-white' : 'text-white/75 hover:text-white hover:bg-white/10'"
+                              class="block w-full text-left px-3 py-1 text-sm transition-colors"
+                              x-text="speed + 'x'"
+                            ></button>
+                          </template>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Right Side Controls -->
+                    <div class="flex items-center space-x-3">
+                      <!-- Captions Toggle -->
+                      <button
+                        @click="toggleCaptions()"
+                        :aria-label="captionsEnabled ? 'Hide captions' : 'Show captions'"
+                        :class="captionsEnabled ? 'text-chrysocolla-green' : 'text-white/75 hover:text-white'"
+                        class="transition-colors focus:outline-none focus:ring-2 focus:ring-white/50 rounded p-1"
+                      >
+                        <svg
+                          class="h-5 w-5"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
+                          <path
+                            fill-rule="evenodd"
+                            d="M7 4a3 3 0 016 0v4a3 3 0 11-6 0V4zm4 10.93A7.001 7.001 0 0017 8a1 1 0 10-2 0A5 5 0 015 8a1 1 0 00-2 0 7.001 7.001 0 006 6.93V17H6a1 1 0 100 2h8a1 1 0 100-2h-3v-2.07z"
+                            clip-rule="evenodd"
+                          />
+                        </svg>
+                      </button>
+
+                      <!-- Fullscreen Toggle -->
+                      <button
+                        @click="toggleFullscreen()"
+                        aria-label="Toggle fullscreen"
+                        class="text-white/75 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-white/50 rounded p-1"
+                      >
+                        <svg
+                          class="h-5 w-5"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
+                          <path
+                            fill-rule="evenodd"
+                            d="M3 4a1 1 0 011-1h4a1 1 0 010 2H6.414l2.293 2.293a1 1 0 11-1.414 1.414L5 6.414V8a1 1 0 01-2 0V4zm9 1a1 1 0 010-2h4a1 1 0 011 1v4a1 1 0 01-2 0V6.414l-2.293 2.293a1 1 0 11-1.414-1.414L13.586 5H12zm-9 7a1 1 0 012 0v1.586l2.293-2.293a1 1 0 111.414 1.414L6.414 15H8a1 1 0 010 2H4a1 1 0 01-1-1v-4zm13-1a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 010-2h1.586l-2.293-2.293a1 1 0 111.414-1.414L15 13.586V12a1 1 0 011-1z"
+                            clip-rule="evenodd"
+                          />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Captions Area -->
+              <div
+                x-show="captionsEnabled"
+                class="bg-grey-900 text-white p-4 border-t border-grey-700"
+              >
+                <div class="text-center">
+                  <p
+                    class="font-montserrat text-sm leading-relaxed"
+                    x-text="currentCaption"
+                  ></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Audio Content Panel -->
+            <div
+              role="tabpanel"
+              :aria-hidden="currentFormat !== 'audio'"
+              x-show="currentFormat === 'audio'"
+              class="p-6 bg-chrysocolla-green-50"
+            >
+              <div class="flex items-center space-x-6">
+                <!-- Audio Visualization -->
+                <div class="flex-shrink-0">
+                  <div class="bg-chrysocolla-green-100 p-6 rounded-full">
+                    <svg
+                      class="h-12 w-12 text-chrysocolla-green"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.617.817L4.677 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.677l3.706-3.817zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Audio Controls -->
+                <div class="flex-1">
+                  <h4
+                    class="font-montserrat font-medium text-chrysocolla-green-800 mb-2"
+                  >
+                    Audio Version
+                  </h4>
+                  <p
+                    class="font-montserrat text-sm text-chrysocolla-green-700 mb-4"
+                  >
+                    Listen to the complete lesson content with enhanced audio
+                    clarity.
+                  </p>
+
+                  <!-- Audio Progress -->
+                  <div class="mb-4">
+                    <div class="h-2 bg-chrysocolla-green-200 rounded-full">
+                      <div
+                        class="h-2 bg-chrysocolla-green rounded-full transition-all duration-300"
+                        :style="`width: ${progress}%`"
+                      ></div>
+                    </div>
+                    <div
+                      class="flex justify-between text-xs text-chrysocolla-green-600 mt-1"
+                    >
+                      <span x-text="formatTime(currentTime)"></span>
+                      <span x-text="formatTime(duration)"></span>
+                    </div>
+                  </div>
+
+                  <!-- Audio Control Buttons -->
+                  <div class="flex items-center space-x-3">
+                    <button
+                      @click="togglePlayback()"
+                      :aria-label="isPlaying ? 'Pause audio' : 'Play audio'"
+                      class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 p-2 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-300"
+                    >
+                      <svg
+                        x-show="!isPlaying"
+                        class="h-4 w-4"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                      <svg
+                        x-show="isPlaying"
+                        class="h-4 w-4"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                    </button>
+
+                    <span
+                      class="font-montserrat text-sm text-chrysocolla-green-700"
+                    >
+                      Speed: <span x-text="playbackSpeed + 'x'"></span>
+                    </span>
+
+                    <button
+                      @click="skipBack()"
+                      aria-label="Skip back 15 seconds"
+                      class="text-chrysocolla-green hover:text-chrysocolla-green-600 transition-colors focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-300 rounded p-1"
+                    >
+                      <svg
+                        class="h-5 w-5"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M7.707 3.293a1 1 0 010 1.414L5.414 7H11a7 7 0 017 7v2a1 1 0 01-2 0v-2A5 5 0 0011 9H5.414l2.293 2.293a1 1 0 11-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                    </button>
+
+                    <button
+                      @click="skipForward()"
+                      aria-label="Skip forward 15 seconds"
+                      class="text-chrysocolla-green hover:text-chrysocolla-green-600 transition-colors focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-300 rounded p-1"
+                    >
+                      <svg
+                        class="h-5 w-5"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M12.293 3.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 9H9a5 5 0 00-5 5v2a1 1 0 01-2 0v-2a7 7 0 017-7h5.586l-2.293-2.293a1 1 0 010-1.414z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Transcript Content Panel -->
+            <div
+              role="tabpanel"
+              :aria-hidden="currentFormat !== 'transcript'"
+              x-show="currentFormat === 'transcript'"
+              class="p-6"
+            >
+              <div class="prose prose-lg max-w-none">
+                <h4 class="font-playfair font-bold text-azurite-blue-900 mb-4">
+                  Lesson Transcript
+                </h4>
+
+                <div
+                  class="bg-selenite-white-100 p-6 rounded-lg border border-grey-200"
+                >
+                  <div
+                    class="font-montserrat text-grey-800 space-y-4 leading-relaxed"
+                  >
+                    <p>
+                      <strong>Introduction to Trauma-Informed Research</strong>
+                    </p>
+
+                    <p>
+                      Welcome to this important lesson on trauma-informed
+                      research in UX design. Today, we'll explore how to conduct
+                      research that prioritizes participant safety and creates
+                      environments where individuals with lived experience of
+                      trauma can share their insights meaningfully and safely.
+                    </p>
+
+                    <p>
+                      <em>[00:00:30]</em> Trauma-informed research begins with
+                      understanding that many research participants may have
+                      experienced various forms of trauma. This could include
+                      systemic trauma, interpersonal trauma, or other adverse
+                      experiences that affect how they interact with research
+                      processes.
+                    </p>
+
+                    <p>
+                      <em>[00:01:15]</em> The core principles we'll cover
+                      include: establishing safety from the first point of
+                      contact, building trustworthy and transparent
+                      relationships, offering meaningful choice and control
+                      throughout the research process, focusing on collaboration
+                      rather than extraction, and ensuring cultural
+                      responsiveness.
+                    </p>
+
+                    <p>
+                      <em>[00:02:00]</em> Remember, trauma-informed research
+                      isn't just about avoiding harm—though that's crucial. It's
+                      about creating research environments that can actually
+                      support healing and empowerment while gathering valuable
+                      insights for design.
+                    </p>
+
+                    <p>
+                      <em>[00:02:30]</em> In the next section, we'll examine
+                      specific techniques for recruitment, consent processes,
+                      and creating safe interview environments. We'll also
+                      discuss how to handle disclosure of sensitive information
+                      and when to pause or modify research approaches.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Transcript Navigation -->
+                <div class="mt-6 flex justify-between items-center">
+                  <div class="text-sm text-grey-600">
+                    <span class="font-montserrat"
+                      >Reading time: ~3 minutes</span
+                    >
+                  </div>
+                  <div class="flex space-x-3">
+                    <button
+                      @click="downloadTranscript()"
+                      class="border border-azurite-blue text-azurite-blue hover:bg-azurite-blue-50 px-4 py-2 rounded-md text-sm font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300"
+                    >
+                      Download PDF
+                    </button>
+                    <button
+                      @click="printTranscript()"
+                      class="bg-azurite-blue text-selenite-white-50 hover:bg-azurite-blue-600 px-4 py-2 rounded-md text-sm font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300"
+                    >
+                      Print
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Learning Progress Footer -->
+            <div class="bg-selenite-white-100 border-t border-grey-200 p-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                  <div class="bg-chrysocolla-green-100 p-2 rounded-full">
+                    <svg
+                      class="h-4 w-4 text-chrysocolla-green"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <p
+                      class="font-montserrat font-medium text-sm text-grey-800"
+                    >
+                      Lesson Progress
+                    </p>
+                    <p class="font-montserrat text-xs text-grey-600">
+                      Take breaks anytime • Your pace, your choice
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex space-x-3">
+                  <button
+                    @click="markComplete()"
+                    class="border border-chrysocolla-green text-chrysocolla-green hover:bg-chrysocolla-green-50 px-4 py-2 rounded-md text-sm font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-300"
+                  >
+                    Take a Break
+                  </button>
+                  <button
+                    @click="nextLesson()"
+                    class="bg-chrysocolla-green text-selenite-white-50 hover:bg-chrysocolla-green-600 px-4 py-2 rounded-md text-sm font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-300"
+                  >
+                    Mark Complete & Continue
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Implementation Code -->
+          <details class="bg-grey-50 rounded-lg p-4 mt-8">
+            <summary
+              class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+            >
+              View Implementation Code
+            </summary>
+            <pre
+              class="bg-grey-900 text-grey-100 p-4 rounded mt-4 text-xs overflow-x-auto"
+            ><code>&lt;!-- Complete Media Player Component --&gt;
+&lt;div class="bg-selenite-white-50 border border-grey-200 rounded-lg overflow-hidden shadow-soft" 
+     x-data="mediaPlayer()" 
+     x-init="init()"&gt;
+  
+  &lt;!-- Content Format Selector --&gt;
+  &lt;div role="tablist" aria-label="Content format selection"&gt;
+    &lt;button role="tab" @click="switchFormat('video')"&gt;Video&lt;/button&gt;
+    &lt;button role="tab" @click="switchFormat('audio')"&gt;Audio&lt;/button&gt;
+    &lt;button role="tab" @click="switchFormat('transcript')"&gt;Transcript&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Video Panel --&gt;
+  &lt;div role="tabpanel" x-show="currentFormat === 'video'"&gt;
+    &lt;!-- Video controls with accessibility --&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Audio Panel --&gt;
+  &lt;div role="tabpanel" x-show="currentFormat === 'audio'"&gt;
+    &lt;!-- Audio-specific controls --&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Transcript Panel --&gt;
+  &lt;div role="tabpanel" x-show="currentFormat === 'transcript'"&gt;
+    &lt;!-- Full text transcript --&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </details>
+        </div>
+      </section>
+
+      <!-- Individual Component Examples -->
+      <section aria-labelledby="components-heading">
+        <h2
+          id="components-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Individual Component Examples
+        </h2>
+        <div class="space-y-12">
+          <!-- Video Controls Component -->
+          <div class="bg-selenite-white-100 rounded-lg p-8">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Video Controls
+            </h3>
+            <p class="font-montserrat text-grey-800 text-body mb-6">
+              Accessible video controls with clear visual feedback and keyboard
+              navigation support.
+            </p>
+
+            <!-- Video Controls Demo -->
+            <div
+              class="bg-grey-900 p-6 rounded-lg mb-4"
+              x-data="videoControls()"
+            >
+              <div class="flex items-center justify-between text-white">
+                <div class="flex items-center space-x-4">
+                  <!-- Play/Pause -->
+                  <button
+                    @click="togglePlay()"
+                    :aria-label="isPlaying ? 'Pause' : 'Play'"
+                    class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 p-3 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-300"
+                  >
+                    <svg
+                      x-show="!isPlaying"
+                      class="h-5 w-5"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <svg
+                      x-show="isPlaying"
+                      class="h-5 w-5"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                  </button>
+
+                  <!-- Time Display -->
+                  <div class="text-sm text-white/75">
+                    <span x-text="currentTime"></span> /
+                    <span x-text="duration"></span>
+                  </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                  <!-- Volume -->
+                  <div class="flex items-center space-x-2">
+                    <button
+                      @click="toggleMute()"
+                      class="text-white/75 hover:text-white transition-colors"
+                    >
+                      <svg
+                        class="h-5 w-5"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.617.817L4.677 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.677l3.706-3.817z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                    </button>
+                    <div class="w-20">
+                      <input
+                        type="range"
+                        min="0"
+                        max="100"
+                        x-model="volume"
+                        class="w-full h-1 bg-white/30 rounded-lg appearance-none cursor-pointer"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Settings -->
+                  <button
+                    class="text-white/75 hover:text-white transition-colors"
+                  >
+                    <svg
+                      class="h-5 w-5"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="mt-4">
+                <div class="h-1 bg-white/30 rounded-full">
+                  <div
+                    class="h-1 bg-chrysocolla-green rounded-full"
+                    :style="`width: ${progress}%`"
+                  ></div>
+                </div>
+              </div>
+            </div>
+
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Video Controls Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Video Controls Component --&gt;
+&lt;div class="bg-grey-900 p-6 rounded-lg" x-data="videoControls()"&gt;
+  &lt;div class="flex items-center justify-between text-white"&gt;
+    &lt;div class="flex items-center space-x-4"&gt;
+      &lt;button @click="togglePlay()" 
+              :aria-label="isPlaying ? 'Pause' : 'Play'"
+              class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 p-3 rounded-full"&gt;
+        &lt;!-- Play/Pause Icons --&gt;
+      &lt;/button&gt;
+      &lt;div class="text-sm text-white/75"&gt;
+        &lt;span x-text="currentTime"&gt;&lt;/span&gt; / &lt;span x-text="duration"&gt;&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Content Format Selector -->
+          <div class="bg-selenite-white-100 rounded-lg p-8">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Content Format Selector
+            </h3>
+            <p class="font-montserrat text-grey-800 text-body mb-6">
+              Allows users to choose their preferred content format with clear
+              visual indicators and keyboard navigation.
+            </p>
+
+            <!-- Format Selector Demo -->
+            <div class="mb-4" x-data="formatSelector()">
+              <div
+                role="tablist"
+                aria-label="Content format selection"
+                class="flex bg-selenite-white-50 rounded-lg p-1 shadow-sm"
+              >
+                <button
+                  role="tab"
+                  :aria-selected="currentFormat === 'video'"
+                  @click="switchFormat('video')"
+                  :class="currentFormat === 'video' ? 'bg-azurite-blue text-selenite-white-50 shadow-sm' : 'text-azurite-blue-600 hover:bg-azurite-blue-50'"
+                  class="flex-1 px-4 py-3 rounded-md text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300"
+                >
+                  <span class="flex items-center justify-center space-x-2">
+                    <svg
+                      class="h-4 w-4"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        d="M2 6a2 2 0 012-2h6l2 2h6a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"
+                      />
+                    </svg>
+                    <span>Video</span>
+                  </span>
+                </button>
+
+                <button
+                  role="tab"
+                  :aria-selected="currentFormat === 'audio'"
+                  @click="switchFormat('audio')"
+                  :class="currentFormat === 'audio' ? 'bg-azurite-blue text-selenite-white-50 shadow-sm' : 'text-azurite-blue-600 hover:bg-azurite-blue-50'"
+                  class="flex-1 px-4 py-3 rounded-md text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300"
+                >
+                  <span class="flex items-center justify-center space-x-2">
+                    <svg
+                      class="h-4 w-4"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.617.817L4.677 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.677l3.706-3.817z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span>Audio</span>
+                  </span>
+                </button>
+
+                <button
+                  role="tab"
+                  :aria-selected="currentFormat === 'transcript'"
+                  @click="switchFormat('transcript')"
+                  :class="currentFormat === 'transcript' ? 'bg-azurite-blue text-selenite-white-50 shadow-sm' : 'text-azurite-blue-600 hover:bg-azurite-blue-50'"
+                  class="flex-1 px-4 py-3 rounded-md text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300"
+                >
+                  <span class="flex items-center justify-center space-x-2">
+                    <svg
+                      class="h-4 w-4"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span>Transcript</span>
+                  </span>
+                </button>
+              </div>
+
+              <!-- Format Content Display -->
+              <div
+                class="mt-4 p-4 bg-selenite-white-50 rounded-lg border border-grey-200"
+              >
+                <div x-show="currentFormat === 'video'">
+                  <h4
+                    class="font-montserrat font-medium text-azurite-blue-800 mb-2"
+                  >
+                    Video Content
+                  </h4>
+                  <p class="font-montserrat text-sm text-grey-700">
+                    Full visual and audio lesson with interactive controls
+                  </p>
+                </div>
+                <div x-show="currentFormat === 'audio'">
+                  <h4
+                    class="font-montserrat font-medium text-chrysocolla-green-800 mb-2"
+                  >
+                    Audio Content
+                  </h4>
+                  <p class="font-montserrat text-sm text-grey-700">
+                    Audio-only version with enhanced clarity and no visual
+                    distractions
+                  </p>
+                </div>
+                <div x-show="currentFormat === 'transcript'">
+                  <h4
+                    class="font-montserrat font-medium text-azurite-blue-800 mb-2"
+                  >
+                    Text Transcript
+                  </h4>
+                  <p class="font-montserrat text-sm text-grey-700">
+                    Complete written content, accessible and searchable
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Format Selector Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Content Format Selector --&gt;
+&lt;div role="tablist" aria-label="Content format selection" 
+     class="flex bg-selenite-white-50 rounded-lg p-1 shadow-sm"&gt;
+  &lt;button role="tab" 
+          :aria-selected="currentFormat === 'video'"
+          @click="switchFormat('video')"
+          class="flex-1 px-4 py-3 rounded-md text-sm font-medium"&gt;
+    Video
+  &lt;/button&gt;
+  &lt;button role="tab" 
+          :aria-selected="currentFormat === 'audio'"
+          @click="switchFormat('audio')"&gt;
+    Audio
+  &lt;/button&gt;
+  &lt;button role="tab" 
+          :aria-selected="currentFormat === 'transcript'"
+          @click="switchFormat('transcript')"&gt;
+    Transcript
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Implementation Guidelines -->
+      <section aria-labelledby="guidelines-heading">
+        <h2
+          id="guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- Trauma-Informed Principles -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Trauma-Informed Design Decisions
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-4">
+                <div
+                  class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-lg p-4"
+                >
+                  <h4
+                    class="font-montserrat font-medium text-chrysocolla-green-800 mb-2"
+                  >
+                    User Choice & Control
+                  </h4>
+                  <ul
+                    class="font-montserrat text-sm text-chrysocolla-green-700 space-y-1"
+                  >
+                    <li>
+                      • Multiple content formats (video, audio, transcript)
+                    </li>
+                    <li>• Pause/resume controls always accessible</li>
+                    <li>• Volume and speed controls for comfort</li>
+                    <li>• Option to skip sensitive content</li>
+                  </ul>
+                </div>
+
+                <div
+                  class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-4"
+                >
+                  <h4
+                    class="font-montserrat font-medium text-azurite-blue-800 mb-2"
+                  >
+                    Clear Communication
+                  </h4>
+                  <ul
+                    class="font-montserrat text-sm text-azurite-blue-700 space-y-1"
+                  >
+                    <li>• Descriptive ARIA labels for all controls</li>
+                    <li>• Visual feedback for all interactions</li>
+                    <li>• Time displays and progress indicators</li>
+                    <li>• Content warnings when appropriate</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <div
+                  class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-lg p-4"
+                >
+                  <h4
+                    class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-2"
+                  >
+                    Safety & Comfort
+                  </h4>
+                  <ul
+                    class="font-montserrat text-sm text-rhodochrosite-rose-700 space-y-1"
+                  >
+                    <li>• Content warnings for sensitive material</li>
+                    <li>
+                      • Easy exit options (skip, pause, alternative formats)
+                    </li>
+                    <li>• No auto-play or unexpected sounds</li>
+                    <li>• Gentle transitions and animations</li>
+                  </ul>
+                </div>
+
+                <div
+                  class="bg-sunstone-orange-50 border border-sunstone-orange-200 rounded-lg p-4"
+                >
+                  <h4
+                    class="font-montserrat font-medium text-sunstone-orange-800 mb-2"
+                  >
+                    Predictable Behavior
+                  </h4>
+                  <ul
+                    class="font-montserrat text-sm text-sunstone-orange-700 space-y-1"
+                  >
+                    <li>• Consistent control placement and behavior</li>
+                    <li>• Clear visual states (playing, paused, loading)</li>
+                    <li>• Reliable keyboard navigation</li>
+                    <li>• No unexpected content or interactions</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessibility Considerations -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Accessibility Implementation
+            </h3>
+
+            <div
+              class="bg-selenite-white-200 border border-grey-300 rounded-lg p-6"
+            >
+              <h4 class="font-montserrat font-medium text-grey-800 mb-4">
+                WCAG 2.1 AA Compliance Features
+              </h4>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <h5
+                    class="font-montserrat font-medium text-sm text-grey-800 mb-3"
+                  >
+                    Keyboard Navigation
+                  </h5>
+                  <ul class="font-montserrat text-sm text-grey-700 space-y-2">
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                      <span>Tab order follows logical content flow</span>
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                      <span>Arrow keys navigate between format tabs</span>
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                      <span>Space bar toggles play/pause</span>
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                      <span>Escape key closes dropdown menus</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h5
+                    class="font-montserrat font-medium text-sm text-grey-800 mb-3"
+                  >
+                    Screen Reader Support
+                  </h5>
+                  <ul class="font-montserrat text-sm text-grey-700 space-y-2">
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                      <span>ARIA labels describe all interactive elements</span>
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                      <span>Live regions announce state changes</span>
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                      <span
+                        >Tab panels properly associated with tab buttons</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                      <span>Time announcements include context</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="mt-6 bg-grey-100 rounded p-4">
+                <h5
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-2"
+                >
+                  Code Example: Accessible Tab Implementation
+                </h5>
+                <pre
+                  class="bg-grey-900 text-grey-100 p-3 rounded text-xs overflow-x-auto"
+                ><code>&lt;div role="tablist" aria-label="Content format selection"&gt;
+  &lt;button role="tab" 
+          :aria-selected="currentFormat === 'video'"
+          :tabindex="currentFormat === 'video' ? 0 : -1"
+          @click="switchFormat('video')"
+          @keydown.arrow-right.prevent="switchFormat('audio')"
+          @keydown.arrow-left.prevent="switchFormat('transcript')"&gt;
+    Video
+  &lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div role="tabpanel" 
+     :aria-hidden="currentFormat !== 'video'"
+     x-show="currentFormat === 'video'"&gt;
+  &lt;!-- Video content --&gt;
+&lt;/div&gt;</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Usage Best Practices -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Usage Best Practices
+            </h3>
+
+            <div class="space-y-6">
+              <!-- Content Preparation -->
+              <div
+                class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-azurite-blue-800 mb-4"
+                >
+                  Content Preparation Guidelines
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <h5
+                      class="font-montserrat font-medium text-sm text-azurite-blue-800 mb-3"
+                    >
+                      Video Content
+                    </h5>
+                    <ul
+                      class="font-montserrat text-sm text-azurite-blue-700 space-y-1"
+                    >
+                      <li>• Include captions for all spoken content</li>
+                      <li>• Provide audio descriptions for visual elements</li>
+                      <li>• Ensure adequate color contrast in visuals</li>
+                      <li>• Avoid flashing or rapidly changing visuals</li>
+                      <li>• Keep visual complexity manageable</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h5
+                      class="font-montserrat font-medium text-sm text-azurite-blue-800 mb-3"
+                    >
+                      Audio Content
+                    </h5>
+                    <ul
+                      class="font-montserrat text-sm text-azurite-blue-700 space-y-1"
+                    >
+                      <li>• Maintain clear, consistent audio levels</li>
+                      <li>• Include transcripts for all audio content</li>
+                      <li>• Provide context for visual elements mentioned</li>
+                      <li>• Use calm, measured speaking pace</li>
+                      <li>• Include logical pauses and breaks</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Technical Implementation -->
+              <div
+                class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-chrysocolla-green-800 mb-4"
+                >
+                  Technical Implementation
+                </h4>
+
+                <div class="space-y-4">
+                  <div>
+                    <h5
+                      class="font-montserrat font-medium text-sm text-chrysocolla-green-800 mb-2"
+                    >
+                      Alpine.js Data Structure
+                    </h5>
+                    <pre
+                      class="bg-grey-900 text-grey-100 p-3 rounded text-xs overflow-x-auto"
+                    ><code>function mediaPlayer() {
+  return {
+    currentFormat: 'video',
+    isPlaying: false,
+    currentTime: 0,
+    duration: 300, // 5 minutes
+    volume: 0.8,
+    isMuted: false,
+    playbackSpeed: 1,
+    progress: 0,
+    captionsEnabled: false,
+    showContentWarning: true,
+    
+    switchFormat(format) {
+      this.currentFormat = format;
+      this.announceFormatChange(format);
+    },
+    
+    announceFormatChange(format) {
+      const announcement = document.createElement('div');
+      announcement.setAttribute('aria-live', 'polite');
+      announcement.textContent = `Switched to ${format} format`;
+      document.body.appendChild(announcement);
+      setTimeout(() => document.body.removeChild(announcement), 1000);
+    }
+  }
+}</code></pre>
+                  </div>
+
+                  <div>
+                    <h5
+                      class="font-montserrat font-medium text-sm text-chrysocolla-green-800 mb-2"
+                    >
+                      Vimeo Integration Example
+                    </h5>
+                    <pre
+                      class="bg-grey-900 text-grey-100 p-3 rounded text-xs overflow-x-auto"
+                    ><code>// Initialize Vimeo player with trauma-informed settings
+const player = new Vimeo.Player('vimeo-player', {
+  id: 'your-video-id',
+  autoplay: false,  // Never auto-play
+  controls: false,  // Use custom controls
+  muted: false,     // Don't start muted
+  responsive: true,
+  title: false,     // Hide title overlay
+  portrait: false,  // Hide portrait
+  byline: false     // Hide byline
+});
+
+// Sync custom controls with Vimeo player
+player.on('play', () => this.isPlaying = true);
+player.on('pause', () => this.isPlaying = false);
+player.on('timeupdate', (data) => {
+  this.currentTime = data.seconds;
+  this.progress = (data.seconds / data.duration) * 100;
+});</code></pre>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Content Warning Implementation -->
+              <div
+                class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-4"
+                >
+                  Content Warning Best Practices
+                </h4>
+
+                <div class="space-y-4">
+                  <div>
+                    <h5
+                      class="font-montserrat font-medium text-sm text-rhodochrosite-rose-800 mb-2"
+                    >
+                      When to Include Content Warnings
+                    </h5>
+                    <ul
+                      class="font-montserrat text-sm text-rhodochrosite-rose-700 space-y-1"
+                    >
+                      <li>• Discussion of traumatic experiences or research</li>
+                      <li>• Content involving discrimination or bias</li>
+                      <li>• Emotional or distressing case studies</li>
+                      <li>• Complex or overwhelming technical concepts</li>
+                      <li>• Any content that might cause distress</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h5
+                      class="font-montserrat font-medium text-sm text-rhodochrosite-rose-800 mb-2"
+                    >
+                      Content Warning Template
+                    </h5>
+                    <div
+                      class="bg-selenite-white-50 border border-rhodochrosite-rose-300 rounded p-4"
+                    >
+                      <p
+                        class="font-montserrat text-sm text-rhodochrosite-rose-800 mb-2"
+                      >
+                        <strong>Content Notice:</strong> This lesson discusses
+                        [specific topic]. You can:
+                      </p>
+                      <ul
+                        class="font-montserrat text-sm text-rhodochrosite-rose-700 space-y-1"
+                      >
+                        <li>• Continue with the full content</li>
+                        <li>• Skip to the summary section</li>
+                        <li>• Switch to audio-only format</li>
+                        <li>• Read the transcript instead</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Performance & Loading -->
+              <div
+                class="bg-sunstone-orange-50 border border-sunstone-orange-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sunstone-orange-800 mb-4"
+                >
+                  Performance Considerations
+                </h4>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <h5
+                      class="font-montserrat font-medium text-sm text-sunstone-orange-800 mb-3"
+                    >
+                      Loading States
+                    </h5>
+                    <ul
+                      class="font-montserrat text-sm text-sunstone-orange-700 space-y-1"
+                    >
+                      <li>• Show loading indicators for video content</li>
+                      <li>• Provide estimated loading times</li>
+                      <li>
+                        • Allow interaction with other formats while loading
+                      </li>
+                      <li>• Graceful fallbacks for failed loads</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h5
+                      class="font-montserrat font-medium text-sm text-sunstone-orange-800 mb-3"
+                    >
+                      Optimization
+                    </h5>
+                    <ul
+                      class="font-montserrat text-sm text-sunstone-orange-700 space-y-1"
+                    >
+                      <li>• Progressive loading for video content</li>
+                      <li>• Lazy load transcript content</li>
+                      <li>• Optimize image and icon assets</li>
+                      <li>• Minimize JavaScript bundle size</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testing Guidelines -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Testing & Validation
+            </h3>
+
+            <div
+              class="bg-selenite-white-200 border border-grey-300 rounded-lg p-6"
+            >
+              <h4 class="font-montserrat font-medium text-grey-800 mb-4">
+                Comprehensive Testing Checklist
+              </h4>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                  <h5
+                    class="font-montserrat font-medium text-sm text-grey-800 mb-3"
+                  >
+                    Accessibility Testing
+                  </h5>
+                  <div class="space-y-2">
+                    <label class="flex items-center">
+                      <input
+                        type="checkbox"
+                        class="mr-2 text-chrysocolla-green"
+                        checked
+                        disabled
+                      />
+                      <span class="font-montserrat text-sm text-grey-700"
+                        >Keyboard navigation flow</span
+                      >
+                    </label>
+                    <label class="flex items-center">
+                      <input
+                        type="checkbox"
+                        class="mr-2 text-chrysocolla-green"
+                        checked
+                        disabled
+                      />
+                      <span class="font-montserrat text-sm text-grey-700"
+                        >Screen reader compatibility (NVDA, JAWS,
+                        VoiceOver)</span
+                      >
+                    </label>
+                    <label class="flex items-center">
+                      <input
+                        type="checkbox"
+                        class="mr-2 text-chrysocolla-green"
+                        checked
+                        disabled
+                      />
+                      <span class="font-montserrat text-sm text-grey-700"
+                        >Color contrast validation (4.5:1 minimum)</span
+                      >
+                    </label>
+                    <label class="flex items-center">
+                      <input
+                        type="checkbox"
+                        class="mr-2 text-chrysocolla-green"
+                        checked
+                        disabled
+                      />
+                      <span class="font-montserrat text-sm text-grey-700"
+                        >Focus management and indicators</span
+                      >
+                    </label>
+                    <label class="flex items-center">
+                      <input
+                        type="checkbox"
+                        class="mr-2 text-chrysocolla-green"
+                        checked
+                        disabled
+                      />
+                      <span class="font-montserrat text-sm text-grey-700"
+                        >ARIA implementation validation</span
+                      >
+                    </label>
+                  </div>
+                </div>
+
+                <div>
+                  <h5
+                    class="font-montserrat font-medium text-sm text-grey-800 mb-3"
+                  >
+                    Trauma-Informed Testing
+                  </h5>
+                  <div class="space-y-2">
+                    <label class="flex items-center">
+                      <input
+                        type="checkbox"
+                        class="mr-2 text-chrysocolla-green"
+                        checked
+                        disabled
+                      />
+                      <span class="font-montserrat text-sm text-grey-700"
+                        >User control verification (pause, skip, exit)</span
+                      >
+                    </label>
+                    <label class="flex items-center">
+                      <input
+                        type="checkbox"
+                        class="mr-2 text-chrysocolla-green"
+                        checked
+                        disabled
+                      />
+                      <span class="font-montserrat text-sm text-grey-700"
+                        >Content warning effectiveness</span
+                      >
+                    </label>
+                    <label class="flex items-center">
+                      <input
+                        type="checkbox"
+                        class="mr-2 text-chrysocolla-green"
+                        checked
+                        disabled
+                      />
+                      <span class="font-montserrat text-sm text-grey-700"
+                        >Alternative format quality and sync</span
+                      >
+                    </label>
+                    <label class="flex items-center">
+                      <input
+                        type="checkbox"
+                        class="mr-2 text-chrysocolla-green"
+                        checked
+                        disabled
+                      />
+                      <span class="font-montserrat text-sm text-grey-700"
+                        >No unexpected audio or visual events</span
+                      >
+                    </label>
+                    <label class="flex items-center">
+                      <input
+                        type="checkbox"
+                        class="mr-2 text-chrysocolla-green"
+                        checked
+                        disabled
+                      />
+                      <span class="font-montserrat text-sm text-grey-700"
+                        >User testing with trauma survivors</span
+                      >
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Alpine.js Media Control Functions -->
+    <script>
+      // Main Media Player Component
+      function mediaPlayer() {
+        return {
+          currentFormat: "video",
+          isPlaying: false,
+          currentTime: 0,
+          duration: 300, // 5 minutes in seconds
+          volume: 0.8,
+          isMuted: false,
+          playbackSpeed: 1,
+          progress: 0,
+          captionsEnabled: false,
+          showContentWarning: true,
+          currentCaption:
+            "Welcome to this lesson on trauma-informed research methods...",
+
+          init() {
+            // Simulate time progression when playing
+            setInterval(() => {
+              if (this.isPlaying && this.currentTime < this.duration) {
+                this.currentTime += 1;
+                this.progress = (this.currentTime / this.duration) * 100;
+                this.updateCaption();
+              }
+            }, 1000);
+          },
+
+          switchFormat(format) {
+            this.currentFormat = format;
+            this.announceFormatChange(format);
+
+            // Reset playback when switching formats
+            this.isPlaying = false;
+            this.currentTime = 0;
+            this.progress = 0;
+          },
+
+          togglePlayback() {
+            this.isPlaying = !this.isPlaying;
+            this.announcePlaybackChange();
+          },
+
+          toggleMute() {
+            this.isMuted = !this.isMuted;
+            this.announceVolumeChange();
+          },
+
+          updateVolume(event) {
+            this.volume = event.target.value / 100;
+            if (this.volume > 0) {
+              this.isMuted = false;
+            }
+          },
+
+          setPlaybackSpeed(speed) {
+            this.playbackSpeed = speed;
+            this.announceSpeedChange(speed);
+          },
+
+          toggleCaptions() {
+            this.captionsEnabled = !this.captionsEnabled;
+            this.announceCaptionChange();
+          },
+
+          toggleFullscreen() {
+            // Fullscreen implementation would go here
+            this.announceStateChange("Fullscreen toggled");
+          },
+
+          skipBack() {
+            this.currentTime = Math.max(0, this.currentTime - 15);
+            this.progress = (this.currentTime / this.duration) * 100;
+            this.announceSkip("back");
+          },
+
+          skipForward() {
+            this.currentTime = Math.min(this.duration, this.currentTime + 15);
+            this.progress = (this.currentTime / this.duration) * 100;
+            this.announceSkip("forward");
+          },
+
+          hideContentWarning() {
+            this.showContentWarning = false;
+            this.announceStateChange(
+              "Content warning dismissed. You can exit anytime using the controls below."
+            );
+          },
+
+          skipToSummary() {
+            this.showContentWarning = false;
+            this.currentTime = 240; // Skip to summary at 4 minutes
+            this.progress = 80;
+            this.announceStateChange("Skipped to lesson summary section");
+          },
+
+          formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, "0")}`;
+          },
+
+          updateCaption() {
+            const captions = [
+              "Welcome to this lesson on trauma-informed research methods...",
+              "Understanding trauma requires sensitivity and careful consideration...",
+              "Research participants deserve safety and control over their experience...",
+              "Let's explore practical techniques for ethical research...",
+            ];
+            const captionIndex = Math.floor(this.currentTime / 60);
+            this.currentCaption =
+              captions[captionIndex] || captions[captions.length - 1];
+          },
+
+          downloadTranscript() {
+            this.announceStateChange("Transcript download started");
+            // Download implementation would go here
+          },
+
+          printTranscript() {
+            this.announceStateChange("Opening print dialog");
+            window.print();
+          },
+
+          markComplete() {
+            this.announceStateChange(
+              "Taking a break. Your progress has been saved."
+            );
+          },
+
+          nextLesson() {
+            this.announceStateChange(
+              "Lesson marked complete. Moving to next lesson."
+            );
+          },
+
+          // Accessibility announcement functions
+          announceFormatChange(format) {
+            this.createAnnouncement(`Switched to ${format} format`);
+          },
+
+          announcePlaybackChange() {
+            this.createAnnouncement(
+              this.isPlaying ? "Playback started" : "Playback paused"
+            );
+          },
+
+          announceVolumeChange() {
+            this.createAnnouncement(
+              this.isMuted ? "Audio muted" : "Audio unmuted"
+            );
+          },
+
+          announceSpeedChange(speed) {
+            this.createAnnouncement(`Playback speed set to ${speed}x`);
+          },
+
+          announceCaptionChange() {
+            this.createAnnouncement(
+              this.captionsEnabled ? "Captions enabled" : "Captions disabled"
+            );
+          },
+
+          announceSkip(direction) {
+            this.createAnnouncement(`Skipped ${direction} 15 seconds`);
+          },
+
+          announceStateChange(message) {
+            this.createAnnouncement(message);
+          },
+
+          createAnnouncement(message) {
+            const announcement = document.createElement("div");
+            announcement.setAttribute("aria-live", "polite");
+            announcement.setAttribute("aria-atomic", "true");
+            announcement.className = "sr-only";
+            announcement.textContent = message;
+            document.body.appendChild(announcement);
+
+            setTimeout(() => {
+              if (document.body.contains(announcement)) {
+                document.body.removeChild(announcement);
+              }
+            }, 1000);
+          },
+
+          startSeeking(event) {
+            // Seeking implementation would go here
+            event.preventDefault();
+          },
+        };
+      }
+
+      // Individual Video Controls Component
+      function videoControls() {
+        return {
+          isPlaying: false,
+          currentTime: "2:15",
+          duration: "5:00",
+          volume: 75,
+          progress: 45,
+
+          togglePlay() {
+            this.isPlaying = !this.isPlaying;
+          },
+
+          toggleMute() {
+            this.volume = this.volume > 0 ? 0 : 75;
+          },
+        };
+      }
+
+      // Format Selector Component
+      function formatSelector() {
+        return {
+          currentFormat: "video",
+
+          switchFormat(format) {
+            this.currentFormat = format;
+          },
+        };
+      }
+    </script>
+
+    <!-- Emergency Safe Space JavaScript and CSS -->
+    <style>
+      /* Safe Mode Styles */
+      .safe-mode {
+        background-color: #fefcfa !important;
+      }
+
+      .safe-mode *,
+      .safe-mode *::before,
+      .safe-mode *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .safe-mode main {
+        max-width: 42rem !important;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .safe-mode h1 {
+        font-size: 1.75rem !important;
+        color: #284251 !important;
+        margin-bottom: 1.5rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode p {
+        font-size: 1.125rem !important;
+        color: #264c52 !important;
+        line-height: 1.8 !important;
+        margin-bottom: 2rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode .safe-space-button button {
+        background-color: #264c52 !important;
+        animation: none !important;
+      }
+
+      .safe-mode .safe-space-button button:hover {
+        background-color: #1e3d42 !important;
+      }
+
+      /* Screen reader only class */
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+      }
+
+      /* Custom slider styles */
+      .slider {
+        -webkit-appearance: none;
+        appearance: none;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .slider::-webkit-slider-track {
+        background: rgba(255, 255, 255, 0.3);
+        height: 4px;
+        border-radius: 2px;
+      }
+
+      .slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        background: #32a7a8;
+        height: 16px;
+        width: 16px;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+
+      .slider::-moz-range-track {
+        background: rgba(255, 255, 255, 0.3);
+        height: 4px;
+        border-radius: 2px;
+        border: none;
+      }
+
+      .slider::-moz-range-thumb {
+        background: #32a7a8;
+        height: 16px;
+        width: 16px;
+        border-radius: 50%;
+        cursor: pointer;
+        border: none;
+      }
+    </style>
+
+    <script>
+      // Emergency Safe Space Implementation
+      class EmergencySafeSpace {
+        constructor() {
+          this.isActive = localStorage.getItem("safeSpaceActive") === "true";
+          this.init();
+        }
+
+        init() {
+          this.bindEvents();
+          if (this.isActive) {
+            this.activateSafeSpace();
+            this.updateButtonState();
+          }
+        }
+
+        bindEvents() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+
+          emergencyButton.addEventListener("click", () => {
+            if (this.isActive) {
+              this.deactivateSafeSpace();
+            } else {
+              this.activateSafeSpace();
+            }
+          });
+
+          // Emergency activation shortcut (Ctrl/Cmd + Shift + S)
+          document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "S") {
+              e.preventDefault();
+              this.activateSafeSpace();
+            }
+          });
+        }
+
+        activateSafeSpace() {
+          document.body.classList.add("safe-mode");
+          this.isActive = true;
+          localStorage.setItem("safeSpaceActive", "true");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Emergency Safe Space activated. Interface simplified immediately. You are in control."
+          );
+        }
+
+        deactivateSafeSpace() {
+          document.body.classList.remove("safe-mode");
+          this.isActive = false;
+          localStorage.setItem("safeSpaceActive", "false");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Safe Space deactivated. Full interface restored."
+          );
+        }
+
+        updateButtonState() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+          if (this.isActive) {
+            emergencyButton.textContent = "✓ Safe Space Active";
+          } else {
+            emergencyButton.textContent = "Exit to Safe Space ✕";
+          }
+        }
+
+        announceStateChange(message) {
+          const announcement = document.createElement("div");
+          announcement.setAttribute("aria-live", "assertive");
+          announcement.setAttribute("aria-atomic", "true");
+          announcement.className = "sr-only";
+          announcement.textContent = message;
+          document.body.appendChild(announcement);
+
+          setTimeout(() => {
+            if (document.body.contains(announcement)) {
+              document.body.removeChild(announcement);
+            }
+          }, 2000);
+        }
+      }
+
+      // Initialize Emergency Safe Space
+      document.addEventListener("DOMContentLoaded", () => {
+        new EmergencySafeSpace();
+      });
+    </script>
+
+    <!-- Footer Structure -->
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab Logomark"
+          class="h-6"
+        />
+      </div>
+    </footer>
+  </body>
+</html>

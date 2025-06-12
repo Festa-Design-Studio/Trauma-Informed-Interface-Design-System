@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Text Groups Components - Trauma-Informed Interface</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;900&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Safe Space Button -->
+    <div class="safe-space-button fixed bottom-6 right-6 z-50">
+      <button
+        id="emergencySafeSpace"
+        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-lg sm:text-base"
+        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+      >
+        Exit to Safe Space ✕
+      </button>
+    </div>
+
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/index.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Main
+          </a>
+        </nav>
+      </div>
+
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Text Groups Components
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          Semantic text grouping components that create clear information
+          hierarchy while maintaining emotional safety and accessibility for
+          trauma-informed learning experiences.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md shadow-soft p-2"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="/src/components/atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+            >Atomic Structure</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a
+            href="/src/components/atoms/design-foundations.html"
+            class="hover:underline text-azurite-blue-600"
+            >Design Foundations</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Text Groups</li>
+      </ol>
+    </nav>
+
+    <!-- Main content -->
+    <main class="max-w-4xl mx-auto space-y-16">
+      <!-- Text Groups System Overview -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          id="overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Text Groups System Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            Text groups provide semantic structure for related content while
+            supporting trauma-informed principles through clear hierarchy,
+            generous spacing, and predictable patterns that reduce cognitive
+            load.
+          </p>
+
+          <!-- Trauma-Informed Principles -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            <div class="space-y-4">
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+              >
+                Design Principles
+              </h3>
+              <div class="space-y-3">
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-2 w-2 bg-chrysocolla-green rounded-full mt-3 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Semantic Structure:</span> Proper
+                    heading hierarchy supports screen readers and cognitive
+                    navigation
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-2 w-2 bg-azurite-blue rounded-full mt-3 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Visual Breathing Room:</span>
+                    Generous spacing prevents visual overwhelm
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-2 w-2 bg-rhodochrosite-rose rounded-full mt-3 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Gentle Hierarchy:</span> Soft
+                    contrast creates clarity without aggression
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="space-y-4">
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+              >
+                Accessibility Features
+              </h3>
+              <div class="space-y-3">
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-2 w-2 bg-sunstone-orange rounded-full mt-3 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Screen Reader Support:</span>
+                    Proper ARIA labels and semantic markup
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-2 w-2 bg-chrysocolla-green rounded-full mt-3 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">High Contrast:</span> WCAG 2.1 AA
+                    compliant color combinations
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-2 w-2 bg-azurite-blue rounded-full mt-3 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Keyboard Navigation:</span> Focus
+                    management and logical tab order
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Title-Subtitle Component -->
+      <section aria-labelledby="title-subtitle-heading">
+        <h2
+          id="title-subtitle-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Title-Subtitle Component
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Semantic heading pairs that create clear content hierarchy while
+            maintaining emotional safety through gentle typography and
+            supportive messaging.
+          </p>
+
+          <!-- Basic Title-Subtitle -->
+          <div class="space-y-6">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Basic Title-Subtitle
+            </h3>
+
+            <div
+              class="border border-grey-200 rounded-lg bg-selenite-white-50 p-6"
+            >
+              <!-- Title-Subtitle Component -->
+              <header class="mb-6">
+                <h2
+                  class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-2"
+                >
+                  Understanding Trauma-Informed Design
+                </h2>
+                <p
+                  class="font-montserrat text-body text-grey-700 leading-relaxed"
+                >
+                  Learn how design choices can create emotional safety and
+                  support healing in digital experiences
+                </p>
+              </header>
+            </div>
+
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Basic Title-Subtitle Component --&gt;
+&lt;header class="mb-6"&gt;
+  &lt;h2 class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-2"&gt;
+    Understanding Trauma-Informed Design
+  &lt;/h2&gt;
+  &lt;p class="font-montserrat text-body text-grey-700 leading-relaxed"&gt;
+    Learn how design choices can create emotional safety and support healing in digital experiences
+  &lt;/p&gt;
+&lt;/header&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Title-Subtitle with Description -->
+          <div class="space-y-6">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Title-Subtitle with Extended Description
+            </h3>
+
+            <div
+              class="border border-grey-200 rounded-lg bg-selenite-white-50 p-6"
+            >
+              <!-- Title-Subtitle with Description Component -->
+              <header class="mb-6">
+                <h2
+                  class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-2"
+                >
+                  Module 1: Introduction to Trauma-Informed Care
+                </h2>
+                <p
+                  class="font-montserrat text-body text-grey-700 leading-relaxed mb-4"
+                >
+                  Building foundational understanding of trauma-informed
+                  principles in design
+                </p>
+                <div
+                  class="bg-azurite-blue-50 border-l-4 border-azurite-blue-300 p-4 rounded-r-md"
+                >
+                  <p
+                    class="font-montserrat text-small text-azurite-blue-800 leading-relaxed"
+                  >
+                    <span class="font-medium">Learning goals:</span> By the end
+                    of this module, you'll understand the six core principles of
+                    trauma-informed care and how they apply to user experience
+                    design. You'll also learn to identify potential triggers in
+                    digital interfaces.
+                  </p>
+                </div>
+              </header>
+            </div>
+
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Title-Subtitle with Description Component --&gt;
+&lt;header class="mb-6"&gt;
+  &lt;h2 class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-2"&gt;
+    Module 1: Introduction to Trauma-Informed Care
+  &lt;/h2&gt;
+  &lt;p class="font-montserrat text-body text-grey-700 leading-relaxed mb-4"&gt;
+    Building foundational understanding of trauma-informed principles in design
+  &lt;/p&gt;
+  &lt;div class="bg-azurite-blue-50 border-l-4 border-azurite-blue-300 p-4 rounded-r-md"&gt;
+    &lt;p class="font-montserrat text-small text-azurite-blue-800 leading-relaxed"&gt;
+      &lt;span class="font-medium"&gt;Learning goals:&lt;/span&gt; By the end of this module, you'll understand the six core principles of trauma-informed care and how they apply to user experience design. You'll also learn to identify potential triggers in digital interfaces.
+    &lt;/p&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Supportive Title-Subtitle -->
+          <div class="space-y-6">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Supportive Title-Subtitle
+            </h3>
+
+            <div
+              class="border border-grey-200 rounded-lg bg-selenite-white-50 p-6"
+            >
+              <!-- Supportive Title-Subtitle Component -->
+              <header class="mb-6">
+                <h2
+                  class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-chrysocolla-green mb-2"
+                >
+                  Your Learning Progress
+                </h2>
+                <p
+                  class="font-montserrat text-body text-grey-700 leading-relaxed mb-4"
+                >
+                  Take your time and learn at your own pace - every step forward
+                  is meaningful progress
+                </p>
+                <div
+                  class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-4"
+                >
+                  <p
+                    class="font-montserrat text-small text-chrysocolla-green-800 leading-relaxed"
+                  >
+                    <span class="font-medium">Remember:</span> This is a safe
+                    space for learning. You can pause, take breaks, or revisit
+                    any content as often as you need. Your wellbeing comes
+                    first.
+                  </p>
+                </div>
+              </header>
+            </div>
+
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Supportive Title-Subtitle Component --&gt;
+&lt;header class="mb-6"&gt;
+  &lt;h2 class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-chrysocolla-green mb-2"&gt;
+    Your Learning Progress
+  &lt;/h2&gt;
+  &lt;p class="font-montserrat text-body text-grey-700 leading-relaxed mb-4"&gt;
+    Take your time and learn at your own pace - every step forward is meaningful progress
+  &lt;/p&gt;
+  &lt;div class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-4"&gt;
+    &lt;p class="font-montserrat text-small text-chrysocolla-green-800 leading-relaxed"&gt;
+      &lt;span class="font-medium"&gt;Remember:&lt;/span&gt; This is a safe space for learning. You can pause, take breaks, or revisit any content as often as you need. Your wellbeing comes first.
+    &lt;/p&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- List Item Component -->
+      <section aria-labelledby="list-item-heading">
+        <h2
+          id="list-item-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          List Item Components
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Accessible list items that provide clear structure and visual
+            hierarchy while supporting assistive technologies and maintaining
+            generous spacing for comfortable reading.
+          </p>
+
+          <!-- Basic Bullet List -->
+          <div class="space-y-6">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Basic Bullet List
+            </h3>
+
+            <div
+              class="border border-grey-200 rounded-lg bg-selenite-white-50 p-6"
+            >
+              <!-- Basic List Component -->
+              <div class="space-y-4">
+                <h4
+                  class="font-montserrat font-medium text-base text-azurite-blue-800 mb-4"
+                >
+                  Core Principles of Trauma-Informed Design
+                </h4>
+                <ul
+                  class="space-y-3"
+                  role="list"
+                  aria-label="Core principles of trauma-informed design"
+                >
+                  <li
+                    class="font-montserrat text-body text-grey-800 flex items-start"
+                  >
+                    <span
+                      class="text-chrysocolla-green mr-3 mt-1 flex-shrink-0"
+                      aria-hidden="true"
+                      >•</span
+                    >
+                    <span class="leading-relaxed">
+                      <span class="font-medium">Safety:</span> Creating
+                      environments that feel secure and non-threatening for all
+                      users
+                    </span>
+                  </li>
+                  <li
+                    class="font-montserrat text-body text-grey-800 flex items-start"
+                  >
+                    <span
+                      class="text-chrysocolla-green mr-3 mt-1 flex-shrink-0"
+                      aria-hidden="true"
+                      >•</span
+                    >
+                    <span class="leading-relaxed">
+                      <span class="font-medium">Trustworthiness:</span> Building
+                      trust through transparency and consistent, reliable
+                      interactions
+                    </span>
+                  </li>
+                  <li
+                    class="font-montserrat text-body text-grey-800 flex items-start"
+                  >
+                    <span
+                      class="text-chrysocolla-green mr-3 mt-1 flex-shrink-0"
+                      aria-hidden="true"
+                      >•</span
+                    >
+                    <span class="leading-relaxed">
+                      <span class="font-medium">Choice:</span> Providing users
+                      with meaningful options and control over their experience
+                    </span>
+                  </li>
+                  <li
+                    class="font-montserrat text-body text-grey-800 flex items-start"
+                  >
+                    <span
+                      class="text-chrysocolla-green mr-3 mt-1 flex-shrink-0"
+                      aria-hidden="true"
+                      >•</span
+                    >
+                    <span class="leading-relaxed">
+                      <span class="font-medium">Collaboration:</span> Involving
+                      users in decisions that affect their experience
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Basic Bullet List Component --&gt;
+&lt;div class="space-y-4"&gt;
+  &lt;h4 class="font-montserrat font-medium text-base text-azurite-blue-800 mb-4"&gt;
+    Core Principles of Trauma-Informed Design
+  &lt;/h4&gt;
+  &lt;ul class="space-y-3" role="list" aria-label="Core principles of trauma-informed design"&gt;
+    &lt;li class="font-montserrat text-body text-grey-800 flex items-start"&gt;
+      &lt;span class="text-chrysocolla-green mr-3 mt-1 flex-shrink-0" aria-hidden="true"&gt;•&lt;/span&gt;
+      &lt;span class="leading-relaxed"&gt;
+        &lt;span class="font-medium"&gt;Safety:&lt;/span&gt; Creating environments that feel secure and non-threatening for all users
+      &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;!-- Additional list items follow same pattern --&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Numbered List -->
+          <div class="space-y-6">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Numbered List
+            </h3>
+
+            <div
+              class="border border-grey-200 rounded-lg bg-selenite-white-50 p-6"
+            >
+              <!-- Numbered List Component -->
+              <div class="space-y-4">
+                <h4
+                  class="font-montserrat font-medium text-base text-azurite-blue-800 mb-4"
+                >
+                  Steps to Create a Trauma-Informed Interface
+                </h4>
+                <ol
+                  class="space-y-4"
+                  role="list"
+                  aria-label="Steps to create a trauma-informed interface"
+                >
+                  <li
+                    class="font-montserrat text-body text-grey-800 flex items-start"
+                  >
+                    <span
+                      class="bg-azurite-blue text-selenite-white-50 h-6 w-6 rounded-full flex items-center justify-center text-small font-medium mr-4 mt-0.5 flex-shrink-0"
+                      >1</span
+                    >
+                    <span class="leading-relaxed">
+                      <span class="font-medium"
+                        >Research and understand your users:</span
+                      >
+                      Conduct trauma-informed research to learn about your
+                      users' needs, triggers, and preferences in a safe,
+                      respectful way.
+                    </span>
+                  </li>
+                  <li
+                    class="font-montserrat text-body text-grey-800 flex items-start"
+                  >
+                    <span
+                      class="bg-azurite-blue text-selenite-white-50 h-6 w-6 rounded-full flex items-center justify-center text-small font-medium mr-4 mt-0.5 flex-shrink-0"
+                      >2</span
+                    >
+                    <span class="leading-relaxed">
+                      <span class="font-medium"
+                        >Design with safety in mind:</span
+                      >
+                      Create clear navigation, predictable interactions, and
+                      always provide users with control and escape routes.
+                    </span>
+                  </li>
+                  <li
+                    class="font-montserrat text-body text-grey-800 flex items-start"
+                  >
+                    <span
+                      class="bg-azurite-blue text-selenite-white-50 h-6 w-6 rounded-full flex items-center justify-center text-small font-medium mr-4 mt-0.5 flex-shrink-0"
+                      >3</span
+                    >
+                    <span class="leading-relaxed">
+                      <span class="font-medium">Test with real users:</span>
+                      Validate your design decisions with people who have lived
+                      experiences, ensuring your interface truly supports their
+                      needs.
+                    </span>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Numbered List Component --&gt;
+&lt;div class="space-y-4"&gt;
+  &lt;h4 class="font-montserrat font-medium text-base text-azurite-blue-800 mb-4"&gt;
+    Steps to Create a Trauma-Informed Interface
+  &lt;/h4&gt;
+  &lt;ol class="space-y-4" role="list" aria-label="Steps to create a trauma-informed interface"&gt;
+    &lt;li class="font-montserrat text-body text-grey-800 flex items-start"&gt;
+      &lt;span class="bg-azurite-blue text-selenite-white-50 h-6 w-6 rounded-full flex items-center justify-center text-small font-medium mr-4 mt-0.5 flex-shrink-0"&gt;1&lt;/span&gt;
+      &lt;span class="leading-relaxed"&gt;
+        &lt;span class="font-medium"&gt;Research and understand your users:&lt;/span&gt; Conduct trauma-informed research to learn about your users' needs, triggers, and preferences in a safe, respectful way.
+      &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;!-- Additional numbered items follow same pattern --&gt;
+  &lt;/ol&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Icon List -->
+          <div class="space-y-6">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Icon List
+            </h3>
+
+            <div
+              class="border border-grey-200 rounded-lg bg-selenite-white-50 p-6"
+            >
+              <!-- Icon List Component -->
+              <div class="space-y-4">
+                <h4
+                  class="font-montserrat font-medium text-base text-azurite-blue-800 mb-4"
+                >
+                  What You'll Learn in This Course
+                </h4>
+                <ul
+                  class="space-y-4"
+                  role="list"
+                  aria-label="Course learning outcomes"
+                >
+                  <li
+                    class="font-montserrat text-body text-grey-800 flex items-start"
+                  >
+                    <svg
+                      class="h-5 w-5 text-chrysocolla-green mr-3 mt-1 flex-shrink-0"
+                      aria-hidden="true"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span class="leading-relaxed">
+                      How to recognize trauma responses in user behavior and
+                      design compassionate solutions
+                    </span>
+                  </li>
+                  <li
+                    class="font-montserrat text-body text-grey-800 flex items-start"
+                  >
+                    <svg
+                      class="h-5 w-5 text-chrysocolla-green mr-3 mt-1 flex-shrink-0"
+                      aria-hidden="true"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span class="leading-relaxed">
+                      Practical techniques for creating emotionally safe digital
+                      experiences
+                    </span>
+                  </li>
+                  <li
+                    class="font-montserrat text-body text-grey-800 flex items-start"
+                  >
+                    <svg
+                      class="h-5 w-5 text-chrysocolla-green mr-3 mt-1 flex-shrink-0"
+                      aria-hidden="true"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span class="leading-relaxed">
+                      Methods for conducting ethical research with
+                      trauma-affected populations
+                    </span>
+                  </li>
+                  <li
+                    class="font-montserrat text-body text-grey-800 flex items-start"
+                  >
+                    <svg
+                      class="h-5 w-5 text-chrysocolla-green mr-3 mt-1 flex-shrink-0"
+                      aria-hidden="true"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span class="leading-relaxed">
+                      Tools for evaluating and improving existing interfaces
+                      using trauma-informed principles
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Icon List Component --&gt;
+&lt;div class="space-y-4"&gt;
+  &lt;h4 class="font-montserrat font-medium text-base text-azurite-blue-800 mb-4"&gt;
+    What You'll Learn in This Course
+  &lt;/h4&gt;
+  &lt;ul class="space-y-4" role="list" aria-label="Course learning outcomes"&gt;
+    &lt;li class="font-montserrat text-body text-grey-800 flex items-start"&gt;
+      &lt;svg class="h-5 w-5 text-chrysocolla-green mr-3 mt-1 flex-shrink-0" aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"&gt;
+        &lt;path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /&gt;
+      &lt;/svg&gt;
+      &lt;span class="leading-relaxed"&gt;
+        How to recognize trauma responses in user behavior and design compassionate solutions
+      &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;!-- Additional icon list items follow same pattern --&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Definition List -->
+          <div class="space-y-6">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Definition List
+            </h3>
+
+            <div
+              class="border border-grey-200 rounded-lg bg-selenite-white-50 p-6"
+            >
+              <!-- Definition List Component -->
+              <div class="space-y-4">
+                <h4
+                  class="font-montserrat font-medium text-base text-azurite-blue-800 mb-4"
+                >
+                  Key Terms in Trauma-Informed Design
+                </h4>
+                <dl
+                  class="space-y-6"
+                  role="list"
+                  aria-label="Key terms and definitions"
+                >
+                  <div
+                    class="border-b border-grey-200 pb-4 last:border-b-0 last:pb-0"
+                  >
+                    <dt
+                      class="font-montserrat font-medium text-base text-azurite-blue-800 mb-2"
+                    >
+                      Trauma-Informed Care
+                    </dt>
+                    <dd
+                      class="font-montserrat text-body text-grey-800 leading-relaxed"
+                    >
+                      An organizational approach that recognizes and responds to
+                      the impact of traumatic stress on those who have contact
+                      with the organization, including clients, staff, and
+                      others.
+                    </dd>
+                  </div>
+                  <div
+                    class="border-b border-grey-200 pb-4 last:border-b-0 last:pb-0"
+                  >
+                    <dt
+                      class="font-montserrat font-medium text-base text-azurite-blue-800 mb-2"
+                    >
+                      Re-traumatization
+                    </dt>
+                    <dd
+                      class="font-montserrat text-body text-grey-800 leading-relaxed"
+                    >
+                      The process of experiencing trauma-related symptoms as a
+                      result of exposure to environments, interactions, or
+                      experiences that mirror past traumatic events.
+                    </dd>
+                  </div>
+                  <div
+                    class="border-b border-grey-200 pb-4 last:border-b-0 last:pb-0"
+                  >
+                    <dt
+                      class="font-montserrat font-medium text-base text-azurite-blue-800 mb-2"
+                    >
+                      Psychological Safety
+                    </dt>
+                    <dd
+                      class="font-montserrat text-body text-grey-800 leading-relaxed"
+                    >
+                      A shared belief that the environment is safe for
+                      interpersonal risk-taking, where individuals feel able to
+                      learn, contribute, and be themselves without fear of
+                      negative consequences.
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Definition List Component --&gt;
+&lt;div class="space-y-4"&gt;
+  &lt;h4 class="font-montserrat font-medium text-base text-azurite-blue-800 mb-4"&gt;
+    Key Terms in Trauma-Informed Design
+  &lt;/h4&gt;
+  &lt;dl class="space-y-6" role="list" aria-label="Key terms and definitions"&gt;
+    &lt;div class="border-b border-grey-200 pb-4 last:border-b-0 last:pb-0"&gt;
+      &lt;dt class="font-montserrat font-medium text-base text-azurite-blue-800 mb-2"&gt;
+        Trauma-Informed Care
+      &lt;/dt&gt;
+      &lt;dd class="font-montserrat text-body text-grey-800 leading-relaxed"&gt;
+        An organizational approach that recognizes and responds to the impact of traumatic stress on those who have contact with the organization, including clients, staff, and others.
+      &lt;/dd&gt;
+    &lt;/div&gt;
+    &lt;!-- Additional definition items follow same pattern --&gt;
+  &lt;/dl&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Implementation Guidelines -->
+      <section aria-labelledby="guidelines-heading">
+        <h2
+          id="guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- Trauma-Informed Principles -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Trauma-Informed Design Decisions
+            </h3>
+            <div
+              class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-lg p-6"
+            >
+              <div class="space-y-4">
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-2 w-2 bg-chrysocolla-green rounded-full mt-3 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Semantic Structure:</span> All
+                    text groups use proper HTML elements (header, h1-h6, ul, ol,
+                    dl) to support screen readers and provide clear document
+                    structure.
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-2 w-2 bg-chrysocolla-green rounded-full mt-3 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Gentle Visual Hierarchy:</span>
+                    Soft color contrasts and generous spacing create clarity
+                    without feeling overwhelming or aggressive.
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-2 w-2 bg-chrysocolla-green rounded-full mt-3 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Supportive Language:</span> All
+                    text emphasizes learning at one's own pace, celebrates
+                    progress, and provides reassurance rather than pressure.
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-2 w-2 bg-chrysocolla-green rounded-full mt-3 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Visual Breathing Room:</span>
+                    Space-y-3 and space-y-4 classes create comfortable reading
+                    rhythm that prevents cognitive overwhelm.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessibility Considerations -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Accessibility Implementation
+            </h3>
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6"
+            >
+              <div class="space-y-4">
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-2 w-2 bg-azurite-blue rounded-full mt-3 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">ARIA Labels:</span> All lists
+                    include role="list" and descriptive aria-label attributes to
+                    provide context for screen reader users.
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-2 w-2 bg-azurite-blue rounded-full mt-3 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Color Contrast:</span> All text
+                    meets WCAG 2.1 AA standards with minimum 4.5:1 contrast
+                    ratios for readability.
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-2 w-2 bg-azurite-blue rounded-full mt-3 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Icon Accessibility:</span>
+                    Decorative icons use aria-hidden="true" while functional
+                    icons include appropriate labels.
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-2 w-2 bg-azurite-blue rounded-full mt-3 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Focus Management:</span> All
+                    interactive elements provide clear focus indicators and
+                    logical tab order.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Usage Best Practices -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Usage Best Practices
+            </h3>
+            <div
+              class="bg-selenite-white-200 border border-grey-300 rounded-lg p-6"
+            >
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <h4
+                    class="font-montserrat font-medium text-sm text-grey-800 mb-3"
+                  >
+                    Title-Subtitle Components
+                  </h4>
+                  <ul class="space-y-2">
+                    <li
+                      class="font-montserrat text-xs text-grey-700 flex items-start"
+                    >
+                      <span class="text-chrysocolla-green mr-2 mt-1">•</span>
+                      Use semantic header elements to maintain document
+                      structure
+                    </li>
+                    <li
+                      class="font-montserrat text-xs text-grey-700 flex items-start"
+                    >
+                      <span class="text-chrysocolla-green mr-2 mt-1">•</span>
+                      Keep subtitles concise and supportive
+                    </li>
+                    <li
+                      class="font-montserrat text-xs text-grey-700 flex items-start"
+                    >
+                      <span class="text-chrysocolla-green mr-2 mt-1">•</span>
+                      Include optional descriptions for complex topics
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h4
+                    class="font-montserrat font-medium text-sm text-grey-800 mb-3"
+                  >
+                    List Item Components
+                  </h4>
+                  <ul class="space-y-2">
+                    <li
+                      class="font-montserrat text-xs text-grey-700 flex items-start"
+                    >
+                      <span class="text-azurite-blue mr-2 mt-1">•</span>
+                      Use appropriate list types (ul, ol, dl) for content
+                      structure
+                    </li>
+                    <li
+                      class="font-montserrat text-xs text-grey-700 flex items-start"
+                    >
+                      <span class="text-azurite-blue mr-2 mt-1">•</span>
+                      Maintain consistent spacing between items
+                    </li>
+                    <li
+                      class="font-montserrat text-xs text-grey-700 flex items-start"
+                    >
+                      <span class="text-azurite-blue mr-2 mt-1">•</span>
+                      Include descriptive headings for context
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Structure -->
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab Logomark"
+          class="h-6"
+        />
+      </div>
+    </footer>
+
+    <!-- Emergency Safe Space JavaScript and CSS -->
+    <style>
+      /* Safe Mode Styles */
+      .safe-mode {
+        background-color: #fefcfa !important; /* selenite-white-50 - warm, calming */
+      }
+
+      .safe-mode *,
+      .safe-mode *::before,
+      .safe-mode *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .safe-mode main {
+        max-width: 42rem !important; /* narrower content */
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .safe-mode h1 {
+        font-size: 1.75rem !important;
+        color: #284251 !important; /* azurite-blue */
+        margin-bottom: 1.5rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode p {
+        font-size: 1.125rem !important;
+        color: #264c52 !important; /* chrysocolla-green */
+        line-height: 1.8 !important;
+        margin-bottom: 2rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode .safe-space-button button {
+        background-color: #264c52 !important; /* Chrysocolla green when active */
+        animation: none !important; /* Stop pulsing when active */
+      }
+
+      .safe-mode .safe-space-button button:hover {
+        background-color: #1e3d42 !important; /* Darker green on hover */
+      }
+    </style>
+
+    <script>
+      // Emergency Safe Space Implementation
+      class EmergencySafeSpace {
+        constructor() {
+          this.isActive = localStorage.getItem("safeSpaceActive") === "true";
+          this.init();
+        }
+
+        init() {
+          this.bindEvents();
+          if (this.isActive) {
+            this.activateSafeSpace();
+            this.updateButtonState();
+          }
+        }
+
+        bindEvents() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+
+          emergencyButton.addEventListener("click", () => {
+            if (this.isActive) {
+              this.deactivateSafeSpace();
+            } else {
+              this.activateSafeSpace();
+            }
+          });
+
+          // Emergency activation shortcut (Ctrl/Cmd + Shift + S)
+          document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "S") {
+              e.preventDefault();
+              this.activateSafeSpace();
+            }
+          });
+        }
+
+        activateSafeSpace() {
+          document.body.classList.add("safe-mode");
+          this.isActive = true;
+          localStorage.setItem("safeSpaceActive", "true");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Emergency Safe Space activated. Interface simplified immediately. You are in control."
+          );
+        }
+
+        deactivateSafeSpace() {
+          document.body.classList.remove("safe-mode");
+          this.isActive = false;
+          localStorage.setItem("safeSpaceActive", "false");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Safe Space deactivated. Full interface restored."
+          );
+        }
+
+        updateButtonState() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+          if (this.isActive) {
+            emergencyButton.textContent = "✓ Safe Space Active";
+          } else {
+            emergencyButton.textContent = "Exit to Safe Space ✕";
+          }
+        }
+
+        announceStateChange(message) {
+          // Create screen reader announcement
+          const announcement = document.createElement("div");
+          announcement.setAttribute("aria-live", "assertive");
+          announcement.setAttribute("aria-atomic", "true");
+          announcement.className = "sr-only";
+          announcement.textContent = message;
+          document.body.appendChild(announcement);
+
+          // Remove announcement after 2 seconds
+          setTimeout(() => {
+            if (document.body.contains(announcement)) {
+              document.body.removeChild(announcement);
+            }
+          }, 2000);
+        }
+      }
+
+      // Initialize Emergency Safe Space
+      document.addEventListener("DOMContentLoaded", () => {
+        new EmergencySafeSpace();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Interaction Components - Trauma-Informed Interface</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Custom styles for trauma-informed interactions */
+      .mood-selector {
+        transition: all 300ms ease-in-out;
+      }
+
+      .mood-selector:hover {
+        transform: scale(1.05);
+      }
+
+      .mood-selector.selected {
+        transform: scale(1.1);
+        box-shadow: 0 4px 12px rgba(40, 66, 81, 0.15);
+      }
+
+      .grounding-step {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 300ms ease-in-out;
+      }
+
+      .grounding-step.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .quiz-option {
+        transition: all 200ms ease-in-out;
+      }
+
+      .quiz-option:hover {
+        background-color: rgba(38, 76, 82, 0.05);
+      }
+
+      .quiz-option.selected {
+        background-color: rgba(38, 76, 82, 0.1);
+        border-color: #264c52;
+      }
+
+      /* Breathing animation for grounding exercise */
+      @keyframes gentle-pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.7;
+        }
+        50% {
+          transform: scale(1.1);
+          opacity: 1;
+        }
+      }
+
+      .breathing-circle {
+        animation: gentle-pulse 4s infinite;
+      }
+
+      /* Safe mode overrides */
+      .safe-mode {
+        background-color: #fefcfa !important;
+      }
+
+      .safe-mode *,
+      .safe-mode *::before,
+      .safe-mode *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .safe-mode main {
+        max-width: 42rem !important;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .safe-mode h1 {
+        font-size: 1.75rem !important;
+        color: #284251 !important;
+        margin-bottom: 1.5rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode p {
+        font-size: 1.125rem !important;
+        color: #264c52 !important;
+        line-height: 1.8 !important;
+        margin-bottom: 2rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode .safe-space-button button {
+        background-color: #264c52 !important;
+        animation: none !important;
+      }
+
+      .safe-mode .safe-space-button button:hover {
+        background-color: #1e3d42 !important;
+      }
+    </style>
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Safe Space Button -->
+    <div class="safe-space-button fixed bottom-6 right-6 z-50">
+      <button
+        id="emergencySafeSpace"
+        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-lg sm:text-base"
+        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+      >
+        Exit to Safe Space ✕
+      </button>
+    </div>
+
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/index.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Main
+          </a>
+        </nav>
+      </div>
+
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Interaction Components
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          Trauma-informed interactive elements that support emotional
+          regulation, learning assessment, and self-awareness through gentle,
+          user-controlled experiences.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md shadow-soft p-2"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="/src/components/atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+            >Atomic Structure</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">
+          Interaction Components
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Main content -->
+    <main class="max-w-4xl mx-auto space-y-16">
+      <!-- Component System Overview -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          id="overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Interaction Components Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            These interaction components are designed to support users'
+            emotional well-being and learning journey through trauma-informed
+            principles. Each component prioritizes user control, emotional
+            safety, and accessibility while providing meaningful ways to engage
+            with content and self-reflection.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div
+              class="bg-selenite-white-50 p-6 rounded-lg border border-grey-200"
+            >
+              <div
+                class="h-12 w-12 bg-chrysocolla-green-100 rounded-full flex items-center justify-center mb-4"
+              >
+                <svg
+                  class="h-6 w-6 text-chrysocolla-green"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                  />
+                </svg>
+              </div>
+              <h3
+                class="font-playfair font-bold text-base text-azurite-blue-900 mb-2"
+              >
+                Emotional Safety
+              </h3>
+              <p class="font-montserrat text-sm text-grey-800">
+                No pressure, judgment-free interactions that support emotional
+                regulation
+              </p>
+            </div>
+
+            <div
+              class="bg-selenite-white-50 p-6 rounded-lg border border-grey-200"
+            >
+              <div
+                class="h-12 w-12 bg-azurite-blue-100 rounded-full flex items-center justify-center mb-4"
+              >
+                <svg
+                  class="h-6 w-6 text-azurite-blue-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                  />
+                </svg>
+              </div>
+              <h3
+                class="font-playfair font-bold text-base text-azurite-blue-900 mb-2"
+              >
+                User Control
+              </h3>
+              <p class="font-montserrat text-sm text-grey-800">
+                Complete autonomy over participation, pacing, and content
+                engagement
+              </p>
+            </div>
+
+            <div
+              class="bg-selenite-white-50 p-6 rounded-lg border border-grey-200"
+            >
+              <div
+                class="h-12 w-12 bg-sunstone-orange-100 rounded-full flex items-center justify-center mb-4"
+              >
+                <svg
+                  class="h-6 w-6 text-sunstone-orange-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+              </div>
+              <h3
+                class="font-playfair font-bold text-base text-azurite-blue-900 mb-2"
+              >
+                Accessible Design
+              </h3>
+              <p class="font-montserrat text-sm text-grey-800">
+                WCAG 2.1 compliant with keyboard navigation and screen reader
+                support
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Emotional Check-in Component -->
+      <section aria-labelledby="emotional-checkin-heading">
+        <h2
+          id="emotional-checkin-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          1. Emotional Check-in Component
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            A gentle way for users to acknowledge their current emotional state
+            without pressure or judgment. Supports self-awareness and provides
+            personalized recommendations based on their selection.
+          </p>
+
+          <!-- Live Demo -->
+          <div class="space-y-6">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Interactive Demo
+            </h3>
+
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-8 max-w-2xl"
+            >
+              <div class="text-center mb-6">
+                <h4
+                  class="font-playfair font-bold text-lg text-azurite-blue-900 mb-2"
+                >
+                  How are you feeling right now?
+                </h4>
+                <p class="font-montserrat text-sm text-grey-700">
+                  Take a moment to check in with yourself. There's no right or
+                  wrong answer.
+                </p>
+              </div>
+
+              <div
+                class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6"
+                role="group"
+                aria-labelledby="mood-selector-heading"
+              >
+                <button
+                  class="mood-selector bg-selenite-white-100 hover:bg-chrysocolla-green-50 border-2 border-grey-200 hover:border-chrysocolla-green-300 rounded-lg p-4 text-center focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 transition-all duration-300"
+                  data-mood="energized"
+                  aria-label="Feeling energized"
+                >
+                  <div class="text-2xl mb-2">🌟</div>
+                  <div class="font-montserrat text-sm text-grey-800">
+                    Energized
+                  </div>
+                </button>
+
+                <button
+                  class="mood-selector bg-selenite-white-100 hover:bg-chrysocolla-green-50 border-2 border-grey-200 hover:border-chrysocolla-green-300 rounded-lg p-4 text-center focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 transition-all duration-300"
+                  data-mood="calm"
+                  aria-label="Feeling calm"
+                >
+                  <div class="text-2xl mb-2">🌱</div>
+                  <div class="font-montserrat text-sm text-grey-800">Calm</div>
+                </button>
+
+                <button
+                  class="mood-selector bg-selenite-white-100 hover:bg-chrysocolla-green-50 border-2 border-grey-200 hover:border-chrysocolla-green-300 rounded-lg p-4 text-center focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 transition-all duration-300"
+                  data-mood="neutral"
+                  aria-label="Feeling neutral"
+                >
+                  <div class="text-2xl mb-2">🌙</div>
+                  <div class="font-montserrat text-sm text-grey-800">
+                    Neutral
+                  </div>
+                </button>
+
+                <button
+                  class="mood-selector bg-selenite-white-100 hover:bg-chrysocolla-green-50 border-2 border-grey-200 hover:border-chrysocolla-green-300 rounded-lg p-4 text-center focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 transition-all duration-300"
+                  data-mood="tired"
+                  aria-label="Feeling tired"
+                >
+                  <div class="text-2xl mb-2">🌊</div>
+                  <div class="font-montserrat text-sm text-grey-800">Tired</div>
+                </button>
+
+                <button
+                  class="mood-selector bg-selenite-white-100 hover:bg-chrysocolla-green-50 border-2 border-grey-200 hover:border-chrysocolla-green-300 rounded-lg p-4 text-center focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 transition-all duration-300"
+                  data-mood="overwhelmed"
+                  aria-label="Feeling overwhelmed"
+                >
+                  <div class="text-2xl mb-2">🌧️</div>
+                  <div class="font-montserrat text-sm text-grey-800">
+                    Overwhelmed
+                  </div>
+                </button>
+              </div>
+
+              <div class="mb-6">
+                <label
+                  for="mood-details"
+                  class="font-montserrat font-medium text-sm text-grey-800 block mb-2"
+                >
+                  Want to share more? (Optional)
+                </label>
+                <textarea
+                  id="mood-details"
+                  class="w-full border border-grey-200 bg-selenite-white-50 focus:border-azurite-blue-300 focus:ring-2 focus:ring-azurite-blue-100 transition-all duration-300 p-3 rounded-md text-sm font-montserrat"
+                  rows="3"
+                  placeholder="You can write as much or as little as feels comfortable..."
+                ></textarea>
+              </div>
+
+              <div id="mood-response" class="hidden mb-6 p-4 rounded-lg"></div>
+
+              <div class="text-center">
+                <button
+                  id="submit-checkin"
+                  disabled
+                  class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 rounded-md hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 transition-all duration-300 disabled:bg-grey-300 disabled:cursor-not-allowed"
+                >
+                  Continue
+                </button>
+                <p class="font-montserrat text-xs text-grey-600 mt-2">
+                  Your response helps us suggest appropriate content and pacing
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Code Example -->
+          <details class="bg-grey-50 rounded p-4">
+            <summary
+              class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer mb-4"
+            >
+              View Component Code
+            </summary>
+            <pre
+              class="bg-grey-900 text-grey-100 p-4 rounded text-xs overflow-x-auto"
+            ><code>&lt;!-- Emotional Check-in Component --&gt;
+&lt;div class="bg-selenite-white-50 border border-grey-200 rounded-lg p-8 max-w-2xl"&gt;
+  &lt;div class="text-center mb-6"&gt;
+    &lt;h4 class="font-playfair font-bold text-lg text-azurite-blue-900 mb-2"&gt;
+      How are you feeling right now?
+    &lt;/h4&gt;
+    &lt;p class="font-montserrat text-sm text-grey-700"&gt;
+      Take a moment to check in with yourself. There's no right or wrong answer.
+    &lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6" role="group"&gt;
+    &lt;button class="mood-selector bg-selenite-white-100 hover:bg-chrysocolla-green-50 
+                   border-2 border-grey-200 hover:border-chrysocolla-green-300 
+                   rounded-lg p-4 text-center focus:outline-none focus:ring-4 
+                   focus:ring-azurite-blue-200 transition-all duration-300" 
+            data-mood="energized" aria-label="Feeling energized"&gt;
+      &lt;div class="text-2xl mb-2"&gt;🌟&lt;/div&gt;
+      &lt;div class="font-montserrat text-sm text-grey-800"&gt;Energized&lt;/div&gt;
+    &lt;/button&gt;
+    &lt;!-- Additional mood buttons... --&gt;
+  &lt;/div&gt;
+
+  &lt;div class="mb-6"&gt;
+    &lt;label class="font-montserrat font-medium text-sm text-grey-800 block mb-2"&gt;
+      Want to share more? (Optional)
+    &lt;/label&gt;
+    &lt;textarea class="w-full border border-grey-200 bg-selenite-white-50 
+                     focus:border-azurite-blue-300 focus:ring-2 
+                     focus:ring-azurite-blue-100 transition-all duration-300 
+                     p-3 rounded-md" rows="3"&gt;&lt;/textarea&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </details>
+
+          <!-- Trauma-Informed Features -->
+          <div
+            class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6"
+          >
+            <h4 class="font-montserrat font-medium text-azurite-blue-800 mb-3">
+              Trauma-Informed Design Features
+            </h4>
+            <ul class="space-y-2 text-sm">
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                <span class="font-montserrat text-azurite-blue-700">
+                  <strong>Non-judgmental language:</strong> "How are you
+                  feeling" instead of "What's wrong"
+                </span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                <span class="font-montserrat text-azurite-blue-700">
+                  <strong>Nature-based emoticons:</strong> Calming symbols
+                  instead of face emojis that may feel judgmental
+                </span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                <span class="font-montserrat text-azurite-blue-700">
+                  <strong>Optional text input:</strong> Users choose their level
+                  of sharing
+                </span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                <span class="font-montserrat text-azurite-blue-700">
+                  <strong>Supportive responses:</strong> Personalized
+                  suggestions based on emotional state
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grounding Exercise Component -->
+      <section aria-labelledby="grounding-exercise-heading">
+        <h2
+          id="grounding-exercise-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          2. Grounding Exercise Component
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            A guided grounding exercise using the 5-4-3-2-1 technique to help
+            users regulate emotions and center themselves. Includes gentle
+            visual cues and optional audio guidance.
+          </p>
+
+          <!-- Live Demo -->
+          <div class="space-y-6">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Interactive Demo
+            </h3>
+
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-8 max-w-2xl"
+            >
+              <div class="text-center mb-8">
+                <h4
+                  class="font-playfair font-bold text-lg text-azurite-blue-900 mb-2"
+                >
+                  5-4-3-2-1 Grounding Exercise
+                </h4>
+                <p class="font-montserrat text-sm text-grey-700 mb-4">
+                  Take a moment to ground yourself in the present moment. This
+                  exercise can help when feeling overwhelmed.
+                </p>
+
+                <!-- Breathing Circle -->
+                <div class="flex justify-center mb-6">
+                  <div
+                    class="breathing-circle w-24 h-24 bg-gradient-to-br from-chrysocolla-green-100 to-azurite-blue-100 rounded-full flex items-center justify-center"
+                  >
+                    <div
+                      class="w-16 h-16 bg-gradient-to-br from-chrysocolla-green-200 to-azurite-blue-200 rounded-full"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Grounding Steps -->
+              <div id="grounding-steps" class="space-y-6">
+                <!-- Step 0: Introduction -->
+                <div class="grounding-step active text-center" data-step="0">
+                  <h5
+                    class="font-montserrat font-medium text-base text-azurite-blue-900 mb-3"
+                  >
+                    Ready to begin?
+                  </h5>
+                  <p class="font-montserrat text-sm text-grey-700 mb-4">
+                    Find a comfortable position and take a few deep breaths. You
+                    can pause or stop at any time.
+                  </p>
+                </div>
+
+                <!-- Step 1: 5 Things -->
+                <div class="grounding-step" data-step="1">
+                  <h5
+                    class="font-montserrat font-medium text-base text-azurite-blue-900 mb-3"
+                  >
+                    5 things you can see
+                  </h5>
+                  <p class="font-montserrat text-sm text-grey-700 mb-4">
+                    Look around you and name 5 things you can see. Take your
+                    time with each one.
+                  </p>
+                  <div class="bg-selenite-white-100 p-4 rounded-lg">
+                    <p class="font-montserrat text-xs text-grey-600 italic">
+                      Example: "I can see a blue pen, the edge of my computer
+                      screen, a coffee mug, sunlight coming through the window,
+                      and a small plant on my desk."
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Step 2: 4 Things -->
+                <div class="grounding-step" data-step="2">
+                  <h5
+                    class="font-montserrat font-medium text-base text-azurite-blue-900 mb-3"
+                  >
+                    4 things you can touch
+                  </h5>
+                  <p class="font-montserrat text-sm text-grey-700 mb-4">
+                    Notice 4 things you can physically feel. This might be your
+                    clothes, the chair you're sitting in, or the temperature of
+                    the air.
+                  </p>
+                  <div class="bg-selenite-white-100 p-4 rounded-lg">
+                    <p class="font-montserrat text-xs text-grey-600 italic">
+                      Example: "I can feel the texture of my sweater, the smooth
+                      surface of my phone, the softness of the cushion I'm
+                      sitting on, and the cool air on my hands."
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Step 3: 3 Things -->
+                <div class="grounding-step" data-step="3">
+                  <h5
+                    class="font-montserrat font-medium text-base text-azurite-blue-900 mb-3"
+                  >
+                    3 things you can hear
+                  </h5>
+                  <p class="font-montserrat text-sm text-grey-700 mb-4">
+                    Listen carefully and identify 3 sounds around you, whether
+                    near or far.
+                  </p>
+                  <div class="bg-selenite-white-100 p-4 rounded-lg">
+                    <p class="font-montserrat text-xs text-grey-600 italic">
+                      Example: "I can hear the gentle hum of my computer, birds
+                      chirping outside, and the distant sound of traffic."
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Step 4: 2 Things -->
+                <div class="grounding-step" data-step="4">
+                  <h5
+                    class="font-montserrat font-medium text-base text-azurite-blue-900 mb-3"
+                  >
+                    2 things you can smell
+                  </h5>
+                  <p class="font-montserrat text-sm text-grey-700 mb-4">
+                    Take a gentle breath and notice 2 scents in your
+                    environment.
+                  </p>
+                  <div class="bg-selenite-white-100 p-4 rounded-lg">
+                    <p class="font-montserrat text-xs text-grey-600 italic">
+                      Example: "I can smell the faint scent of coffee and the
+                      clean, fresh air coming through the open window."
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Step 5: 1 Thing -->
+                <div class="grounding-step" data-step="5">
+                  <h5
+                    class="font-montserrat font-medium text-base text-azurite-blue-900 mb-3"
+                  >
+                    1 thing you can taste
+                  </h5>
+                  <p class="font-montserrat text-sm text-grey-700 mb-4">
+                    Notice any taste in your mouth, or take a sip of water to
+                    engage this sense.
+                  </p>
+                  <div class="bg-selenite-white-100 p-4 rounded-lg">
+                    <p class="font-montserrat text-xs text-grey-600 italic">
+                      Example: "I can taste the lingering sweetness of the tea I
+                      had earlier, or simply the neutral taste of my saliva."
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Completion -->
+                <div class="grounding-step" data-step="6">
+                  <div class="text-center">
+                    <h5
+                      class="font-montserrat font-medium text-base text-azurite-blue-900 mb-3"
+                    >
+                      Well done! 🌱
+                    </h5>
+                    <p class="font-montserrat text-sm text-grey-700 mb-4">
+                      You've completed the grounding exercise. Notice how you
+                      feel now compared to when you started.
+                    </p>
+                    <div
+                      class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-lg p-4"
+                    >
+                      <p
+                        class="font-montserrat text-sm text-chrysocolla-green-800"
+                      >
+                        Remember: You can return to this exercise anytime you
+                        need to center yourself.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Navigation Controls -->
+              <div
+                class="flex justify-between items-center mt-8 pt-6 border-t border-grey-200"
+              >
+                <button
+                  id="grounding-prev"
+                  class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-2 px-4 rounded-md hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                  disabled
+                >
+                  Previous
+                </button>
+
+                <div class="text-center">
+                  <span
+                    id="step-indicator"
+                    class="font-montserrat text-sm text-grey-600"
+                    >Step 1 of 6</span
+                  >
+                </div>
+
+                <button
+                  id="grounding-next"
+                  class="bg-chrysocolla-green text-selenite-white-50 font-medium py-2 px-4 rounded-md hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 transition-all duration-300"
+                >
+                  Next
+                </button>
+              </div>
+
+              <!-- Control Options -->
+              <div class="text-center mt-4">
+                <button
+                  id="pause-grounding"
+                  class="text-azurite-blue bg-transparent font-medium py-1 px-3 rounded-md hover:bg-azurite-blue-50 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 transition-all duration-300 text-sm underline underline-offset-2 mr-4"
+                >
+                  Pause Exercise
+                </button>
+                <button
+                  id="restart-grounding"
+                  class="text-azurite-blue bg-transparent font-medium py-1 px-3 rounded-md hover:bg-azurite-blue-50 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 transition-all duration-300 text-sm underline underline-offset-2"
+                >
+                  Start Over
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Code Example -->
+          <details class="bg-grey-50 rounded p-4">
+            <summary
+              class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer mb-4"
+            >
+              View Component Code
+            </summary>
+            <pre
+              class="bg-grey-900 text-grey-100 p-4 rounded text-xs overflow-x-auto"
+            ><code>&lt;!-- Grounding Exercise Component --&gt;
+&lt;div class="bg-selenite-white-50 border border-grey-200 rounded-lg p-8 max-w-2xl"&gt;
+  &lt;div class="text-center mb-8"&gt;
+    &lt;h4 class="font-playfair font-bold text-lg text-azurite-blue-900 mb-2"&gt;
+      5-4-3-2-1 Grounding Exercise
+    &lt;/h4&gt;
+    &lt;p class="font-montserrat text-sm text-grey-700 mb-4"&gt;
+      Take a moment to ground yourself in the present moment.
+    &lt;/p&gt;
+    
+    &lt;!-- Breathing Circle --&gt;
+    &lt;div class="flex justify-center mb-6"&gt;
+      &lt;div class="breathing-circle w-24 h-24 bg-gradient-to-br 
+                  from-chrysocolla-green-100 to-azurite-blue-100 
+                  rounded-full flex items-center justify-center"&gt;
+        &lt;div class="w-16 h-16 bg-gradient-to-br 
+                    from-chrysocolla-green-200 to-azurite-blue-200 
+                    rounded-full"&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Grounding Steps --&gt;
+  &lt;div class="grounding-step active" data-step="1"&gt;
+    &lt;h5 class="font-montserrat font-medium text-base text-azurite-blue-900 mb-3"&gt;
+      5 things you can see
+    &lt;/h5&gt;
+    &lt;p class="font-montserrat text-sm text-grey-700 mb-4"&gt;
+      Look around you and name 5 things you can see.
+    &lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Navigation Controls --&gt;
+  &lt;div class="flex justify-between items-center mt-8"&gt;
+    &lt;button class="border-2 border-chrysocolla-green text-chrysocolla-green"&gt;
+      Previous
+    &lt;/button&gt;
+    &lt;button class="bg-chrysocolla-green text-selenite-white-50"&gt;
+      Next
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </details>
+
+          <!-- Trauma-Informed Features -->
+          <div
+            class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6"
+          >
+            <h4 class="font-montserrat font-medium text-azurite-blue-800 mb-3">
+              Trauma-Informed Design Features
+            </h4>
+            <ul class="space-y-2 text-sm">
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                <span class="font-montserrat text-azurite-blue-700">
+                  <strong>User-controlled pacing:</strong> Previous/Next
+                  navigation allows complete control over timing
+                </span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                <span class="font-montserrat text-azurite-blue-700">
+                  <strong>Gentle visual cues:</strong> Breathing circle provides
+                  calming focus without being demanding
+                </span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                <span class="font-montserrat text-azurite-blue-700">
+                  <strong>Clear examples:</strong> Reduces anxiety about "doing
+                  it right" by providing concrete examples
+                </span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                <span class="font-montserrat text-azurite-blue-700">
+                  <strong>Easy exit options:</strong> Pause and restart buttons
+                  provide escape routes
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quiz Question Component -->
+      <section aria-labelledby="quiz-question-heading">
+        <h2
+          id="quiz-question-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          3. Quiz Question Component
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Learning-focused quiz questions that prioritize understanding over
+            testing. Includes supportive feedback, multiple attempts, and clear
+            indication of learning objectives.
+          </p>
+
+          <!-- Live Demo -->
+          <div class="space-y-6">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Interactive Demo
+            </h3>
+
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-8 max-w-2xl"
+            >
+              <!-- Learning Objective -->
+              <div
+                class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-4 mb-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-azurite-blue-800 mb-2"
+                >
+                  💡 Learning Objective
+                </h4>
+                <p class="font-montserrat text-sm text-azurite-blue-700">
+                  Understanding the core principles that make design
+                  trauma-informed and supportive for all users.
+                </p>
+              </div>
+
+              <!-- Question -->
+              <div class="mb-6">
+                <h4
+                  class="font-playfair font-bold text-lg text-azurite-blue-900 mb-4"
+                >
+                  Which of the following best describes a key principle of
+                  trauma-informed design?
+                </h4>
+                <p class="font-montserrat text-sm text-grey-700 mb-4">
+                  Take your time to consider each option. You can change your
+                  answer before submitting.
+                </p>
+
+                <!-- Options -->
+                <div
+                  class="space-y-3"
+                  role="radiogroup"
+                  aria-labelledby="quiz-question-heading"
+                >
+                  <label
+                    class="quiz-option flex items-start p-4 border-2 border-grey-200 rounded-lg cursor-pointer hover:bg-selenite-white-100 transition-all duration-200"
+                  >
+                    <input
+                      type="radio"
+                      name="quiz-answer"
+                      value="a"
+                      class="mt-1 mr-3 text-chrysocolla-green focus:ring-chrysocolla-green-200"
+                    />
+                    <div>
+                      <div
+                        class="font-montserrat font-medium text-sm text-grey-800 mb-1"
+                      >
+                        A) Design should be visually impressive to capture
+                        attention
+                      </div>
+                      <div class="font-montserrat text-xs text-grey-600">
+                        Focusing primarily on visual impact and engagement
+                      </div>
+                    </div>
+                  </label>
+
+                  <label
+                    class="quiz-option flex items-start p-4 border-2 border-grey-200 rounded-lg cursor-pointer hover:bg-selenite-white-100 transition-all duration-200"
+                  >
+                    <input
+                      type="radio"
+                      name="quiz-answer"
+                      value="b"
+                      class="mt-1 mr-3 text-chrysocolla-green focus:ring-chrysocolla-green-200"
+                    />
+                    <div>
+                      <div
+                        class="font-montserrat font-medium text-sm text-grey-800 mb-1"
+                      >
+                        B) Users should have control and choice in their
+                        experience
+                      </div>
+                      <div class="font-montserrat text-xs text-grey-600">
+                        Empowering users with autonomy and decision-making power
+                      </div>
+                    </div>
+                  </label>
+
+                  <label
+                    class="quiz-option flex items-start p-4 border-2 border-grey-200 rounded-lg cursor-pointer hover:bg-selenite-white-100 transition-all duration-200"
+                  >
+                    <input
+                      type="radio"
+                      name="quiz-answer"
+                      value="c"
+                      class="mt-1 mr-3 text-chrysocolla-green focus:ring-chrysocolla-green-200"
+                    />
+                    <div>
+                      <div
+                        class="font-montserrat font-medium text-sm text-grey-800 mb-1"
+                      >
+                        C) Information should be presented as quickly as
+                        possible
+                      </div>
+                      <div class="font-montserrat text-xs text-grey-600">
+                        Maximizing information density and processing speed
+                      </div>
+                    </div>
+                  </label>
+
+                  <label
+                    class="quiz-option flex items-start p-4 border-2 border-grey-200 rounded-lg cursor-pointer hover:bg-selenite-white-100 transition-all duration-200"
+                  >
+                    <input
+                      type="radio"
+                      name="quiz-answer"
+                      value="d"
+                      class="mt-1 mr-3 text-chrysocolla-green focus:ring-chrysocolla-green-200"
+                    />
+                    <div>
+                      <div
+                        class="font-montserrat font-medium text-sm text-grey-800 mb-1"
+                      >
+                        D) Complex features demonstrate sophistication
+                      </div>
+                      <div class="font-montserrat text-xs text-grey-600">
+                        Adding advanced functionality to show technical
+                        capability
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Feedback Area -->
+              <div id="quiz-feedback" class="hidden mb-6"></div>
+
+              <!-- Action Buttons -->
+              <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button
+                  id="submit-quiz"
+                  disabled
+                  class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 rounded-md hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 transition-all duration-300 disabled:bg-grey-300 disabled:cursor-not-allowed"
+                >
+                  Submit Answer
+                </button>
+                <button
+                  id="hint-quiz"
+                  class="border-2 border-azurite-blue text-azurite-blue bg-transparent font-medium py-3 px-6 rounded-md hover:bg-azurite-blue-50 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 transition-all duration-300"
+                >
+                  Need a Hint?
+                </button>
+              </div>
+
+              <!-- Hint Area -->
+              <div
+                id="quiz-hint"
+                class="hidden mt-4 p-4 bg-sunstone-orange-50 border border-sunstone-orange-200 rounded-lg"
+              >
+                <h5
+                  class="font-montserrat font-medium text-sm text-sunstone-orange-800 mb-2"
+                >
+                  💭 Helpful Hint
+                </h5>
+                <p class="font-montserrat text-sm text-sunstone-orange-700">
+                  Think about what makes someone feel safe and respected in
+                  their interactions. Trauma-informed design prioritizes the
+                  user's sense of agency and emotional well-being.
+                </p>
+              </div>
+
+              <!-- Progress Indicator -->
+              <div class="mt-6 pt-4 border-t border-grey-200 text-center">
+                <p class="font-montserrat text-xs text-grey-600">
+                  Question 1 of 5 • Remember: This is about learning, not
+                  testing
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Code Example -->
+          <details class="bg-grey-50 rounded p-4">
+            <summary
+              class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer mb-4"
+            >
+              View Component Code
+            </summary>
+            <pre
+              class="bg-grey-900 text-grey-100 p-4 rounded text-xs overflow-x-auto"
+            ><code>&lt;!-- Quiz Question Component --&gt;
+&lt;div class="bg-selenite-white-50 border border-grey-200 rounded-lg p-8 max-w-2xl"&gt;
+  &lt;!-- Learning Objective --&gt;
+  &lt;div class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-4 mb-6"&gt;
+    &lt;h4 class="font-montserrat font-medium text-sm text-azurite-blue-800 mb-2"&gt;
+      💡 Learning Objective
+    &lt;/h4&gt;
+    &lt;p class="font-montserrat text-sm text-azurite-blue-700"&gt;
+      Understanding core principles of trauma-informed design.
+    &lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Question --&gt;
+  &lt;div class="mb-6"&gt;
+    &lt;h4 class="font-playfair font-bold text-lg text-azurite-blue-900 mb-4"&gt;
+      Which principle best describes trauma-informed design?
+    &lt;/h4&gt;
+    
+    &lt;!-- Options --&gt;
+    &lt;div class="space-y-3" role="radiogroup"&gt;
+      &lt;label class="quiz-option flex items-start p-4 border-2 border-grey-200 
+                    rounded-lg cursor-pointer hover:bg-selenite-white-100 
+                    transition-all duration-200"&gt;
+        &lt;input type="radio" name="quiz-answer" value="b" 
+               class="mt-1 mr-3 text-chrysocolla-green 
+                      focus:ring-chrysocolla-green-200" /&gt;
+        &lt;div&gt;
+          &lt;div class="font-montserrat font-medium text-sm text-grey-800 mb-1"&gt;
+            Users should have control and choice in their experience
+          &lt;/div&gt;
+          &lt;div class="font-montserrat text-xs text-grey-600"&gt;
+            Empowering users with autonomy and decision-making power
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Action Buttons --&gt;
+  &lt;div class="flex gap-3 justify-center"&gt;
+    &lt;button class="bg-chrysocolla-green text-selenite-white-50"&gt;
+      Submit Answer
+    &lt;/button&gt;
+    &lt;button class="border-2 border-azurite-blue text-azurite-blue"&gt;
+      Need a Hint?
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </details>
+
+          <!-- Trauma-Informed Features -->
+          <div
+            class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6"
+          >
+            <h4 class="font-montserrat font-medium text-azurite-blue-800 mb-3">
+              Trauma-Informed Design Features
+            </h4>
+            <ul class="space-y-2 text-sm">
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                <span class="font-montserrat text-azurite-blue-700">
+                  <strong>Learning-focused messaging:</strong> "This is about
+                  learning, not testing" reduces anxiety
+                </span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                <span class="font-montserrat text-azurite-blue-700">
+                  <strong>Clear learning objectives:</strong> Users understand
+                  the purpose and context
+                </span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                <span class="font-montserrat text-azurite-blue-700">
+                  <strong>Hint system:</strong> Support available without
+                  penalty or shame
+                </span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                <span class="font-montserrat text-azurite-blue-700">
+                  <strong>Descriptive options:</strong> Context helps users
+                  understand implications of each choice
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Implementation Guidelines -->
+      <section aria-labelledby="guidelines-heading">
+        <h2
+          id="guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- Trauma-Informed Principles -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Trauma-Informed Design Decisions
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4
+                  class="font-montserrat font-medium text-base text-chrysocolla-green-800 mb-3"
+                >
+                  ✓ Do Include
+                </h4>
+                <ul class="space-y-2 text-sm">
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                    <span class="font-montserrat text-grey-800"
+                      >Multiple ways to engage (text, visual, audio
+                      options)</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                    <span class="font-montserrat text-grey-800"
+                      >Clear escape routes and control options</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                    <span class="font-montserrat text-grey-800"
+                      >Supportive, non-judgmental language</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                    <span class="font-montserrat text-grey-800"
+                      >Progress indication without time pressure</span
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h4
+                  class="font-montserrat font-medium text-base text-rhodochrosite-rose-800 mb-3"
+                >
+                  ✗ Avoid
+                </h4>
+                <ul class="space-y-2 text-sm">
+                  <li class="flex items-start">
+                    <span class="text-rhodochrosite-rose mr-2 mt-0.5">•</span>
+                    <span class="font-montserrat text-grey-800"
+                      >Time limits or countdown timers</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-rhodochrosite-rose mr-2 mt-0.5">•</span>
+                    <span class="font-montserrat text-grey-800"
+                      >Punitive language or "wrong answer" messaging</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-rhodochrosite-rose mr-2 mt-0.5">•</span>
+                    <span class="font-montserrat text-grey-800"
+                      >Forced completion or locked navigation</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-rhodochrosite-rose mr-2 mt-0.5">•</span>
+                    <span class="font-montserrat text-grey-800"
+                      >Overwhelming visual effects or animations</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessibility Considerations -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Accessibility Implementation
+            </h3>
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6"
+            >
+              <h4
+                class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+              >
+                WCAG 2.1 Compliance Features
+              </h4>
+              <ul class="space-y-2 text-sm">
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                  <span class="font-montserrat text-azurite-blue-700">
+                    <strong>Keyboard Navigation:</strong> All interactive
+                    elements accessible via tab, enter, and arrow keys
+                  </span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                  <span class="font-montserrat text-azurite-blue-700">
+                    <strong>Screen Reader Support:</strong> Proper ARIA labels,
+                    landmarks, and role attributes
+                  </span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                  <span class="font-montserrat text-azurite-blue-700">
+                    <strong>Color Contrast:</strong> Minimum 4.5:1 ratio for all
+                    text and interactive elements
+                  </span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">•</span>
+                  <span class="font-montserrat text-azurite-blue-700">
+                    <strong>Focus Management:</strong> Clear visual focus
+                    indicators and logical tab order
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Usage Best Practices -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Usage Best Practices
+            </h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4 class="font-montserrat font-medium text-grey-800 mb-3">
+                  Emotional Check-in Best Practices
+                </h4>
+                <ul class="space-y-2 text-sm text-grey-700">
+                  <li>
+                    • Place at the beginning of sessions or after potentially
+                    triggering content
+                  </li>
+                  <li>• Allow users to skip or return to later</li>
+                  <li>
+                    • Provide personalized responses based on emotional state
+                  </li>
+                  <li>
+                    • Never store or share emotional data without explicit
+                    consent
+                  </li>
+                </ul>
+              </div>
+
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4 class="font-montserrat font-medium text-grey-800 mb-3">
+                  Grounding Exercise Best Practices
+                </h4>
+                <ul class="space-y-2 text-sm text-grey-700">
+                  <li>• Offer as optional resource, not required activity</li>
+                  <li>
+                    • Provide audio and text options for different learning
+                    preferences
+                  </li>
+                  <li>• Allow pausing and resuming at any point</li>
+                  <li>• Include in emergency support resources</li>
+                </ul>
+              </div>
+
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4 class="font-montserrat font-medium text-grey-800 mb-3">
+                  Quiz Question Best Practices
+                </h4>
+                <ul class="space-y-2 text-sm text-grey-700">
+                  <li>• Frame as learning opportunities, not assessments</li>
+                  <li>
+                    • Provide unlimited attempts with different question
+                    variations
+                  </li>
+                  <li>• Offer hints and additional resources for support</li>
+                  <li>• Focus feedback on learning rather than correctness</li>
+                </ul>
+              </div>
+
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4 class="font-montserrat font-medium text-grey-800 mb-3">
+                  General Implementation Notes
+                </h4>
+                <ul class="space-y-2 text-sm text-grey-700">
+                  <li>
+                    • Test with trauma survivors and accessibility experts
+                  </li>
+                  <li>• Provide clear instructions and expectations</li>
+                  <li>• Maintain consistent visual and interaction patterns</li>
+                  <li>
+                    • Include emergency exit options on all interactive
+                    components
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Structure -->
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab Logomark"
+          class="h-6"
+        />
+      </div>
+    </footer>
+
+    <!-- JavaScript for Interactive Components -->
+    <script>
+      // Emergency Safe Space Implementation
+      class EmergencySafeSpace {
+        constructor() {
+          this.isActive = localStorage.getItem("safeSpaceActive") === "true";
+          this.init();
+        }
+
+        init() {
+          this.bindEvents();
+          if (this.isActive) {
+            this.activateSafeSpace();
+            this.updateButtonState();
+          }
+        }
+
+        bindEvents() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+          emergencyButton.addEventListener("click", () => {
+            if (this.isActive) {
+              this.deactivateSafeSpace();
+            } else {
+              this.activateSafeSpace();
+            }
+          });
+
+          document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "S") {
+              e.preventDefault();
+              this.activateSafeSpace();
+            }
+          });
+        }
+
+        activateSafeSpace() {
+          document.body.classList.add("safe-mode");
+          this.isActive = true;
+          localStorage.setItem("safeSpaceActive", "true");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Emergency Safe Space activated. Interface simplified immediately."
+          );
+        }
+
+        deactivateSafeSpace() {
+          document.body.classList.remove("safe-mode");
+          this.isActive = false;
+          localStorage.setItem("safeSpaceActive", "false");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Safe Space deactivated. Full interface restored."
+          );
+        }
+
+        updateButtonState() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+          if (this.isActive) {
+            emergencyButton.textContent = "✓ Safe Space Active";
+          } else {
+            emergencyButton.textContent = "Exit to Safe Space ✕";
+          }
+        }
+
+        announceStateChange(message) {
+          const announcement = document.createElement("div");
+          announcement.setAttribute("aria-live", "assertive");
+          announcement.setAttribute("aria-atomic", "true");
+          announcement.className = "sr-only";
+          announcement.textContent = message;
+          document.body.appendChild(announcement);
+
+          setTimeout(() => {
+            if (document.body.contains(announcement)) {
+              document.body.removeChild(announcement);
+            }
+          }, 2000);
+        }
+      }
+
+      // Emotional Check-in Component
+      class EmotionalCheckin {
+        constructor() {
+          this.selectedMood = null;
+          this.init();
+        }
+
+        init() {
+          this.bindEvents();
+        }
+
+        bindEvents() {
+          const moodButtons = document.querySelectorAll(".mood-selector");
+          const submitButton = document.getElementById("submit-checkin");
+          const responseDiv = document.getElementById("mood-response");
+
+          moodButtons.forEach((button) => {
+            button.addEventListener("click", (e) => {
+              // Remove selected state from all buttons
+              moodButtons.forEach((btn) => btn.classList.remove("selected"));
+
+              // Add selected state to clicked button
+              button.classList.add("selected");
+
+              // Update selected mood
+              this.selectedMood = button.dataset.mood;
+
+              // Enable submit button
+              submitButton.disabled = false;
+            });
+          });
+
+          submitButton.addEventListener("click", () => {
+            this.showResponse();
+          });
+        }
+
+        showResponse() {
+          const responseDiv = document.getElementById("mood-response");
+          const responses = {
+            energized: {
+              message:
+                "Wonderful! Your energy can be a great asset for learning.",
+              suggestion:
+                "Consider tackling more challenging content while you're feeling energized.",
+              color: "sunstone-orange",
+            },
+            calm: {
+              message:
+                "A calm state is perfect for deep learning and reflection.",
+              suggestion:
+                "This might be a great time for video content or reading.",
+              color: "chrysocolla-green",
+            },
+            neutral: {
+              message: "Feeling neutral is completely natural and valid.",
+              suggestion:
+                "You might enjoy interactive content or light exercises.",
+              color: "azurite-blue",
+            },
+            tired: {
+              message: "It's important to honor when you're feeling tired.",
+              suggestion:
+                "Consider shorter content segments or audio options to reduce eye strain.",
+              color: "azurite-blue",
+            },
+            overwhelmed: {
+              message: "Thank you for being honest about feeling overwhelmed.",
+              suggestion:
+                "Let's start with some grounding exercises and shorter content pieces.",
+              color: "rhodochrosite-rose",
+            },
+          };
+
+          const response = responses[this.selectedMood];
+
+          responseDiv.innerHTML = `
+            <div class="bg-${response.color}-50 border border-${response.color}-200 rounded-lg p-4">
+              <h5 class="font-montserrat font-medium text-${response.color}-800 mb-2">
+                ${response.message}
+              </h5>
+              <p class="font-montserrat text-sm text-${response.color}-700">
+                ${response.suggestion}
+              </p>
+            </div>
+          `;
+
+          responseDiv.classList.remove("hidden");
+        }
+      }
+
+      // Grounding Exercise Component
+      class GroundingExercise {
+        constructor() {
+          this.currentStep = 0;
+          this.totalSteps = 6;
+          this.isPaused = false;
+          this.init();
+        }
+
+        init() {
+          this.bindEvents();
+          this.updateUI();
+        }
+
+        bindEvents() {
+          const nextButton = document.getElementById("grounding-next");
+          const prevButton = document.getElementById("grounding-prev");
+          const pauseButton = document.getElementById("pause-grounding");
+          const restartButton = document.getElementById("restart-grounding");
+
+          nextButton.addEventListener("click", () => this.nextStep());
+          prevButton.addEventListener("click", () => this.prevStep());
+          pauseButton.addEventListener("click", () => this.togglePause());
+          restartButton.addEventListener("click", () => this.restart());
+        }
+
+        nextStep() {
+          if (this.currentStep < this.totalSteps) {
+            this.currentStep++;
+            this.updateUI();
+          }
+        }
+
+        prevStep() {
+          if (this.currentStep > 0) {
+            this.currentStep--;
+            this.updateUI();
+          }
+        }
+
+        togglePause() {
+          this.isPaused = !this.isPaused;
+          const pauseButton = document.getElementById("pause-grounding");
+          pauseButton.textContent = this.isPaused
+            ? "Resume Exercise"
+            : "Pause Exercise";
+
+          // Disable/enable navigation when paused
+          const nextButton = document.getElementById("grounding-next");
+          const prevButton = document.getElementById("grounding-prev");
+          nextButton.disabled = this.isPaused;
+          prevButton.disabled = this.isPaused || this.currentStep === 0;
+        }
+
+        restart() {
+          this.currentStep = 0;
+          this.isPaused = false;
+          this.updateUI();
+
+          const pauseButton = document.getElementById("pause-grounding");
+          pauseButton.textContent = "Pause Exercise";
+        }
+
+        updateUI() {
+          // Update step visibility
+          const steps = document.querySelectorAll(".grounding-step");
+          steps.forEach((step, index) => {
+            if (index === this.currentStep) {
+              step.classList.add("active");
+            } else {
+              step.classList.remove("active");
+            }
+          });
+
+          // Update navigation buttons
+          const nextButton = document.getElementById("grounding-next");
+          const prevButton = document.getElementById("grounding-prev");
+          const stepIndicator = document.getElementById("step-indicator");
+
+          prevButton.disabled = this.currentStep === 0 || this.isPaused;
+
+          if (this.currentStep === this.totalSteps) {
+            nextButton.textContent = "Complete";
+            nextButton.disabled = true;
+          } else {
+            nextButton.textContent = "Next";
+            nextButton.disabled = this.isPaused;
+          }
+
+          // Update step indicator
+          stepIndicator.textContent = `Step ${this.currentStep + 1} of ${
+            this.totalSteps + 1
+          }`;
+        }
+      }
+
+      // Quiz Question Component
+      class QuizQuestion {
+        constructor() {
+          this.selectedAnswer = null;
+          this.hasSubmitted = false;
+          this.init();
+        }
+
+        init() {
+          this.bindEvents();
+        }
+
+        bindEvents() {
+          const options = document.querySelectorAll(
+            'input[name="quiz-answer"]'
+          );
+          const submitButton = document.getElementById("submit-quiz");
+          const hintButton = document.getElementById("hint-quiz");
+          const feedbackDiv = document.getElementById("quiz-feedback");
+          const hintDiv = document.getElementById("quiz-hint");
+
+          options.forEach((option) => {
+            option.addEventListener("change", (e) => {
+              this.selectedAnswer = e.target.value;
+              submitButton.disabled = false;
+
+              // Update visual selection
+              document.querySelectorAll(".quiz-option").forEach((opt) => {
+                opt.classList.remove("selected");
+              });
+              e.target.closest(".quiz-option").classList.add("selected");
+            });
+          });
+
+          submitButton.addEventListener("click", () => {
+            if (!this.hasSubmitted) {
+              this.submitAnswer();
+            }
+          });
+
+          hintButton.addEventListener("click", () => {
+            hintDiv.classList.toggle("hidden");
+          });
+        }
+
+        submitAnswer() {
+          const feedbackDiv = document.getElementById("quiz-feedback");
+          const correctAnswer = "b"; // Users should have control and choice
+
+          let feedbackContent = "";
+
+          if (this.selectedAnswer === correctAnswer) {
+            feedbackContent = `
+              <div class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-lg p-4">
+                <h5 class="font-montserrat font-medium text-chrysocolla-green-800 mb-2">
+                  ✓ Great understanding!
+                </h5>
+                <p class="font-montserrat text-sm text-chrysocolla-green-700">
+                  Exactly right! User control and choice is a fundamental principle of trauma-informed design. 
+                  When users feel they have agency over their experience, it builds trust and emotional safety.
+                </p>
+              </div>
+            `;
+          } else {
+            feedbackContent = `
+              <div class="bg-sunstone-orange-50 border border-sunstone-orange-200 rounded-lg p-4">
+                <h5 class="font-montserrat font-medium text-sunstone-orange-800 mb-2">
+                  Let's explore this together
+                </h5>
+                <p class="font-montserrat text-sm text-sunstone-orange-700">
+                  While your answer shows good thinking, the key principle is actually about user control and choice. 
+                  Trauma-informed design prioritizes giving users agency over their experience, which builds trust and safety.
+                </p>
+                <div class="mt-3 p-3 bg-selenite-white-50 rounded border">
+                  <p class="font-montserrat text-xs text-grey-700">
+                    <strong>Learning moment:</strong> When users have experienced trauma, having control over their 
+                    environment and interactions becomes especially important for feeling safe and empowered.
+                  </p>
+                </div>
+              </div>
+            `;
+          }
+
+          feedbackDiv.innerHTML = feedbackContent;
+          feedbackDiv.classList.remove("hidden");
+
+          // Update submit button
+          const submitButton = document.getElementById("submit-quiz");
+          submitButton.textContent = "Continue to Next Question";
+          submitButton.onclick = () => {
+            // In a real implementation, this would navigate to the next question
+            alert(
+              "This would navigate to the next question in a real implementation"
+            );
+          };
+
+          this.hasSubmitted = true;
+        }
+      }
+
+      // Initialize all components when DOM is loaded
+      document.addEventListener("DOMContentLoaded", () => {
+        new EmergencySafeSpace();
+        new EmotionalCheckin();
+        new GroundingExercise();
+        new QuizQuestion();
+      });
+    </script>
+  </body>
+</html>

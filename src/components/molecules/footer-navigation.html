@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Footer Navigation System - Trauma-Informed Interface</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;900&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen">
+    <!-- Emergency Safe Space Button -->
+    <div class="safe-space-button fixed bottom-6 right-6 z-50">
+      <button
+        id="emergencySafeSpace"
+        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-lg sm:text-base"
+        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+      >
+        Exit to Safe Space ✕
+      </button>
+    </div>
+    <!-- Header Structure: Systematic, reusable for all component pages -->
+    <header class="max-w-4xl mx-auto mb-8 p-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/index.html"
+            class="text-azurite-blue-600 hover:text-azurite-blue-700 transition-all duration-300"
+          >
+            ← Back to Main
+          </a>
+        </nav>
+      </div>
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Footer Navigation System
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          Comprehensive footer navigation components designed with
+          trauma-informed principles, featuring clear hierarchy, accessibility,
+          and responsive behavior across all devices.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md shadow-soft p-2 mx-8"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="/src/components/atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+            >Atomic Structure</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Footer Navigation</li>
+      </ol>
+    </nav>
+
+    <!-- Main content -->
+    <main class="space-y-16">
+      <!-- Footer Component Overview -->
+      <section class="max-w-4xl mx-auto px-8 space-y-8">
+        <div>
+          <h2
+            class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-4"
+          >
+            Footer Navigation Overview
+          </h2>
+        </div>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            Our footer navigation system provides comprehensive site navigation
+            while maintaining trauma-informed design principles. It offers clear
+            information hierarchy, accessible navigation, and emergency support
+            resources.
+          </p>
+
+          <!-- Trauma-Informed Footer Principles -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+              <h3
+                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4 text-azurite-blue-900"
+              >
+                Trauma-Informed Principles
+              </h3>
+              <div class="space-y-4">
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-chrysocolla-green rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Clear Structure:</span> Organized
+                    information zones reduce cognitive load
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-azurite-blue rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Safety First:</span> Emergency
+                    resources prominently placed
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-rhodochrosite-rose rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">User Control:</span> Optional
+                    disclosure and collapsible sections
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3
+                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4 text-azurite-blue-900"
+              >
+                Accessibility Features
+              </h3>
+              <div class="space-y-4">
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-sunstone-orange rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">WCAG 2.1 AA:</span> All links meet
+                    contrast requirements
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-grey-600 rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Semantic HTML:</span> Proper
+                    landmarks and navigation structure
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-chrysocolla-green rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Keyboard Navigation:</span> Full
+                    keyboard accessibility support
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Public User Footer (Logged Out State) -->
+      <section class="space-y-8">
+        <div class="max-w-4xl mx-auto px-8">
+          <h2
+            class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-4"
+          >
+            Public User Footer (Logged Out)
+          </h2>
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            Footer for visitors and prospective students, focusing on
+            information discovery and emergency support.
+          </p>
+        </div>
+
+        <!-- Public Footer Component -->
+        <footer
+          class="bg-gradient-to-b from-selenite-white-100 to-selenite-white-200 border-t border-grey-200"
+          role="contentinfo"
+          aria-label="Site footer"
+        >
+          <div class="max-w-6xl mx-auto px-4 md:px-8">
+            <div class="py-12">
+              <!-- Main Footer Content -->
+              <div
+                class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12"
+              >
+                <!-- Learning & Courses -->
+                <nav aria-labelledby="footer-learning-heading">
+                  <h3
+                    id="footer-learning-heading"
+                    class="font-playfair font-bold text-lg text-azurite-blue-900 mb-4"
+                  >
+                    Learning & Courses
+                  </h3>
+                  <ul class="space-y-3" role="list">
+                    <li>
+                      <a
+                        href="/courses"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Browse All Courses
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/courses/core"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Core Group Courses
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/courses/specializations"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Specialization Tracks
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/certification"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Certification Program
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/sample-lessons"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Free Sample Lessons
+                      </a>
+                    </li>
+                  </ul>
+                </nav>
+
+                <!-- About & Support -->
+                <nav aria-labelledby="footer-about-heading">
+                  <h3
+                    id="footer-about-heading"
+                    class="font-playfair font-bold text-lg text-azurite-blue-900 mb-4"
+                  >
+                    About & Support
+                  </h3>
+                  <ul class="space-y-3" role="list">
+                    <li>
+                      <a
+                        href="/about"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        About Dr. G's Lab
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/trauma-informed-design"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        What is Trauma-Informed Design?
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/faq"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Frequently Asked Questions
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/support"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Get Help & Support
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/accessibility"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Accessibility Statement
+                      </a>
+                    </li>
+                  </ul>
+                </nav>
+
+                <!-- Resources & Community -->
+                <nav aria-labelledby="footer-resources-heading">
+                  <h3
+                    id="footer-resources-heading"
+                    class="font-playfair font-bold text-lg text-azurite-blue-900 mb-4"
+                  >
+                    Resources & Community
+                  </h3>
+                  <ul class="space-y-3" role="list">
+                    <li>
+                      <a
+                        href="/blog"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Blog & Insights
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/toolkits"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Free Toolkits
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/case-studies"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Case Studies
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/community"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Community Forum
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/newsletter"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Newsletter Signup
+                      </a>
+                    </li>
+                  </ul>
+                </nav>
+
+                <!-- Contact & Legal -->
+                <nav aria-labelledby="footer-contact-heading">
+                  <h3
+                    id="footer-contact-heading"
+                    class="font-playfair font-bold text-lg text-azurite-blue-900 mb-4"
+                  >
+                    Contact & Legal
+                  </h3>
+                  <ul class="space-y-3" role="list">
+                    <li>
+                      <a
+                        href="/contact"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Contact Us
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/privacy"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Privacy Policy
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/terms"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Terms of Service
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/data-protection"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Data Protection
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/compliance"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Compliance & Ethics
+                      </a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+
+              <!-- Bottom Section -->
+              <div class="mt-12 pt-8 border-t border-grey-300">
+                <div
+                  class="flex flex-col lg:flex-row items-start lg:items-center justify-between space-y-6 lg:space-y-0"
+                >
+                  <!-- Logo and Brand Statement -->
+                  <div class="flex flex-col space-y-4 lg:max-w-md">
+                    <div class="flex items-center space-x-3">
+                      <img
+                        src="/src/assets/dgl-logomark.svg"
+                        alt="Dr. G's Lab Logomark"
+                        class="h-8 w-auto"
+                      />
+                      <span
+                        class="font-playfair font-bold text-lg text-azurite-blue-900"
+                      >
+                        Dr. G's Lab
+                      </span>
+                    </div>
+                    <p
+                      class="font-montserrat text-sm text-grey-600 leading-relaxed"
+                    >
+                      Trauma-informed interfaces is a project of Dr. G's Lab in
+                      collaboration with Festa Design Studio. Creating safe,
+                      accessible, and empowering digital experiences.
+                    </p>
+                  </div>
+
+                  <!-- Social Media and External Links -->
+                  <div class="flex flex-col space-y-4">
+                    <h4
+                      class="font-montserrat font-medium text-sm text-grey-800"
+                    >
+                      Connect With Us
+                    </h4>
+                    <div class="flex space-x-4">
+                      <a
+                        href="https://linkedin.com/company/dr-gs-lab"
+                        class="bg-azurite-blue-100 hover:bg-azurite-blue-200 p-2 rounded-md transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300"
+                        aria-label="Follow us on LinkedIn"
+                      >
+                        <svg
+                          class="h-5 w-5 text-azurite-blue-700"
+                          fill="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                          />
+                        </svg>
+                      </a>
+                      <a
+                        href="https://twitter.com/drgslab"
+                        class="bg-azurite-blue-100 hover:bg-azurite-blue-200 p-2 rounded-md transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300"
+                        aria-label="Follow us on Twitter"
+                      >
+                        <svg
+                          class="h-5 w-5 text-azurite-blue-700"
+                          fill="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"
+                          />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Copyright and Final Information -->
+                <div
+                  class="mt-8 pt-6 border-t border-grey-200 flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+                >
+                  <p class="font-montserrat text-sm text-grey-600">
+                    © 2025 Dr. G's Lab. All rights reserved.
+                  </p>
+                  <p class="font-montserrat text-sm text-grey-600">
+                    Built with trauma-informed design principles
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Authenticated User Footer (Logged In State) -->
+      <section class="space-y-8">
+        <div class="max-w-4xl mx-auto px-8">
+          <h2
+            class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-4"
+          >
+            Authenticated User Footer (Logged In)
+          </h2>
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            Enhanced footer for logged-in students with personalized navigation
+            and learning resources.
+          </p>
+        </div>
+
+        <!-- Authenticated Footer Component -->
+        <footer
+          class="bg-gradient-to-b from-selenite-white-100 to-selenite-white-200 border-t border-grey-200"
+          role="contentinfo"
+          aria-label="Student dashboard footer"
+        >
+          <div class="max-w-6xl mx-auto px-4 md:px-8">
+            <div class="py-12">
+              <!-- Main Footer Content for Authenticated Users -->
+              <div
+                class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12"
+              >
+                <!-- My Learning -->
+                <nav aria-labelledby="footer-my-learning-heading">
+                  <h3
+                    id="footer-my-learning-heading"
+                    class="font-playfair font-bold text-lg text-azurite-blue-900 mb-4"
+                  >
+                    My Learning
+                  </h3>
+                  <ul class="space-y-3" role="list">
+                    <li>
+                      <a
+                        href="/dashboard"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Dashboard
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/dashboard/progress"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        My Progress
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/dashboard/courses"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        My Courses
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/dashboard/certificates"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        My Certificates
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/dashboard/bookmarks"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Saved Resources
+                      </a>
+                    </li>
+                  </ul>
+                </nav>
+
+                <!-- Account & Settings -->
+                <nav aria-labelledby="footer-account-heading">
+                  <h3
+                    id="footer-account-heading"
+                    class="font-playfair font-bold text-lg text-azurite-blue-900 mb-4"
+                  >
+                    Account & Settings
+                  </h3>
+                  <ul class="space-y-3" role="list">
+                    <li>
+                      <a
+                        href="/dashboard/profile"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Profile Settings
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/dashboard/preferences"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Learning Preferences
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/dashboard/notifications"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Notification Settings
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/dashboard/privacy"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Privacy Controls
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/dashboard/billing"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Billing & Subscriptions
+                      </a>
+                    </li>
+                  </ul>
+                </nav>
+
+                <!-- Support & Resources -->
+                <nav aria-labelledby="footer-support-heading">
+                  <h3
+                    id="footer-support-heading"
+                    class="font-playfair font-bold text-lg text-azurite-blue-900 mb-4"
+                  >
+                    Support & Resources
+                  </h3>
+                  <ul class="space-y-3" role="list">
+                    <li>
+                      <a
+                        href="/dashboard/help"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Help Center
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/dashboard/support"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Contact Support
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/dashboard/feedback"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Send Feedback
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/dashboard/community"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Student Community
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/accessibility"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Accessibility Features
+                      </a>
+                    </li>
+                  </ul>
+                </nav>
+
+                <!-- Explore & Legal -->
+                <nav aria-labelledby="footer-explore-heading">
+                  <h3
+                    id="footer-explore-heading"
+                    class="font-playfair font-bold text-lg text-azurite-blue-900 mb-4"
+                  >
+                    Explore & Legal
+                  </h3>
+                  <ul class="space-y-3" role="list">
+                    <li>
+                      <a
+                        href="/courses/browse"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Browse New Courses
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/blog"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Latest Articles
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/privacy"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Privacy Policy
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/terms"
+                        class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                      >
+                        Terms of Service
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/logout"
+                        class="font-montserrat text-sm text-grey-700 hover:text-rhodochrosite-rose hover:underline focus:outline-none focus:ring-2 focus:ring-rhodochrosite-rose-200 focus:rounded transition-all duration-300"
+                      >
+                        Sign Out
+                      </a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+
+              <!-- Bottom Section for Authenticated Users -->
+              <div class="mt-12 pt-8 border-t border-grey-300">
+                <div
+                  class="flex flex-col lg:flex-row items-start lg:items-center justify-between space-y-6 lg:space-y-0"
+                >
+                  <!-- Progress Summary (Authenticated Users Only) -->
+                  <div class="flex flex-col space-y-4 lg:max-w-md">
+                    <div class="flex items-center space-x-3">
+                      <img
+                        src="/src/assets/dgl-logomark.svg"
+                        alt="Dr. G's Lab Logomark"
+                        class="h-8 w-auto"
+                      />
+                      <div>
+                        <span
+                          class="font-playfair font-bold text-lg text-azurite-blue-900"
+                        >
+                          Dr. G's Lab
+                        </span>
+                        <p class="font-montserrat text-xs text-grey-600">
+                          Welcome back to your learning journey
+                        </p>
+                      </div>
+                    </div>
+                    <div
+                      class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-3"
+                    >
+                      <p
+                        class="font-montserrat text-sm text-chrysocolla-green-800"
+                      >
+                        <span class="font-medium">Your Progress:</span> 3
+                        courses completed, 2 in progress
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Quick Actions -->
+                  <div class="flex flex-col space-y-4">
+                    <h4
+                      class="font-montserrat font-medium text-sm text-grey-800"
+                    >
+                      Quick Actions
+                    </h4>
+                    <div
+                      class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3"
+                    >
+                      <a
+                        href="/dashboard/continue-learning"
+                        class="bg-chrysocolla-green text-selenite-white-50 px-4 py-2 rounded-md text-sm font-medium hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-300 transition-all duration-300 text-center"
+                      >
+                        Continue Learning
+                      </a>
+                      <a
+                        href="/courses/browse"
+                        class="border border-chrysocolla-green text-chrysocolla-green px-4 py-2 rounded-md text-sm font-medium hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-200 transition-all duration-300 text-center"
+                      >
+                        Explore Courses
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Copyright and Final Information -->
+                <div
+                  class="mt-8 pt-6 border-t border-grey-200 flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+                >
+                  <p class="font-montserrat text-sm text-grey-600">
+                    © 2025 Dr. G's Lab. All rights reserved.
+                  </p>
+                  <p class="font-montserrat text-sm text-grey-600">
+                    Built with trauma-informed design principles
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Mobile Collapsible Footer -->
+      <section class="space-y-8">
+        <div class="max-w-4xl mx-auto px-8">
+          <h2
+            class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-4"
+          >
+            Mobile Collapsible Footer
+          </h2>
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            Space-efficient footer for mobile devices with collapsible sections
+            and priority-based information hierarchy.
+          </p>
+        </div>
+
+        <!-- Mobile Footer Component -->
+        <footer
+          class="lg:hidden bg-gradient-to-b from-selenite-white-100 to-selenite-white-200 border-t border-grey-200"
+          role="contentinfo"
+          aria-label="Mobile site footer"
+        >
+          <div class="px-4">
+            <!-- Emergency Support Banner (Always Visible) -->
+            <div
+              class="bg-rhodochrosite-rose-50 border-b border-rhodochrosite-rose-200 -mx-4 px-4 py-4 mb-6"
+            >
+              <div class="flex items-start space-x-3">
+                <div
+                  class="bg-rhodochrosite-rose text-selenite-white-50 h-8 w-8 flex items-center justify-center rounded-full flex-shrink-0 mt-0.5"
+                >
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"
+                    />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <h3
+                    class="font-montserrat font-medium text-sm text-rhodochrosite-rose-800 mb-2"
+                  >
+                    Crisis Support Available 24/7
+                  </h3>
+                  <div class="flex space-x-2">
+                    <a
+                      href="tel:988"
+                      class="bg-rhodochrosite-rose text-selenite-white-50 px-3 py-1.5 rounded text-sm font-medium flex-1 text-center"
+                    >
+                      Call 988
+                    </a>
+                    <a
+                      href="#crisis-resources"
+                      class="border border-rhodochrosite-rose text-rhodochrosite-rose px-3 py-1.5 rounded text-sm font-medium flex-1 text-center"
+                    >
+                      Resources
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="py-8">
+              <!-- Collapsible Navigation Sections -->
+              <div class="space-y-4">
+                <!-- Learning Section -->
+                <details class="group">
+                  <summary
+                    class="flex items-center justify-between py-3 cursor-pointer font-playfair font-bold text-lg text-azurite-blue-900 list-none"
+                  >
+                    <span>Learning & Courses</span>
+                    <svg
+                      class="h-5 w-5 text-grey-600 group-open:rotate-180 transition-transform duration-200"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  </summary>
+                  <div class="pb-4 pl-4 space-y-2">
+                    <a
+                      href="/courses"
+                      class="block font-montserrat text-sm text-grey-700 py-1"
+                      >Browse All Courses</a
+                    >
+                    <a
+                      href="/courses/core"
+                      class="block font-montserrat text-sm text-grey-700 py-1"
+                      >Core Courses</a
+                    >
+                    <a
+                      href="/courses/specializations"
+                      class="block font-montserrat text-sm text-grey-700 py-1"
+                      >Specializations</a
+                    >
+                    <a
+                      href="/certification"
+                      class="block font-montserrat text-sm text-grey-700 py-1"
+                      >Certification</a
+                    >
+                  </div>
+                </details>
+
+                <!-- Support Section -->
+                <details class="group">
+                  <summary
+                    class="flex items-center justify-between py-3 cursor-pointer font-playfair font-bold text-lg text-azurite-blue-900 list-none"
+                  >
+                    <span>Support & Help</span>
+                    <svg
+                      class="h-5 w-5 text-grey-600 group-open:rotate-180 transition-transform duration-200"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  </summary>
+                  <div class="pb-4 pl-4 space-y-2">
+                    <a
+                      href="/support"
+                      class="block font-montserrat text-sm text-grey-700 py-1"
+                      >Get Help</a
+                    >
+                    <a
+                      href="/faq"
+                      class="block font-montserrat text-sm text-grey-700 py-1"
+                      >FAQ</a
+                    >
+                    <a
+                      href="/accessibility"
+                      class="block font-montserrat text-sm text-grey-700 py-1"
+                      >Accessibility</a
+                    >
+                    <a
+                      href="/contact"
+                      class="block font-montserrat text-sm text-grey-700 py-1"
+                      >Contact Us</a
+                    >
+                  </div>
+                </details>
+
+                <!-- Account Section (if logged in) -->
+                <details class="group">
+                  <summary
+                    class="flex items-center justify-between py-3 cursor-pointer font-playfair font-bold text-lg text-azurite-blue-900 list-none"
+                  >
+                    <span>My Account</span>
+                    <svg
+                      class="h-5 w-5 text-grey-600 group-open:rotate-180 transition-transform duration-200"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  </summary>
+                  <div class="pb-4 pl-4 space-y-2">
+                    <a
+                      href="/dashboard"
+                      class="block font-montserrat text-sm text-grey-700 py-1"
+                      >Dashboard</a
+                    >
+                    <a
+                      href="/dashboard/progress"
+                      class="block font-montserrat text-sm text-grey-700 py-1"
+                      >My Progress</a
+                    >
+                    <a
+                      href="/dashboard/profile"
+                      class="block font-montserrat text-sm text-grey-700 py-1"
+                      >Profile</a
+                    >
+                    <a
+                      href="/logout"
+                      class="block font-montserrat text-sm text-rhodochrosite-rose py-1"
+                      >Sign Out</a
+                    >
+                  </div>
+                </details>
+
+                <!-- Legal Section -->
+                <details class="group">
+                  <summary
+                    class="flex items-center justify-between py-3 cursor-pointer font-playfair font-bold text-lg text-azurite-blue-900 list-none"
+                  >
+                    <span>Legal & Privacy</span>
+                    <svg
+                      class="h-5 w-5 text-grey-600 group-open:rotate-180 transition-transform duration-200"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  </summary>
+                  <div class="pb-4 pl-4 space-y-2">
+                    <a
+                      href="/privacy"
+                      class="block font-montserrat text-sm text-grey-700 py-1"
+                      >Privacy Policy</a
+                    >
+                    <a
+                      href="/terms"
+                      class="block font-montserrat text-sm text-grey-700 py-1"
+                      >Terms of Service</a
+                    >
+                    <a
+                      href="/data-protection"
+                      class="block font-montserrat text-sm text-grey-700 py-1"
+                      >Data Protection</a
+                    >
+                  </div>
+                </details>
+              </div>
+
+              <!-- Mobile Bottom Section -->
+              <div class="mt-8 pt-6 border-t border-grey-300">
+                <div class="text-center space-y-4">
+                  <div class="flex items-center justify-center space-x-2">
+                    <img
+                      src="/src/assets/dgl-logomark.svg"
+                      alt="Dr. G's Lab Logomark"
+                      class="h-6 w-auto"
+                    />
+                    <span
+                      class="font-playfair font-bold text-base text-azurite-blue-900"
+                    >
+                      Dr. G's Lab
+                    </span>
+                  </div>
+                  <p class="font-montserrat text-sm text-grey-600 px-4">
+                    Creating safe, accessible, and empowering digital learning
+                    experiences.
+                  </p>
+                  <p class="font-montserrat text-sm text-grey-600">
+                    © 2025 Dr. G's Lab. All rights reserved.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Implementation Guidelines -->
+      <section class="max-w-4xl mx-auto px-8 space-y-8">
+        <div>
+          <h2
+            class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-4"
+          >
+            Implementation Guidelines
+          </h2>
+        </div>
+
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- Trauma-Informed Design Decisions -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4 text-azurite-blue-900"
+            >
+              Trauma-Informed Design Decisions
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-4">
+                <h4 class="font-montserrat font-medium text-base text-grey-800">
+                  Safety & Support
+                </h4>
+                <ul class="space-y-2 text-sm">
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green mr-2">•</span>
+                    <span class="font-montserrat text-grey-800"
+                      >Emergency support always visible and accessible</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green mr-2">•</span>
+                    <span class="font-montserrat text-grey-800"
+                      >Crisis resources use rhodochrosite-rose for gentle
+                      urgency</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green mr-2">•</span>
+                    <span class="font-montserrat text-grey-800"
+                      >Multiple contact methods (phone, chat, resources)</span
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div class="space-y-4">
+                <h4 class="font-montserrat font-medium text-base text-grey-800">
+                  User Control
+                </h4>
+                <ul class="space-y-2 text-sm">
+                  <li class="flex items-start">
+                    <span class="text-azurite-blue mr-2">•</span>
+                    <span class="font-montserrat text-grey-800"
+                      >Collapsible sections for information control</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-azurite-blue mr-2">•</span>
+                    <span class="font-montserrat text-grey-800"
+                      >Clear content hierarchy prevents overwhelm</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-azurite-blue mr-2">•</span>
+                    <span class="font-montserrat text-grey-800"
+                      >Progressive disclosure on mobile devices</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessibility Implementation -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4 text-azurite-blue-900"
+            >
+              Accessibility Implementation
+            </h3>
+            <div
+              class="bg-grey-900 text-grey-100 p-6 rounded-lg text-sm overflow-x-auto"
+            >
+              <pre><code>&lt;!-- Semantic Footer Structure --&gt;
+&lt;footer role="contentinfo" aria-label="Site footer"&gt;
+  &lt;nav aria-labelledby="footer-learning-heading"&gt;
+    &lt;h3 id="footer-learning-heading"&gt;Learning & Courses&lt;/h3&gt;
+    &lt;ul role="list"&gt;
+      &lt;li&gt;
+        &lt;a href="/courses" 
+           class="focus:outline-none focus:ring-2 focus:ring-azurite-blue-200"&gt;
+          Browse All Courses
+        &lt;/a&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/footer&gt;
+
+&lt;!-- Mobile Collapsible Section --&gt;
+&lt;details class="group"&gt;
+  &lt;summary class="list-none cursor-pointer" 
+           aria-expanded="false"&gt;
+    Learning & Courses
+    &lt;svg class="group-open:rotate-180 transition-transform"&gt;...&lt;/svg&gt;
+  &lt;/summary&gt;
+  &lt;div&gt;Navigation content&lt;/div&gt;
+&lt;/details&gt;</code></pre>
+            </div>
+          </div>
+
+          <!-- Responsive Behavior -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4 text-azurite-blue-900"
+            >
+              Responsive Behavior Notes
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="bg-selenite-white-200 p-4 rounded">
+                <h4
+                  class="font-montserrat font-medium text-base text-grey-800 mb-2"
+                >
+                  Mobile (< 768px)
+                </h4>
+                <ul class="space-y-1 text-sm text-grey-700">
+                  <li>• Collapsible navigation sections</li>
+                  <li>• Emergency banner prominent</li>
+                  <li>• Single-column layout</li>
+                  <li>• Progressive disclosure</li>
+                </ul>
+              </div>
+              <div class="bg-selenite-white-200 p-4 rounded">
+                <h4
+                  class="font-montserrat font-medium text-base text-grey-800 mb-2"
+                >
+                  Tablet (768px - 1023px)
+                </h4>
+                <ul class="space-y-1 text-sm text-grey-700">
+                  <li>• Two-column grid layout</li>
+                  <li>• Expanded navigation visible</li>
+                  <li>• Adequate touch targets</li>
+                  <li>• Clear section separation</li>
+                </ul>
+              </div>
+              <div class="bg-selenite-white-200 p-4 rounded">
+                <h4
+                  class="font-montserrat font-medium text-base text-grey-800 mb-2"
+                >
+                  Desktop (≥ 1024px)
+                </h4>
+                <ul class="space-y-1 text-sm text-grey-700">
+                  <li>• Four-column grid layout</li>
+                  <li>• Full navigation exposure</li>
+                  <li>• Social media integration</li>
+                  <li>• Rich content presentation</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- JavaScript Functionality -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4 text-azurite-blue-900"
+            >
+              Optional JavaScript Enhancement
+            </h3>
+            <div
+              class="bg-grey-900 text-grey-100 p-6 rounded-lg text-sm overflow-x-auto"
+            >
+              <pre><code>// Enhanced mobile accordion functionality (optional)
+document.addEventListener('DOMContentLoaded', function() {
+  const details = document.querySelectorAll('details');
+  
+  details.forEach(detail => {
+    detail.addEventListener('toggle', function() {
+      // Update aria-expanded for accessibility
+      const summary = this.querySelector('summary');
+      summary.setAttribute('aria-expanded', this.open);
+      
+      // Smooth animation (optional enhancement)
+      if (this.open) {
+        const content = this.querySelector('div');
+        content.style.maxHeight = content.scrollHeight + 'px';
+      }
+    });
+  });
+  
+  // Emergency support analytics (trauma-informed tracking)
+  const emergencyLinks = document.querySelectorAll('[href*="crisis"], [href*="988"]');
+  emergencyLinks.forEach(link => {
+    link.addEventListener('click', function() {
+      // Track emergency resource usage (anonymized)
+      // This helps improve support resources
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'emergency_resource_accessed', {
+          'event_category': 'support',
+          'event_label': 'footer_crisis_link'
+        });
+      }
+    });
+  });
+});</code></pre>
+            </div>
+          </div>
+
+          <!-- Color Usage Guidelines -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4 text-azurite-blue-900"
+            >
+              Color Usage in Footer Components
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <h4
+                  class="font-montserrat font-medium text-base text-grey-800 mb-3"
+                >
+                  Emergency & Crisis Support
+                </h4>
+                <div class="space-y-3">
+                  <div class="flex items-center space-x-3">
+                    <div class="w-6 h-6 bg-rhodochrosite-rose rounded"></div>
+                    <span class="font-montserrat text-sm text-grey-800"
+                      >rhodochrosite-rose for crisis buttons</span
+                    >
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <div
+                      class="w-6 h-6 bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded"
+                    ></div>
+                    <span class="font-montserrat text-sm text-grey-800"
+                      >Light backgrounds for emergency sections</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h4
+                  class="font-montserrat font-medium text-base text-grey-800 mb-3"
+                >
+                  Navigation & Actions
+                </h4>
+                <div class="space-y-3">
+                  <div class="flex items-center space-x-3">
+                    <div class="w-6 h-6 bg-azurite-blue rounded"></div>
+                    <span class="font-montserrat text-sm text-grey-800"
+                      >azurite-blue for primary navigation</span
+                    >
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <div class="w-6 h-6 bg-chrysocolla-green rounded"></div>
+                    <span class="font-montserrat text-sm text-grey-800"
+                      >chrysocolla-green for positive actions</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testing Checklist -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4 text-azurite-blue-900"
+            >
+              Trauma-Informed Testing Checklist
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <h4
+                  class="font-montserrat font-medium text-base text-grey-800 mb-3"
+                >
+                  Accessibility Testing
+                </h4>
+                <ul class="space-y-2 text-sm">
+                  <li class="flex items-center">
+                    <input
+                      type="checkbox"
+                      class="mr-2 text-chrysocolla-green"
+                      checked
+                      disabled
+                    />
+                    <span class="font-montserrat text-grey-800"
+                      >Screen reader navigation works correctly</span
+                    >
+                  </li>
+                  <li class="flex items-center">
+                    <input
+                      type="checkbox"
+                      class="mr-2 text-chrysocolla-green"
+                      checked
+                      disabled
+                    />
+                    <span class="font-montserrat text-grey-800"
+                      >All links have sufficient color contrast</span
+                    >
+                  </li>
+                  <li class="flex items-center">
+                    <input
+                      type="checkbox"
+                      class="mr-2 text-chrysocolla-green"
+                      checked
+                      disabled
+                    />
+                    <span class="font-montserrat text-grey-800"
+                      >Keyboard navigation works on all elements</span
+                    >
+                  </li>
+                  <li class="flex items-center">
+                    <input
+                      type="checkbox"
+                      class="mr-2 text-chrysocolla-green"
+                      checked
+                      disabled
+                    />
+                    <span class="font-montserrat text-grey-800"
+                      >Focus indicators are clearly visible</span
+                    >
+                  </li>
+                  <li class="flex items-center">
+                    <input
+                      type="checkbox"
+                      class="mr-2 text-chrysocolla-green"
+                      checked
+                      disabled
+                    />
+                    <span class="font-montserrat text-grey-800"
+                      >ARIA labels are properly implemented</span
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h4
+                  class="font-montserrat font-medium text-base text-grey-800 mb-3"
+                >
+                  Trauma-Informed Testing
+                </h4>
+                <ul class="space-y-2 text-sm">
+                  <li class="flex items-center">
+                    <input
+                      type="checkbox"
+                      class="mr-2 text-chrysocolla-green"
+                      checked
+                      disabled
+                    />
+                    <span class="font-montserrat text-grey-800"
+                      >Emergency resources are immediately visible</span
+                    >
+                  </li>
+                  <li class="flex items-center">
+                    <input
+                      type="checkbox"
+                      class="mr-2 text-chrysocolla-green"
+                      checked
+                      disabled
+                    />
+                    <span class="font-montserrat text-grey-800"
+                      >Information hierarchy reduces cognitive load</span
+                    >
+                  </li>
+                  <li class="flex items-center">
+                    <input
+                      type="checkbox"
+                      class="mr-2 text-chrysocolla-green"
+                      checked
+                      disabled
+                    />
+                    <span class="font-montserrat text-grey-800"
+                      >Mobile sections can be collapsed for control</span
+                    >
+                  </li>
+                  <li class="flex items-center">
+                    <input
+                      type="checkbox"
+                      class="mr-2 text-chrysocolla-green"
+                      checked
+                      disabled
+                    />
+                    <span class="font-montserrat text-grey-800"
+                      >No overwhelming amount of information exposed</span
+                    >
+                  </li>
+                  <li class="flex items-center">
+                    <input
+                      type="checkbox"
+                      class="mr-2 text-chrysocolla-green"
+                      checked
+                      disabled
+                    />
+                    <span class="font-montserrat text-grey-800"
+                      >Crisis support uses calming, not alarming colors</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Implementation Code Examples -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4 text-azurite-blue-900"
+            >
+              Implementation Code Examples
+            </h3>
+
+            <h4
+              class="font-montserrat font-medium text-base text-grey-800 mb-3"
+            >
+              Basic Footer Structure
+            </h4>
+            <div
+              class="bg-grey-900 text-grey-100 p-6 rounded-lg text-sm overflow-x-auto mb-6"
+            >
+              <pre><code>&lt;!-- Basic Trauma-Informed Footer --&gt;
+&lt;footer class="bg-gradient-to-b from-selenite-white-100 to-selenite-white-200 border-t border-grey-200" 
+        role="contentinfo" 
+        aria-label="Site footer"&gt;
+  
+  &lt;!-- Emergency Support Banner --&gt;
+  &lt;div class="bg-rhodochrosite-rose-50 border-b border-rhodochrosite-rose-200 p-4"&gt;
+    &lt;div class="flex items-center justify-between"&gt;
+      &lt;div class="flex items-center space-x-3"&gt;
+        &lt;div class="bg-rhodochrosite-rose text-selenite-white-50 h-8 w-8 flex items-center justify-center rounded-full"&gt;
+          &lt;!-- Crisis icon --&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;h3 class="font-montserrat font-medium text-sm text-rhodochrosite-rose-800"&gt;
+            Crisis Support Available 24/7
+          &lt;/h3&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="flex space-x-3"&gt;
+        &lt;a href="tel:988" 
+           class="bg-rhodochrosite-rose text-selenite-white-50 px-4 py-2 rounded-md"&gt;
+          Call 988
+        &lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Main Footer Navigation --&gt;
+  &lt;div class="grid grid-cols-1 md:grid-cols-4 gap-8 p-8"&gt;
+    &lt;nav aria-labelledby="footer-learning-heading"&gt;
+      &lt;h3 id="footer-learning-heading" 
+          class="font-playfair font-bold text-lg text-azurite-blue-900 mb-4"&gt;
+        Learning & Courses
+      &lt;/h3&gt;
+      &lt;ul class="space-y-3" role="list"&gt;
+        &lt;li&gt;
+          &lt;a href="/courses" 
+             class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline"&gt;
+            Browse All Courses
+          &lt;/a&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/footer&gt;</code></pre>
+            </div>
+
+            <h4
+              class="font-montserrat font-medium text-base text-grey-800 mb-3"
+            >
+              Mobile Collapsible Section
+            </h4>
+            <div
+              class="bg-grey-900 text-grey-100 p-6 rounded-lg text-sm overflow-x-auto mb-6"
+            >
+              <pre><code>&lt;!-- Mobile Collapsible Footer Section --&gt;
+&lt;details class="group border-b border-grey-200"&gt;
+  &lt;summary class="flex items-center justify-between py-3 cursor-pointer list-none"&gt;
+    &lt;span class="font-playfair font-bold text-lg text-azurite-blue-900"&gt;
+      Learning & Courses
+    &lt;/span&gt;
+    &lt;svg class="h-5 w-5 text-grey-600 group-open:rotate-180 transition-transform duration-200" 
+         fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;
+      &lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /&gt;
+    &lt;/svg&gt;
+  &lt;/summary&gt;
+  &lt;div class="pb-4 pl-4 space-y-2"&gt;
+    &lt;a href="/courses" class="block font-montserrat text-sm text-grey-700 py-1"&gt;
+      Browse All Courses
+    &lt;/a&gt;
+    &lt;a href="/courses/core" class="block font-montserrat text-sm text-grey-700 py-1"&gt;
+      Core Courses
+    &lt;/a&gt;
+  &lt;/div&gt;
+&lt;/details&gt;</code></pre>
+            </div>
+
+            <h4
+              class="font-montserrat font-medium text-base text-grey-800 mb-3"
+            >
+              Responsive CSS Classes
+            </h4>
+            <div
+              class="bg-grey-900 text-grey-100 p-6 rounded-lg text-sm overflow-x-auto"
+            >
+              <pre><code>/* Trauma-Informed Footer Styles */
+.footer-emergency-banner {
+  @apply bg-rhodochrosite-rose-50 border-rhodochrosite-rose-200 p-4;
+}
+
+.footer-emergency-button {
+  @apply bg-rhodochrosite-rose text-selenite-white-50 px-4 py-2 rounded-md;
+  @apply hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-2 focus:ring-rhodochrosite-rose-300;
+  @apply transition-all duration-300;
+}
+
+.footer-nav-heading {
+  @apply font-playfair font-bold text-lg text-azurite-blue-900 mb-4;
+}
+
+.footer-nav-link {
+  @apply font-montserrat text-sm text-grey-700;
+  @apply hover:text-azurite-blue-600 hover:underline;
+  @apply focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded;
+  @apply transition-all duration-300;
+}
+
+/* Mobile Collapsible Sections */
+.mobile-footer-section {
+  @apply lg:hidden;
+}
+
+.mobile-footer-toggle {
+  @apply flex items-center justify-between py-3 cursor-pointer list-none;
+  @apply font-playfair font-bold text-lg text-azurite-blue-900;
+}
+
+.mobile-footer-content {
+  @apply pb-4 pl-4 space-y-2;
+}
+
+/* Responsive Grid Layout */
+.footer-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12;
+}
+
+/* Focus and Accessibility */
+.footer-focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded;
+}
+
+/* Emergency Support Styling */
+.emergency-support-card {
+  @apply bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-md p-4;
+}
+
+.support-button-primary {
+  @apply bg-rhodochrosite-rose text-selenite-white-50 px-4 py-2 rounded-md font-medium;
+  @apply hover:bg-rhodochrosite-rose-600 transition-all duration-300;
+}
+
+.support-button-secondary {
+  @apply border border-rhodochrosite-rose text-rhodochrosite-rose px-4 py-2 rounded-md font-medium;
+  @apply hover:bg-rhodochrosite-rose-50 transition-all duration-300;
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Structure: Systematic, reusable for all component pages -->
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200 px-8">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab Logomark"
+          class="h-6"
+        />
+      </div>
+    </footer>
+  </body>
+</html>

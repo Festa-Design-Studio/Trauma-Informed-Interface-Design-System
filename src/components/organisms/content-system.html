@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Content Components - Trauma-Informed Interface</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Safe Space Button -->
+    <div class="safe-space-button fixed bottom-6 right-6 z-50">
+      <button
+        id="emergencySafeSpace"
+        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-lg sm:text-base"
+        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+      >
+        Exit to Safe Space ✕
+      </button>
+    </div>
+
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/index.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Main
+          </a>
+        </nav>
+      </div>
+
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Content Components
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          Trauma-informed content presentation components including accessible
+          video players, structured lesson content, and progressive disclosure
+          patterns that prioritize user safety and control.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md shadow-soft p-2"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="/src/components/atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+            >Atomic Structure</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Content Components</li>
+      </ol>
+    </nav>
+
+    <!-- Main content -->
+    <main class="max-w-4xl mx-auto space-y-16">
+      <!-- Content Components Overview -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          id="overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Content Components Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            Our content components prioritize emotional safety, user control,
+            and accessibility. The video player includes calm, predictable
+            controls with immediate pause options, while lesson content uses
+            structured markup and progressive disclosure to prevent overwhelm.
+          </p>
+
+          <!-- Component Feature Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div
+              class="bg-selenite-white-50 border border-chrysocolla-green-200 rounded-lg p-6 text-center"
+            >
+              <div
+                class="w-12 h-12 bg-chrysocolla-green-100 rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <svg
+                  class="w-6 h-6 text-chrysocolla-green-700"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h8m-9-4V8a3 3 0 015.196-2M7 21l3-3 9-9a5.657 5.657 0 00-8-8L10 2l-3 3v4.5"
+                  ></path>
+                </svg>
+              </div>
+              <h3
+                class="font-montserrat font-medium text-chrysocolla-green-800 mb-2"
+              >
+                User Control
+              </h3>
+              <p class="font-montserrat text-grey-700 text-sm">
+                Users control video playback, content depth, and pacing
+                throughout their learning experience.
+              </p>
+            </div>
+
+            <div
+              class="bg-selenite-white-50 border border-azurite-blue-200 rounded-lg p-6 text-center"
+            >
+              <div
+                class="w-12 h-12 bg-azurite-blue-100 rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <svg
+                  class="w-6 h-6 text-azurite-blue-700"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+              </div>
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-800 mb-2"
+              >
+                WCAG 2.1 AA
+              </h3>
+              <p class="font-montserrat text-grey-700 text-sm">
+                Full keyboard navigation, screen reader support, and high
+                contrast ratios ensure universal access.
+              </p>
+            </div>
+
+            <div
+              class="bg-selenite-white-50 border border-rhodochrosite-rose-200 rounded-lg p-6 text-center"
+            >
+              <div
+                class="w-12 h-12 bg-rhodochrosite-rose-100 rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <svg
+                  class="w-6 h-6 text-rhodochrosite-rose-700"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                  ></path>
+                </svg>
+              </div>
+              <h3
+                class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-2"
+              >
+                Emotional Safety
+              </h3>
+              <p class="font-montserrat text-grey-700 text-sm">
+                Gentle transitions, content warnings, and break reminders
+                support emotional regulation and wellbeing.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Video Player Component -->
+      <section aria-labelledby="video-player-heading">
+        <h2
+          id="video-player-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Trauma-Informed Video Player
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Our video player uses Vimeo's WCAG 2.1 AA compliant player with
+            custom trauma-informed controls. Features include immediate pause
+            access, calm visual design, and optional transcript display.
+          </p>
+
+          <!-- Video Player Demo -->
+          <div class="space-y-6">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Interactive Video Player
+            </h3>
+
+            <!-- Video Container -->
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg overflow-hidden shadow-soft"
+            >
+              <!-- Video Player Wrapper -->
+              <div class="relative bg-grey-900 aspect-video">
+                <!-- Vimeo Embed with trauma-informed parameters -->
+                <iframe
+                  src="https://player.vimeo.com/video/76979871?badge=0&amp;autopause=1&amp;player_id=0&amp;app_id=58479&amp;keyboard=false&amp;autoplay=0&amp;loop=0&amp;muted=0&amp;controls=1&amp;title=1&amp;byline=1&amp;portrait=1"
+                  width="100%"
+                  height="100%"
+                  frameborder="0"
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  allowfullscreen
+                  title="Introduction to Trauma-Informed Design - Learn about creating safe digital spaces"
+                  class="absolute inset-0"
+                ></iframe>
+
+                <!-- Emergency Pause Overlay (appears on focus/hover) -->
+                <div
+                  class="absolute top-4 right-4 opacity-0 hover:opacity-100 focus-within:opacity-100 transition-opacity duration-300"
+                >
+                  <button
+                    class="bg-rhodochrosite-rose text-selenite-white-50 px-3 py-2 rounded-md text-sm font-medium shadow-lg hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-2 focus:ring-rhodochrosite-rose-300"
+                    onclick="pauseAllVideos()"
+                    aria-label="Emergency pause - immediately pause video"
+                  >
+                    ⏸ Emergency Pause
+                  </button>
+                </div>
+              </div>
+
+              <!-- Video Content Info -->
+              <div class="p-6 bg-selenite-white-50">
+                <h4
+                  class="font-playfair font-bold text-lg text-azurite-blue-900 mb-3"
+                >
+                  Introduction to Trauma-Informed Design
+                </h4>
+
+                <!-- Content Notice -->
+                <div
+                  class="bg-azurite-blue-50 border-l-4 border-azurite-blue-300 p-4 mb-4 rounded-r-md"
+                >
+                  <p class="font-montserrat text-azurite-blue-800 text-sm">
+                    <span class="font-medium">Content Notice:</span> This video
+                    discusses trauma and its effects. You can pause, skip, or
+                    view the transcript at any time. Take breaks as needed.
+                  </p>
+                </div>
+
+                <!-- Video Controls and Options -->
+                <div class="flex flex-wrap gap-4 mb-4">
+                  <button
+                    class="bg-chrysocolla-green text-selenite-white-50 px-4 py-2 rounded-md text-sm font-medium hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-300 transition-all duration-300"
+                    onclick="toggleTranscript()"
+                  >
+                    📄 Show Transcript
+                  </button>
+
+                  <button
+                    class="border-2 border-chrysocolla-green text-chrysocolla-green px-4 py-2 rounded-md text-sm font-medium hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-200 transition-all duration-300"
+                    onclick="showBreakReminder()"
+                  >
+                    ⏰ Set Break Reminder
+                  </button>
+
+                  <button
+                    class="text-azurite-blue bg-transparent px-4 py-2 rounded-md text-sm font-medium hover:bg-azurite-blue-50 focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 transition-all duration-300"
+                    onclick="showAudioDescription()"
+                  >
+                    🔊 Audio Description
+                  </button>
+                </div>
+
+                <!-- Hidden Transcript -->
+                <div
+                  id="video-transcript"
+                  class="hidden bg-selenite-white-100 border border-grey-200 rounded-md p-4 mt-4"
+                >
+                  <h5 class="font-montserrat font-medium text-grey-800 mb-3">
+                    Video Transcript
+                  </h5>
+                  <div
+                    class="prose prose-sm max-w-none font-montserrat text-grey-700 leading-relaxed"
+                  >
+                    <p class="mb-4">
+                      <span class="font-medium">[0:00]</span> Welcome to this
+                      introduction to trauma-informed design. In this lesson,
+                      we'll explore how digital interfaces can either support or
+                      inadvertently harm users who have experienced trauma.
+                    </p>
+                    <p class="mb-4">
+                      <span class="font-medium">[0:15]</span> Trauma-informed
+                      design is about creating digital experiences that
+                      prioritize safety, predictability, and user control. It's
+                      not just about avoiding harm—it's about actively
+                      supporting healing and empowerment.
+                    </p>
+                    <p class="mb-4">
+                      <span class="font-medium">[0:30]</span> Throughout this
+                      course, you'll learn practical techniques for implementing
+                      these principles in your own design work. Remember, you
+                      can pause, rewind, or take breaks at any time.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Break Reminder (Hidden by default) -->
+                <div
+                  id="break-reminder"
+                  class="hidden bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-4 mt-4"
+                >
+                  <p class="font-montserrat text-chrysocolla-green-800 text-sm">
+                    <span class="font-medium">Break Reminder Set:</span> We'll
+                    gently remind you to take a break after 15 minutes of
+                    viewing. Your wellbeing matters.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Implementation Code -->
+            <details class="bg-grey-50 rounded-lg p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Video Player Implementation
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Trauma-Informed Video Player --&gt;
+&lt;div class="bg-selenite-white-50 border border-grey-200 rounded-lg overflow-hidden shadow-soft"&gt;
+  &lt;div class="relative bg-grey-900 aspect-video"&gt;
+    &lt;iframe
+      src="https://player.vimeo.com/video/[VIDEO_ID]?badge=0&amp;autopause=1&amp;keyboard=false&amp;autoplay=0&amp;controls=1"
+      width="100%"
+      height="100%"
+      frameborder="0"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      title="[Descriptive video title]"
+      class="absolute inset-0"
+    &gt;&lt;/iframe&gt;
+    
+    &lt;!-- Emergency Pause Overlay --&gt;
+    &lt;div class="absolute top-4 right-4 opacity-0 hover:opacity-100 focus-within:opacity-100 transition-opacity duration-300"&gt;
+      &lt;button class="bg-rhodochrosite-rose text-selenite-white-50 px-3 py-2 rounded-md text-sm font-medium"&gt;
+        ⏸ Emergency Pause
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Content Controls --&gt;
+  &lt;div class="p-6 bg-selenite-white-50"&gt;
+    &lt;div class="bg-azurite-blue-50 border-l-4 border-azurite-blue-300 p-4 mb-4 rounded-r-md"&gt;
+      &lt;p class="font-montserrat text-azurite-blue-800 text-sm"&gt;
+        &lt;span class="font-medium"&gt;Content Notice:&lt;/span&gt; [Content warning details]
+      &lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lesson Content Component -->
+      <section aria-labelledby="lesson-content-heading">
+        <h2
+          id="lesson-content-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Structured Lesson Content
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Lesson content uses progressive disclosure, clear headings, and
+            gentle visual hierarchy to prevent cognitive overwhelm while
+            maintaining accessibility.
+          </p>
+
+          <!-- Lesson Content Demo -->
+          <div class="space-y-6">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Sample Lesson: Understanding Trauma Responses
+            </h3>
+
+            <!-- Lesson Content Container -->
+            <article
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg overflow-hidden shadow-soft"
+            >
+              <!-- Lesson Header -->
+              <header
+                class="bg-gradient-to-r from-azurite-blue-50 to-azurite-blue-100 p-6 border-b border-azurite-blue-200"
+              >
+                <div class="flex items-start justify-between">
+                  <div>
+                    <h4
+                      class="font-playfair font-bold text-xl text-azurite-blue-900 mb-2"
+                    >
+                      Lesson 2.1: Understanding Trauma Responses
+                    </h4>
+                    <p
+                      class="font-montserrat text-azurite-blue-700 text-sm mb-4"
+                    >
+                      Estimated reading time: 8-12 minutes • Self-paced learning
+                    </p>
+
+                    <!-- Learning Objectives (Collapsible) -->
+                    <details class="bg-azurite-blue-50 rounded-md p-4">
+                      <summary
+                        class="font-montserrat font-medium text-azurite-blue-800 cursor-pointer text-sm"
+                      >
+                        Learning Objectives (Click to expand)
+                      </summary>
+                      <ul class="mt-3 space-y-2 text-sm text-azurite-blue-700">
+                        <li class="flex items-start">
+                          <span class="text-chrysocolla-green mr-2 mt-0.5"
+                            >•</span
+                          >
+                          <span
+                            >Identify the four primary trauma responses: fight,
+                            flight, freeze, and fawn</span
+                          >
+                        </li>
+                        <li class="flex items-start">
+                          <span class="text-chrysocolla-green mr-2 mt-0.5"
+                            >•</span
+                          >
+                          <span
+                            >Understand how trauma responses manifest in digital
+                            interactions</span
+                          >
+                        </li>
+                        <li class="flex items-start">
+                          <span class="text-chrysocolla-green mr-2 mt-0.5"
+                            >•</span
+                          >
+                          <span
+                            >Learn design strategies that support emotional
+                            regulation</span
+                          >
+                        </li>
+                      </ul>
+                    </details>
+                  </div>
+
+                  <!-- Progress Indicator -->
+                  <div class="text-right">
+                    <div class="bg-selenite-white-50 rounded-md p-3">
+                      <p class="font-montserrat text-xs text-grey-600 mb-1">
+                        Module Progress
+                      </p>
+                      <div
+                        class="w-20 h-2 bg-grey-200 rounded-full overflow-hidden"
+                      >
+                        <div
+                          class="w-1/3 h-full bg-chrysocolla-green rounded-full"
+                        ></div>
+                      </div>
+                      <p class="font-montserrat text-xs text-grey-600 mt-1">
+                        2 of 6 lessons
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </header>
+
+              <!-- Lesson Body -->
+              <div class="p-6 lg:p-8">
+                <!-- Content Warning -->
+                <div
+                  class="bg-rhodochrosite-rose-50 border-l-4 border-rhodochrosite-rose p-4 mb-8 rounded-r-md"
+                >
+                  <h5
+                    class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-2"
+                  >
+                    Content Notice
+                  </h5>
+                  <p
+                    class="font-montserrat text-rhodochrosite-rose-700 text-sm mb-3"
+                  >
+                    This lesson discusses trauma responses and may include
+                    examples that some learners find challenging. You can:
+                  </p>
+                  <div class="flex flex-wrap gap-3">
+                    <button
+                      class="bg-selenite-white-50 text-rhodochrosite-rose-700 px-3 py-1 rounded text-xs border border-rhodochrosite-rose-200 hover:bg-rhodochrosite-rose-50 focus:outline-none focus:ring-2 focus:ring-rhodochrosite-rose-300 transition-all duration-300"
+                    >
+                      Skip to Summary
+                    </button>
+                    <button
+                      class="bg-selenite-white-50 text-rhodochrosite-rose-700 px-3 py-1 rounded text-xs border border-rhodochrosite-rose-200 hover:bg-rhodochrosite-rose-50 focus:outline-none focus:ring-2 focus:ring-rhodochrosite-rose-300 transition-all duration-300"
+                    >
+                      View Text-Only Version
+                    </button>
+                    <button
+                      class="bg-selenite-white-50 text-rhodochrosite-rose-700 px-3 py-1 rounded text-xs border border-rhodochrosite-rose-200 hover:bg-rhodochrosite-rose-50 focus:outline-none focus:ring-2 focus:ring-rhodochrosite-rose-300 transition-all duration-300"
+                    >
+                      Take a Break
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="prose prose-lg max-w-none">
+                  <!-- Section 1 -->
+                  <section class="mb-8">
+                    <h3
+                      class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+                    >
+                      The Four Primary Trauma Responses
+                    </h3>
+
+                    <p
+                      class="font-montserrat text-body text-grey-800 leading-relaxed mb-6"
+                    >
+                      When faced with perceived threats, our nervous system
+                      activates one of four primary responses. Understanding
+                      these responses helps us design interfaces that feel safe
+                      and supportive rather than triggering or overwhelming.
+                    </p>
+
+                    <!-- Response Cards -->
+                    <div
+                      class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8 not-prose"
+                    >
+                      <div
+                        class="bg-selenite-white-100 border border-grey-200 rounded-lg p-4"
+                      >
+                        <h4
+                          class="font-montserrat font-medium text-azurite-blue-800 mb-2"
+                        >
+                          Fight Response
+                        </h4>
+                        <p
+                          class="font-montserrat text-grey-700 text-sm leading-relaxed"
+                        >
+                          Aggressive behavior, confrontation, or defensive
+                          actions. In digital contexts, this might manifest as
+                          angry user feedback or abandoning tasks when
+                          frustrated.
+                        </p>
+                      </div>
+
+                      <div
+                        class="bg-selenite-white-100 border border-grey-200 rounded-lg p-4"
+                      >
+                        <h4
+                          class="font-montserrat font-medium text-azurite-blue-800 mb-2"
+                        >
+                          Flight Response
+                        </h4>
+                        <p
+                          class="font-montserrat text-grey-700 text-sm leading-relaxed"
+                        >
+                          Escape or avoidance behaviors. Users might quickly
+                          leave websites, avoid certain features, or feel
+                          overwhelmed by complex interfaces.
+                        </p>
+                      </div>
+
+                      <div
+                        class="bg-selenite-white-100 border border-grey-200 rounded-lg p-4"
+                      >
+                        <h4
+                          class="font-montserrat font-medium text-azurite-blue-800 mb-2"
+                        >
+                          Freeze Response
+                        </h4>
+                        <p
+                          class="font-montserrat text-grey-700 text-sm leading-relaxed"
+                        >
+                          Feeling stuck or unable to act. Users might hesitate
+                          to click buttons, spend excessive time on simple
+                          tasks, or feel paralyzed by choices.
+                        </p>
+                      </div>
+
+                      <div
+                        class="bg-selenite-white-100 border border-grey-200 rounded-lg p-4"
+                      >
+                        <h4
+                          class="font-montserrat font-medium text-azurite-blue-800 mb-2"
+                        >
+                          Fawn Response
+                        </h4>
+                        <p
+                          class="font-montserrat text-grey-700 text-sm leading-relaxed"
+                        >
+                          People-pleasing or compliance behaviors. Users might
+                          agree to terms without reading, avoid providing
+                          feedback, or suppress their actual needs.
+                        </p>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- Progressive Disclosure Section -->
+                  <section class="mb-8">
+                    <details
+                      class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg overflow-hidden"
+                    >
+                      <summary
+                        class="font-playfair font-bold text-base text-azurite-blue-900 p-4 cursor-pointer hover:bg-azurite-blue-100 transition-colors duration-200"
+                      >
+                        Deep Dive: Trauma Responses in Digital Interactions
+                      </summary>
+                      <div class="p-4 pt-0 border-t border-azurite-blue-200">
+                        <h4
+                          class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+                        >
+                          How Trauma Responses Manifest Online
+                        </h4>
+                        <p
+                          class="font-montserrat text-body text-grey-800 leading-relaxed mb-4"
+                        >
+                          Digital interfaces can trigger trauma responses
+                          through unpredictable behavior, overwhelming
+                          information, or designs that feel coercive or
+                          controlling. Understanding these patterns helps us
+                          create more supportive experiences.
+                        </p>
+
+                        <div class="bg-selenite-white-50 rounded-md p-4 mb-4">
+                          <h5
+                            class="font-montserrat font-medium text-grey-800 mb-2"
+                          >
+                            Design Strategies for Support
+                          </h5>
+                          <ul
+                            class="space-y-2 font-montserrat text-grey-700 text-sm"
+                          >
+                            <li class="flex items-start">
+                              <span class="text-chrysocolla-green mr-2 mt-0.5"
+                                >✓</span
+                              >
+                              <span
+                                >Provide clear escape routes and undo
+                                options</span
+                              >
+                            </li>
+                            <li class="flex items-start">
+                              <span class="text-chrysocolla-green mr-2 mt-0.5"
+                                >✓</span
+                              >
+                              <span
+                                >Use predictable layouts and consistent
+                                navigation</span
+                              >
+                            </li>
+                            <li class="flex items-start">
+                              <span class="text-chrysocolla-green mr-2 mt-0.5"
+                                >✓</span
+                              >
+                              <span
+                                >Offer content in multiple formats and pacing
+                                options</span
+                              >
+                            </li>
+                            <li class="flex items-start">
+                              <span class="text-chrysocolla-green mr-2 mt-0.5"
+                                >✓</span
+                              >
+                              <span
+                                >Validate all user choices without
+                                judgment</span
+                              >
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </details>
+                  </section>
+
+                  <!-- Reflection Section -->
+                  <section class="mb-8">
+                    <div
+                      class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-lg p-6"
+                    >
+                      <h4
+                        class="font-playfair font-bold text-lg text-chrysocolla-green-800 mb-4"
+                      >
+                        Reflection Exercise
+                      </h4>
+                      <p
+                        class="font-montserrat text-chrysocolla-green-700 text-sm mb-4"
+                      >
+                        Take a moment to reflect on your own experiences with
+                        digital interfaces. Have you ever felt overwhelmed,
+                        stuck, or frustrated while using a website or app?
+                      </p>
+
+                      <details>
+                        <summary
+                          class="font-montserrat font-medium text-chrysocolla-green-800 cursor-pointer text-sm"
+                        >
+                          Optional: Journal Prompts
+                        </summary>
+                        <div
+                          class="mt-3 space-y-3 text-sm text-chrysocolla-green-700"
+                        >
+                          <p>
+                            • What design elements make you feel safe and in
+                            control?
+                          </p>
+                          <p>
+                            • When have you felt overwhelmed by an interface?
+                            What triggered that feeling?
+                          </p>
+                          <p>
+                            • How might you apply trauma-informed principles to
+                            your own design work?
+                          </p>
+                        </div>
+                      </details>
+                    </div>
+                  </section>
+
+                  <!-- Media Block Example -->
+                  <section class="mb-8">
+                    <h3
+                      class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+                    >
+                      Interactive Example
+                    </h3>
+
+                    <div
+                      class="bg-selenite-white-100 border border-grey-200 rounded-lg p-6"
+                    >
+                      <div class="flex items-start space-x-4">
+                        <div
+                          class="w-16 h-16 bg-azurite-blue-100 rounded-lg flex items-center justify-center flex-shrink-0"
+                        >
+                          <svg
+                            class="w-8 h-8 text-azurite-blue-600"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                            ></path>
+                          </svg>
+                        </div>
+                        <div>
+                          <h4
+                            class="font-montserrat font-medium text-grey-800 mb-2"
+                          >
+                            Try This: Trauma-Informed Button Design
+                          </h4>
+                          <p
+                            class="font-montserrat text-grey-700 text-sm mb-4 leading-relaxed"
+                          >
+                            Compare these two button approaches. Notice how the
+                            trauma-informed version provides clear information
+                            and reduces anxiety.
+                          </p>
+
+                          <div class="space-y-4">
+                            <div>
+                              <p
+                                class="font-montserrat text-xs text-grey-600 mb-2"
+                              >
+                                Traditional approach:
+                              </p>
+                              <button
+                                class="bg-error text-white px-4 py-2 rounded font-bold text-sm"
+                              >
+                                SUBMIT NOW - LIMITED TIME!
+                              </button>
+                            </div>
+
+                            <div>
+                              <p
+                                class="font-montserrat text-xs text-grey-600 mb-2"
+                              >
+                                Trauma-informed approach:
+                              </p>
+                              <button
+                                class="bg-chrysocolla-green text-selenite-white-50 px-4 py-2 rounded font-medium text-sm hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-300 transition-all duration-300"
+                              >
+                                Continue When Ready
+                              </button>
+                              <p
+                                class="font-montserrat text-xs text-grey-600 mt-1"
+                              >
+                                You can save your progress and return anytime
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+
+                <!-- Lesson Footer -->
+                <footer class="mt-8 pt-6 border-t border-grey-200">
+                  <div
+                    class="flex flex-col sm:flex-row items-start sm:items-center justify-between space-y-4 sm:space-y-0"
+                  >
+                    <div class="space-y-2">
+                      <p class="font-montserrat text-sm text-grey-600">
+                        Lesson completed • Great progress!
+                      </p>
+                      <div class="flex items-center space-x-2">
+                        <div
+                          class="w-24 h-2 bg-grey-200 rounded-full overflow-hidden"
+                        >
+                          <div
+                            class="w-full h-full bg-chrysocolla-green rounded-full"
+                          ></div>
+                        </div>
+                        <span class="font-montserrat text-xs text-grey-600"
+                          >100%</span
+                        >
+                      </div>
+                    </div>
+
+                    <div class="flex space-x-3">
+                      <button
+                        class="border-2 border-chrysocolla-green text-chrysocolla-green px-4 py-2 rounded-md text-sm font-medium hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-200 transition-all duration-300"
+                      >
+                        Previous Lesson
+                      </button>
+                      <button
+                        class="bg-chrysocolla-green text-selenite-white-50 px-4 py-2 rounded-md text-sm font-medium hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-300 transition-all duration-300"
+                      >
+                        Next Lesson
+                      </button>
+                    </div>
+                  </div>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Implementation Code -->
+            <details class="bg-grey-50 rounded-lg p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Lesson Content Implementation
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Structured Lesson Content --&gt;
+&lt;article class="bg-selenite-white-50 border border-grey-200 rounded-lg overflow-hidden shadow-soft"&gt;
+  &lt;!-- Lesson Header with Progress --&gt;
+  &lt;header class="bg-gradient-to-r from-azurite-blue-50 to-azurite-blue-100 p-6"&gt;
+    &lt;h4 class="font-playfair font-bold text-xl text-azurite-blue-900 mb-2"&gt;
+      [Lesson Title]
+    &lt;/h4&gt;
+    &lt;p class="font-montserrat text-azurite-blue-700 text-sm mb-4"&gt;
+      Estimated reading time: [X] minutes • Self-paced learning
+    &lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;!-- Lesson Body --&gt;
+  &lt;div class="p-6 lg:p-8"&gt;
+    &lt;!-- Content Warning --&gt;
+    &lt;div class="bg-rhodochrosite-rose-50 border-l-4 border-rhodochrosite-rose p-4 mb-8 rounded-r-md"&gt;
+      &lt;h5 class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-2"&gt;Content Notice&lt;/h5&gt;
+      &lt;p class="font-montserrat text-rhodochrosite-rose-700 text-sm mb-3"&gt;
+        [Content warning details and user options]
+      &lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Progressive Disclosure --&gt;
+    &lt;details class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg"&gt;
+      &lt;summary class="font-playfair font-bold text-base text-azurite-blue-900 p-4 cursor-pointer"&gt;
+        [Section Title]
+      &lt;/summary&gt;
+      &lt;div class="p-4 pt-0"&gt;
+        [Detailed content]
+      &lt;/div&gt;
+    &lt;/details&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Implementation Guidelines -->
+      <section aria-labelledby="guidelines-heading">
+        <h2
+          id="guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- Trauma-Informed Principles -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Trauma-Informed Design Decisions
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div
+                class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-chrysocolla-green-800 mb-3"
+                >
+                  Content Safety
+                </h4>
+                <ul
+                  class="space-y-2 font-montserrat text-chrysocolla-green-700 text-sm"
+                >
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span
+                      >Always provide content warnings before potentially
+                      triggering material</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span
+                      >Offer multiple content formats (text, audio,
+                      summary)</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span
+                      >Include emergency pause/exit options on all media</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span
+                      >Use progressive disclosure to prevent information
+                      overwhelm</span
+                    >
+                  </li>
+                </ul>
+              </div>
+
+              <div
+                class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+                >
+                  User Control
+                </h4>
+                <ul
+                  class="space-y-2 font-montserrat text-azurite-blue-700 text-sm"
+                >
+                  <li class="flex items-start">
+                    <span class="text-azurite-blue-600 mr-2 mt-0.5">•</span>
+                    <span
+                      >Never auto-play media content without explicit user
+                      consent</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-azurite-blue-600 mr-2 mt-0.5">•</span>
+                    <span
+                      >Provide clear skip options for all non-essential
+                      content</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-azurite-blue-600 mr-2 mt-0.5">•</span>
+                    <span>Allow users to control pacing and break timing</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-azurite-blue-600 mr-2 mt-0.5">•</span>
+                    <span
+                      >Validate all user choices without creating pressure</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessibility Considerations -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              WCAG 2.1 AA Implementation
+            </h3>
+            <div
+              class="bg-selenite-white-200 border border-grey-300 rounded-lg p-6"
+            >
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div>
+                  <h4 class="font-montserrat font-medium text-grey-800 mb-4">
+                    Video Player Requirements
+                  </h4>
+                  <ul class="space-y-3 font-montserrat text-grey-700 text-sm">
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                      <span
+                        >Keyboard navigation disabled (keyboard=false) to
+                        prevent WCAG conflicts</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                      <span
+                        >Descriptive title attributes on iframe elements</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                      <span>Captions available for all audio content</span>
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                      <span>No autoplay enabled (autoplay=0)</span>
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                      <span>Emergency pause controls always accessible</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 class="font-montserrat font-medium text-grey-800 mb-4">
+                    Content Structure
+                  </h4>
+                  <ul class="space-y-3 font-montserrat text-grey-700 text-sm">
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                      <span>Semantic HTML with proper heading hierarchy</span>
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                      <span
+                        >High contrast ratios (minimum 4.5:1 for normal
+                        text)</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                      <span>Focus indicators on all interactive elements</span>
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                      <span
+                        >Screen reader compatible markup and ARIA labels</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                      <span>Alternative text for all meaningful images</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Usage Best Practices -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Usage Best Practices
+            </h3>
+            <div
+              class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-lg p-6"
+            >
+              <h4
+                class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-4"
+              >
+                Content Warning Guidelines
+              </h4>
+              <div class="space-y-4">
+                <p class="font-montserrat text-rhodochrosite-rose-700 text-sm">
+                  Content warnings should be specific, actionable, and provide
+                  clear alternatives for users who choose not to engage with
+                  potentially triggering material.
+                </p>
+                <div class="bg-selenite-white-50 rounded-md p-4">
+                  <h5
+                    class="font-montserrat font-medium text-grey-800 mb-2 text-sm"
+                  >
+                    Effective Content Warning Structure:
+                  </h5>
+                  <ol
+                    class="list-decimal list-inside space-y-1 font-montserrat text-grey-700 text-xs"
+                  >
+                    <li>
+                      Brief, specific description of potentially challenging
+                      content
+                    </li>
+                    <li>
+                      Multiple user options (skip, alternative format, take
+                      break)
+                    </li>
+                    <li>
+                      Reassurance about user control and self-paced learning
+                    </li>
+                    <li>
+                      Clear visual distinction using gentle rhodochrosite-rose
+                      color
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-grey-50 rounded-lg p-6">
+              <h4 class="font-montserrat font-medium text-grey-800 mb-4">
+                Performance & Loading
+              </h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <h5
+                    class="font-montserrat font-medium text-grey-800 mb-2 text-sm"
+                  >
+                    Video Optimization
+                  </h5>
+                  <ul class="space-y-1 font-montserrat text-grey-600 text-xs">
+                    <li>
+                      • Use Vimeo's adaptive streaming for optimal quality
+                    </li>
+                    <li>• Implement lazy loading for video embeds</li>
+                    <li>• Provide bandwidth-friendly poster images</li>
+                    <li>• Include download options for offline access</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5
+                    class="font-montserrat font-medium text-grey-800 mb-2 text-sm"
+                  >
+                    Content Loading
+                  </h5>
+                  <ul class="space-y-1 font-montserrat text-grey-600 text-xs">
+                    <li>• Progressive enhancement for content sections</li>
+                    <li>• Graceful degradation without JavaScript</li>
+                    <li>• Loading states that don't create anxiety</li>
+                    <li>• Clear progress indicators for longer content</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Structure -->
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab Logomark"
+          class="h-6"
+        />
+      </div>
+    </footer>
+
+    <!-- Emergency Safe Space JavaScript and CSS -->
+    <style>
+      /* Safe Mode Styles */
+      .safe-mode {
+        background-color: #fefcfa !important;
+      }
+
+      .safe-mode *,
+      .safe-mode *::before,
+      .safe-mode *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .safe-mode main {
+        max-width: 42rem !important;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .safe-mode h1 {
+        font-size: 1.75rem !important;
+        color: #284251 !important;
+        margin-bottom: 1.5rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode p {
+        font-size: 1.125rem !important;
+        color: #264c52 !important;
+        line-height: 1.8 !important;
+        margin-bottom: 2rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode .safe-space-button button {
+        background-color: #264c52 !important;
+        animation: none !important;
+      }
+
+      .safe-mode .safe-space-button button:hover {
+        background-color: #1e3d42 !important;
+      }
+    </style>
+
+    <script>
+      // Emergency Safe Space Implementation
+      class EmergencySafeSpace {
+        constructor() {
+          this.isActive = localStorage.getItem("safeSpaceActive") === "true";
+          this.init();
+        }
+
+        init() {
+          this.bindEvents();
+          if (this.isActive) {
+            this.activateSafeSpace();
+            this.updateButtonState();
+          }
+        }
+
+        bindEvents() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+
+          emergencyButton.addEventListener("click", () => {
+            if (this.isActive) {
+              this.deactivateSafeSpace();
+            } else {
+              this.activateSafeSpace();
+            }
+          });
+
+          // Emergency activation shortcut (Ctrl/Cmd + Shift + S)
+          document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "S") {
+              e.preventDefault();
+              this.activateSafeSpace();
+            }
+          });
+        }
+
+        activateSafeSpace() {
+          document.body.classList.add("safe-mode");
+          this.isActive = true;
+          localStorage.setItem("safeSpaceActive", "true");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Emergency Safe Space activated. Interface simplified immediately. You are in control."
+          );
+        }
+
+        deactivateSafeSpace() {
+          document.body.classList.remove("safe-mode");
+          this.isActive = false;
+          localStorage.setItem("safeSpaceActive", "false");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Safe Space deactivated. Full interface restored."
+          );
+        }
+
+        updateButtonState() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+          if (this.isActive) {
+            emergencyButton.textContent = "✓ Safe Space Active";
+          } else {
+            emergencyButton.textContent = "Exit to Safe Space ✕";
+          }
+        }
+
+        announceStateChange(message) {
+          const announcement = document.createElement("div");
+          announcement.setAttribute("aria-live", "assertive");
+          announcement.setAttribute("aria-atomic", "true");
+          announcement.className = "sr-only";
+          announcement.textContent = message;
+          document.body.appendChild(announcement);
+
+          setTimeout(() => {
+            if (document.body.contains(announcement)) {
+              document.body.removeChild(announcement);
+            }
+          }, 2000);
+        }
+      }
+
+      // Video Player Controls
+      function pauseAllVideos() {
+        const iframes = document.querySelectorAll("iframe");
+        iframes.forEach((iframe) => {
+          if (iframe.src.includes("vimeo.com")) {
+            iframe.contentWindow.postMessage('{"method":"pause"}', "*");
+          }
+        });
+
+        // Announce to screen readers
+        const announcement = document.createElement("div");
+        announcement.setAttribute("aria-live", "assertive");
+        announcement.className = "sr-only";
+        announcement.textContent = "All videos paused immediately";
+        document.body.appendChild(announcement);
+
+        setTimeout(() => {
+          if (document.body.contains(announcement)) {
+            document.body.removeChild(announcement);
+          }
+        }, 2000);
+      }
+
+      function toggleTranscript() {
+        const transcript = document.getElementById("video-transcript");
+        const button = event.target;
+
+        if (transcript.classList.contains("hidden")) {
+          transcript.classList.remove("hidden");
+          button.textContent = "📄 Hide Transcript";
+          button.setAttribute("aria-expanded", "true");
+        } else {
+          transcript.classList.add("hidden");
+          button.textContent = "📄 Show Transcript";
+          button.setAttribute("aria-expanded", "false");
+        }
+      }
+
+      function showBreakReminder() {
+        const reminder = document.getElementById("break-reminder");
+        reminder.classList.remove("hidden");
+
+        // Set actual break reminder (simplified for demo)
+        setTimeout(() => {
+          if (!document.body.classList.contains("safe-mode")) {
+            alert(
+              "Gentle reminder: Consider taking a break if you need one. Your wellbeing matters."
+            );
+          }
+        }, 900000); // 15 minutes
+      }
+
+      function showAudioDescription() {
+        alert(
+          "Audio description: This feature would provide detailed narration of visual elements in the video content."
+        );
+      }
+
+      // Initialize Emergency Safe Space
+      document.addEventListener("DOMContentLoaded", () => {
+        new EmergencySafeSpace();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep:*)",
+      "Bash(find:*)",
+      "Bash(/Users/abayomi/.nvm/versions/node/v22.14.0/lib/node_modules/@anthropic-ai/claude-code/vendor/ripgrep/arm64-darwin/rg -n \"font-playfair font-bold.*text-grey-\" /Users/abayomi/Documents/uiui/src --type html)",
+      "Bash(/Users/abayomi/.nvm/versions/node/v22.14.0/lib/node_modules/@anthropic-ai/claude-code/vendor/ripgrep/arm64-darwin/rg -n -A 2 -B 2 \"h[2-4].*text-azurite-blue-900\" /Users/abayomi/Documents/uiui/src --type html)",
+      "Bash(/Users/abayomi/.nvm/versions/node/v22.14.0/lib/node_modules/@anthropic-ai/claude-code/vendor/ripgrep/arm64-darwin/rg -n -C 3 \"text-h[2-4].*text-azurite-blue-900\" /Users/abayomi/Documents/uiui/src --type html)",
+      "Bash(rg:*)",
+      "Bash(/Users/abayomi/.nvm/versions/node/v22.14.0/lib/node_modules/@anthropic-ai/claude-code/vendor/ripgrep/arm64-darwin/rg -n \"font-playfair font-bold\" /Users/abayomi/Documents/uiui/src --type html)",
+      "Bash(/Users/abayomi/.nvm/versions/node/v22.14.0/lib/node_modules/@anthropic-ai/claude-code/vendor/ripgrep/arm64-darwin/rg -n \"<h[1-4].*font-playfair\" /Users/abayomi/Documents/uiui/src --type html)",
+      "Bash(/Users/abayomi/.nvm/versions/node/v22.14.0/lib/node_modules/@anthropic-ai/claude-code/vendor/ripgrep/arm64-darwin/rg -n \"class=\"\".*font-playfair.*font-bold\" /Users/abayomi/Documents/uiui/src --type html)",
+      "Bash(/Users/abayomi/.nvm/versions/node/v22.14.0/lib/node_modules/@anthropic-ai/claude-code/vendor/ripgrep/arm64-darwin/rg -n \"text-h[1-4]\" /Users/abayomi/Documents/uiui/src --type html)",
+      "Bash(/Users/abayomi/.nvm/versions/node/v22.14.0/lib/node_modules/@anthropic-ai/claude-code/vendor/ripgrep/arm64-darwin/rg -n \"font-playfair.*text-black\\|font-playfair.*text-gray\" /Users/abayomi/Documents/uiui/src --type html)",
+      "Bash(/Users/abayomi/.nvm/versions/node/v22.14.0/lib/node_modules/@anthropic-ai/claude-code/vendor/ripgrep/arm64-darwin/rg -n \"text-black\\|text-gray\" /Users/abayomi/Documents/uiui/src --type html)",
+      "Bash(npm run dev:*)",
+      "Bash(/Users/abayomi/.nvm/versions/node/v22.14.0/lib/node_modules/@anthropic-ai/claude-code/vendor/ripgrep/arm64-darwin/rg \"bg-azurite-blue text-selenite-white-50.*text-base sm:text-sm\\\"\" src/components/molecules/alert.html)",
+      "Bash(npm run build:*)",
+      "Bash(npm run serve:*)",
+      "Bash(mkdir:*)",
+      "Bash(timeout 5s npm run serve)",
+      "Bash(true)",
+      "Bash(ls:*)",
+      "Bash(git init:*)",
+      "Bash(git remote add:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": []
+  }
+}

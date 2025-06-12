@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Navigation - Trauma-Informed Interface</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;900&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Exit Button (Always Present) -->
+    <button
+      id="emergencyExit"
+      class="fixed top-4 right-4 z-50 bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-lg text-base sm:text-sm hover:bg-rhodochrosite-rose-600"
+      aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+    >
+      Exit to Safe Space ✕
+    </button>
+
+    <!-- Main Navigation Component -->
+    <nav class="bg-selenite-white-100 border-b border-grey-200 shadow-sm sticky top-0 z-40" aria-label="Main navigation">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <!-- Logo -->
+          <div class="flex-shrink-0 flex items-center">
+            <a href="#" class="flex items-center space-x-3 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300 rounded-md p-1">
+              <div class="w-8 h-8 bg-azurite-blue rounded-full flex items-center justify-center">
+                <span class="text-selenite-white-50 font-playfair font-bold text-sm">DG</span>
+              </div>
+              <span class="font-playfair font-bold text-azurite-blue-900 text-lg hidden sm:block">Dr. G's Lab</span>
+            </a>
+          </div>
+
+          <!-- Desktop Navigation -->
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-baseline space-x-4">
+              <a href="#" class="text-azurite-blue-900 hover:text-azurite-blue-700 hover:bg-azurite-blue-50 px-3 py-2 rounded-md text-sm font-medium font-montserrat transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-azurite-blue-200">
+                Home
+              </a>
+              <div class="relative" id="coursesDropdown">
+                <button
+                  class="text-grey-700 hover:text-azurite-blue-700 hover:bg-azurite-blue-50 px-3 py-2 rounded-md text-sm font-medium font-montserrat transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 flex items-center"
+                  id="coursesToggle"
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                >
+                  Courses
+                  <svg class="ml-1 h-4 w-4 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                <div class="absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-selenite-white-50 border border-grey-200 hidden" id="coursesMenu">
+                  <div class="py-2">
+                    <a href="#" class="block px-4 py-2 text-sm font-montserrat text-grey-700 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 transition-all duration-300">
+                      Core Courses
+                    </a>
+                    <a href="#" class="block px-4 py-2 text-sm font-montserrat text-grey-700 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 transition-all duration-300">
+                      Specializations
+                    </a>
+                    <a href="#" class="block px-4 py-2 text-sm font-montserrat text-grey-700 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 transition-all duration-300">
+                      Certifications
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <a href="#" class="text-grey-700 hover:text-azurite-blue-700 hover:bg-azurite-blue-50 px-3 py-2 rounded-md text-sm font-medium font-montserrat transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-azurite-blue-200">
+                Resources
+              </a>
+              <a href="#" class="text-grey-700 hover:text-azurite-blue-700 hover:bg-azurite-blue-50 px-3 py-2 rounded-md text-sm font-medium font-montserrat transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-azurite-blue-200">
+                Support
+              </a>
+            </div>
+          </div>
+
+          <!-- User Actions -->
+          <div class="hidden md:flex items-center space-x-4">
+            <button class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 font-medium py-2 px-4 rounded-md transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 font-montserrat text-sm">
+              My Dashboard
+            </button>
+            <div class="relative" id="userDropdown">
+              <button
+                class="flex items-center text-grey-700 hover:text-azurite-blue-700 focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 rounded-full"
+                id="userToggle"
+                aria-expanded="false"
+                aria-haspopup="true"
+              >
+                <div class="w-8 h-8 bg-azurite-blue-100 rounded-full flex items-center justify-center">
+                  <span class="text-azurite-blue-700 font-montserrat font-medium text-sm">U</span>
+                </div>
+              </button>
+              <div class="absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-selenite-white-50 border border-grey-200 hidden" id="userMenu">
+                <div class="py-2">
+                  <a href="#" class="block px-4 py-2 text-sm font-montserrat text-grey-700 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 transition-all duration-300">
+                    Profile Settings
+                  </a>
+                  <a href="#" class="block px-4 py-2 text-sm font-montserrat text-grey-700 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 transition-all duration-300">
+                    Learning Preferences
+                  </a>
+                  <a href="#" class="block px-4 py-2 text-sm font-montserrat text-grey-700 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 transition-all duration-300">
+                    Support Resources
+                  </a>
+                  <hr class="my-2 border-grey-200">
+                  <a href="#" class="block px-4 py-2 text-sm font-montserrat text-grey-700 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 transition-all duration-300">
+                    Sign Out
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <div class="md:hidden">
+            <button
+              id="mobileMenuToggle"
+              class="text-grey-700 hover:text-azurite-blue-700 hover:bg-azurite-blue-50 p-2 rounded-md transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-azurite-blue-200"
+              aria-expanded="false"
+              aria-controls="mobileMenu"
+              aria-label="Toggle main menu"
+            >
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" id="menuIcon">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <svg class="h-6 w-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" id="closeIcon">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div class="md:hidden hidden" id="mobileMenu">
+          <div class="px-2 pt-2 pb-3 space-y-1 border-t border-grey-200 bg-selenite-white-100">
+            <a href="#" class="text-azurite-blue-900 hover:text-azurite-blue-700 hover:bg-azurite-blue-50 block px-3 py-2 rounded-md text-base font-medium font-montserrat transition-all duration-300">
+              Home
+            </a>
+            <div class="space-y-1">
+              <button
+                class="text-grey-700 hover:text-azurite-blue-700 hover:bg-azurite-blue-50 block px-3 py-2 rounded-md text-base font-medium font-montserrat transition-all duration-300 w-full text-left flex items-center justify-between"
+                id="mobileCoursesToggle"
+              >
+                Courses
+                <svg class="h-4 w-4 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="pl-4 space-y-1 hidden" id="mobileCoursesMenu">
+                <a href="#" class="text-grey-600 hover:text-azurite-blue-700 hover:bg-azurite-blue-50 block px-3 py-2 rounded-md text-sm font-montserrat transition-all duration-300">
+                  Core Courses
+                </a>
+                <a href="#" class="text-grey-600 hover:text-azurite-blue-700 hover:bg-azurite-blue-50 block px-3 py-2 rounded-md text-sm font-montserrat transition-all duration-300">
+                  Specializations
+                </a>
+                <a href="#" class="text-grey-600 hover:text-azurite-blue-700 hover:bg-azurite-blue-50 block px-3 py-2 rounded-md text-sm font-montserrat transition-all duration-300">
+                  Certifications
+                </a>
+              </div>
+            </div>
+            <a href="#" class="text-grey-700 hover:text-azurite-blue-700 hover:bg-azurite-blue-50 block px-3 py-2 rounded-md text-base font-medium font-montserrat transition-all duration-300">
+              Resources
+            </a>
+            <a href="#" class="text-grey-700 hover:text-azurite-blue-700 hover:bg-azurite-blue-50 block px-3 py-2 rounded-md text-base font-medium font-montserrat transition-all duration-300">
+              Support
+            </a>
+            <div class="pt-4 border-t border-grey-200 space-y-2">
+              <button class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 font-medium py-2 px-4 rounded-md transition-all duration-300 font-montserrat text-sm w-full">
+                My Dashboard
+              </button>
+              <a href="#" class="text-grey-700 hover:text-azurite-blue-700 hover:bg-azurite-blue-50 block px-3 py-2 rounded-md text-base font-medium font-montserrat transition-all duration-300">
+                Profile Settings
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <div class="flex items-center space-x-4">
+          <nav>
+            <a
+              href="/src/components/atoms/design-foundations.html"
+              class="text-azurite-blue-600 hover:text-azurite-blue-700 transition-all duration-300"
+            >
+              ← Back to Design Foundations
+            </a>
+          </nav>
+        </div>
+      </div>
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Media Components
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          Trauma-informed media components designed to provide users with
+          control, clear expectations, and safe content experiences across all
+          media types.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md px-md py-sm shadow-soft"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="/src/components/atoms/design-foundations.html"
+            class="hover:underline text-azurite-blue-600"
+            >Design Foundations</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Media Components</li>
+      </ol>
+    </nav>
+
+    <main class="max-w-4xl mx-auto space-y-16">
+      <!-- Trauma-Informed Icons Section -->
+      <section aria-labelledby="icons-heading">
+        <h2
+          id="icons-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          1. Trauma-Informed Icon System
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Our icon system uses gentle, universally recognizable symbols that
+            support emotional safety and clear communication. All icons are
+            sourced from NucleoApp and optimized for trauma-informed
+            interactions.
+          </p>
+
+          <!-- Icon Categories -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Icon Categories & Sizes
+            </h3>
+            <div
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-4"
+            >
+              <!-- Safety & Emergency Icons -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 sm:p-4"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-rhodochrosite-rose-800 mb-4"
+                >
+                  Safety & Emergency
+                </h4>
+                <div class="space-y-3">
+                  <div class="flex items-center space-x-3">
+                    <div
+                      class="w-10 h-10 bg-rhodochrosite-rose-100 rounded-full flex items-center justify-center"
+                    >
+                      <img
+                        src="/src/assets/icons/safety-and-support/exit.svg"
+                        alt="Exit"
+                        class="w-6 h-6 text-rhodochrosite-rose"
+                      />
+                    </div>
+                    <div>
+                      <p class="font-montserrat text-sm font-medium">
+                        Exit (40px)
+                      </p>
+                      <p class="font-montserrat text-xs text-grey-600">
+                        Emergency exits
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <div
+                      class="w-8 h-8 bg-rhodochrosite-rose-100 rounded-full flex items-center justify-center"
+                    >
+                      <img
+                        src="/src/assets/icons/safety-and-support/heart.svg"
+                        alt="Heart"
+                        class="w-5 h-5 text-rhodochrosite-rose"
+                      />
+                    </div>
+                    <div>
+                      <p class="font-montserrat text-sm font-medium">
+                        Heart (24px)
+                      </p>
+                      <p class="font-montserrat text-xs text-grey-600">
+                        Support resources
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <div
+                      class="w-6 h-6 bg-rhodochrosite-rose-100 rounded-full flex items-center justify-center"
+                    >
+                      <img
+                        src="/src/assets/icons/safety-and-support/warning.svg"
+                        alt="Warning"
+                        class="w-4 h-4 text-rhodochrosite-rose"
+                      />
+                    </div>
+                    <div>
+                      <p class="font-montserrat text-sm font-medium">
+                        Warning (20px)
+                      </p>
+                      <p class="font-montserrat text-xs text-grey-600">
+                        Content alerts
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Learning & Progress Icons -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 sm:p-4"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-azurite-blue-800 mb-4"
+                >
+                  Learning & Progress
+                </h4>
+                <div class="space-y-3">
+                  <div class="flex items-center space-x-3">
+                    <div
+                      class="w-10 h-10 bg-azurite-blue-100 rounded-full flex items-center justify-center"
+                    >
+                      <img
+                        src="/src/assets/icons/progress-and-status/star.svg"
+                        alt="Star"
+                        class="w-6 h-6 text-azurite-blue"
+                      />
+                    </div>
+                    <div>
+                      <p class="font-montserrat text-sm font-medium">
+                        Course (32px)
+                      </p>
+                      <p class="font-montserrat text-xs text-grey-600">
+                        Main courses
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <div
+                      class="w-8 h-8 bg-chrysocolla-green-100 rounded-full flex items-center justify-center"
+                    >
+                      <img
+                        src="/src/assets/icons/progress-and-status/check.svg"
+                        alt="Check"
+                        class="w-5 h-5 text-chrysocolla-green"
+                      />
+                    </div>
+                    <div>
+                      <p class="font-montserrat text-sm font-medium">
+                        Check (24px)
+                      </p>
+                      <p class="font-montserrat text-xs text-grey-600">
+                        Completed items
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <div
+                      class="w-6 h-6 bg-sunstone-orange-100 rounded-full flex items-center justify-center"
+                    >
+                      <img
+                        src="/src/assets/icons/progress-and-status/trophy.svg"
+                        alt="Trophy"
+                        class="w-4 h-4 text-sunstone-orange"
+                      />
+                    </div>
+                    <div>
+                      <p class="font-montserrat text-sm font-medium">
+                        Trophy (20px)
+                      </p>
+                      <p class="font-montserrat text-xs text-grey-600">
+                        Achievements
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Content & Media Icons -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 sm:p-4"
+              >
+                <h4
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
+                >
+                  Content & Media
+                </h4>
+                <div class="space-y-3">
+                  <div class="flex items-center space-x-3">
+                    <div
+                      class="w-10 h-10 bg-azurite-blue-100 rounded-full flex items-center justify-center"
+                    >
+                      <img
+                        src="/src/assets/icons/content-and-learning/video.svg"
+                        alt="Video"
+                        class="w-6 h-6 text-azurite-blue"
+                      />
+                    </div>
+                    <div>
+                      <p class="font-montserrat text-sm font-medium">
+                        Video (32px)
+                      </p>
+                      <p class="font-montserrat text-xs text-grey-600">
+                        Video content
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <div
+                      class="w-8 h-8 bg-grey-100 rounded-full flex items-center justify-center"
+                    >
+                      <img
+                        src="/src/assets/icons/content-and-learning/document.svg"
+                        alt="Document"
+                        class="w-5 h-5 text-grey-600"
+                      />
+                    </div>
+                    <div>
+                      <p class="font-montserrat text-sm font-medium">
+                        Document (24px)
+                      </p>
+                      <p class="font-montserrat text-xs text-grey-600">
+                        Text materials
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <div
+                      class="w-6 h-6 bg-chrysocolla-green-100 rounded-full flex items-center justify-center"
+                    >
+                      <img
+                        src="/src/assets/icons/content-and-learning/download.svg"
+                        alt="Download"
+                        class="w-4 h-4 text-chrysocolla-green"
+                      />
+                    </div>
+                    <div>
+                      <p class="font-montserrat text-sm font-medium">
+                        Download (20px)
+                      </p>
+                      <p class="font-montserrat text-xs text-grey-600">
+                        Resource access
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Icon Usage Guidelines -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Usage Guidelines
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mb-3"
+                >
+                  Color Application
+                </h4>
+                <div class="space-y-3">
+                  <div class="flex items-center space-x-3">
+                    <div class="w-4 h-4 bg-rhodochrosite-rose rounded"></div>
+                    <span class="font-montserrat text-sm"
+                      >Emergency & Safety</span
+                    >
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <div class="w-4 h-4 bg-azurite-blue rounded"></div>
+                    <span class="font-montserrat text-sm">Primary Actions</span>
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <div class="w-4 h-4 bg-chrysocolla-green rounded"></div>
+                    <span class="font-montserrat text-sm"
+                      >Success & Progress</span
+                    >
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <div class="w-4 h-4 bg-sunstone-orange rounded"></div>
+                    <span class="font-montserrat text-sm"
+                      >Highlights & Achievements</span
+                    >
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <div class="w-4 h-4 bg-grey-600 rounded"></div>
+                    <span class="font-montserrat text-sm"
+                      >Neutral & Technical</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mb-3"
+                >
+                  Size Standards
+                </h4>
+                <div class="space-y-3">
+                  <div class="flex items-center space-x-3">
+                    <div class="w-4 h-4 bg-grey-300 rounded"></div>
+                    <span class="font-montserrat text-sm"
+                      >16px - Small inline icons</span
+                    >
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <div class="w-5 h-5 bg-grey-300 rounded"></div>
+                    <span class="font-montserrat text-sm"
+                      >20px - Standard UI icons</span
+                    >
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <div class="w-6 h-6 bg-grey-300 rounded"></div>
+                    <span class="font-montserrat text-sm"
+                      >24px - Prominent elements</span
+                    >
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-grey-300 rounded"></div>
+                    <span class="font-montserrat text-sm"
+                      >32px - Feature icons</span
+                    >
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-grey-300 rounded"></div>
+                    <span class="font-montserrat text-sm"
+                      >40px+ - Emergency exits</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trauma-Informed Video Containers Section -->
+      <section aria-labelledby="video-containers-heading">
+        <h2
+          id="video-containers-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          2. Trauma-Informed Video Containers
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-12">
+          <p class="font-montserrat text-grey-800 text-body">
+            Video containers designed to give users control over their viewing
+            experience, with clear content warnings, alternative formats, and
+            gentle interactions.
+          </p>
+
+          <!-- Standard Video Player -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Standard Video Player
+            </h3>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+            >
+              <div
+                class="relative aspect-ratio-16/9 bg-grey-900 rounded-md overflow-hidden mb-4"
+              >
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <button
+                    class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 w-16 h-16 rounded-full flex items-center justify-center transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 shadow-gentle"
+                  >
+                    <img
+                      src="/src/assets/icons/content-and-learning/play.svg"
+                      alt="Play"
+                      class="w-6 h-6 ml-1"
+                    />
+                  </button>
+                </div>
+                <!-- Video metadata overlay -->
+                <div class="absolute bottom-4 left-4 right-4">
+                  <div class="bg-grey-900 bg-opacity-75 rounded px-3 py-2">
+                    <div
+                      class="flex items-center justify-between text-selenite-white-50"
+                    >
+                      <span class="font-montserrat text-sm"
+                        >Introduction to Trauma-Informed Design</span
+                      >
+                      <span class="font-montserrat text-sm">15:42</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Video Controls -->
+              <div class="flex flex-wrap items-center gap-4">
+                <button
+                  class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 transition-all duration-300 text-base sm:text-sm shadow-gentle"
+                >
+                  Play Video
+                </button>
+                <button
+                  class="border-2 border-chrysocolla-green text-chrysocolla-green font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 transition-all duration-300 text-base sm:text-sm shadow-gentle"
+                >
+                  Show Transcript
+                </button>
+                <button
+                  class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 transition-all duration-300 text-base sm:text-sm underline underline-offset-2"
+                >
+                  Audio Only
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video with Content Warning -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Video with Content Warning
+            </h3>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+            >
+              <!-- Content Warning -->
+              <div
+                class="bg-rhodochrosite-rose-50 border-l-4 border-rhodochrosite-rose p-4 rounded-r-md mb-6"
+              >
+                <div class="flex items-start">
+                  <img
+                    src="/src/assets/icons/safety-and-support/warning.svg"
+                    alt="Warning"
+                    class="w-5 h-5 text-rhodochrosite-rose mr-3 mt-0.5 flex-shrink-0"
+                  />
+                  <div>
+                    <h4
+                      class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-2"
+                    >
+                      Content Notice
+                    </h4>
+                    <p
+                      class="font-montserrat text-sm text-rhodochrosite-rose-700 mb-4"
+                    >
+                      This video discusses difficult topics related to trauma.
+                      You can preview the summary, skip this content, or
+                      continue when you're ready.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                      <button
+                        class="bg-selenite-white-50 text-rhodochrosite-rose border border-rhodochrosite-rose-200 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md hover:bg-rhodochrosite-rose-50 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 transition-all duration-300 text-base sm:text-sm shadow-gentle"
+                      >
+                        View Summary
+                      </button>
+                      <button
+                        class="bg-selenite-white-50 text-grey-700 border border-grey-300 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md hover:bg-grey-50 focus:outline-none focus:ring-4 focus:ring-grey-200 transition-all duration-300 text-base sm:text-sm shadow-gentle"
+                      >
+                        Skip Section
+                      </button>
+                      <button
+                        class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 transition-all duration-300 text-base sm:text-sm shadow-gentle"
+                      >
+                        I'm Ready to Continue
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Video Player (initially hidden) -->
+              <div
+                id="warning-video"
+                class="relative aspect-ratio-16/9 bg-grey-900 rounded-md overflow-hidden opacity-50 pointer-events-none"
+              >
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <div class="text-center text-selenite-white-50">
+                    <img
+                      src="/src/assets/icons/content-and-learning/play.svg"
+                      alt="Play"
+                      class="w-12 h-12 mx-auto mb-2 opacity-50"
+                    />
+                    <p class="font-montserrat text-sm opacity-75">
+                      Content will be available after confirmation
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video with Alternative Formats -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Video with Alternative Formats
+            </h3>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+            >
+              <!-- Format Selection -->
+              <div class="mb-6">
+                <h4 class="font-montserrat font-medium text-grey-800 mb-3">
+                  Choose your preferred format:
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <label class="relative">
+                    <input
+                      type="radio"
+                      name="format"
+                      value="video"
+                      class="sr-only peer focus:ring-trauma-focus focus:shadow-gentle-focus hover:bg-trauma-hover active:bg-trauma-active"
+                      checked
+                    />
+                    <div
+                      class="border-2 border-grey-200 peer-checked:border-chrysocolla-green peer-checked:bg-chrysocolla-green-50 rounded-lg p-4 cursor-pointer transition-all duration-300 hover:border-grey-300"
+                    >
+                      <div class="flex items-center space-x-3">
+                        <img
+                          src="/src/assets/icons/content-and-learning/video.svg"
+                          alt="Video"
+                          class="w-6 h-6 text-azurite-blue"
+                        />
+                        <div>
+                          <p class="font-montserrat font-medium text-sm">
+                            Video
+                          </p>
+                          <p class="font-montserrat text-xs text-grey-600">
+                            Full video experience
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="relative">
+                    <input
+                      type="radio"
+                      name="format"
+                      value="audio"
+                      class="sr-only peer focus:ring-trauma-focus focus:shadow-gentle-focus hover:bg-trauma-hover active:bg-trauma-active"
+                    />
+                    <div
+                      class="border-2 border-grey-200 peer-checked:border-chrysocolla-green peer-checked:bg-chrysocolla-green-50 rounded-lg p-4 cursor-pointer transition-all duration-300 hover:border-grey-300"
+                    >
+                      <div class="flex items-center space-x-3">
+                        <img
+                          src="/src/assets/icons/content-and-learning/audio.svg"
+                          alt="Audio"
+                          class="w-6 h-6 text-azurite-blue"
+                        />
+                        <div>
+                          <p class="font-montserrat font-medium text-sm">
+                            Audio Only
+                          </p>
+                          <p class="font-montserrat text-xs text-grey-600">
+                            Listen without video
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </label>
+                  <label class="relative">
+                    <input
+                      type="radio"
+                      name="format"
+                      value="text"
+                      class="sr-only peer focus:ring-trauma-focus focus:shadow-gentle-focus hover:bg-trauma-hover active:bg-trauma-active"
+                    />
+                    <div
+                      class="border-2 border-grey-200 peer-checked:border-chrysocolla-green peer-checked:bg-chrysocolla-green-50 rounded-lg p-4 cursor-pointer transition-all duration-300 hover:border-grey-300"
+                    >
+                      <div class="flex items-center space-x-3">
+                        <img
+                          src="/src/assets/icons/content-and-learning/document.svg"
+                          alt="Document"
+                          class="w-6 h-6 text-azurite-blue"
+                        />
+                        <div>
+                          <p class="font-montserrat font-medium text-sm">
+                            Text Summary
+                          </p>
+                          <p class="font-montserrat text-xs text-grey-600">
+                            Read key points
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Video Player -->
+              <div
+                class="relative aspect-ratio-16/9 bg-grey-900 rounded-md overflow-hidden mb-4"
+              >
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <button
+                    class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 w-16 h-16 rounded-full flex items-center justify-center transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 shadow-gentle"
+                  >
+                    <img
+                      src="/src/assets/icons/content-and-learning/play.svg"
+                      alt="Play"
+                      class="w-6 h-6 ml-1"
+                    />
+                  </button>
+                </div>
+              </div>
+
+              <!-- Additional Options -->
+              <div
+                class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-4"
+              >
+                <h5
+                  class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+                >
+                  Accessibility Options
+                </h5>
+                <div class="flex flex-wrap gap-3">
+                  <button
+                    class="text-azurite-blue hover:text-azurite-blue-700 font-medium text-base sm:text-sm underline underline-offset-2 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 rounded px-1 bg-transparent transition-all duration-300"
+                  >
+                    Enable Captions
+                  </button>
+                  <button
+                    class="text-azurite-blue hover:text-azurite-blue-700 font-medium text-base sm:text-sm underline underline-offset-2 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 rounded px-1 bg-transparent transition-all duration-300"
+                  >
+                    Adjust Playback Speed
+                  </button>
+                  <button
+                    class="text-azurite-blue hover:text-azurite-blue-700 font-medium text-base sm:text-sm underline underline-offset-2 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 rounded px-1 bg-transparent transition-all duration-300"
+                  >
+                    Download Transcript
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Enhanced Trauma-Informed Vimeo Video Player -->
+          <div class="mt-12">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-6 text-azurite-blue-900"
+            >
+              Enhanced Trauma-Informed Video Player
+            </h3>
+
+            <!-- Content Preparation Section -->
+            <div
+              class="bg-azurite-blue-50 border-l-4 border-azurite-blue-400 rounded-r-lg p-6 mb-8"
+            >
+              <div class="flex items-start space-x-3">
+                <img
+                  src="/src/assets/icons/emotional-support/mindfulness.svg"
+                  alt="Mindfulness"
+                  class="w-6 h-6 text-azurite-blue-600 mt-0.5 flex-shrink-0"
+                />
+                <div>
+                  <h4
+                    class="font-montserrat font-semibold text-azurite-blue-900 mb-2"
+                  >
+                    Take a Moment Before Watching
+                  </h4>
+                  <p
+                    class="font-montserrat text-azurite-blue-800 text-sm mb-4 leading-relaxed"
+                  >
+                    This video contains educational content about design
+                    principles. Feel free to pause, skip, or step away at any
+                    time. You have complete control over your viewing
+                    experience.
+                  </p>
+                  <div class="flex flex-wrap gap-3">
+                    <span
+                      class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-azurite-blue-100 text-azurite-blue-800"
+                    >
+                      <img
+                        src="/src/assets/icons/progress-and-status/clock.svg"
+                        alt="Duration"
+                        class="w-3 h-3 mr-1"
+                      />
+                      Duration: 8:42
+                    </span>
+                    <span
+                      class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-chrysocolla-green-100 text-chrysocolla-green-800"
+                    >
+                      <img
+                        src="/src/assets/icons/accessibility/captions.svg"
+                        alt="Captions"
+                        class="w-3 h-3 mr-1"
+                      />
+                      Captions Available
+                    </span>
+                    <span
+                      class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-selenite-white-200 text-grey-700"
+                    >
+                      <img
+                        src="/src/assets/icons/content-and-learning/transcript.svg"
+                        alt="Transcript"
+                        class="w-3 h-3 mr-1"
+                      />
+                      Full Transcript
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Video Player Container -->
+            <div
+              class="bg-selenite-white-100 border border-grey-200 rounded-2xl shadow-gentle overflow-hidden max-w-4xl mx-auto"
+            >
+              <!-- Video Section -->
+              <div class="bg-selenite-white-50 p-8">
+                <div
+                  class="relative aspect-video bg-grey-900 rounded-xl overflow-hidden shadow-gentle"
+                >
+                  <iframe
+                    src="https://player.vimeo.com/video/76979871?title=0&byline=0&portrait=0&controls=1"
+                    title="Educational video about design principles"
+                    frameborder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowfullscreen
+                    class="w-full h-full"
+                  ></iframe>
+
+                  <!-- Gentle Overlay for Initial State -->
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none opacity-0 hover:opacity-100 transition-opacity duration-300"
+                  >
+                    <div class="absolute bottom-4 left-4 right-4">
+                      <div
+                        class="bg-black/60 backdrop-blur-sm rounded-lg px-4 py-2"
+                      >
+                        <p class="text-white text-sm font-montserrat">
+                          Remember: You can pause, mute, or stop at any time
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Enhanced Control Panel -->
+              <div
+                class="bg-selenite-white-50 px-8 py-6 border-t border-grey-200"
+              >
+                <div class="space-y-6">
+                  <!-- Primary Controls -->
+                  <div>
+                    <h5
+                      class="font-montserrat font-medium text-grey-800 mb-3 text-sm uppercase tracking-wide"
+                    >
+                      Playback Controls
+                    </h5>
+                    <div class="flex flex-wrap gap-3">
+                      <button
+                        class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-lg transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 text-sm shadow-gentle flex items-center space-x-2"
+                      >
+                        <img
+                          src="/src/assets/icons/content-and-learning/play.svg"
+                          alt="Play"
+                          class="w-4 h-4"
+                        />
+                        <span>Play Video</span>
+                      </button>
+                      <button
+                        class="bg-selenite-white-50 text-grey-700 border border-grey-300 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-lg hover:bg-grey-50 focus:outline-none focus:ring-4 focus:ring-grey-200 transition-all duration-300 text-sm shadow-gentle flex items-center space-x-2"
+                      >
+                        <img
+                          src="/src/assets/icons/content-and-learning/pause.svg"
+                          alt="Pause"
+                          class="w-4 h-4"
+                        />
+                        <span>Pause</span>
+                      </button>
+                      <button
+                        class="bg-selenite-white-50 text-grey-700 border border-grey-300 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-lg hover:bg-grey-50 focus:outline-none focus:ring-4 focus:ring-grey-200 transition-all duration-300 text-sm shadow-gentle flex items-center space-x-2"
+                      >
+                        <img
+                          src="/src/assets/icons/accessibility/volume.svg"
+                          alt="Volume"
+                          class="w-4 h-4"
+                        />
+                        <span>Mute</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Accessibility & Comfort Options -->
+                  <div>
+                    <h5
+                      class="font-montserrat font-medium text-grey-800 mb-3 text-sm uppercase tracking-wide"
+                    >
+                      Accessibility & Comfort
+                    </h5>
+                    <div
+                      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
+                    >
+                      <button
+                        class="text-azurite-blue hover:bg-azurite-blue-50 font-medium py-3 px-4 rounded-lg transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 text-sm flex items-center space-x-2 border border-azurite-blue-200"
+                      >
+                        <img
+                          src="/src/assets/icons/accessibility/captions.svg"
+                          alt="Captions"
+                          class="w-4 h-4"
+                        />
+                        <span>Enable Captions</span>
+                      </button>
+                      <button
+                        class="text-azurite-blue hover:bg-azurite-blue-50 font-medium py-3 px-4 rounded-lg transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 text-sm flex items-center space-x-2 border border-azurite-blue-200"
+                      >
+                        <img
+                          src="/src/assets/icons/content-and-learning/transcript.svg"
+                          alt="Transcript"
+                          class="w-4 h-4"
+                        />
+                        <span>Show Transcript</span>
+                      </button>
+                      <button
+                        class="text-azurite-blue hover:bg-azurite-blue-50 font-medium py-3 px-4 rounded-lg transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 text-sm flex items-center space-x-2 border border-azurite-blue-200"
+                      >
+                        <img
+                          src="/src/assets/icons/forms-element/refresh.svg"
+                          alt="Speed"
+                          class="w-4 h-4"
+                        />
+                        <span>Adjust Speed</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Emotional Safety Tools -->
+                  <div
+                    class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-lg p-4"
+                  >
+                    <h5
+                      class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-3 text-sm uppercase tracking-wide"
+                    >
+                      Take Care of Yourself
+                    </h5>
+                    <div class="flex flex-wrap gap-3">
+                      <button
+                        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-2 px-4 rounded-lg transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 text-sm shadow-gentle flex items-center space-x-2"
+                      >
+                        <img
+                          src="/src/assets/icons/safety-and-support/exit.svg"
+                          alt="Exit"
+                          class="w-4 h-4"
+                        />
+                        <span>Stop & Exit</span>
+                      </button>
+                      <button
+                        class="bg-selenite-white-50 text-rhodochrosite-rose-700 border border-rhodochrosite-rose-300 font-medium py-2 px-4 rounded-lg hover:bg-rhodochrosite-rose-50 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 transition-all duration-300 text-sm shadow-gentle flex items-center space-x-2"
+                      >
+                        <img
+                          src="/src/assets/icons/emotional-support/breathing.svg"
+                          alt="Breathing"
+                          class="w-4 h-4"
+                        />
+                        <span>Breathing Exercise</span>
+                      </button>
+                      <button
+                        class="bg-selenite-white-50 text-rhodochrosite-rose-700 border border-rhodochrosite-rose-300 font-medium py-2 px-4 rounded-lg hover:bg-rhodochrosite-rose-50 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 transition-all duration-300 text-sm shadow-gentle flex items-center space-x-2"
+                      >
+                        <img
+                          src="/src/assets/icons/emotional-support/comfort.svg"
+                          alt="Comfort"
+                          class="w-4 h-4"
+                        />
+                        <span>Grounding Tips</span>
+                      </button>
+                    </div>
+                    <p
+                      class="font-montserrat text-rhodochrosite-rose-700 text-xs mt-3 leading-relaxed"
+                    >
+                      Remember: It's okay to pause, step away, or come back to
+                      this content later. Your well-being comes first.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Progress & Status -->
+              <div
+                class="bg-selenite-white-100 px-8 py-4 border-t border-grey-200"
+              >
+                <div class="flex items-center justify-between text-sm">
+                  <div class="flex items-center space-x-4 text-grey-600">
+                    <span class="flex items-center space-x-1">
+                      <img
+                        src="/src/assets/icons/progress-and-status/clock.svg"
+                        alt="Time"
+                        class="w-4 h-4"
+                      />
+                      <span>0:00 / 8:42</span>
+                    </span>
+                    <span class="flex items-center space-x-1">
+                      <img
+                        src="/src/assets/icons/accessibility/volume.svg"
+                        alt="Volume"
+                        class="w-4 h-4"
+                      />
+                      <span>75%</span>
+                    </span>
+                  </div>
+                  <div class="flex items-center space-x-2 text-grey-600">
+                    <img
+                      src="/src/assets/icons/progress-and-status/check.svg"
+                      alt="Safe"
+                      class="w-4 h-4 text-chrysocolla-green"
+                    />
+                    <span class="text-xs">Safe viewing environment</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Supporting Information -->
+            <div class="mt-6 text-center">
+              <p
+                class="font-montserrat text-grey-600 text-sm max-w-2xl mx-auto leading-relaxed"
+              >
+                This enhanced video player prioritizes user agency, emotional
+                safety, and accessibility. All features are designed to support
+                trauma-informed viewing experiences with gentle interactions and
+                clear escape options.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trauma-Informed Image Containers Section -->
+      <section aria-labelledby="image-containers-heading">
+        <h2
+          id="image-containers-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          3. Trauma-Informed Image Containers
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-12">
+          <p class="font-montserrat text-grey-800 text-body">
+            Image containers designed to provide users with control over visual
+            content, clear expectations, and protective measures for potentially
+            sensitive imagery.
+          </p>
+
+          <!-- Standard Image Container -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Standard Image Container
+            </h3>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+            >
+              <div
+                class="aspect-ratio-16/9 bg-grey-100 rounded-md overflow-hidden"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1749223062893-0c583c9b8806?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                  alt="Standard image with descriptive alt text"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <p class="font-montserrat text-grey-600 text-sm mt-3">
+                Standard image container with consistent aspect ratio and
+                rounded corners for visual predictability.
+              </p>
+            </div>
+          </div>
+
+          <!-- Image with Gentle Hover Effect -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              With Gentle Hover Effect
+            </h3>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+            >
+              <div
+                class="aspect-ratio-16/9 bg-grey-100 rounded-md overflow-hidden group cursor-pointer"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1749223062893-0c583c9b8806?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                  alt="Image with hover effect"
+                  class="w-full h-full object-cover transform group-hover:scale-105 transition-all duration-300"
+                />
+              </div>
+              <p class="font-montserrat text-grey-600 text-sm mt-3">
+                Subtle 5% scale increase on hover provides feedback without
+                jarring movement.
+              </p>
+            </div>
+          </div>
+
+          <!-- Image with Content Warning Overlay -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              With Content Warning Overlay
+            </h3>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+            >
+              <div
+                class="relative aspect-ratio-16/9 bg-grey-100 rounded-md overflow-hidden"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1749223062893-0c583c9b8806?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                  alt="Image with content warning"
+                  class="w-full h-full object-cover"
+                />
+
+                <div
+                  class="absolute bottom-0 left-0 right-0 bg-rhodochrosite-rose-50 bg-opacity-90 px-4 py-2"
+                >
+                  <p
+                    class="font-montserrat text-sm text-rhodochrosite-rose-800"
+                  >
+                    Contains potentially sensitive content
+                  </p>
+                </div>
+              </div>
+              <p class="font-montserrat text-grey-600 text-sm mt-3">
+                Content warning overlay alerts users to potentially triggering
+                imagery.
+              </p>
+            </div>
+          </div>
+
+          <!-- Image with Blur/Reveal Option -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              With Blur/Reveal Option
+            </h3>
+            <div
+              class="relative aspect-ratio-16/9 bg-grey-100 rounded-md overflow-hidden"
+            >
+              <img
+                id="blurred-image"
+                src="https://images.unsplash.com/photo-1749223062893-0c583c9b8806?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt="Blurred image with reveal option"
+                class="w-full h-full object-cover filter blur-sm transition-all duration-500"
+              />
+              <!-- Overlay with reveal option -->
+              <div
+                id="image-overlay"
+                class="absolute inset-0 bg-grey-900 bg-opacity-40 flex items-center justify-center"
+              >
+                <button
+                  id="reveal-btn"
+                  class="bg-selenite-white-50 bg-opacity-90 text-grey-900 font-montserrat font-medium text-sm py-2 px-4 rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-grey-100 shadow-gentle"
+                >
+                  Reveal Image
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image with Caption -->
+          <div class="mt-8">
+            <h3 class="font-montserrat font-medium text-azurite-blue-900 mb-md">
+              With Caption
+            </h3>
+            <figure>
+              <div
+                class="aspect-ratio-16/9 bg-grey-100 rounded-md overflow-hidden"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1749223062893-0c583c9b8806?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                  alt="Image with caption"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <figcaption
+                class="mt-2 font-montserrat text-caption text-grey-600"
+              >
+                Descriptive caption providing context about the image content
+                and source attribution when needed.
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Image Gallery Grid -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Image Gallery Grid
+            </h3>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+            >
+              <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <div
+                  class="aspect-ratio-1/1 bg-grey-100 rounded-md overflow-hidden"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1749223062893-0c583c9b8806?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="Image with caption"
+                    class="w-full h-full object-cover"
+                  />
+                  <div
+                    class="w-full h-full bg-gradient-to-br from-azurite-blue-100 to-chrysocolla-green-100"
+                  ></div>
+                </div>
+                <div
+                  class="aspect-ratio-1/1 bg-grey-100 rounded-md overflow-hidden"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1749223062893-0c583c9b8806?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="Image with caption"
+                    class="w-full h-full object-cover"
+                  />
+                  <div
+                    class="w-full h-full bg-gradient-to-br from-chrysocolla-green-100 to-sunstone-orange-100"
+                  ></div>
+                </div>
+                <div
+                  class="aspect-ratio-1/1 bg-grey-100 rounded-md overflow-hidden"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1749223062893-0c583c9b8806?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="Image with caption"
+                    class="w-full h-full object-cover"
+                  />
+                  <div
+                    class="w-full h-full bg-gradient-to-br from-sunstone-orange-100 to-rhodochrosite-rose-100"
+                  ></div>
+                </div>
+                <div
+                  class="aspect-ratio-1/1 bg-grey-100 rounded-md overflow-hidden"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1749223062893-0c583c9b8806?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="Image with caption"
+                    class="w-full h-full object-cover"
+                  />
+                  <div
+                    class="w-full h-full bg-gradient-to-br from-rhodochrosite-rose-100 to-selenite-white-200"
+                  ></div>
+                </div>
+                <div
+                  class="aspect-ratio-1/1 bg-grey-100 rounded-md overflow-hidden"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1749223062893-0c583c9b8806?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="Image with caption"
+                    class="w-full h-full object-cover"
+                  />
+                  <div
+                    class="w-full h-full bg-gradient-to-br from-selenite-white-200 to-azurite-blue-100"
+                  ></div>
+                </div>
+                <div
+                  class="aspect-ratio-1/1 bg-grey-100 rounded-md overflow-hidden"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1749223062893-0c583c9b8806?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="Image with caption"
+                    class="w-full h-full object-cover"
+                  />
+                  <div
+                    class="w-full h-full bg-gradient-to-br from-azurite-blue-100 to-grey-200"
+                  ></div>
+                </div>
+              </div>
+              <p class="font-montserrat text-grey-600 text-sm mt-4">
+                Consistent grid layout with uniform aspect ratios creates visual
+                predictability.
+              </p>
+            </div>
+          </div>
+
+          <!-- Image with Loading State -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              With Loading State
+            </h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <!-- Loading State Example -->
+              <div class="col-span-full">
+                <div class="bg-selenite-white-50 border border-grey-200 rounded-lg">
+                  <div class="aspect-ratio-16/9 bg-grey-100 m-4 rounded-md overflow-hidden flex items-center justify-center">
+                    <div class="text-center">
+                      <div class="w-8 h-8 border-2 border-azurite-blue-300 border-t-azurite-blue rounded-full animate-spin mx-auto mb-3"></div>
+                      <p class="font-montserrat text-sm text-grey-600">
+                        Loading image...
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Loading State Guidelines -->
+              <div>
+                <h4 class="font-montserrat font-medium text-grey-800 mb-4">
+                  Loading State Guidelines
+                </h4>
+                <div class="space-y-4">
+                  <div
+                    class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-4"
+                  >
+                    <h5
+                      class="font-montserrat font-semibold text-sm text-azurite-blue-800 mb-2"
+                    >
+                      Trauma-Informed Approach
+                    </h5>
+                    <ul class="space-y-2 text-sm">
+                      <li class="font-montserrat text-azurite-blue-700">
+                        • Gentle animation reduces anxiety
+                      </li>
+                      <li class="font-montserrat text-azurite-blue-700">
+                        • Clear messaging sets expectations
+                      </li>
+                      <li class="font-montserrat text-azurite-blue-700">
+                        • Consistent placement prevents confusion
+                      </li>
+                    </ul>
+                  </div>
+                  <p class="font-montserrat text-grey-600 text-sm">
+                    Gentle loading indicator provides feedback during image
+                    loading without anxiety-inducing elements.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image with Error State -->
+          <div>
+            <h3 class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4">
+              With Error State
+            </h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <!-- Error State Example -->
+              <div class="col-span-full">
+                <div class="bg-selenite-white-50 border border-grey-200 rounded-lg p-8 ">
+                  <div class="aspect-ratio-16/9 bg-grey-50 border-2 border-dashed border-grey-300 rounded-md overflow-hidden flex items-center justify-center ">
+                    <div class="text-center p-4">
+                      <img
+                        src="/src/assets/icons/content-types/image.svg"
+                        alt="Image placeholder"
+                        class="w-8 h-8 text-grey-400 mx-auto mb-3"
+                      />
+                      <p class="font-montserrat text-sm text-grey-600 mb-2">
+                        Image unavailable
+                      </p>
+                      <button
+                        class="text-azurite-blue bg-transparent font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-sm underline underline-offset-2"
+                      >
+                        Try again
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+              <!-- Error State Guidelines -->
+              <div>
+                <h4 class="font-montserrat font-medium text-grey-800 mb-4">
+                  Error State Guidelines
+                </h4>
+                <div class="space-y-4">
+                  <div
+                    class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-md p-4"
+                  >
+                    <h5
+                      class="font-montserrat font-semibold text-sm text-rhodochrosite-rose-800 mb-2"
+                    >
+                      Supportive Error Handling
+                    </h5>
+                    <ul class="space-y-2 text-sm">
+                      <li class="font-montserrat text-rhodochrosite-rose-700">
+                        • Non-threatening visual design
+                      </li>
+                      <li class="font-montserrat text-rhodochrosite-rose-700">
+                        • Clear recovery action available
+                      </li>
+                      <li class="font-montserrat text-rhodochrosite-rose-700">
+                        • Reassuring, not blaming language
+                      </li>
+                    </ul>
+                  </div>
+                  <p class="font-montserrat text-grey-600 text-sm">
+                    Gentle error state with recovery option avoids frustration
+                    and provides clear next steps.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Implementation Guidelines Section -->
+      <section aria-labelledby="implementation-heading">
+        <h2
+          id="implementation-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- Trauma-Informed Principles -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Trauma-Informed Media Principles
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-4">
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-chrysocolla-green rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">User Control:</span> Always
+                    provide options to skip, modify, or get alternatives to
+                    media content
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-azurite-blue rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Clear Expectations:</span> Content
+                    warnings and descriptions help users make informed choices
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-rhodochrosite-rose rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Protective Measures:</span>
+                    Default to safer options (blur, audio-only) with opt-in for
+                    full content
+                  </p>
+                </div>
+              </div>
+              <div class="space-y-4">
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-sunstone-orange rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Gentle Interactions:</span> Smooth
+                    transitions and subtle effects that don't startle or
+                    overwhelm
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-selenite-white-200 border border-grey-400 rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Accessibility First:</span>
+                    Multiple format options and assistive technology support
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-grey-600 rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Predictable Patterns:</span>
+                    Consistent layouts and behaviors across all media types
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Code Examples -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Code Implementation Examples
+            </h3>
+            <div class="space-y-6">
+              <!-- Image Container Example -->
+              <div>
+                <h4
+                  class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mb-3"
+                >
+                  Standard Image Container
+                </h4>
+                <div
+                  class="bg-grey-900 text-grey-100 p-4 rounded-lg text-sm overflow-x-auto"
+                >
+                  <pre><code>&lt;!-- Standard Image Container --&gt;
+&lt;div class="aspect-ratio-16/9 bg-grey-100 rounded-md overflow-hidden"&gt;
+  &lt;img 
+    src="image.jpg" 
+    alt="Descriptive alt text" 
+    class="w-full h-full object-cover"
+  &gt;
+&lt;/div&gt;</code></pre>
+                </div>
+              </div>
+
+              <!-- Video Container Example -->
+              <div>
+                <h4
+                  class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mb-3"
+                >
+                  Video with Content Warning
+                </h4>
+                <div
+                  class="bg-grey-900 text-grey-100 p-4 rounded-lg text-sm overflow-x-auto"
+                >
+                  <pre><code>&lt;!-- Video with Content Warning --&gt;
+&lt;div class="bg-rhodochrosite-rose-50 border-l-4 border-rhodochrosite-rose p-4 mb-6"&gt;
+  &lt;h4 class="font-medium text-rhodochrosite-rose-800 mb-2"&gt;Content Notice&lt;/h4&gt;
+  &lt;p class="text-sm text-rhodochrosite-rose-700 mb-4"&gt;
+    This video discusses difficult topics...
+  &lt;/p&gt;
+  &lt;div class="flex gap-3"&gt;
+    &lt;button class="bg-selenite-white-50 text-rhodochrosite-rose border px-4 py-2 rounded-md"&gt;
+      View Summary
+    &lt;/button&gt;
+    &lt;button class="bg-chrysocolla-green text-selenite-white-50 px-4 py-2 rounded-md"&gt;
+      I'm Ready to Continue
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+              </div>
+
+              <!-- Icon Implementation Example -->
+              <div>
+                <h4
+                  class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mb-3"
+                >
+                  Icon with Color Application
+                </h4>
+                <div
+                  class="bg-grey-900 text-grey-100 p-4 rounded-lg text-sm overflow-x-auto"
+                >
+                  <pre><code>&lt;!-- Emergency Exit Icon --&gt;
+&lt;svg class="w-10 h-10 text-rhodochrosite-rose" viewBox="0 0 24 24" fill="currentColor"&gt;
+  &lt;path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/&gt;
+&lt;/svg&gt;
+
+&lt;!-- CSS Color Classes --&gt;
+.icon-emergency { color: #d4a18c; } /* rhodochrosite-rose */
+.icon-primary { color: #284251; }   /* azurite-blue */
+.icon-success { color: #264c52; }   /* chrysocolla-green */</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testing Checklist -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Testing Checklist
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mb-4"
+                >
+                  Accessibility Testing
+                </h4>
+                <ul class="space-y-2 text-sm">
+                  <li class="flex items-center">
+                    <div
+                      class="w-4 h-4 bg-chrysocolla-green rounded mr-2 flex items-center justify-center"
+                    >
+                      <img
+                        src="/src/assets/icons/progress-and-status/check.svg"
+                        alt="Check"
+                        class="w-3 h-3 text-white"
+                      />
+                    </div>
+                    <span class="font-montserrat text-grey-800"
+                      >Alt text for all images</span
+                    >
+                  </li>
+                  <li class="flex items-center">
+                    <div
+                      class="w-4 h-4 bg-chrysocolla-green rounded mr-2 flex items-center justify-center"
+                    >
+                      <img
+                        src="/src/assets/icons/progress-and-status/check.svg"
+                        alt="Check"
+                        class="w-3 h-3 text-white"
+                      />
+                    </div>
+                    <span class="font-montserrat text-grey-800"
+                      >Captions available for videos</span
+                    >
+                  </li>
+                  <li class="flex items-center">
+                    <div
+                      class="w-4 h-4 bg-chrysocolla-green rounded mr-2 flex items-center justify-center"
+                    >
+                      <img
+                        src="/src/assets/icons/progress-and-status/check.svg"
+                        alt="Check"
+                        class="w-3 h-3 text-white"
+                      />
+                    </div>
+                    <span class="font-montserrat text-grey-800"
+                      >Keyboard navigation support</span
+                    >
+                  </li>
+                  <li class="flex items-center">
+                    <div
+                      class="w-4 h-4 bg-chrysocolla-green rounded mr-2 flex items-center justify-center"
+                    >
+                      <img
+                        src="/src/assets/icons/progress-and-status/check.svg"
+                        alt="Check"
+                        class="w-3 h-3 text-white"
+                      />
+                    </div>
+                    <span class="font-montserrat text-grey-800"
+                      >Screen reader compatibility</span
+                    >
+                  </li>
+                  <li class="flex items-center">
+                    <div
+                      class="w-4 h-4 bg-chrysocolla-green rounded mr-2 flex items-center justify-center"
+                    >
+                      <img
+                        src="/src/assets/icons/progress-and-status/check.svg"
+                        alt="Check"
+                        class="w-3 h-3 text-white"
+                      />
+                    </div>
+                    <span class="font-montserrat text-grey-800"
+                      >Color contrast compliance</span
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mb-4"
+                >
+                  Trauma-Informed Testing
+                </h4>
+                <ul class="space-y-2 text-sm">
+                  <li class="flex items-center">
+                    <div
+                      class="w-4 h-4 bg-chrysocolla-green rounded mr-2 flex items-center justify-center"
+                    >
+                      <img
+                        src="/src/assets/icons/progress-and-status/check.svg"
+                        alt="Check"
+                        class="w-3 h-3 text-white"
+                      />
+                    </div>
+                    <span class="font-montserrat text-grey-800"
+                      >Content warnings display correctly</span
+                    >
+                  </li>
+                  <li class="flex items-center">
+                    <div
+                      class="w-4 h-4 bg-chrysocolla-green rounded mr-2 flex items-center justify-center"
+                    >
+                      <img
+                        src="/src/assets/icons/progress-and-status/check.svg"
+                        alt="Check"
+                        class="w-3 h-3 text-white"
+                      />
+                    </div>
+                    <span class="font-montserrat text-grey-800"
+                      >Alternative formats available</span
+                    >
+                  </li>
+                  <li class="flex items-center">
+                    <div
+                      class="w-4 h-4 bg-chrysocolla-green rounded mr-2 flex items-center justify-center"
+                    >
+                      <img
+                        src="/src/assets/icons/progress-and-status/check.svg"
+                        alt="Check"
+                        class="w-3 h-3 text-white"
+                      />
+                    </div>
+                    <span class="font-montserrat text-grey-800"
+                      >Skip options functional</span
+                    >
+                  </li>
+                  <li class="flex items-center">
+                    <div
+                      class="w-4 h-4 bg-chrysocolla-green rounded mr-2 flex items-center justify-center"
+                    >
+                      <img
+                        src="/src/assets/icons/progress-and-status/check.svg"
+                        alt="Check"
+                        class="w-3 h-3 text-white"
+                      />
+                    </div>
+                    <span class="font-montserrat text-grey-800"
+                      >Gentle animations only</span
+                    >
+                  </li>
+                  <li class="flex items-center">
+                    <div
+                      class="w-4 h-4 bg-chrysocolla-green rounded mr-2 flex items-center justify-center"
+                    >
+                      <img
+                        src="/src/assets/icons/progress-and-status/check.svg"
+                        alt="Check"
+                        class="w-3 h-3 text-white"
+                      />
+                    </div>
+                    <span class="font-montserrat text-grey-800"
+                      >User control preserved</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Structure -->
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab Logomark"
+          class="h-6"
+        />
+      </div>
+    </footer>
+
+    <!-- Note: Interactive functionality would require JavaScript implementation -->
+    <!-- Usage notes -->
+    <!-- 
+        Usage:
+        - Use consistent aspect ratios across similar content types for visual predictability
+        - Always include descriptive alt text for accessibility
+        - Add content warnings when images contain potentially triggering content
+        - Consider blurring sensitive images by default with opt-in to view
+        - Include captions when additional context would be helpful
+        - Keep hover effects subtle and smooth with appropriate transition duration
+        
+        Variations:
+        - Standard image container for basic image display
+        - Hover effect for interactive elements
+        - Content warning overlay for sensitive content
+        - Blur/reveal for high-risk content
+        - Captioned images for additional context
+      -->
+
+    <!-- Trauma-informed considerations -->
+    <!-- 
+        - Consistent aspect ratios create visual predictability
+        - Rounded corners soften the appearance
+        - Content warnings allow users to prepare for sensitive content
+        - Blur/reveal pattern gives users control over exposure to potentially triggering content
+        - Subtle hover effects provide feedback without jarring animation
+        - Clear captions offer context and reduce uncertainty
+        - Proper alt text ensures accessibility for screen reader users
+        - Default protective measures with opt-in to view sensitive content respects user agency
+      -->
+
+    <!-- Interactive script for blur/reveal demo -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const revealBtn = document.getElementById("reveal-btn");
+        const blurredImage = document.getElementById("blurred-image");
+        const imageOverlay = document.getElementById("image-overlay");
+
+        if (revealBtn) {
+          revealBtn.addEventListener("click", () => {
+            // Change button text to confirm user intent
+            revealBtn.textContent = "Confirm reveal?";
+            revealBtn.classList.add("bg-sunstone-orange-100");
+
+            // Create one-time event for second confirmation
+            const confirmReveal = () => {
+              blurredImage.classList.remove("blur-sm");
+              imageOverlay.classList.add("opacity-0");
+
+              // Fully hide overlay after transition
+              setTimeout(() => {
+                imageOverlay.classList.add("hidden");
+              }, 300);
+
+              // Remove this event listener after use
+              revealBtn.removeEventListener("click", confirmReveal);
+            };
+
+            // Replace original click handler with confirmation handler
+            revealBtn.removeEventListener("click", revealBtn.onclick);
+            revealBtn.addEventListener("click", confirmReveal);
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

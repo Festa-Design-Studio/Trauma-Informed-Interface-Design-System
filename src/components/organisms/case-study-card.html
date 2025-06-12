@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Case Study Card Components - Trauma-Informed Interface</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Safe Space Button -->
+    <div class="safe-space-button fixed bottom-6 right-6 z-50">
+      <button
+        id="emergencySafeSpace"
+        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-lg sm:text-base"
+        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+      >
+        Exit to Safe Space ✕
+      </button>
+    </div>
+
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/index.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Main
+          </a>
+        </nav>
+      </div>
+
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Case Study Card Components
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          Trauma-informed case study cards that showcase research and design
+          work while providing clear content warnings, accessible previews, and
+          user control over engagement depth.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md shadow-soft p-2"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="/src/components/atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+            >Atomic Structure</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Case Study Cards</li>
+      </ol>
+    </nav>
+
+    <!-- Main content -->
+    <main class="max-w-4xl mx-auto space-y-16">
+      <!-- Component System Overview -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          id="overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Case Study Card Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            Case study cards present research and design work in a safe,
+            accessible format. They provide content warnings, clear previews,
+            and respect user autonomy by allowing choice in engagement depth.
+            Each variation supports different content types while maintaining
+            trauma-informed principles.
+          </p>
+
+          <!-- Design Principles Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-4"
+            >
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-800 mb-2"
+              >
+                Safe Preview
+              </h3>
+              <p class="font-montserrat text-sm text-azurite-blue-700">
+                Content warnings and clear descriptions help users make informed
+                choices
+              </p>
+            </div>
+            <div
+              class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-4"
+            >
+              <h3
+                class="font-montserrat font-medium text-chrysocolla-green-800 mb-2"
+              >
+                Progressive Disclosure
+              </h3>
+              <p class="font-montserrat text-sm text-chrysocolla-green-700">
+                Summary first, with options to explore deeper when ready
+              </p>
+            </div>
+            <div
+              class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-md p-4"
+            >
+              <h3
+                class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-2"
+              >
+                User Control
+              </h3>
+              <p class="font-montserrat text-sm text-rhodochrosite-rose-700">
+                Multiple engagement options respect different comfort levels
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Standard Case Study Card -->
+      <section aria-labelledby="standard-card-heading">
+        <h2
+          id="standard-card-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          1. Standard Case Study Card
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            The standard case study card provides a comprehensive preview with
+            image, content category, clear description, and multiple engagement
+            options.
+          </p>
+
+          <!-- Component Example -->
+          <div class="max-w-md mx-auto">
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow transition-all duration-300 group"
+            >
+              <!-- Case study image with gentle transition -->
+              <div class="relative aspect-w-16 aspect-h-9 overflow-hidden">
+                <div
+                  class="w-full h-48 bg-gradient-to-br from-azurite-blue-100 to-chrysocolla-green-100 flex items-center justify-center transform group-hover:scale-105 transition-all duration-300"
+                >
+                  <span class="font-montserrat text-sm text-azurite-blue-600"
+                    >Case Study Preview</span
+                  >
+                </div>
+              </div>
+
+              <!-- Case study content -->
+              <div class="p-lg">
+                <!-- Category badge -->
+                <div class="mb-sm">
+                  <span
+                    class="bg-rhodochrosite-rose-50 text-rhodochrosite-rose px-sm py-xs rounded-md text-caption"
+                  >
+                    UX Research
+                  </span>
+                </div>
+
+                <!-- Title -->
+                <h3
+                  class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"
+                >
+                  Trauma-Informed Healthcare App Design
+                </h3>
+
+                <!-- Description -->
+                <p class="font-montserrat text-grey-800 text-body mb-md">
+                  How we redesigned a healthcare application using
+                  trauma-informed principles to create safer, more accessible
+                  patient experiences.
+                </p>
+
+                <!-- Tags -->
+                <div class="flex flex-wrap gap-xs mb-lg">
+                  <span
+                    class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"
+                    >Healthcare</span
+                  >
+                  <span
+                    class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"
+                    >UX Research</span
+                  >
+                  <span
+                    class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"
+                    >Mobile Design</span
+                  >
+                </div>
+
+                <!-- Engagement options -->
+                <div class="space-y-sm">
+                  <a
+                    href="#"
+                    class="font-montserrat text-small text-chrysocolla-green hover:text-chrysocolla-green-600 transition-all duration-300 flex items-center"
+                  >
+                    Read Full Case Study
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-4 w-4 ml-xs"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                  </a>
+                  <a
+                    href="#"
+                    class="font-montserrat text-small text-azurite-blue hover:text-azurite-blue-600 transition-all duration-300 flex items-center"
+                  >
+                    View Key Insights Only
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Code Example -->
+          <details class="bg-grey-50 rounded p-4">
+            <summary
+              class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+            >
+              View Implementation Code
+            </summary>
+            <pre
+              class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+            ><code>&lt;div class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow transition-all duration-300 group"&gt;
+  &lt;div class="relative aspect-w-16 aspect-h-9 overflow-hidden"&gt;
+    &lt;img src="case-study-image.jpg" alt="Case study preview" class="w-full h-full object-cover transform group-hover:scale-105 transition-all duration-300" /&gt;
+  &lt;/div&gt;
+  
+  &lt;div class="p-lg"&gt;
+    &lt;div class="mb-sm"&gt;
+      &lt;span class="bg-rhodochrosite-rose-50 text-rhodochrosite-rose px-sm py-xs rounded-md text-caption"&gt;
+        UX Research
+      &lt;/span&gt;
+    &lt;/div&gt;
+    
+    &lt;h3 class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile mb-sm"&gt;
+      Case Study Title
+    &lt;/h3&gt;
+    
+    &lt;p class="font-montserrat text-grey-800 text-body mb-md"&gt;
+      Brief description of the case study...
+    &lt;/p&gt;
+    
+    &lt;div class="flex flex-wrap gap-xs mb-lg"&gt;
+      &lt;span class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"&gt;Tag&lt;/span&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="space-y-sm"&gt;
+      &lt;a href="#" class="font-montserrat text-small text-chrysocolla-green hover:text-chrysocolla-green-600 transition-all duration-300 flex items-center"&gt;
+        Read Full Case Study
+      &lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </details>
+        </div>
+      </section>
+
+      <!-- Content Warning Case Study Card -->
+      <section aria-labelledby="warning-card-heading">
+        <h2
+          id="warning-card-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          2. Case Study Card with Content Warning
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            For case studies containing sensitive content, this variation
+            includes prominent content warnings and additional safety options.
+          </p>
+
+          <!-- Component Example -->
+          <div class="max-w-md mx-auto">
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow transition-all duration-300"
+            >
+              <!-- Content warning overlay -->
+              <div
+                class="bg-rhodochrosite-rose-50 border-l-4 border-rhodochrosite-rose p-md"
+              >
+                <div class="flex items-start">
+                  <svg
+                    class="h-5 w-5 text-rhodochrosite-rose mt-0.5 mr-sm flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                      clip-rule="evenodd"
+                    ></path>
+                  </svg>
+                  <div>
+                    <p
+                      class="font-montserrat font-medium text-rhodochrosite-rose text-sm mb-xs"
+                    >
+                      Content Notice
+                    </p>
+                    <p
+                      class="font-montserrat text-small text-rhodochrosite-rose-700"
+                    >
+                      This case study discusses mental health challenges and
+                      crisis intervention design.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Case study content -->
+              <div class="p-lg">
+                <!-- Category badge -->
+                <div class="mb-sm">
+                  <span
+                    class="bg-azurite-blue-50 text-azurite-blue-600 px-sm py-xs rounded-md text-caption"
+                  >
+                    Crisis Design
+                  </span>
+                </div>
+
+                <!-- Title -->
+                <h3
+                  class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"
+                >
+                  Mental Health Crisis App Research
+                </h3>
+
+                <!-- Description -->
+                <p class="font-montserrat text-grey-800 text-body mb-md">
+                  Research findings from studying crisis intervention app
+                  design, focusing on immediate safety features and
+                  trauma-informed support pathways.
+                </p>
+
+                <!-- Tags -->
+                <div class="flex flex-wrap gap-xs mb-lg">
+                  <span
+                    class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"
+                    >Mental Health</span
+                  >
+                  <span
+                    class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"
+                    >Crisis Design</span
+                  >
+                  <span
+                    class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"
+                    >Safety Research</span
+                  >
+                </div>
+
+                <!-- Enhanced engagement options -->
+                <div class="space-y-sm">
+                  <a
+                    href="#"
+                    class="font-montserrat text-small text-chrysocolla-green hover:text-chrysocolla-green-600 transition-all duration-300 flex items-center"
+                  >
+                    Read Executive Summary
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-4 w-4 ml-xs"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                  </a>
+                  <a
+                    href="#"
+                    class="font-montserrat text-small text-azurite-blue hover:text-azurite-blue-600 transition-all duration-300 flex items-center"
+                  >
+                    View Key Findings Only
+                  </a>
+                  <a
+                    href="#"
+                    class="font-montserrat text-small text-grey-600 hover:text-grey-700 transition-all duration-300 flex items-center"
+                  >
+                    Skip to Related Resources
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Code Example -->
+          <details class="bg-grey-50 rounded p-4">
+            <summary
+              class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+            >
+              View Implementation Code
+            </summary>
+            <pre
+              class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+            ><code>&lt;div class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden"&gt;
+  &lt;!-- Content warning section --&gt;
+  &lt;div class="bg-rhodochrosite-rose-50 border-l-4 border-rhodochrosite-rose p-md"&gt;
+    &lt;div class="flex items-start"&gt;
+      &lt;svg class="h-5 w-5 text-rhodochrosite-rose mt-0.5 mr-sm flex-shrink-0" fill="currentColor"&gt;
+        &lt;!-- Warning icon path --&gt;
+      &lt;/svg&gt;
+      &lt;div&gt;
+        &lt;p class="font-montserrat font-medium text-rhodochrosite-rose text-sm mb-xs"&gt;Content Notice&lt;/p&gt;
+        &lt;p class="font-montserrat text-small text-rhodochrosite-rose-700"&gt;
+          Content warning description...
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Standard content continues... --&gt;
+&lt;/div&gt;</code></pre>
+          </details>
+        </div>
+      </section>
+
+      <!-- Compact Case Study Card -->
+      <section aria-labelledby="compact-card-heading">
+        <h2
+          id="compact-card-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          3. Compact Case Study Card
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            A more compact version for displaying multiple case studies in
+            grids, maintaining essential information while conserving space.
+          </p>
+
+          <!-- Component Example Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Compact Card 1 -->
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft hover:shadow transition-all duration-300 p-lg"
+            >
+              <!-- Header with category and reading time -->
+              <div class="flex justify-between items-start mb-sm">
+                <span
+                  class="bg-chrysocolla-green-50 text-chrysocolla-green px-xs py-xs rounded text-caption"
+                >
+                  Accessibility
+                </span>
+                <span class="font-montserrat text-caption text-grey-500"
+                  >5 min read</span
+                >
+              </div>
+
+              <!-- Title -->
+              <h3
+                class="font-playfair font-bold text-azurite-blue-900 text-lg mb-sm"
+              >
+                Screen Reader Navigation Study
+              </h3>
+
+              <!-- Brief description -->
+              <p
+                class="font-montserrat text-grey-800 text-sm mb-md line-clamp-2"
+              >
+                Research on optimizing navigation patterns for screen reader
+                users in educational platforms.
+              </p>
+
+              <!-- Compact tags -->
+              <div class="flex flex-wrap gap-xs mb-md">
+                <span
+                  class="bg-grey-100 text-grey-600 px-xs py-xs rounded text-xs"
+                  >Accessibility</span
+                >
+                <span
+                  class="bg-grey-100 text-grey-600 px-xs py-xs rounded text-xs"
+                  >Research</span
+                >
+              </div>
+
+              <!-- Simple link -->
+              <a
+                href="#"
+                class="font-montserrat text-small text-chrysocolla-green hover:text-chrysocolla-green-600 transition-all duration-300 flex items-center"
+              >
+                View Study
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-3 w-3 ml-xs"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Compact Card 2 -->
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft hover:shadow transition-all duration-300 p-lg"
+            >
+              <!-- Header with category and reading time -->
+              <div class="flex justify-between items-start mb-sm">
+                <span
+                  class="bg-sunstone-orange-50 text-sunstone-orange px-xs py-xs rounded text-caption"
+                >
+                  User Testing
+                </span>
+                <span class="font-montserrat text-caption text-grey-500"
+                  >8 min read</span
+                >
+              </div>
+
+              <!-- Title -->
+              <h3
+                class="font-playfair font-bold text-azurite-blue-900 text-lg mb-sm"
+              >
+                Trauma-Informed Usability Testing
+              </h3>
+
+              <!-- Brief description -->
+              <p
+                class="font-montserrat text-grey-800 text-sm mb-md line-clamp-2"
+              >
+                Methodology for conducting ethical usability testing with
+                trauma-affected participants.
+              </p>
+
+              <!-- Compact tags -->
+              <div class="flex flex-wrap gap-xs mb-md">
+                <span
+                  class="bg-grey-100 text-grey-600 px-xs py-xs rounded text-xs"
+                  >User Testing</span
+                >
+                <span
+                  class="bg-grey-100 text-grey-600 px-xs py-xs rounded text-xs"
+                  >Ethics</span
+                >
+              </div>
+
+              <!-- Simple link -->
+              <a
+                href="#"
+                class="font-montserrat text-small text-chrysocolla-green hover:text-chrysocolla-green-600 transition-all duration-300 flex items-center"
+              >
+                View Study
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-3 w-3 ml-xs"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Code Example -->
+          <details class="bg-grey-50 rounded p-4">
+            <summary
+              class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+            >
+              View Implementation Code
+            </summary>
+            <pre
+              class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+            ><code>&lt;div class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft hover:shadow transition-all duration-300 p-lg"&gt;
+  &lt;div class="flex justify-between items-start mb-sm"&gt;
+    &lt;span class="bg-chrysocolla-green-50 text-chrysocolla-green px-xs py-xs rounded text-caption"&gt;
+      Category
+    &lt;/span&gt;
+    &lt;span class="font-montserrat text-caption text-grey-500"&gt;5 min read&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;h3 class="font-playfair font-bold text-azurite-blue-900 text-lg mb-sm"&gt;
+    Compact Case Study Title
+  &lt;/h3&gt;
+
+  &lt;p class="font-montserrat text-grey-800 text-sm mb-md line-clamp-2"&gt;
+    Brief description...
+  &lt;/p&gt;
+
+  &lt;div class="flex flex-wrap gap-xs mb-md"&gt;
+    &lt;span class="bg-grey-100 text-grey-600 px-xs py-xs rounded text-xs"&gt;Tag&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;a href="#" class="font-montserrat text-small text-chrysocolla-green hover:text-chrysocolla-green-600 transition-all duration-300 flex items-center"&gt;
+    View Study
+  &lt;/a&gt;
+&lt;/div&gt;</code></pre>
+          </details>
+        </div>
+      </section>
+
+      <!-- Implementation Guidelines -->
+      <section aria-labelledby="guidelines-heading">
+        <h2
+          id="guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- Trauma-Informed Principles -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Trauma-Informed Design Decisions
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div
+                class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-4"
+              >
+                <h4
+                  class="font-montserrat font-medium text-chrysocolla-green-800 mb-2"
+                >
+                  Content Warnings
+                </h4>
+                <ul
+                  class="font-montserrat text-sm text-chrysocolla-green-700 space-y-1"
+                >
+                  <li>
+                    • Clear, prominent placement at top of sensitive content
+                  </li>
+                  <li>• Specific description of content type</li>
+                  <li>• Multiple engagement options provided</li>
+                  <li>• Skip options always available</li>
+                </ul>
+              </div>
+              <div
+                class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-4"
+              >
+                <h4
+                  class="font-montserrat font-medium text-azurite-blue-800 mb-2"
+                >
+                  Progressive Disclosure
+                </h4>
+                <ul
+                  class="font-montserrat text-sm text-azurite-blue-700 space-y-1"
+                >
+                  <li>• Summary available before full content</li>
+                  <li>• Key insights accessible independently</li>
+                  <li>• Users control engagement depth</li>
+                  <li>• No forced progression through content</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessibility Considerations -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Accessibility Implementation
+            </h3>
+            <div
+              class="bg-selenite-white-200 border border-grey-300 rounded-md p-6"
+            >
+              <ul class="font-montserrat text-sm text-grey-800 space-y-3">
+                <li class="flex items-start">
+                  <svg
+                    class="h-5 w-5 text-chrysocolla-green mt-0.5 mr-2 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clip-rule="evenodd"
+                    ></path>
+                  </svg>
+                  <span
+                    ><strong>Alt text:</strong> Descriptive alt text for case
+                    study images that convey essential visual information</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <svg
+                    class="h-5 w-5 text-chrysocolla-green mt-0.5 mr-2 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clip-rule="evenodd"
+                    ></path>
+                  </svg>
+                  <span
+                    ><strong>ARIA labels:</strong> Proper labeling of
+                    interactive elements and content warnings</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <svg
+                    class="h-5 w-5 text-chrysocolla-green mt-0.5 mr-2 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clip-rule="evenodd"
+                    ></path>
+                  </svg>
+                  <span
+                    ><strong>Keyboard navigation:</strong> All interactive
+                    elements accessible via keyboard</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <svg
+                    class="h-5 w-5 text-chrysocolla-green mt-0.5 mr-2 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clip-rule="evenodd"
+                    ></path>
+                  </svg>
+                  <span
+                    ><strong>Color contrast:</strong> All text meets WCAG 2.1 AA
+                    contrast standards</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Usage Best Practices -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Usage Best Practices
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-montserrat font-medium text-grey-800 mb-3">
+                  Content Strategy
+                </h4>
+                <ul class="font-montserrat text-sm text-grey-700 space-y-2">
+                  <li>• Use clear, descriptive titles</li>
+                  <li>• Provide accurate content summaries</li>
+                  <li>• Include relevant, searchable tags</li>
+                  <li>• Estimate reading time when appropriate</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="font-montserrat font-medium text-grey-800 mb-3">
+                  Visual Design
+                </h4>
+                <ul class="font-montserrat text-sm text-grey-700 space-y-2">
+                  <li>• Maintain consistent card heights in grids</li>
+                  <li>• Use subtle hover animations (scale ≤ 1.05)</li>
+                  <li>• Ensure adequate spacing between elements</li>
+                  <li>• Apply category colors consistently</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Structure -->
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab Logomark"
+          class="h-6"
+        />
+      </div>
+    </footer>
+
+    <!-- Emergency Safe Space JavaScript -->
+    <style>
+      .safe-mode {
+        background-color: #fefcfa !important;
+      }
+
+      .safe-mode *,
+      .safe-mode *::before,
+      .safe-mode *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .safe-mode main {
+        max-width: 42rem !important;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .safe-mode h1 {
+        font-size: 1.75rem !important;
+        color: #284251 !important;
+        margin-bottom: 1.5rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode p {
+        font-size: 1.125rem !important;
+        color: #264c52 !important;
+        line-height: 1.8 !important;
+        margin-bottom: 2rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode .safe-space-button button {
+        background-color: #264c52 !important;
+        animation: none !important;
+      }
+
+      .safe-mode .safe-space-button button:hover {
+        background-color: #1e3d42 !important;
+      }
+    </style>
+
+    <script>
+      class EmergencySafeSpace {
+        constructor() {
+          this.isActive = localStorage.getItem("safeSpaceActive") === "true";
+          this.init();
+        }
+
+        init() {
+          this.bindEvents();
+          if (this.isActive) {
+            this.activateSafeSpace();
+            this.updateButtonState();
+          }
+        }
+
+        bindEvents() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+
+          emergencyButton.addEventListener("click", () => {
+            if (this.isActive) {
+              this.deactivateSafeSpace();
+            } else {
+              this.activateSafeSpace();
+            }
+          });
+
+          document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "S") {
+              e.preventDefault();
+              this.activateSafeSpace();
+            }
+          });
+        }
+
+        activateSafeSpace() {
+          document.body.classList.add("safe-mode");
+          this.isActive = true;
+          localStorage.setItem("safeSpaceActive", "true");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Emergency Safe Space activated. Interface simplified immediately. You are in control."
+          );
+        }
+
+        deactivateSafeSpace() {
+          document.body.classList.remove("safe-mode");
+          this.isActive = false;
+          localStorage.setItem("safeSpaceActive", "false");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Safe Space deactivated. Full interface restored."
+          );
+        }
+
+        updateButtonState() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+          if (this.isActive) {
+            emergencyButton.textContent = "✓ Safe Space Active";
+          } else {
+            emergencyButton.textContent = "Exit to Safe Space ✕";
+          }
+        }
+
+        announceStateChange(message) {
+          const announcement = document.createElement("div");
+          announcement.setAttribute("aria-live", "assertive");
+          announcement.setAttribute("aria-atomic", "true");
+          announcement.className = "sr-only";
+          announcement.textContent = message;
+          document.body.appendChild(announcement);
+
+          setTimeout(() => {
+            if (document.body.contains(announcement)) {
+              document.body.removeChild(announcement);
+            }
+          }, 2000);
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        new EmergencySafeSpace();
+      });
+    </script>
+  </body>
+</html>

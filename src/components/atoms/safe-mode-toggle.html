@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Safe Mode Toggle - Trauma-Informed Interface</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/components/atoms/design-foundations.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Design Foundations
+          </a>
+        </nav>
+      </div>
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Safe Mode Toggle
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          A trauma-informed toggle that allows users to switch to a simplified, calming interface when feeling overwhelmed, providing immediate emotional safety through reduced visual complexity.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md px-md py-sm shadow-soft"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="/src/components/atoms/design-foundations.html"
+            class="hover:underline text-azurite-blue-600"
+            >Design Foundations</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Safe Mode Toggle</li>
+      </ol>
+    </nav>
+
+    <main class="max-w-4xl mx-auto space-y-16">
+      <!-- Safe Mode Toggle Overview -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          id="overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- System Introduction -->
+          <div
+            class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6"
+          >
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Trauma-Informed Safe Mode Philosophy
+            </h3>
+            <p class="font-montserrat text-body text-azurite-blue-800 mb-4">
+              Safe Mode provides users experiencing overwhelm or distress with an immediate way to simplify their interface environment. This feature recognizes that trauma responses can make complex interfaces feel threatening or overstimulating.
+            </p>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-md p-4"
+            >
+              <p class="font-montserrat text-sm text-azurite-blue-800">
+                <strong>Core Principle:</strong> User agency and immediate relief take precedence. Safe Mode can be activated instantly without confirmation dialogs or complex interactions that might increase distress.
+              </p>
+            </div>
+          </div>
+
+          <!-- Safe Mode Features -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-6"
+            >
+              Safe Mode Features
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-4">
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-chrysocolla-green rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Simplified Layout:</span>
+                    Reduces visual complexity by hiding non-essential elements and increasing whitespace
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-azurite-blue rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Calming Colors:</span> Shifts to a softer color palette with increased use of neutrals and gentle tones
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-rhodochrosite-rose rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Reduced Motion:</span> Disables animations and transitions that might feel jarring or overwhelming
+                  </p>
+                </div>
+              </div>
+              <div class="space-y-4">
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-sunstone-orange rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Priority Actions:</span> Emphasizes essential functions like emergency exits and grounding exercises
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-grey-600 rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Larger Touch Targets:</span> Increases button sizes and spacing for easier interaction when experiencing stress
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-selenite-white-200 border border-grey-300 rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Supportive Messaging:</span> Provides gentle reminders and encouragement without being intrusive
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Toggle Component Variations -->
+      <section aria-labelledby="toggle-variations-heading">
+        <h2
+          id="toggle-variations-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Toggle Component Variations
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-12">
+          <!-- Standard Safe Mode Toggle -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Standard Safe Mode Toggle
+            </h3>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+            >
+              <div class="flex items-center justify-between p-4 bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg">
+                <div class="flex items-center space-x-3">
+                  <div class="w-8 h-8 bg-chrysocolla-green-100 rounded-full flex items-center justify-center">
+                    <svg class="w-4 h-4 text-chrysocolla-green-600" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="font-montserrat font-medium text-azurite-blue-800">Safe Mode</h4>
+                    <p class="font-montserrat text-sm text-azurite-blue-700">Simplified, calming interface</p>
+                  </div>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" class="sr-only peer" aria-label="Toggle Safe Mode">
+                  <div class="relative w-14 h-7 bg-grey-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-chrysocolla-green-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[4px] after:bg-white after:border-grey-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all duration-300 peer-checked:bg-chrysocolla-green"></div>
+                </label>
+              </div>
+              <p class="font-montserrat text-grey-600 text-sm mt-4">
+                Standard toggle prominently placed for easy access, with clear labeling and visual feedback.
+              </p>
+            </div>
+          </div>
+
+          <!-- Compact Safe Mode Toggle -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Compact Safe Mode Toggle
+            </h3>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+            >
+              <div class="flex items-center space-x-3 p-3 bg-selenite-white-100 border border-grey-300 rounded-lg">
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" class="sr-only peer" aria-label="Toggle Safe Mode">
+                  <div class="relative w-11 h-6 bg-grey-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-chrysocolla-green-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-grey-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all duration-300 peer-checked:bg-chrysocolla-green"></div>
+                </label>
+                <span class="font-montserrat text-sm font-medium text-grey-800">Safe Mode</span>
+                <div class="w-4 h-4 bg-chrysocolla-green-100 rounded-full flex items-center justify-center">
+                  <svg class="w-2.5 h-2.5 text-chrysocolla-green-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"></path>
+                  </svg>
+                </div>
+              </div>
+              <p class="font-montserrat text-grey-600 text-sm mt-4">
+                Compact version suitable for headers or toolbars where space is limited.
+              </p>
+            </div>
+          </div>
+
+          <!-- Emergency Safe Mode Button -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Emergency Safe Mode Button
+            </h3>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+            >
+              <div class="text-center space-y-4">
+                <button
+                  class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 rounded-lg transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-base flex items-center space-x-3 mx-auto"
+                >
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"></path>
+                  </svg>
+                  <span>Activate Safe Mode Now</span>
+                </button>
+                <p class="font-montserrat text-sm text-grey-600 max-w-md mx-auto">
+                  Immediate activation for crisis situations. No confirmation required—instant relief when needed most.
+                </p>
+              </div>
+              <p class="font-montserrat text-grey-600 text-sm mt-6">
+                Emergency button variant for high-stress situations where immediate simplification is needed.
+              </p>
+            </div>
+          </div>
+
+          <!-- Safe Mode with Status Indicator -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Safe Mode with Status Indicator
+            </h3>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+            >
+              <!-- Active Safe Mode State -->
+              <div class="space-y-4">
+                <div class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-lg p-4">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                      <div class="w-3 h-3 bg-chrysocolla-green rounded-full animate-pulse"></div>
+                      <div>
+                        <h4 class="font-montserrat font-medium text-chrysocolla-green-800">Safe Mode Active</h4>
+                        <p class="font-montserrat text-sm text-chrysocolla-green-700">Interface simplified for your comfort</p>
+                      </div>
+                    </div>
+                    <button
+                      class="bg-selenite-white-50 text-chrysocolla-green-700 border border-chrysocolla-green-300 font-medium py-2 px-4 rounded-md hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 transition-all duration-300 text-sm shadow-gentle"
+                    >
+                      Return to Full Interface
+                    </button>
+                  </div>
+                </div>
+                
+                <!-- Options while in Safe Mode -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <button
+                    class="bg-azurite-blue-50 text-azurite-blue-800 border border-azurite-blue-200 font-medium py-3 px-4 rounded-lg hover:bg-azurite-blue-100 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 transition-all duration-300 text-sm shadow-gentle flex items-center space-x-2"
+                  >
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>Breathing Exercise</span>
+                  </button>
+                  <button
+                    class="bg-selenite-white-100 text-grey-700 border border-grey-300 font-medium py-3 px-4 rounded-lg hover:bg-grey-50 focus:outline-none focus:ring-4 focus:ring-grey-200 transition-all duration-300 text-sm shadow-gentle flex items-center space-x-2"
+                  >
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>Support Resources</span>
+                  </button>
+                </div>
+              </div>
+              <p class="font-montserrat text-grey-600 text-sm mt-6">
+                Clear status indicator with gentle options for additional support while in Safe Mode.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Safe Mode Interface Examples -->
+      <section aria-labelledby="interface-examples-heading">
+        <h2
+          id="interface-examples-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Safe Mode Interface Examples
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-12">
+          <!-- Normal vs Safe Mode Comparison -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-6"
+            >
+              Normal vs Safe Mode Interface
+            </h3>
+            
+            <!-- Normal Interface -->
+            <div class="space-y-6">
+              <div>
+                <h4 class="font-montserrat font-medium text-grey-800 mb-3">Normal Interface</h4>
+                <div class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6">
+                  <div class="space-y-4">
+                    <!-- Header with multiple elements -->
+                    <div class="flex items-center justify-between bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-4">
+                      <h5 class="font-playfair font-bold text-azurite-blue-900">Learning Module: Trauma-Informed Design</h5>
+                      <div class="flex items-center space-x-3">
+                        <span class="bg-chrysocolla-green-100 text-chrysocolla-green-800 px-2 py-1 rounded-full text-xs">75% Complete</span>
+                        <button class="text-azurite-blue hover:text-azurite-blue-700 text-sm">Settings</button>
+                        <button class="text-azurite-blue hover:text-azurite-blue-700 text-sm">Share</button>
+                      </div>
+                    </div>
+                    
+                    <!-- Content area with multiple columns -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div class="col-span-2 space-y-4">
+                        <div class="bg-selenite-white-100 border border-grey-300 rounded-lg p-4">
+                          <p class="font-montserrat text-sm text-grey-800">Main content area with rich formatting, multiple interaction elements, and detailed information presentation...</p>
+                        </div>
+                        <div class="flex space-x-3">
+                          <button class="bg-chrysocolla-green text-selenite-white-50 px-4 py-2 rounded-md text-sm">Continue</button>
+                          <button class="border border-grey-300 text-grey-700 px-4 py-2 rounded-md text-sm">Previous</button>
+                          <button class="text-azurite-blue text-sm">Bookmark</button>
+                        </div>
+                      </div>
+                      <div class="space-y-3">
+                        <div class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-3">
+                          <h6 class="font-montserrat font-medium text-azurite-blue-800 text-sm">Module Progress</h6>
+                          <div class="mt-2 bg-grey-200 rounded-full h-2">
+                            <div class="bg-chrysocolla-green h-2 rounded-full" style="width: 75%"></div>
+                          </div>
+                        </div>
+                        <div class="bg-selenite-white-100 border border-grey-300 rounded-lg p-3">
+                          <h6 class="font-montserrat font-medium text-grey-800 text-sm">Quick Links</h6>
+                          <div class="mt-2 space-y-1">
+                            <button class="text-azurite-blue text-xs hover:underline block">Resources</button>
+                            <button class="text-azurite-blue text-xs hover:underline block">Discussion</button>
+                            <button class="text-azurite-blue text-xs hover:underline block">FAQ</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Safe Mode Interface -->
+              <div>
+                <h4 class="font-montserrat font-medium text-grey-800 mb-3">Safe Mode Interface</h4>
+                <div class="bg-selenite-white-50 border border-grey-200 rounded-lg p-8">
+                  <div class="space-y-8 max-w-2xl mx-auto">
+                    <!-- Simplified header -->
+                    <div class="text-center space-y-2">
+                      <h5 class="font-playfair font-bold text-grey-800 text-lg">Learning Module</h5>
+                      <p class="font-montserrat text-sm text-grey-600">Trauma-Informed Design</p>
+                    </div>
+                    
+                    <!-- Simplified content area -->
+                    <div class="bg-selenite-white-100 rounded-lg p-6 text-center">
+                      <p class="font-montserrat text-grey-800 leading-relaxed mb-6">
+                        Main content presented in a simple, clean format with ample spacing and gentle visual hierarchy.
+                      </p>
+                      
+                      <!-- Simplified, larger buttons -->
+                      <div class="space-y-4">
+                        <button class="bg-chrysocolla-green text-selenite-white-50 font-medium py-4 px-8 rounded-lg text-base shadow-gentle w-full max-w-xs mx-auto block">
+                          Continue Learning
+                        </button>
+                        <button class="bg-selenite-white-100 text-grey-700 border border-grey-300 font-medium py-3 px-6 rounded-lg text-sm w-full max-w-xs mx-auto block">
+                          Take a Break
+                        </button>
+                      </div>
+                    </div>
+                    
+                    <!-- Safe mode status -->
+                    <div class="text-center">
+                      <div class="inline-flex items-center space-x-2 bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-full px-4 py-2">
+                        <div class="w-2 h-2 bg-chrysocolla-green rounded-full"></div>
+                        <span class="font-montserrat text-sm text-chrysocolla-green-800">Safe Mode Active</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Safe Mode Features Breakdown -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-6"
+            >
+              Safe Mode Transformations
+            </h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div>
+                <h4 class="font-montserrat font-semibold text-grey-800 mb-4">Visual Changes</h4>
+                <div class="space-y-3">
+                  <div class="flex items-start space-x-3">
+                    <div class="w-2 h-2 bg-chrysocolla-green rounded-full mt-2 flex-shrink-0"></div>
+                    <p class="font-montserrat text-sm text-grey-800">
+                      <strong>Reduced Color Intensity:</strong> Shifts to softer, more muted color palette
+                    </p>
+                  </div>
+                  <div class="flex items-start space-x-3">
+                    <div class="w-2 h-2 bg-azurite-blue rounded-full mt-2 flex-shrink-0"></div>
+                    <p class="font-montserrat text-sm text-grey-800">
+                      <strong>Increased Whitespace:</strong> More breathing room between elements
+                    </p>
+                  </div>
+                  <div class="flex items-start space-x-3">
+                    <div class="w-2 h-2 bg-sunstone-orange rounded-full mt-2 flex-shrink-0"></div>
+                    <p class="font-montserrat text-sm text-grey-800">
+                      <strong>Simplified Typography:</strong> Larger, more readable text with gentle hierarchy
+                    </p>
+                  </div>
+                  <div class="flex items-start space-x-3">
+                    <div class="w-2 h-2 bg-rhodochrosite-rose rounded-full mt-2 flex-shrink-0"></div>
+                    <p class="font-montserrat text-sm text-grey-800">
+                      <strong>Centered Layout:</strong> Single-column, focused content presentation
+                    </p>
+                  </div>
+                </div>
+              </div>
+              
+              <div>
+                <h4 class="font-montserrat font-semibold text-grey-800 mb-4">Interaction Changes</h4>
+                <div class="space-y-3">
+                  <div class="flex items-start space-x-3">
+                    <div class="w-2 h-2 bg-chrysocolla-green rounded-full mt-2 flex-shrink-0"></div>
+                    <p class="font-montserrat text-sm text-grey-800">
+                      <strong>Larger Touch Targets:</strong> Buttons and links become easier to interact with
+                    </p>
+                  </div>
+                  <div class="flex items-start space-x-3">
+                    <div class="w-2 h-2 bg-azurite-blue rounded-full mt-2 flex-shrink-0"></div>
+                    <p class="font-montserrat text-sm text-grey-800">
+                      <strong>Reduced Options:</strong> Hides secondary actions to focus on primary tasks
+                    </p>
+                  </div>
+                  <div class="flex items-start space-x-3">
+                    <div class="w-2 h-2 bg-sunstone-orange rounded-full mt-2 flex-shrink-0"></div>
+                    <p class="font-montserrat text-sm text-grey-800">
+                      <strong>No Motion:</strong> Disables animations and transitions completely
+                    </p>
+                  </div>
+                  <div class="flex items-start space-x-3">
+                    <div class="w-2 h-2 bg-rhodochrosite-rose rounded-full mt-2 flex-shrink-0"></div>
+                    <p class="font-montserrat text-sm text-grey-800">
+                      <strong>Instant Responses:</strong> Immediate feedback without delays or loading states
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Implementation Guidelines -->
+      <section aria-labelledby="implementation-heading">
+        <h2
+          id="implementation-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- CSS Implementation -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              CSS Implementation Strategy
+            </h3>
+            <div class="bg-grey-900 text-grey-100 p-6 rounded-lg text-sm overflow-x-auto">
+              <pre><code>/* Safe Mode CSS Implementation */
+.safe-mode {
+  /* Disable all animations */
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  /* Simplified color palette */
+  --primary-color: #6b7280; /* grey-500 */
+  --accent-color: #264c52; /* chrysocolla-green */
+  --background: #f9fafb; /* selenite-white-50 */
+  --text-primary: #374151; /* grey-700 */
+  --text-secondary: #6b7280; /* grey-500 */
+  
+  /* Increased spacing */
+  --spacing-multiplier: 1.5;
+  
+  /* Larger touch targets */
+  button, a, input, select {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 12px 24px;
+  }
+  
+  /* Simplified layout */
+  .complex-grid {
+    display: block !important;
+  }
+  
+  .sidebar, .secondary-nav, .widget {
+    display: none !important;
+  }
+  
+  /* Typography adjustments */
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+}
+
+/* Toggle component styles */
+.safe-mode-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Emergency button variant */
+.safe-mode-emergency {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1001;
+  animation: gentle-pulse 2s ease-in-out infinite;
+}
+
+@keyframes gentle-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}</code></pre>
+            </div>
+          </div>
+
+          <!-- JavaScript Implementation -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              JavaScript Implementation
+            </h3>
+            <div class="bg-grey-900 text-grey-100 p-6 rounded-lg text-sm overflow-x-auto">
+              <pre><code>// Safe Mode Toggle Implementation
+class SafeModeToggle {
+  constructor() {
+    this.isActive = localStorage.getItem('safeModeActive') === 'true';
+    this.init();
+  }
+  
+  init() {
+    this.createToggle();
+    this.bindEvents();
+    if (this.isActive) {
+      this.activateSafeMode();
+    }
+  }
+  
+  createToggle() {
+    const toggle = document.createElement('div');
+    toggle.className = 'safe-mode-toggle';
+    toggle.innerHTML = `
+      <div class="flex items-center space-x-3">
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" class="sr-only" id="safeModeToggle" 
+                 ${this.isActive ? 'checked' : ''}>
+          <div class="toggle-track"></div>
+        </label>
+        <span class="text-sm font-medium">Safe Mode</span>
+      </div>
+    `;
+    document.body.appendChild(toggle);
+  }
+  
+  bindEvents() {
+    const toggle = document.getElementById('safeModeToggle');
+    toggle.addEventListener('change', (e) => {
+      if (e.target.checked) {
+        this.activateSafeMode();
+      } else {
+        this.deactivateSafeMode();
+      }
+    });
+    
+    // Emergency activation shortcut (Ctrl/Cmd + Shift + S)
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'S') {
+        e.preventDefault();
+        this.emergencyActivate();
+      }
+    });
+  }
+  
+  activateSafeMode() {
+    document.body.classList.add('safe-mode');
+    this.isActive = true;
+    localStorage.setItem('safeModeActive', 'true');
+    this.showStatusMessage('Safe Mode activated. Interface simplified for your comfort.');
+    
+    // Focus management for accessibility
+    this.manageFocus();
+    
+    // Hide non-essential elements
+    this.hideSecondaryElements();
+  }
+  
+  deactivateSafeMode() {
+    document.body.classList.remove('safe-mode');
+    this.isActive = false;
+    localStorage.setItem('safeModeActive', 'false');
+    this.showStatusMessage('Safe Mode deactivated. Full interface restored.');
+    
+    // Restore hidden elements
+    this.showSecondaryElements();
+  }
+  
+  emergencyActivate() {
+    const toggle = document.getElementById('safeModeToggle');
+    toggle.checked = true;
+    this.activateSafeMode();
+    
+    // Show immediate comfort message
+    this.showStatusMessage('Safe Mode activated immediately. You are in control.', 'success');
+  }
+  
+  hideSecondaryElements() {
+    const selectors = [
+      '.sidebar', '.widget', '.advertisement', '.social-share',
+      '.comment-section', '.related-content', '.secondary-nav'
+    ];
+    
+    selectors.forEach(selector => {
+      const elements = document.querySelectorAll(selector);
+      elements.forEach(el => {
+        el.style.display = 'none';
+        el.setAttribute('data-hidden-by-safe-mode', 'true');
+      });
+    });
+  }
+  
+  showSecondaryElements() {
+    const hiddenElements = document.querySelectorAll('[data-hidden-by-safe-mode]');
+    hiddenElements.forEach(el => {
+      el.style.display = '';
+      el.removeAttribute('data-hidden-by-safe-mode');
+    });
+  }
+  
+  manageFocus() {
+    // Ensure focus stays on main content
+    const mainContent = document.querySelector('main, [role="main"], .main-content');
+    if (mainContent) {
+      mainContent.focus();
+    }
+  }
+  
+  showStatusMessage(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.className = `safe-mode-notification ${type}`;
+    notification.textContent = message;
+    notification.style.cssText = `
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      background: #10b981;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      z-index: 1002;
+      max-width: 300px;
+      font-size: 14px;
+      line-height: 1.4;
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Auto-remove after 4 seconds
+    setTimeout(() => {
+      notification.remove();
+    }, 4000);
+  }
+}
+
+// Initialize Safe Mode Toggle
+document.addEventListener('DOMContentLoaded', () => {
+  new SafeModeToggle();
+});</code></pre>
+            </div>
+          </div>
+
+          <!-- Usage Guidelines -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Usage Guidelines & Best Practices
+            </h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div
+                class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-chrysocolla-green-800 mb-4"
+                >
+                  ✓ Trauma-Informed Implementation
+                </h4>
+                <ul class="space-y-3 text-sm">
+                  <li class="font-montserrat text-chrysocolla-green-700">
+                    • Always provide keyboard shortcut for emergency activation
+                  </li>
+                  <li class="font-montserrat text-chrysocolla-green-700">
+                    • Preserve user's choice across sessions with localStorage
+                  </li>
+                  <li class="font-montserrat text-chrysocolla-green-700">
+                    • Show clear status indicators when Safe Mode is active
+                  </li>
+                  <li class="font-montserrat text-chrysocolla-green-700">
+                    • Provide gentle confirmation when transitioning states
+                  </li>
+                  <li class="font-montserrat text-chrysocolla-green-700">
+                    • Ensure toggle is always visible and accessible
+                  </li>
+                  <li class="font-montserrat text-chrysocolla-green-700">
+                    • Test with users who have experienced trauma
+                  </li>
+                </ul>
+              </div>
+              <div
+                class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-4"
+                >
+                  ✗ Avoid These Patterns
+                </h4>
+                <ul class="space-y-3 text-sm">
+                  <li class="font-montserrat text-rhodochrosite-rose-700">
+                    • Requiring confirmation dialogs to activate Safe Mode
+                  </li>
+                  <li class="font-montserrat text-rhodochrosite-rose-700">
+                    • Hiding the toggle in complex menus or settings
+                  </li>
+                  <li class="font-montserrat text-rhodochrosite-rose-700">
+                    • Using jarring animations or transitions during activation
+                  </li>
+                  <li class="font-montserrat text-rhodochrosite-rose-700">
+                    • Making Safe Mode temporary or auto-expiring
+                  </li>
+                  <li class="font-montserrat text-rhodochrosite-rose-700">
+                    • Completely removing functionality instead of simplifying
+                  </li>
+                  <li class="font-montserrat text-rhodochrosite-rose-700">
+                    • Using stigmatizing language or imagery for the feature
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessibility Considerations -->
+          <div
+            class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6"
+          >
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Accessibility & Testing Checklist
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4
+                  class="font-montserrat font-semibold text-sm text-azurite-blue-800 mb-3"
+                >
+                  Technical Accessibility
+                </h4>
+                <ul class="space-y-2 text-sm">
+                  <li class="flex items-start space-x-2">
+                    <span class="text-chrysocolla-green text-xs mt-1">✓</span>
+                    <span class="font-montserrat text-azurite-blue-800">Keyboard accessible toggle (Tab, Space, Enter)</span>
+                  </li>
+                  <li class="flex items-start space-x-2">
+                    <span class="text-chrysocolla-green text-xs mt-1">✓</span>
+                    <span class="font-montserrat text-azurite-blue-800">Screen reader announcements for state changes</span>
+                  </li>
+                  <li class="flex items-start space-x-2">
+                    <span class="text-chrysocolla-green text-xs mt-1">✓</span>
+                    <span class="font-montserrat text-azurite-blue-800">High contrast focus indicators</span>
+                  </li>
+                  <li class="flex items-start space-x-2">
+                    <span class="text-chrysocolla-green text-xs mt-1">✓</span>
+                    <span class="font-montserrat text-azurite-blue-800">Respects user's motion preferences</span>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h4
+                  class="font-montserrat font-semibold text-sm text-azurite-blue-800 mb-3"
+                >
+                  Trauma-Informed Testing
+                </h4>
+                <ul class="space-y-2 text-sm">
+                  <li class="flex items-start space-x-2">
+                    <span class="text-chrysocolla-green text-xs mt-1">✓</span>
+                    <span class="font-montserrat text-azurite-blue-800">Emergency activation works under stress</span>
+                  </li>
+                  <li class="flex items-start space-x-2">
+                    <span class="text-chrysocolla-green text-xs mt-1">✓</span>
+                    <span class="font-montserrat text-azurite-blue-800">Interface remains functional when simplified</span>
+                  </li>
+                  <li class="flex items-start space-x-2">
+                    <span class="text-chrysocolla-green text-xs mt-1">✓</span>
+                    <span class="font-montserrat text-azurite-blue-800">Clear path back to full interface</span>
+                  </li>
+                  <li class="flex items-start space-x-2">
+                    <span class="text-chrysocolla-green text-xs mt-1">✓</span>
+                    <span class="font-montserrat text-azurite-blue-800">No loss of user progress or data</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Structure -->
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab Logomark"
+          class="h-6"
+        />
+      </div>
+    </footer>
+
+    <!-- Demonstration Script -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // Demo functionality for toggles on this page
+        const toggles = document.querySelectorAll('input[type="checkbox"]');
+        
+        toggles.forEach(toggle => {
+          toggle.addEventListener('change', function() {
+            const label = this.closest('label') || this.parentElement.querySelector('span');
+            const statusText = this.checked ? 'Active' : 'Inactive';
+            
+            // Announce state change for screen readers
+            const announcement = document.createElement('div');
+            announcement.setAttribute('aria-live', 'polite');
+            announcement.setAttribute('aria-atomic', 'true');
+            announcement.className = 'sr-only';
+            announcement.textContent = `Safe Mode ${statusText}`;
+            document.body.appendChild(announcement);
+            
+            // Remove announcement after 1 second
+            setTimeout(() => {
+              document.body.removeChild(announcement);
+            }, 1000);
+          });
+        });
+        
+        // Emergency button demo
+        const emergencyButton = document.querySelector('.bg-rhodochrosite-rose');
+        if (emergencyButton) {
+          emergencyButton.addEventListener('click', function() {
+            // Visual feedback
+            this.textContent = 'Safe Mode Activated';
+            this.classList.remove('hover:bg-rhodochrosite-rose-600');
+            this.classList.add('bg-chrysocolla-green', 'hover:bg-chrysocolla-green-600');
+            
+            // Reset after 3 seconds
+            setTimeout(() => {
+              this.innerHTML = `
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"></path>
+                </svg>
+                <span>Activate Safe Mode Now</span>
+              `;
+              this.classList.remove('bg-chrysocolla-green', 'hover:bg-chrysocolla-green-600');
+              this.classList.add('bg-rhodochrosite-rose', 'hover:bg-rhodochrosite-rose-600');
+            }, 3000);
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
