@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="/src/output.css" />
+    <link rel="stylesheet" href="../../output.css" />
     <title>Toolkit Card System - Trauma-Informed Interface</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
@@ -26,9 +26,9 @@
     <header class="max-w-4xl mx-auto mb-8">
       <!-- Logo and Brand Section -->
       <div class="flex items-center justify-between mb-8">
-        <a href="/src/index.html" class="flex items-center space-x-2">
+        <a href="../../index.html" class="flex items-center space-x-2">
           <img
-            src="/src/assets/dgl-logomark.svg"
+            src="../../assets/dgl-logomark.svg"
             alt="Dr. G's Lab Logo"
             class="h-20 w-auto md:h-28"
             aria-label="Dr. G's Lab Logo"
@@ -36,7 +36,7 @@
         </a>
         <nav>
           <a
-            href="/src/index.html"
+            href="../../index.html"
             class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
           >
             ← Back to Main
@@ -69,7 +69,7 @@
       >
         <li>
           <a
-            href="/src/components/atomic-structure.html"
+            href="../../components/atomic-structure.html"
             class="hover:underline text-azurite-blue-600"
             >Atomic Structure</a
           >
@@ -77,7 +77,7 @@
         <li aria-hidden="true">/</li>
         <li>
           <a
-            href="/src/components/organisms/organisms-overview.html"
+            href="../../components/organisms/organisms-overview.html"
             class="hover:underline text-azurite-blue-600"
             >Organisms</a
           >
@@ -171,13 +171,37 @@
               Research Toolkit Card
             </h3>
             <div
-              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md"
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md group hover:shadow-gentle transition-shadow duration-300"
             >
-              <!-- Toolkit Card Component -->
-              <div class="p-lg">
-                <!-- Toolkit icon - Molecule -->
+              <!-- Card Header -->
+              <div class="p-5 border-b border-grey-200">
+                <div class="flex items-center justify-between mb-2">
+                  <span
+                    class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-azurite-blue-50 text-azurite-blue-800 border border-azurite-blue-100"
+                  >
+                    Research Toolkit
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-chrysocolla-green-100 text-chrysocolla-green-800"
+                  >
+                    4 Files
+                  </span>
+                </div>
+                <h4
+                  class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
+                >
+                  Trauma-Informed Interview Guide
+                </h4>
+                <p class="font-montserrat text-small text-grey-600">
+                  Templates, scripts, and ethical guidelines
+                </p>
+              </div>
+              
+              <!-- Card Body -->
+              <div class="p-5 space-y-4">
+                <!-- Toolkit icon -->
                 <div
-                  class="bg-azurite-blue-50 h-16 w-16 rounded-full flex items-center justify-center mb-md"
+                  class="bg-azurite-blue-50 h-16 w-16 rounded-full flex items-center justify-center mx-auto"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -194,62 +218,49 @@
                     />
                   </svg>
                 </div>
-
-                <!-- Toolkit title - Atom -->
-                <h4
-                  class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"
-                >
-                  Trauma-Informed Interview Guide
-                </h4>
-
-                <!-- Toolkit description - Atom -->
-                <p class="font-montserrat text-grey-800 text-body mb-md">
+                
+                <p class="font-montserrat text-body text-grey-800 text-center">
                   A comprehensive toolkit for conducting research interviews in
                   a trauma-informed way, with templates, scripts, and ethical
                   guidelines.
                 </p>
-
-                <!-- Toolkit contents - Molecule -->
-                <div class="bg-selenite-white-100 rounded-md p-md mb-lg">
-                  <p class="font-montserrat font-medium text-grey-700 mb-xs">
-                    Toolkit includes:
-                  </p>
-                  <ul class="space-y-xs">
-                    <li
-                      class="font-montserrat text-small text-grey-700 flex items-start"
-                    >
-                      <span class="text-azurite-blue-600 mr-xs mt-0.5">•</span>
-                      <span>Interview protocol template (PDF)</span>
-                    </li>
-                    <li
-                      class="font-montserrat text-small text-grey-700 flex items-start"
-                    >
-                      <span class="text-azurite-blue-600 mr-xs mt-0.5">•</span>
-                      <span>Consent form examples (DOCX)</span>
-                    </li>
-                    <li
-                      class="font-montserrat text-small text-grey-700 flex items-start"
-                    >
-                      <span class="text-azurite-blue-600 mr-xs mt-0.5">•</span>
-                      <span>Distress protocol guide (PDF)</span>
-                    </li>
-                    <li
-                      class="font-montserrat text-small text-grey-700 flex items-start"
-                    >
-                      <span class="text-azurite-blue-600 mr-xs mt-0.5">•</span>
-                      <span>Sample scripts for sensitive topics (PDF)</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <!-- Download button - Molecule -->
-                <a
-                  href="#"
-                  class="inline-block bg-azurite-blue-600 text-selenite-white-50 px-md py-sm rounded-md hover:bg-azurite-blue-700 transition-all duration-300 text-center w-full flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-azurite-blue-200"
+                
+                <ul class="space-y-2">
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-azurite-blue-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Interview protocol template (PDF)</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-azurite-blue-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Consent form examples (DOCX)</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-azurite-blue-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Distress protocol guide (PDF)</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-azurite-blue-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Sample scripts for sensitive topics (PDF)</span>
+                  </li>
+                </ul>
+              </div>
+              
+              <!-- Card Footer -->
+              <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                <button
+                  class="w-full bg-azurite-blue text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-azurite-blue-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-700 text-small flex items-center justify-center"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    class="h-4 w-4 mr-sm"
+                    class="h-4 w-4 mr-2"
                     viewBox="0 0 20 20"
                     fill="currentColor"
                   >
@@ -260,7 +271,7 @@
                     />
                   </svg>
                   Download Toolkit
-                </a>
+                </button>
               </div>
             </div>
 
@@ -308,12 +319,37 @@
               Design System Toolkit Card
             </h3>
             <div
-              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md"
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md group hover:shadow-gentle transition-shadow duration-300"
             >
-              <div class="p-lg">
+              <!-- Card Header -->
+              <div class="p-5 border-b border-grey-200">
+                <div class="flex items-center justify-between mb-2">
+                  <span
+                    class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-chrysocolla-green-50 text-chrysocolla-green-800 border border-chrysocolla-green-100"
+                  >
+                    Design System
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-azurite-blue-100 text-azurite-blue-800"
+                  >
+                    Complete Package
+                  </span>
+                </div>
+                <h4
+                  class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
+                >
+                  Trauma-Informed Design Components
+                </h4>
+                <p class="font-montserrat text-small text-grey-600">
+                  Complete UI system with colors, typography, components
+                </p>
+              </div>
+              
+              <!-- Card Body -->
+              <div class="p-5 space-y-4">
                 <!-- Design toolkit icon -->
                 <div
-                  class="bg-chrysocolla-green-50 h-16 w-16 rounded-full flex items-center justify-center mb-md"
+                  class="bg-chrysocolla-green-50 h-16 w-16 rounded-full flex items-center justify-center mx-auto"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -330,66 +366,49 @@
                     />
                   </svg>
                 </div>
-
-                <h4
-                  class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"
-                >
-                  Trauma-Informed Design Components
-                </h4>
-
-                <p class="font-montserrat text-grey-800 text-body mb-md">
+                
+                <p class="font-montserrat text-body text-grey-800 text-center">
                   Complete design system components including color palettes,
                   typography specifications, and ready-to-use UI elements for
                   trauma-informed interfaces.
                 </p>
-
-                <div class="bg-selenite-white-100 rounded-md p-md mb-lg">
-                  <p class="font-montserrat font-medium text-grey-700 mb-xs">
-                    Design system includes:
-                  </p>
-                  <ul class="space-y-xs">
-                    <li
-                      class="font-montserrat text-small text-grey-700 flex items-start"
-                    >
-                      <span class="text-chrysocolla-green-600 mr-xs mt-0.5"
-                        >•</span
-                      >
-                      <span>Color palette (Sketch, Figma, AI)</span>
-                    </li>
-                    <li
-                      class="font-montserrat text-small text-grey-700 flex items-start"
-                    >
-                      <span class="text-chrysocolla-green-600 mr-xs mt-0.5"
-                        >•</span
-                      >
-                      <span>Typography specifications (PDF)</span>
-                    </li>
-                    <li
-                      class="font-montserrat text-small text-grey-700 flex items-start"
-                    >
-                      <span class="text-chrysocolla-green-600 mr-xs mt-0.5"
-                        >•</span
-                      >
-                      <span>Component library (Figma)</span>
-                    </li>
-                    <li
-                      class="font-montserrat text-small text-grey-700 flex items-start"
-                    >
-                      <span class="text-chrysocolla-green-600 mr-xs mt-0.5"
-                        >•</span
-                      >
-                      <span>Implementation guide (PDF)</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <a
-                  href="#"
-                  class="inline-block bg-chrysocolla-green text-selenite-white-50 px-md py-sm rounded-md hover:bg-chrysocolla-green-600 transition-all duration-300 text-center w-full flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200"
+                
+                <ul class="space-y-2">
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Color palette (Sketch, Figma, AI)</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Typography specifications (PDF)</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Component library (Figma)</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Implementation guide (PDF)</span>
+                  </li>
+                </ul>
+              </div>
+              
+              <!-- Card Footer -->
+              <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                <button
+                  class="w-full bg-chrysocolla-green text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-700 text-small flex items-center justify-center"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    class="h-4 w-4 mr-sm"
+                    class="h-4 w-4 mr-2"
                     viewBox="0 0 20 20"
                     fill="currentColor"
                   >
@@ -400,7 +419,7 @@
                     />
                   </svg>
                   Download Design System
-                </a>
+                </button>
               </div>
             </div>
           </div>
@@ -429,12 +448,37 @@
               Educational Resource Card
             </h3>
             <div
-              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md"
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md group hover:shadow-gentle transition-shadow duration-300"
             >
-              <div class="p-lg">
+              <!-- Card Header -->
+              <div class="p-5 border-b border-grey-200">
+                <div class="flex items-center justify-between mb-2">
+                  <span
+                    class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-sunstone-orange-50 text-sunstone-orange-800 border border-sunstone-orange-100"
+                  >
+                    Educational Resource
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-grey-100 text-grey-700"
+                  >
+                    ~2.8 MB
+                  </span>
+                </div>
+                <h4
+                  class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
+                >
+                  Educator's Trauma-Informed Toolkit
+                </h4>
+                <p class="font-montserrat text-small text-grey-600">
+                  Classroom strategies and intervention techniques
+                </p>
+              </div>
+              
+              <!-- Card Body -->
+              <div class="p-5 space-y-4">
                 <!-- Educational icon -->
                 <div
-                  class="bg-sunstone-orange-50 h-16 w-16 rounded-full flex items-center justify-center mb-md"
+                  class="bg-sunstone-orange-50 h-16 w-16 rounded-full flex items-center justify-center mx-auto"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -456,75 +500,48 @@
                   </svg>
                 </div>
 
-                <h4
-                  class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"
-                >
-                  Educator's Trauma-Informed Toolkit
-                </h4>
-
-                <p class="font-montserrat text-grey-800 text-body mb-md">
+                <p class="font-montserrat text-body text-grey-800 text-center">
                   Resources for educators working with trauma-affected students,
                   including classroom strategies, intervention techniques, and
                   supportive frameworks.
                 </p>
-
-                <!-- File size and download info -->
-                <div
-                  class="bg-sunstone-orange-50 border border-sunstone-orange-200 rounded-md p-sm mb-md"
-                >
-                  <p class="font-montserrat text-xs text-sunstone-orange-800">
-                    <span class="font-medium">Download size:</span> ~2.8 MB •
-                    <span class="font-medium">Formats:</span> PDF, DOCX
-                  </p>
-                </div>
-
-                <div class="bg-selenite-white-100 rounded-md p-md mb-lg">
-                  <p class="font-montserrat font-medium text-grey-700 mb-xs">
-                    Educational toolkit includes:
-                  </p>
-                  <ul class="space-y-xs">
-                    <li
-                      class="font-montserrat text-small text-grey-700 flex items-start"
-                    >
-                      <span class="text-sunstone-orange-600 mr-xs mt-0.5"
-                        >•</span
-                      >
-                      <span>Classroom assessment checklist (PDF)</span>
-                    </li>
-                    <li
-                      class="font-montserrat text-small text-grey-700 flex items-start"
-                    >
-                      <span class="text-sunstone-orange-600 mr-xs mt-0.5"
-                        >•</span
-                      >
-                      <span>De-escalation techniques guide (PDF)</span>
-                    </li>
-                    <li
-                      class="font-montserrat text-small text-grey-700 flex items-start"
-                    >
-                      <span class="text-sunstone-orange-600 mr-xs mt-0.5"
-                        >•</span
-                      >
-                      <span>Parent communication templates (DOCX)</span>
-                    </li>
-                    <li
-                      class="font-montserrat text-small text-grey-700 flex items-start"
-                    >
-                      <span class="text-sunstone-orange-600 mr-xs mt-0.5"
-                        >•</span
-                      >
-                      <span>Self-care strategies for educators (PDF)</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <a
-                  href="#"
-                  class="inline-block bg-sunstone-orange text-selenite-white-50 px-md py-sm rounded-md hover:bg-sunstone-orange-600 transition-all duration-300 text-center w-full flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-sunstone-orange-200"
+                
+                <ul class="space-y-2">
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-sunstone-orange-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Classroom assessment checklist (PDF)</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-sunstone-orange-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">De-escalation techniques guide (PDF)</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-sunstone-orange-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Parent communication templates (DOCX)</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-sunstone-orange-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Self-care strategies for educators (PDF)</span>
+                  </li>
+                </ul>
+              </div>
+              
+              <!-- Card Footer -->
+              <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                <button
+                  class="w-full bg-sunstone-orange text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-sunstone-orange-600 focus:outline-none focus:ring-4 focus:ring-sunstone-orange-200 active:bg-sunstone-orange-700 text-small flex items-center justify-center"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    class="h-4 w-4 mr-sm"
+                    class="h-4 w-4 mr-2"
                     viewBox="0 0 20 20"
                     fill="currentColor"
                   >
@@ -535,7 +552,7 @@
                     />
                   </svg>
                   Download Educational Toolkit
-                </a>
+                </button>
               </div>
             </div>
           </div>
@@ -548,12 +565,37 @@
               Assessment & Evaluation Card
             </h3>
             <div
-              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md"
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md group hover:shadow-gentle transition-shadow duration-300"
             >
-              <div class="p-lg">
+              <!-- Card Header -->
+              <div class="p-5 border-b border-grey-200">
+                <div class="flex items-center justify-between mb-2">
+                  <span
+                    class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-rhodochrosite-rose-50 text-rhodochrosite-rose-800 border border-rhodochrosite-rose-100"
+                  >
+                    Assessment Framework
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-sunstone-orange-100 text-sunstone-orange-800"
+                  >
+                    Sensitive Content
+                  </span>
+                </div>
+                <h4
+                  class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
+                >
+                  UX Assessment Framework
+                </h4>
+                <p class="font-montserrat text-small text-grey-600">
+                  Trauma-informed evaluation guidelines and heuristics
+                </p>
+              </div>
+              
+              <!-- Card Body -->
+              <div class="p-5 space-y-4">
                 <!-- Assessment icon -->
                 <div
-                  class="bg-rhodochrosite-rose-50 h-16 w-16 rounded-full flex items-center justify-center mb-md"
+                  class="bg-rhodochrosite-rose-50 h-16 w-16 rounded-full flex items-center justify-center mx-auto"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -571,77 +613,48 @@
                   </svg>
                 </div>
 
-                <h4
-                  class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"
-                >
-                  UX Assessment Framework
-                </h4>
-
-                <p class="font-montserrat text-grey-800 text-body mb-md">
+                <p class="font-montserrat text-body text-grey-800 text-center">
                   Comprehensive framework for evaluating digital interfaces
                   through a trauma-informed lens, including heuristics and
                   assessment criteria.
                 </p>
-
-                <!-- Content notice -->
-                <div
-                  class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-md p-sm mb-md"
-                >
-                  <p
-                    class="font-montserrat text-xs text-rhodochrosite-rose-800"
-                  >
-                    <span class="font-medium">Note:</span> Includes sensitive
-                    content evaluation guidelines
-                  </p>
-                </div>
-
-                <div class="bg-selenite-white-100 rounded-md p-md mb-lg">
-                  <p class="font-montserrat font-medium text-grey-700 mb-xs">
-                    Assessment framework includes:
-                  </p>
-                  <ul class="space-y-xs">
-                    <li
-                      class="font-montserrat text-small text-grey-700 flex items-start"
-                    >
-                      <span class="text-rhodochrosite-rose mr-xs mt-0.5"
-                        >•</span
-                      >
-                      <span>Trauma-informed heuristics (PDF)</span>
-                    </li>
-                    <li
-                      class="font-montserrat text-small text-grey-700 flex items-start"
-                    >
-                      <span class="text-rhodochrosite-rose mr-xs mt-0.5"
-                        >•</span
-                      >
-                      <span>Evaluation scorecards (XLSX)</span>
-                    </li>
-                    <li
-                      class="font-montserrat text-small text-grey-700 flex items-start"
-                    >
-                      <span class="text-rhodochrosite-rose mr-xs mt-0.5"
-                        >•</span
-                      >
-                      <span>Report templates (DOCX)</span>
-                    </li>
-                    <li
-                      class="font-montserrat text-small text-grey-700 flex items-start"
-                    >
-                      <span class="text-rhodochrosite-rose mr-xs mt-0.5"
-                        >•</span
-                      >
-                      <span>Implementation checklist (PDF)</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <a
-                  href="#"
-                  class="inline-block bg-rhodochrosite-rose text-selenite-white-50 px-md py-sm rounded-md hover:bg-rhodochrosite-rose-600 transition-all duration-300 text-center w-full flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200"
+                
+                <ul class="space-y-2">
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-rhodochrosite-rose mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Trauma-informed heuristics (PDF)</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-rhodochrosite-rose mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Evaluation scorecards (XLSX)</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-rhodochrosite-rose mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Report templates (DOCX)</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-rhodochrosite-rose mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Implementation checklist (PDF)</span>
+                  </li>
+                </ul>
+              </div>
+              
+              <!-- Card Footer -->
+              <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                <button
+                  class="w-full bg-rhodochrosite-rose text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 text-small flex items-center justify-center"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    class="h-4 w-4 mr-sm"
+                    class="h-4 w-4 mr-2"
                     viewBox="0 0 20 20"
                     fill="currentColor"
                   >
@@ -652,7 +665,7 @@
                     />
                   </svg>
                   Download Assessment Framework
-                </a>
+                </button>
               </div>
             </div>
           </div>
@@ -685,131 +698,194 @@
             >
               <!-- Toolkit Card 1 -->
               <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft p-lg hover:shadow transition-all duration-300"
+                class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft group hover:shadow-gentle transition-shadow duration-300"
               >
-                <div
-                  class="bg-azurite-blue-50 h-12 w-12 rounded-full flex items-center justify-center mb-md"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="h-6 w-6 text-azurite-blue-600"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
+                <!-- Card Header -->
+                <div class="p-4 border-b border-grey-200">
+                  <div class="flex items-center justify-between mb-2">
+                    <span
+                      class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-azurite-blue-50 text-azurite-blue-800 border border-azurite-blue-100"
+                    >
+                      Quick Reference
+                    </span>
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-grey-100 text-grey-700"
+                    >
+                      PDF
+                    </span>
+                  </div>
+                  <h4
+                    class="font-montserrat font-bold text-base text-azurite-blue-900 mb-1"
                   >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-                    />
-                  </svg>
-                </div>
-                <h4
-                  class="font-playfair font-bold text-azurite-blue-900 text-base mb-sm"
-                >
-                  Quick Reference Guide
-                </h4>
-                <p class="font-montserrat text-grey-800 text-sm mb-md">
-                  Essential trauma-informed principles checklist for daily
-                  reference.
-                </p>
-                <div class="bg-selenite-white-100 rounded-md p-sm mb-md">
-                  <p class="font-montserrat text-xs text-grey-700 mb-xs">
-                    Includes: Quick checklist (PDF)
+                    Quick Reference Guide
+                  </h4>
+                  <p class="font-montserrat text-sm text-grey-600">
+                    Daily trauma-informed principles checklist
                   </p>
                 </div>
-                <a
-                  href="#"
-                  class="inline-block bg-azurite-blue-600 text-selenite-white-50 px-sm py-xs rounded text-sm w-full text-center"
-                  >Download</a
-                >
+                
+                <!-- Card Body -->
+                <div class="p-4 space-y-3">
+                  <div
+                    class="bg-azurite-blue-50 h-12 w-12 rounded-full flex items-center justify-center mx-auto"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-6 w-6 text-azurite-blue-600"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                      />
+                    </svg>
+                  </div>
+                  <p class="font-montserrat text-grey-800 text-sm text-center">
+                    Essential trauma-informed principles checklist for daily
+                    reference.
+                  </p>
+                </div>
+                
+                <!-- Card Footer -->
+                <div class="px-4 py-3 bg-grey-50 border-t border-grey-200">
+                  <button
+                    class="w-full bg-azurite-blue text-selenite-white-50 font-medium py-2 px-3 rounded-md transition-all duration-300 hover:bg-azurite-blue-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-700 text-sm"
+                  >
+                    Download
+                  </button>
+                </div>
               </div>
 
               <!-- Toolkit Card 2 -->
               <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft p-lg hover:shadow transition-all duration-300"
+                class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft group hover:shadow-gentle transition-shadow duration-300"
               >
-                <div
-                  class="bg-chrysocolla-green-50 h-12 w-12 rounded-full flex items-center justify-center mb-md"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="h-6 w-6 text-chrysocolla-green-600"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
+                <!-- Card Header -->
+                <div class="p-4 border-b border-grey-200">
+                  <div class="flex items-center justify-between mb-2">
+                    <span
+                      class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-chrysocolla-green-50 text-chrysocolla-green-800 border border-chrysocolla-green-100"
+                    >
+                      Self-Care
+                    </span>
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-grey-100 text-grey-700"
+                    >
+                      PDF, DOCX
+                    </span>
+                  </div>
+                  <h4
+                    class="font-montserrat font-bold text-base text-azurite-blue-900 mb-1"
                   >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-                    />
-                  </svg>
-                </div>
-                <h4
-                  class="font-playfair font-bold text-azurite-blue-900 text-base mb-sm"
-                >
-                  Self-Care Toolkit
-                </h4>
-                <p class="font-montserrat text-grey-800 text-sm mb-md">
-                  Resources for maintaining wellbeing while working with
-                  trauma-affected populations.
-                </p>
-                <div class="bg-selenite-white-100 rounded-md p-sm mb-md">
-                  <p class="font-montserrat text-xs text-grey-700 mb-xs">
-                    Includes: Worksheets, guides (PDF, DOCX)
+                    Self-Care Toolkit
+                  </h4>
+                  <p class="font-montserrat text-sm text-grey-600">
+                    Wellbeing resources for trauma work
                   </p>
                 </div>
-                <a
-                  href="#"
-                  class="inline-block bg-chrysocolla-green text-selenite-white-50 px-sm py-xs rounded text-sm w-full text-center"
-                  >Download</a
-                >
+                
+                <!-- Card Body -->
+                <div class="p-4 space-y-3">
+                  <div
+                    class="bg-chrysocolla-green-50 h-12 w-12 rounded-full flex items-center justify-center mx-auto"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-6 w-6 text-chrysocolla-green-600"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                      />
+                    </svg>
+                  </div>
+                  <p class="font-montserrat text-grey-800 text-sm text-center">
+                    Resources for maintaining wellbeing while working with
+                    trauma-affected populations.
+                  </p>
+                </div>
+                
+                <!-- Card Footer -->
+                <div class="px-4 py-3 bg-grey-50 border-t border-grey-200">
+                  <button
+                    class="w-full bg-chrysocolla-green text-selenite-white-50 font-medium py-2 px-3 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-700 text-sm"
+                  >
+                    Download
+                  </button>
+                </div>
               </div>
 
               <!-- Toolkit Card 3 -->
               <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft p-lg hover:shadow transition-all duration-300"
+                class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft group hover:shadow-gentle transition-shadow duration-300"
               >
-                <div
-                  class="bg-sunstone-orange-50 h-12 w-12 rounded-full flex items-center justify-center mb-md"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="h-6 w-6 text-sunstone-orange-600"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
+                <!-- Card Header -->
+                <div class="p-4 border-b border-grey-200">
+                  <div class="flex items-center justify-between mb-2">
+                    <span
+                      class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-sunstone-orange-50 text-sunstone-orange-800 border border-sunstone-orange-100"
+                    >
+                      Team Training
+                    </span>
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-grey-100 text-grey-700"
+                    >
+                      PPT, PDF
+                    </span>
+                  </div>
+                  <h4
+                    class="font-montserrat font-bold text-base text-azurite-blue-900 mb-1"
                   >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-                    />
-                  </svg>
-                </div>
-                <h4
-                  class="font-playfair font-bold text-azurite-blue-900 text-base mb-sm"
-                >
-                  Team Training Kit
-                </h4>
-                <p class="font-montserrat text-grey-800 text-sm mb-md">
-                  Complete training materials for introducing trauma-informed
-                  principles to teams.
-                </p>
-                <div class="bg-selenite-white-100 rounded-md p-sm mb-md">
-                  <p class="font-montserrat text-xs text-grey-700 mb-xs">
-                    Includes: Slides, activities (PPT, PDF)
+                    Team Training Kit
+                  </h4>
+                  <p class="font-montserrat text-sm text-grey-600">
+                    Complete training materials for teams
                   </p>
                 </div>
-                <a
-                  href="#"
-                  class="inline-block bg-sunstone-orange text-selenite-white-50 px-sm py-xs rounded text-sm w-full text-center"
-                  >Download</a
-                >
+                
+                <!-- Card Body -->
+                <div class="p-4 space-y-3">
+                  <div
+                    class="bg-sunstone-orange-50 h-12 w-12 rounded-full flex items-center justify-center mx-auto"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-6 w-6 text-sunstone-orange-600"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                      />
+                    </svg>
+                  </div>
+                  <p class="font-montserrat text-grey-800 text-sm text-center">
+                    Complete training materials for introducing trauma-informed
+                    principles to teams.
+                  </p>
+                </div>
+                
+                <!-- Card Footer -->
+                <div class="px-4 py-3 bg-grey-50 border-t border-grey-200">
+                  <button
+                    class="w-full bg-sunstone-orange text-selenite-white-50 font-medium py-2 px-3 rounded-md transition-all duration-300 hover:bg-sunstone-orange-600 focus:outline-none focus:ring-4 focus:ring-sunstone-orange-200 active:bg-sunstone-orange-700 text-sm"
+                  >
+                    Download
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -1035,7 +1111,7 @@
           collaboration with Festa Design Studio
         </p>
         <img
-          src="/src/assets/dgl-logomark.svg"
+          src="../../assets/dgl-logomark.svg"
           alt="Dr. G's Lab Logomark"
           class="h-6"
         />

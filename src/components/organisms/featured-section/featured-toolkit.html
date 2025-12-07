@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toolkit Section Component - Trauma-Informed UI</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../../output.css" />
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Header Structure: Systematic, reusable for all component pages -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="../../../index.html" class="flex items-center space-x-2">
+          <img
+            src="../../../assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+          />
+        </a>
+        <nav>
+          <a
+            href="atomic-components.html"
+            class="text-azurite-blue-600 hover:text-azurite-blue-700 transition-all duration-300"
+          >
+            ← Back to Main
+          </a>
+        </nav>
+      </div>
+
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Toolkit Section Component
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4">
+          Resource preview sections designed to provide immediate access to
+          helpful tools while clearly indicating file types, sizes, and
+          availability for transparent user expectations.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="Breadcrumb" class="max-w-4xl mx-auto mb-8">
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="../../atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+          >
+            Atomic Structure
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a
+            href="../featured-sections.html"
+            class="hover:underline text-azurite-blue-600"
+          >
+            Featured Sections
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Toolkit Section</li>
+      </ol>
+    </nav>
+
+    <main class="max-w-6xl mx-auto space-y-16">
+      <!-- Component Overview Section -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          id="overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Component Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            The Toolkit Section component showcases downloadable resources with
+            trauma-informed considerations. It provides clear information about
+            file types and sizes, indicates free vs. premium resources, and
+            limits choices to prevent decision overwhelm while emphasizing
+            helpful, accessible tools.
+          </p>
+
+          <!-- Visual anatomy -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4"
+            >
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-900 mb-2"
+              >
+                Clear Indicators
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                File type, size, and format clearly displayed upfront
+              </p>
+            </div>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4"
+            >
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-900 mb-2"
+              >
+                Free Resources
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Emphasis on free tools reduces access barriers
+              </p>
+            </div>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4"
+            >
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-900 mb-2"
+              >
+                Direct Actions
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Immediate download options for quick access
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Component Variants Section -->
+      <section aria-labelledby="variants-heading">
+        <h2
+          id="variants-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Toolkit Section Variants
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Different layouts optimized for showcasing resources while
+            maintaining clarity and accessibility.
+          </p>
+
+          <!-- Variant 1: Two-Column Resource Cards -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Two-Column Resource Cards
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+            >
+              <div class="p-8 md:p-12">
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                  <h3
+                    class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-4"
+                  >
+                    Free Resources & Tools
+                  </h3>
+                  <p class="font-montserrat text-grey-700 text-body">
+                    Evidence-based resources to support your trauma-informed
+                    practice. Download and use immediately in your work.
+                  </p>
+                </div>
+
+                <!-- Toolkit Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                  <!-- Toolkit 1 -->
+                  <div
+                    class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 hover:shadow-soft transition-all duration-300"
+                  >
+                    <div class="flex items-start justify-between mb-4">
+                      <div
+                        class="w-12 h-12 bg-chrysocolla-green-100 rounded-lg flex items-center justify-center"
+                      >
+                        <svg
+                          class="w-6 h-6 text-chrysocolla-green-600"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                          ></path>
+                        </svg>
+                      </div>
+                      <span
+                        class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-3 py-1 rounded-md text-caption font-medium"
+                      >
+                        Free
+                      </span>
+                    </div>
+                    <h4
+                      class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mb-2"
+                    >
+                      Grounding Techniques Workbook
+                    </h4>
+                    <p class="font-montserrat text-grey-700 text-small mb-4">
+                      28-page comprehensive guide with exercises and practice
+                      logs
+                    </p>
+                    <div class="flex items-center justify-between">
+                      <span class="font-montserrat text-caption text-grey-600"
+                        >PDF • 2.4 MB</span
+                      >
+                      <button
+                        class="text-azurite-blue-600 hover:text-azurite-blue-700 font-montserrat text-small font-medium"
+                      >
+                        Download →
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Toolkit 2 -->
+                  <div
+                    class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 hover:shadow-soft transition-all duration-300"
+                  >
+                    <div class="flex items-start justify-between mb-4">
+                      <div
+                        class="w-12 h-12 bg-sunstone-orange-100 rounded-lg flex items-center justify-center"
+                      >
+                        <svg
+                          class="w-6 h-6 text-sunstone-orange-600"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                          ></path>
+                        </svg>
+                      </div>
+                      <span
+                        class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-3 py-1 rounded-md text-caption font-medium"
+                      >
+                        Free
+                      </span>
+                    </div>
+                    <h4
+                      class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mb-2"
+                    >
+                      Self-Care Planning Guide
+                    </h4>
+                    <p class="font-montserrat text-grey-700 text-small mb-4">
+                      Structured approach to sustainable self-care practices
+                    </p>
+                    <div class="flex items-center justify-between">
+                      <span class="font-montserrat text-caption text-grey-600"
+                        >PDF + Templates</span
+                      >
+                      <button
+                        class="text-azurite-blue-600 hover:text-azurite-blue-700 font-montserrat text-small font-medium"
+                      >
+                        Download →
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CTA Section -->
+                <div class="text-center">
+                  <button
+                    class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-8 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 shadow-gentle"
+                  >
+                    Browse All Resources
+                  </button>
+                  <p class="font-montserrat text-small text-grey-600 mt-4">
+                    50+ free resources available • Updated monthly
+                  </p>
+                </div>
+              </div>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Two-Column Resource Cards --&gt;
+&lt;section class="py-16 bg-selenite-white-50"&gt;
+  &lt;div class="container mx-auto px-6"&gt;
+    &lt;!-- Section Header --&gt;
+    &lt;div class="text-center max-w-3xl mx-auto mb-12"&gt;
+      &lt;h3 class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-4"&gt;
+        Free Resources & Tools
+      &lt;/h3&gt;
+      &lt;p class="font-montserrat text-grey-700 text-body"&gt;
+        Evidence-based resources to support...
+      &lt;/p&gt;
+    &lt;/div&gt;
+    
+    &lt;!-- Resource Cards Grid --&gt;
+    &lt;div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12"&gt;
+      &lt;!-- Resource cards here --&gt;
+    &lt;/div&gt;
+    
+    &lt;!-- CTA --&gt;
+    &lt;div class="text-center"&gt;
+      &lt;button class="bg-chrysocolla-green..."&gt;
+        Browse All Resources
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Variant 2: Three-Column Grid -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Three-Column Grid Layout
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+            >
+              <div class="p-8">
+                <div class="text-center mb-8">
+                  <h3
+                    class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-2"
+                  >
+                    Popular Downloads
+                  </h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                  <!-- Compact Resource 1 -->
+                  <div
+                    class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 hover:shadow-soft transition-all duration-300"
+                  >
+                    <div class="flex items-center justify-between mb-3">
+                      <div
+                        class="w-10 h-10 bg-chrysocolla-green-100 rounded-lg flex items-center justify-center"
+                      >
+                        <svg
+                          class="w-5 h-5 text-chrysocolla-green-600"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                          ></path>
+                        </svg>
+                      </div>
+                      <span
+                        class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-2 py-1 rounded text-caption font-medium"
+                      >
+                        Free
+                      </span>
+                    </div>
+                    <h4
+                      class="font-playfair font-bold text-grey-900 text-lg mb-2"
+                    >
+                      Safety Plan Template
+                    </h4>
+                    <p class="font-montserrat text-grey-600 text-caption mb-3">
+                      Customizable crisis planning tool
+                    </p>
+                    <div class="flex items-center justify-between">
+                      <span class="font-montserrat text-caption text-grey-500"
+                        >PDF • 156 KB</span
+                      >
+                      <button
+                        class="text-azurite-blue-600 hover:text-azurite-blue-700"
+                      >
+                        <svg
+                          class="w-5 h-5"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                          ></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Compact Resource 2 -->
+                  <div
+                    class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 hover:shadow-soft transition-all duration-300"
+                  >
+                    <div class="flex items-center justify-between mb-3">
+                      <div
+                        class="w-10 h-10 bg-azurite-blue-100 rounded-lg flex items-center justify-center"
+                      >
+                        <svg
+                          class="w-5 h-5 text-azurite-blue-600"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                          ></path>
+                        </svg>
+                      </div>
+                      <span
+                        class="bg-azurite-blue-50 text-azurite-blue-700 px-2 py-1 rounded text-caption font-medium"
+                      >
+                        Premium
+                      </span>
+                    </div>
+                    <h4
+                      class="font-playfair font-bold text-grey-900 text-lg mb-2"
+                    >
+                      Assessment Tools
+                    </h4>
+                    <p class="font-montserrat text-grey-600 text-caption mb-3">
+                      Clinical evaluation forms
+                    </p>
+                    <div class="flex items-center justify-between">
+                      <span class="font-montserrat text-caption text-grey-500"
+                        >Excel • 2.1 MB</span
+                      >
+                      <button
+                        class="text-azurite-blue-600 hover:text-azurite-blue-700"
+                      >
+                        <svg
+                          class="w-5 h-5"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                          ></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Compact Resource 3 -->
+                  <div
+                    class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 hover:shadow-soft transition-all duration-300"
+                  >
+                    <div class="flex items-center justify-between mb-3">
+                      <div
+                        class="w-10 h-10 bg-sunstone-orange-100 rounded-lg flex items-center justify-center"
+                      >
+                        <svg
+                          class="w-5 h-5 text-sunstone-orange-600"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                          ></path>
+                        </svg>
+                      </div>
+                      <span
+                        class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-2 py-1 rounded text-caption font-medium"
+                      >
+                        Free
+                      </span>
+                    </div>
+                    <h4
+                      class="font-playfair font-bold text-grey-900 text-lg mb-2"
+                    >
+                      Workshop Guide
+                    </h4>
+                    <p class="font-montserrat text-grey-600 text-caption mb-3">
+                      Facilitator resources
+                    </p>
+                    <div class="flex items-center justify-between">
+                      <span class="font-montserrat text-caption text-grey-500"
+                        >PDF • 4.8 MB</span
+                      >
+                      <button
+                        class="text-azurite-blue-600 hover:text-azurite-blue-700"
+                      >
+                        <svg
+                          class="w-5 h-5"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                          ></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="text-center">
+                  <a
+                    href="#"
+                    class="text-azurite-blue-600 hover:text-azurite-blue-700 font-montserrat font-medium"
+                  >
+                    View All Resources →
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Variant 3: Category Preview -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Category Preview Layout
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+            >
+              <div class="p-8 md:p-12">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                  <h3
+                    class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-4"
+                  >
+                    Resources by Category
+                  </h3>
+                  <p class="font-montserrat text-grey-700 text-body">
+                    Find the right tools for your specific needs
+                  </p>
+                </div>
+
+                <div
+                  class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-12"
+                >
+                  <!-- Category 1 -->
+                  <a
+                    href="#"
+                    class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 hover:shadow-soft transition-all duration-300 group"
+                  >
+                    <div class="flex items-center justify-between mb-2">
+                      <h4 class="font-montserrat font-medium text-grey-800">
+                        Clinical Tools
+                      </h4>
+                      <span
+                        class="text-grey-400 group-hover:text-grey-600 transition-colors"
+                        >→</span
+                      >
+                    </div>
+                    <p class="font-montserrat text-small text-grey-600">
+                      Assessment forms and treatment plans
+                    </p>
+                    <div class="mt-3 flex items-center gap-2">
+                      <span
+                        class="bg-grey-100 text-grey-700 px-2 py-1 rounded text-caption"
+                        >12 Resources</span
+                      >
+                      <span
+                        class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-2 py-1 rounded text-caption"
+                        >3 New</span
+                      >
+                    </div>
+                  </a>
+
+                  <!-- Category 2 -->
+                  <a
+                    href="#"
+                    class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 hover:shadow-soft transition-all duration-300 group"
+                  >
+                    <div class="flex items-center justify-between mb-2">
+                      <h4 class="font-montserrat font-medium text-grey-800">
+                        Educational
+                      </h4>
+                      <span
+                        class="text-grey-400 group-hover:text-grey-600 transition-colors"
+                        >→</span
+                      >
+                    </div>
+                    <p class="font-montserrat text-small text-grey-600">
+                      Handouts and infographics
+                    </p>
+                    <div class="mt-3 flex items-center gap-2">
+                      <span
+                        class="bg-grey-100 text-grey-700 px-2 py-1 rounded text-caption"
+                        >18 Resources</span
+                      >
+                    </div>
+                  </a>
+
+                  <!-- Category 3 -->
+                  <a
+                    href="#"
+                    class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 hover:shadow-soft transition-all duration-300 group"
+                  >
+                    <div class="flex items-center justify-between mb-2">
+                      <h4 class="font-montserrat font-medium text-grey-800">
+                        Organizational
+                      </h4>
+                      <span
+                        class="text-grey-400 group-hover:text-grey-600 transition-colors"
+                        >→</span
+                      >
+                    </div>
+                    <p class="font-montserrat text-small text-grey-600">
+                      Policies and procedures
+                    </p>
+                    <div class="mt-3 flex items-center gap-2">
+                      <span
+                        class="bg-grey-100 text-grey-700 px-2 py-1 rounded text-caption"
+                        >8 Resources</span
+                      >
+                    </div>
+                  </a>
+
+                  <!-- Category 4 -->
+                  <a
+                    href="#"
+                    class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 hover:shadow-soft transition-all duration-300 group"
+                  >
+                    <div class="flex items-center justify-between mb-2">
+                      <h4 class="font-montserrat font-medium text-grey-800">
+                        Self-Care
+                      </h4>
+                      <span
+                        class="text-grey-400 group-hover:text-grey-600 transition-colors"
+                        >→</span
+                      >
+                    </div>
+                    <p class="font-montserrat text-small text-grey-600">
+                      Personal wellness tools
+                    </p>
+                    <div class="mt-3 flex items-center gap-2">
+                      <span
+                        class="bg-grey-100 text-grey-700 px-2 py-1 rounded text-caption"
+                        >15 Resources</span
+                      >
+                      <span
+                        class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-2 py-1 rounded text-caption"
+                        >2 New</span
+                      >
+                    </div>
+                  </a>
+                </div>
+
+                <div class="text-center">
+                  <button
+                    class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-8 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 shadow-gentle"
+                  >
+                    Browse Full Library
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Implementation Guidelines Section -->
+      <section aria-labelledby="guidelines-heading">
+        <h2
+          id="guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- Trauma-Informed Principles -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Trauma-Informed Design Decisions
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-montserrat font-medium text-grey-800 mb-2">
+                  Access & Transparency
+                </h4>
+                <ul class="space-y-2">
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span class="font-montserrat text-small text-grey-700"
+                      >Emphasize free resources to reduce barriers</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span class="font-montserrat text-small text-grey-700"
+                      >Show file sizes to set download expectations</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span class="font-montserrat text-small text-grey-700"
+                      >Clear file type indicators prevent surprises</span
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="font-montserrat font-medium text-grey-800 mb-2">
+                  User Empowerment
+                </h4>
+                <ul class="space-y-2">
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span class="font-montserrat text-small text-grey-700"
+                      >Direct download options for immediate access</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span class="font-montserrat text-small text-grey-700"
+                      >Category navigation for self-directed browsing</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span class="font-montserrat text-small text-grey-700"
+                      >Brief descriptions aid informed choices</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessibility Considerations -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Accessibility Implementation
+            </h3>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+            >
+              <ul class="space-y-3">
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green-600 mr-2 mt-0.5">✓</span>
+                  <span class="font-montserrat text-body text-grey-800"
+                    ><strong>Download Links:</strong> Clear link text includes
+                    file type and action</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green-600 mr-2 mt-0.5">✓</span>
+                  <span class="font-montserrat text-body text-grey-800"
+                    ><strong>File Information:</strong> Size and format visible
+                    without interaction</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green-600 mr-2 mt-0.5">✓</span>
+                  <span class="font-montserrat text-body text-grey-800"
+                    ><strong>Icon Usage:</strong> Icons are decorative with text
+                    providing meaning</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green-600 mr-2 mt-0.5">✓</span>
+                  <span class="font-montserrat text-body text-grey-800"
+                    ><strong>Category Navigation:</strong> Clear labels and
+                    count indicators</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Usage Best Practices -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Usage Best Practices
+            </h3>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4 class="font-montserrat font-medium text-grey-800 mb-3">
+                  Homepage
+                </h4>
+                <p class="font-montserrat text-small text-grey-700">
+                  2-column cards featuring most popular free resources
+                </p>
+              </div>
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4 class="font-montserrat font-medium text-grey-800 mb-3">
+                  Resource Center
+                </h4>
+                <p class="font-montserrat text-small text-grey-700">
+                  Category preview for organized browsing
+                </p>
+              </div>
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4 class="font-montserrat font-medium text-grey-800 mb-3">
+                  Course Pages
+                </h4>
+                <p class="font-montserrat text-small text-grey-700">
+                  3-column grid for related materials
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resource Guidelines -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Resource Presentation Guidelines
+            </h3>
+            <div class="bg-grey-50 rounded-lg p-6">
+              <p class="font-montserrat text-body text-grey-800 mb-4">
+                When presenting downloadable resources, maintain transparency
+                and user trust:
+              </p>
+              <ul class="space-y-2">
+                <li class="font-montserrat text-small text-grey-700">
+                  • Always display accurate file sizes
+                </li>
+                <li class="font-montserrat text-small text-grey-700">
+                  • Use recognizable file type indicators (PDF, Excel, etc.)
+                </li>
+                <li class="font-montserrat text-small text-grey-700">
+                  • Prioritize free resources in featured sections
+                </li>
+                <li class="font-montserrat text-small text-grey-700">
+                  • Provide brief but meaningful descriptions
+                </li>
+                <li class="font-montserrat text-small text-grey-700">
+                  • Include "New" badges for recently added resources
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Structure: Systematic, reusable for all component pages -->
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="../../../assets/dgl-logomark.svg"
+          alt="Dr. G's Lab"
+          class="h-8 w-auto"
+        />
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../output.css" />
+    <title>Dashboard - Calm Variation</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;900&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <script src="../../js/button-components.js"></script>
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen">
+    <!-- Emergency Exit Button -->
+    <div class="fixed bottom-4 right-4 z-50">
+      <div x-data="emergencyExit">
+        <div x-data="{ hover: false }" class="relative">
+          <button
+            @mouseenter="hover = true"
+            @mouseleave="hover = false"
+            @focus="hover = true"
+            @blur="hover = false"
+            @click="exit()"
+            class="bg-rhodochrosite-rose hover:bg-rhodochrosite-rose-600 text-selenite-white-50 transition-all duration-300 flex items-center space-x-2 rounded-md shadow-soft"
+            :class="{
+              'px-sm py-xs text-small': window.innerWidth < 768,
+              'px-md py-sm': window.innerWidth >= 768
+            }"
+            aria-label="Emergency exit - Click to leave immediately"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              :class="{
+                'h-4 w-4': window.innerWidth < 768,
+                'h-5 w-5': window.innerWidth >= 768 && window.innerWidth < 1024,
+                'h-6 w-6': window.innerWidth >= 1024 && window.innerWidth < 1440,
+                'h-7 w-7': window.innerWidth >= 1440
+              }"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span
+              :class="{
+                'hidden sm:inline': window.innerWidth < 768,
+                'inline': window.innerWidth >= 768
+              }"
+              >Emergency Exit</span
+            >
+            <!-- Right-side arrow that slides in on hover -->
+            <svg
+              x-show="hover"
+              x-transition:enter="transition ease-out duration-300"
+              x-transition:enter-start="opacity-0 transform translate-x-1"
+              x-transition:enter-end="opacity-100 transform translate-x-0"
+              :class="{
+                'h-4 w-4': window.innerWidth < 768,
+                'h-5 w-5': window.innerWidth >= 768 && window.innerWidth < 1024,
+                'h-6 w-6': window.innerWidth >= 1024 && window.innerWidth < 1440,
+                'h-7 w-7': window.innerWidth >= 1440
+              }"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </button>
+          <!-- Tooltip -->
+          <div
+            x-show="hover"
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0 transform -translate-y-2"
+            x-transition:enter-end="opacity-100 transform translate-y-0"
+            class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap"
+          >
+            Click to exit immediately
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div x-data="dashboardApp()" class="min-h-screen flex flex-col">
+      <!-- Logged-In Header Navigation -->
+      <header class="header-navigation logged-in" role="banner">
+        <a
+          href="#main-content"
+          class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-chrysocolla-green text-selenite-white-50 px-4 py-2 rounded-md"
+        >
+          Skip to main content
+        </a>
+
+        <div class="bg-selenite-white-50 border-b border-grey-200">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+              <!-- Logo and Brand -->
+              <div class="flex items-center">
+                <a href="/dashboard" class="flex items-center space-x-3 group">
+                  <img
+                    src="../../assets/dgl-logomark.svg"
+                    alt=""
+                    class="h-8 w-8 lg:h-10 lg:w-10"
+                  />
+                  <span
+                    class="font-playfair font-bold text-h4-mobile lg:text-h4-desktop text-azurite-blue-900 group-hover:text-azurite-blue-700 transition-colors duration-300"
+                  >
+                    Dr. G's Lab
+                  </span>
+                </a>
+              </div>
+
+              <!-- Desktop Navigation -->
+              <nav
+                class="hidden lg:flex items-center space-x-8"
+                aria-label="Main navigation"
+              >
+                <a
+                  href="/dashboard"
+                  class="font-montserrat font-medium text-body text-chrysocolla-green-900 border-b-2 border-chrysocolla-green-900 pb-1 transition-all duration-300"
+                  aria-current="page"
+                >
+                  Dashboard
+                </a>
+                <a
+                  href="/my-courses"
+                  class="font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 border-b-2 border-transparent hover:border-chrysocolla-green-900 pb-1 transition-all duration-300"
+                >
+                  My Courses
+                </a>
+                <a
+                  href="/resources"
+                  class="font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 border-b-2 border-transparent hover:border-chrysocolla-green-900 pb-1 transition-all duration-300"
+                >
+                  Resources
+                </a>
+                <a
+                  href="/community"
+                  class="font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 border-b-2 border-transparent hover:border-chrysocolla-green-900 pb-1 transition-all duration-300"
+                >
+                  Community
+                </a>
+              </nav>
+
+              <!-- Desktop User Actions -->
+              <div class="hidden lg:flex items-center space-x-4">
+                <!-- Notifications -->
+                <button
+                  class="relative p-2 text-grey-600 hover:text-grey-800 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300 rounded-md transition-all duration-300"
+                  aria-label="View notifications"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-6 w-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v0.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+                    />
+                  </svg>
+                  <span
+                    class="absolute top-1 right-1 h-2 w-2 bg-sunstone-orange rounded-full"
+                  ></span>
+                </button>
+
+                <!-- User Menu -->
+                <div class="relative">
+                  <button
+                    type="button"
+                    class="flex items-center space-x-3 p-2 rounded-md hover:bg-grey-100 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300 transition-all duration-300"
+                    aria-expanded="false"
+                    aria-controls="user-menu"
+                    id="user-menu-button"
+                    @click="showProfile = !showProfile"
+                  >
+                    <div
+                      class="h-8 w-8 rounded-full bg-chrysocolla-green-200 flex items-center justify-center text-chrysocolla-green-800"
+                    >
+                      <span
+                        class="font-medium text-sm"
+                        x-text="userName.charAt(0).toUpperCase() + (userName.split(' ')[1] ? userName.split(' ')[1].charAt(0).toUpperCase() : '')"
+                        >JS</span
+                      >
+                    </div>
+                    <span
+                      class="hidden xl:block font-montserrat font-medium text-sm text-grey-800"
+                      x-text="userName"
+                      >Jamie Smith</span
+                    >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-4 w-4 text-grey-600"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  </button>
+
+                  <!-- User Dropdown Menu -->
+                  <div
+                    id="user-menu"
+                    class="absolute right-0 mt-2 w-48 bg-selenite-white-50 border border-grey-200 rounded-lg shadow-lg py-1 z-50"
+                    :class="{ 'hidden': !showProfile }"
+                  >
+                    <a
+                      href="/profile"
+                      class="block px-4 py-2 text-sm text-grey-700 hover:bg-selenite-white-100 hover:text-chrysocolla-green-900 transition-all duration-300"
+                    >
+                      Your Profile
+                    </a>
+                    <a
+                      href="/settings"
+                      class="block px-4 py-2 text-sm text-grey-700 hover:bg-selenite-white-100 hover:text-chrysocolla-green-900 transition-all duration-300"
+                    >
+                      Settings
+                    </a>
+                    <a
+                      href="/progress"
+                      class="block px-4 py-2 text-sm text-grey-700 hover:bg-selenite-white-100 hover:text-chrysocolla-green-900 transition-all duration-300"
+                    >
+                      Progress Report
+                    </a>
+                    <hr class="my-1 border-grey-200" />
+                    <button
+                      class="block w-full text-left px-4 py-2 text-sm text-grey-700 hover:bg-selenite-white-100 hover:text-chrysocolla-green-900 transition-all duration-300"
+                    >
+                      Sign Out
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mobile/Tablet Menu Button -->
+              <button
+                type="button"
+                class="lg:hidden inline-flex items-center justify-center p-2 rounded-md text-grey-700 hover:text-grey-900 hover:bg-grey-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-azurite-blue-300 transition-all duration-300"
+                aria-expanded="false"
+                aria-controls="mobile-menu-loggedin"
+                id="mobile-menu-button-loggedin"
+              >
+                <span class="sr-only">Open main menu</span>
+                <svg
+                  class="h-6 w-6 menu-open-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                </svg>
+                <svg
+                  class="h-6 w-6 menu-close-icon hidden"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mobile/Tablet Navigation Panel - Logged In -->
+          <div class="lg:hidden hidden" id="mobile-menu-loggedin">
+            <div
+              class="bg-selenite-white-50 border-t border-grey-200 px-4 pt-4 pb-6 space-y-1"
+            >
+              <!-- User Info -->
+              <div
+                class="flex items-center space-x-3 px-3 py-3 border-b border-grey-200 mb-4"
+              >
+                <div
+                  class="h-10 w-10 rounded-full bg-chrysocolla-green-200 flex items-center justify-center text-chrysocolla-green-800"
+                >
+                  <span
+                    class="font-medium"
+                    x-text="userName.charAt(0).toUpperCase() + (userName.split(' ')[1] ? userName.split(' ')[1].charAt(0).toUpperCase() : '')"
+                    >JS</span
+                  >
+                </div>
+                <div>
+                  <p
+                    class="font-montserrat font-medium text-sm text-grey-900"
+                    x-text="userName"
+                  >
+                    Jamie Smith
+                  </p>
+                  <p class="font-montserrat text-xs text-grey-600">
+                    Level 2 Learner
+                  </p>
+                </div>
+              </div>
+
+              <nav class="space-y-1" aria-label="Mobile navigation">
+                <a
+                  href="/dashboard"
+                  class="block font-montserrat font-medium text-body text-chrysocolla-green-900 bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                  aria-current="page"
+                >
+                  Dashboard
+                </a>
+                <a
+                  href="/my-courses"
+                  class="block font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                >
+                  My Courses
+                </a>
+                <a
+                  href="/resources"
+                  class="block font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                >
+                  Resources
+                </a>
+                <a
+                  href="/community"
+                  class="block font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                >
+                  Community
+                </a>
+                <a
+                  href="/notifications"
+                  class="block font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                >
+                  Notifications
+                  <span
+                    class="inline-block ml-2 h-2 w-2 bg-sunstone-orange rounded-full"
+                  ></span>
+                </a>
+              </nav>
+
+              <div class="pt-4 pb-2 border-t border-grey-200">
+                <nav class="space-y-1 mb-4">
+                  <a
+                    href="/profile"
+                    class="block font-montserrat text-sm text-grey-700 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                  >
+                    Your Profile
+                  </a>
+                  <a
+                    href="/settings"
+                    class="block font-montserrat text-sm text-grey-700 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                  >
+                    Settings
+                  </a>
+                  <a
+                    href="/progress"
+                    class="block font-montserrat text-sm text-grey-700 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+                  >
+                    Progress Report
+                  </a>
+                </nav>
+                <div class="flex flex-col space-y-3">
+                  <button
+                    class="bg-grey-200 text-grey-800 font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-grey-300 focus:outline-none focus:ring-4 focus:ring-grey-400 text-center"
+                  >
+                    Sign Out
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="flex-1 max-w-6xl mx-auto px-8 py-12 w-full">
+        <!-- Breathing Space: Large padding and minimal content density -->
+
+        <!-- Current Focus Section -->
+        <section class="mb-16" x-show="currentCourse">
+          <h2
+            class="font-playfair text-h3-mobile md:text-h3-tablet text-azurite-blue-900 mb-8"
+          >
+            Your Current Focus
+          </h2>
+
+          <div
+            class="bg-selenite-white-100 rounded-xl p-8 shadow-soft max-w-3xl"
+          >
+            <div class="space-y-6">
+              <div>
+                <h3
+                  class="font-montserrat font-medium text-grey-800 text-lg mb-2"
+                  x-text="currentCourse.title"
+                ></h3>
+                <p
+                  class="font-montserrat text-grey-600 text-sm"
+                  x-text="currentCourse.module"
+                ></p>
+              </div>
+
+              <!-- Gentle Progress Indicator -->
+              <div class="space-y-2">
+                <div
+                  class="flex justify-between text-xs font-montserrat text-grey-600"
+                >
+                  <span>Your progress</span>
+                  <span x-text="`${currentCourse.progress}% complete`"></span>
+                </div>
+                <div class="bg-grey-100 rounded-full h-3 overflow-hidden">
+                  <div
+                    class="bg-chrysocolla-green-300 h-full rounded-full transition-all duration-1000 ease-out"
+                    :style="`width: ${currentCourse.progress}%`"
+                  ></div>
+                </div>
+              </div>
+
+              <div class="pt-4 flex items-center space-x-4">
+                <button
+                  class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base"
+                >
+                  Continue Learning
+                </button>
+                <button
+                  @click="showCourseOptions = !showCourseOptions"
+                  class="text-grey-600 hover:text-grey-800 font-montserrat text-sm transition-colors"
+                >
+                  Take a break
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Gentle Reminders -->
+        <section class="mb-16" x-show="gentleReminder">
+          <div class="bg-azurite-blue-50 rounded-xl p-6 max-w-3xl">
+            <div class="flex items-start space-x-4">
+              <div
+                class="flex-shrink-0 w-10 h-10 bg-azurite-blue-100 rounded-full flex items-center justify-center"
+              >
+                <svg
+                  class="w-5 h-5 text-azurite-blue-700"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fillRule="evenodd"
+                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+              </div>
+              <div class="flex-1">
+                <p class="font-montserrat text-sm text-azurite-blue-900">
+                  <span class="font-medium">Gentle reminder:</span> You have a
+                  live session tomorrow at 2 PM. No pressure to attend if you're
+                  not feeling up to it — recordings are always available.
+                </p>
+              </div>
+              <button
+                @click="gentleReminder = false"
+                class="text-azurite-blue-600 hover:text-azurite-blue-800"
+                aria-label="Dismiss reminder"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Simple Navigation Cards -->
+        <section class="mb-16">
+          <h2
+            class="font-playfair text-h3-mobile md:text-h3-tablet text-azurite-blue-900 mb-8"
+          >
+            What would you like to do?
+          </h2>
+
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-4xl"
+          >
+            <!-- Browse Courses -->
+            <button
+              @click="navigateTo('courses')"
+              class="group bg-selenite-white-100 rounded-xl p-8 text-left hover:shadow-soft transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200"
+            >
+              <div class="space-y-4">
+                <div
+                  class="w-12 h-12 bg-azurite-blue-100 rounded-full flex items-center justify-center group-hover:bg-azurite-blue-200 transition-colors"
+                >
+                  <svg
+                    class="w-6 h-6 text-azurite-blue-700"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-montserrat font-medium text-grey-800 mb-1">
+                    Browse Courses
+                  </h3>
+                  <p class="font-montserrat text-sm text-grey-600">
+                    Explore at your own pace
+                  </p>
+                </div>
+              </div>
+            </button>
+
+            <!-- Check Progress -->
+            <button
+              @click="navigateTo('progress')"
+              class="group bg-selenite-white-100 rounded-xl p-8 text-left hover:shadow-soft transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200"
+            >
+              <div class="space-y-4">
+                <div
+                  class="w-12 h-12 bg-chrysocolla-green-100 rounded-full flex items-center justify-center group-hover:bg-chrysocolla-green-200 transition-colors"
+                >
+                  <svg
+                    class="w-6 h-6 text-chrysocolla-green-700"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-montserrat font-medium text-grey-800 mb-1">
+                    Your Journey
+                  </h3>
+                  <p class="font-montserrat text-sm text-grey-600">
+                    Celebrate your progress
+                  </p>
+                </div>
+              </div>
+            </button>
+
+            <!-- Connect -->
+            <button
+              @click="navigateTo('community')"
+              class="group bg-selenite-white-100 rounded-xl p-8 text-left hover:shadow-soft transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200"
+            >
+              <div class="space-y-4">
+                <div
+                  class="w-12 h-12 bg-sunstone-orange-100 rounded-full flex items-center justify-center group-hover:bg-sunstone-orange-200 transition-colors"
+                >
+                  <svg
+                    class="w-6 h-6 text-sunstone-orange-700"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-montserrat font-medium text-grey-800 mb-1">
+                    Connect
+                  </h3>
+                  <p class="font-montserrat text-sm text-grey-600">
+                    Join when you're ready
+                  </p>
+                </div>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- Encouraging Stats -->
+        <section class="mb-16" x-show="showStats">
+          <div class="max-w-3xl">
+            <h2
+              class="font-playfair text-h3-mobile md:text-h3-tablet text-azurite-blue-900 mb-8"
+            >
+              Your learning journey
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div class="text-center">
+                <div
+                  class="inline-flex items-center justify-center w-24 h-24 bg-chrysocolla-green-50 rounded-full mb-4"
+                >
+                  <span
+                    class="font-playfair text-h2-mobile text-chrysocolla-green-700"
+                    x-text="stats.daysActive"
+                  ></span>
+                </div>
+                <p class="font-montserrat text-sm text-grey-700">
+                  Days of learning
+                </p>
+              </div>
+
+              <div class="text-center">
+                <div
+                  class="inline-flex items-center justify-center w-24 h-24 bg-azurite-blue-50 rounded-full mb-4"
+                >
+                  <span
+                    class="font-playfair text-h2-mobile text-azurite-blue-700"
+                    x-text="stats.lessonsCompleted"
+                  ></span>
+                </div>
+                <p class="font-montserrat text-sm text-grey-700">
+                  Lessons explored
+                </p>
+              </div>
+
+              <div class="text-center">
+                <div
+                  class="inline-flex items-center justify-center w-24 h-24 bg-sunstone-orange-50 rounded-full mb-4"
+                >
+                  <span
+                    class="font-playfair text-h2-mobile text-sunstone-orange-700"
+                    x-text="stats.connectionssMade"
+                  ></span>
+                </div>
+                <p class="font-montserrat text-sm text-grey-700">
+                  Connections made
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-8 p-6 bg-selenite-white-100 rounded-xl">
+              <p class="font-montserrat text-sm text-grey-700 text-center">
+                Remember: Every step forward is meaningful, no matter how small.
+                You're doing wonderfully. 💚
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Self-Care Corner -->
+        <section>
+          <div
+            class="bg-gradient-to-br from-selenite-white-100 to-azurite-blue-50 rounded-xl p-8 max-w-3xl"
+          >
+            <h3 class="font-playfair text-h4-mobile text-azurite-blue-900 mb-4">
+              Self-care corner
+            </h3>
+            <p class="font-montserrat text-sm text-grey-700 mb-6">
+              Learning is important, but so is taking care of yourself. Here are
+              some gentle reminders:
+            </p>
+
+            <div class="space-y-3">
+              <label class="flex items-center space-x-3 cursor-pointer group">
+                <input
+                  type="checkbox"
+                  x-model="selfCare.water"
+                  class="w-4 h-4 text-azurite-blue border-grey-300 rounded focus:ring-azurite-blue-200"
+                />
+                <span
+                  class="font-montserrat text-sm text-grey-700 group-hover:text-grey-800"
+                >
+                  Have you had some water today?
+                </span>
+              </label>
+
+              <label class="flex items-center space-x-3 cursor-pointer group">
+                <input
+                  type="checkbox"
+                  x-model="selfCare.break"
+                  class="w-4 h-4 text-azurite-blue border-grey-300 rounded focus:ring-azurite-blue-200"
+                />
+                <span
+                  class="font-montserrat text-sm text-grey-700 group-hover:text-grey-800"
+                >
+                  Have you taken a break to stretch?
+                </span>
+              </label>
+
+              <label class="flex items-center space-x-3 cursor-pointer group">
+                <input
+                  type="checkbox"
+                  x-model="selfCare.breathe"
+                  class="w-4 h-4 text-azurite-blue border-grey-300 rounded focus:ring-azurite-blue-200"
+                />
+                <span
+                  class="font-montserrat text-sm text-grey-700 group-hover:text-grey-800"
+                >
+                  Have you taken a few deep breaths?
+                </span>
+              </label>
+            </div>
+
+            <div class="mt-6">
+              <button
+                class="text-azurite-blue-700 hover:text-azurite-blue-800 font-montserrat text-sm underline underline-offset-2"
+              >
+                Access grounding exercises →
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Authenticated User Footer (Logged In) -->
+      <footer
+        class="bg-gradient-to-b from-selenite-white-100 to-selenite-white-200 border-t border-grey-200 mt-auto"
+        role="contentinfo"
+        aria-label="Student dashboard footer"
+      >
+        <div class="max-w-6xl mx-auto px-4 md:px-8">
+          <div class="py-12">
+            <!-- Main Footer Content for Authenticated Users -->
+            <div
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12"
+            >
+              <!-- My Learning -->
+              <nav aria-labelledby="footer-my-learning-heading">
+                <h3
+                  id="footer-my-learning-heading"
+                  class="font-playfair font-bold text-lg text-azurite-blue-900 mb-4"
+                >
+                  My Learning
+                </h3>
+                <ul class="space-y-3" role="list">
+                  <li>
+                    <a
+                      href="/dashboard"
+                      class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                    >
+                      Dashboard
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/dashboard/progress"
+                      class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                    >
+                      My Progress
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/dashboard/courses"
+                      class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                    >
+                      My Courses
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/dashboard/certificates"
+                      class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                    >
+                      My Certificates
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/dashboard/bookmarks"
+                      class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                    >
+                      Saved Resources
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+
+              <!-- Account & Settings -->
+              <nav aria-labelledby="footer-account-heading">
+                <h3
+                  id="footer-account-heading"
+                  class="font-playfair font-bold text-lg text-azurite-blue-900 mb-4"
+                >
+                  Account & Settings
+                </h3>
+                <ul class="space-y-3" role="list">
+                  <li>
+                    <a
+                      href="/dashboard/profile"
+                      class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                    >
+                      Profile Settings
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/dashboard/preferences"
+                      class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                    >
+                      Learning Preferences
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/dashboard/notifications"
+                      class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                    >
+                      Notification Settings
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/dashboard/privacy"
+                      class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                    >
+                      Privacy Controls
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/dashboard/billing"
+                      class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                    >
+                      Billing & Subscriptions
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+
+              <!-- Support & Resources -->
+              <nav aria-labelledby="footer-support-heading">
+                <h3
+                  id="footer-support-heading"
+                  class="font-playfair font-bold text-lg text-azurite-blue-900 mb-4"
+                >
+                  Support & Resources
+                </h3>
+                <ul class="space-y-3" role="list">
+                  <li>
+                    <a
+                      href="/dashboard/help"
+                      class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                    >
+                      Help Center
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/dashboard/support"
+                      class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                    >
+                      Contact Support
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/dashboard/feedback"
+                      class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                    >
+                      Send Feedback
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/dashboard/community"
+                      class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                    >
+                      Student Community
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/accessibility"
+                      class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                    >
+                      Accessibility Features
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+
+              <!-- Explore & Legal -->
+              <nav aria-labelledby="footer-explore-heading">
+                <h3
+                  id="footer-explore-heading"
+                  class="font-playfair font-bold text-lg text-azurite-blue-900 mb-4"
+                >
+                  Explore & Legal
+                </h3>
+                <ul class="space-y-3" role="list">
+                  <li>
+                    <a
+                      href="/courses/browse"
+                      class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                    >
+                      Browse New Courses
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/blog"
+                      class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                    >
+                      Latest Articles
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/privacy"
+                      class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                    >
+                      Privacy Policy
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/terms"
+                      class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                    >
+                      Terms of Service
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/logout"
+                      class="font-montserrat text-sm text-grey-700 hover:text-rhodochrosite-rose hover:underline focus:outline-none focus:ring-2 focus:ring-rhodochrosite-rose-200 focus:rounded transition-all duration-300"
+                    >
+                      Sign Out
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+
+            <!-- Bottom Section for Authenticated Users -->
+            <div class="mt-12 pt-8 border-t border-grey-300">
+              <div
+                class="flex flex-col lg:flex-row items-start lg:items-center justify-between space-y-6 lg:space-y-0"
+              >
+                <!-- Progress Summary (Authenticated Users Only) -->
+                <div class="flex flex-col space-y-4 lg:max-w-md">
+                  <div class="flex items-center space-x-3">
+                    <img
+                      src="../../assets/dgl-logomark.svg"
+                      alt="Dr. G's Lab Logomark"
+                      class="h-8 w-auto"
+                    />
+                    <div>
+                      <span
+                        class="font-playfair font-bold text-lg text-azurite-blue-900"
+                      >
+                        Dr. G's Lab
+                      </span>
+                      <p class="font-montserrat text-xs text-grey-600">
+                        Welcome back to your learning journey
+                      </p>
+                    </div>
+                  </div>
+                  <div
+                    class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-3"
+                  >
+                    <p
+                      class="font-montserrat text-sm text-chrysocolla-green-800"
+                    >
+                      <span class="font-medium">Your Progress:</span>
+                      <span x-text="stats.lessonsCompleted">3</span> courses
+                      completed,
+                      <span x-text="currentCourse ? '1' : '0'">2</span> in
+                      progress
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="flex flex-col space-y-4">
+                  <h4 class="font-montserrat font-medium text-sm text-grey-800">
+                    Quick Actions
+                  </h4>
+                  <div
+                    class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3"
+                  >
+                    <a
+                      href="/dashboard/continue-learning"
+                      class="bg-chrysocolla-green text-selenite-white-50 px-4 py-2 rounded-md text-sm font-medium hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-300 transition-all duration-300 text-center"
+                    >
+                      Continue Learning
+                    </a>
+                    <a
+                      href="/courses/browse"
+                      class="border border-chrysocolla-green text-chrysocolla-green px-4 py-2 rounded-md text-sm font-medium hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-200 transition-all duration-300 text-center"
+                    >
+                      Explore Courses
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Copyright and Final Information -->
+              <div
+                class="mt-8 pt-6 border-t border-grey-200 flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+              >
+                <p class="font-montserrat text-sm text-grey-600">
+                  © 2025 Dr. G's Lab. All rights reserved.
+                </p>
+                <p class="font-montserrat text-sm text-grey-600">
+                  Built with trauma-informed design principles
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      function dashboardApp() {
+        return {
+          userName: "Sarah",
+          currentDate: new Date().toLocaleDateString("en-US", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          }),
+          showProfile: false,
+          gentleReminder: true,
+          showStats: true,
+          showCourseOptions: false,
+          currentCourse: {
+            title: "Introduction to Trauma-Informed Design",
+            module: "Module 4: Research Methods",
+            progress: 65,
+          },
+          stats: {
+            daysActive: 12,
+            lessonsCompleted: 8,
+            connectionssMade: 3,
+          },
+          selfCare: {
+            water: false,
+            break: false,
+            breathe: false,
+          },
+          navigateTo(section) {
+            console.log("Navigating to:", section);
+            // Handle navigation
+          },
+        };
+      }
+
+      // Initialize the mobile navigation toggle functionality
+      document.addEventListener("DOMContentLoaded", () => {
+        // Mobile menu toggle functionality from header-navigation.html
+        const demoButtons = document.querySelectorAll(
+          '[id^="mobile-menu-button"]'
+        );
+
+        demoButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const menuId = button.getAttribute("aria-controls");
+            const menu = document.getElementById(menuId);
+            const isExpanded = button.getAttribute("aria-expanded") === "true";
+
+            button.setAttribute("aria-expanded", !isExpanded);
+            menu.classList.toggle("hidden");
+
+            // Toggle icons
+            const openIcon = button.querySelector(".menu-open-icon");
+            const closeIcon = button.querySelector(".menu-close-icon");
+            if (openIcon && closeIcon) {
+              openIcon.classList.toggle("hidden");
+              closeIcon.classList.toggle("hidden");
+            }
+          });
+        });
+
+        // User menu toggle functionality
+        const userMenuButton = document.getElementById("user-menu-button");
+        const userMenu = document.getElementById("user-menu");
+
+        if (userMenuButton && userMenu) {
+          userMenuButton.addEventListener("click", () => {
+            const isExpanded =
+              userMenuButton.getAttribute("aria-expanded") === "true";
+            userMenuButton.setAttribute("aria-expanded", !isExpanded);
+            userMenu.classList.toggle("hidden");
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

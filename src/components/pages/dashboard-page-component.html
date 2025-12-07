@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../output.css" />
+    <title>Dashboard Page - Organism Components</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;900&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Safe Space Button -->
+    <div class="safe-space-button fixed bottom-6 right-6 z-50">
+      <button
+        id="emergencySafeSpace"
+        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-lg sm:text-base"
+        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+      >
+        Exit to Safe Space ✕
+      </button>
+    </div>
+
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="../../index.html" class="flex items-center space-x-2">
+          <img
+            src="../../assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="../../index.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Main
+          </a>
+        </nav>
+      </div>
+
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Dashboard Page
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          Post-enrollment home base for logged-in users with trauma-aware
+          design, empowering messages, and user control features.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md shadow-soft p-2"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="../../components/atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+            >Interface Design Structure</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a
+            href="../../components/organisms/narrative-sections.html"
+            class="hover:underline text-azurite-blue-600"
+            >Narrative Sections</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Dashboard Page</li>
+      </ol>
+    </nav>
+
+    <!-- Main content -->
+    <main class="max-w-7xl mx-auto space-y-16">
+      <!-- Component System Overview -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          id="overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Dashboard Page Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            The Dashboard serves as a calming home base for enrolled learners,
+            providing clear progress tracking, easy access to courses, and
+            empowering messages. Built with trauma-informed principles, it
+            features soft notification indicators, encouraging reminders, and
+            obvious logout options while maintaining user agency throughout.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-6"
+            >
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+              >
+                Soft Notifications
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Gentle indicators without alarming sounds or aggressive visuals
+              </p>
+            </div>
+            <div
+              class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-6"
+            >
+              <h3
+                class="font-montserrat font-medium text-chrysocolla-green-800 mb-3"
+              >
+                Empowering Messages
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Encouraging progress updates and supportive reminders
+              </p>
+            </div>
+            <div
+              class="bg-sunstone-orange-50 border border-sunstone-orange-200 rounded-md p-6"
+            >
+              <h3
+                class="font-montserrat font-medium text-sunstone-orange-800 mb-3"
+              >
+                Easy Navigation
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Clear exit paths and intuitive organization of content
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dashboard Variations -->
+      <section aria-labelledby="variations-heading">
+        <h2
+          id="variations-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Dashboard Variations
+        </h2>
+
+        <!-- Course Tiles View -->
+        <div class="bg-selenite-white-100 rounded-lg p-8 mb-12">
+          <h3
+            class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-6"
+          >
+            Course Tiles View
+          </h3>
+
+          <div
+            x-data="{ 
+            activeTab: 'courses',
+            showWelcomeMessage: true,
+            notifications: 2
+          }"
+          >
+            <!-- Dashboard Header -->
+            <div
+              class="bg-gradient-to-r from-azurite-blue-50 to-chrysocolla-green-50 rounded-lg p-6 mb-8"
+            >
+              <div class="flex items-start justify-between">
+                <div>
+                  <h1
+                    class="font-playfair font-bold text-h2-mobile md:text-h2-tablet text-azurite-blue-900 mb-2"
+                  >
+                    Welcome back, Sarah!
+                  </h1>
+                  <p class="font-montserrat text-body text-grey-800">
+                    You're making wonderful progress. Remember to take breaks
+                    when you need them.
+                  </p>
+                </div>
+                <button
+                  @click="showWelcomeMessage = false"
+                  x-show="showWelcomeMessage"
+                  class="text-grey-600 hover:text-grey-800 transition-colors"
+                  aria-label="Dismiss welcome message"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="border-b border-grey-200 mb-6">
+              <nav class="flex space-x-8" aria-label="Dashboard navigation">
+                <button
+                  @click="activeTab = 'courses'"
+                  :class="activeTab === 'courses' ? 'border-b-2 border-azurite-blue text-azurite-blue' : 'text-grey-600 hover:text-grey-800'"
+                  class="pb-4 font-montserrat font-medium transition-colors relative"
+                >
+                  My Courses
+                </button>
+                <button
+                  @click="activeTab = 'progress'"
+                  :class="activeTab === 'progress' ? 'border-b-2 border-azurite-blue text-azurite-blue' : 'text-grey-600 hover:text-grey-800'"
+                  class="pb-4 font-montserrat font-medium transition-colors"
+                >
+                  Progress
+                </button>
+                <button
+                  @click="activeTab = 'resources'"
+                  :class="activeTab === 'resources' ? 'border-b-2 border-azurite-blue text-azurite-blue' : 'text-grey-600 hover:text-grey-800'"
+                  class="pb-4 font-montserrat font-medium transition-colors"
+                >
+                  Resources
+                </button>
+                <button
+                  @click="activeTab = 'settings'"
+                  :class="activeTab === 'settings' ? 'border-b-2 border-azurite-blue text-azurite-blue' : 'text-grey-600 hover:text-grey-800'"
+                  class="pb-4 font-montserrat font-medium transition-colors relative"
+                >
+                  Settings
+                  <span
+                    x-show="notifications > 0"
+                    class="absolute -top-1 -right-4 bg-sunstone-orange text-selenite-white-50 text-xs rounded-full w-5 h-5 flex items-center justify-center"
+                    x-text="notifications"
+                  ></span>
+                </button>
+              </nav>
+            </div>
+
+            <!-- Courses Tab Content -->
+            <div x-show="activeTab === 'courses'" x-transition>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Active Course Card -->
+                <article
+                  class="bg-selenite-white-50 rounded-lg shadow-soft hover:shadow-medium transition-shadow duration-300"
+                >
+                  <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                      <span
+                        class="inline-block px-3 py-1 bg-chrysocolla-green-100 text-chrysocolla-green-700 rounded-full text-xs font-montserrat font-medium"
+                      >
+                        In Progress
+                      </span>
+                      <span class="text-small text-grey-600 font-montserrat">
+                        65% Complete
+                      </span>
+                    </div>
+                    <h3
+                      class="font-playfair font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-2"
+                    >
+                      Introduction to Trauma-Informed Design
+                    </h3>
+                    <p class="font-montserrat text-small text-grey-700 mb-4">
+                      Last activity: 2 hours ago
+                    </p>
+
+                    <!-- Progress Bar -->
+                    <div class="mb-4">
+                      <div class="bg-grey-200 rounded-full h-2 overflow-hidden">
+                        <div
+                          class="bg-chrysocolla-green h-full rounded-full transition-all duration-300"
+                          style="width: 65%"
+                        ></div>
+                      </div>
+                      <p class="mt-2 text-xs font-montserrat text-grey-600">
+                        Module 4 of 6: Research Methods
+                      </p>
+                    </div>
+
+                    <button
+                      class="w-full bg-chrysocolla-green text-selenite-white-50 font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-sm"
+                    >
+                      Continue Learning
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Upcoming Course Card -->
+                <article
+                  class="bg-selenite-white-50 rounded-lg shadow-soft hover:shadow-medium transition-shadow duration-300"
+                >
+                  <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                      <span
+                        class="inline-block px-3 py-1 bg-azurite-blue-100 text-azurite-blue-700 rounded-full text-xs font-montserrat font-medium"
+                      >
+                        Starting Soon
+                      </span>
+                      <span class="text-small text-grey-600 font-montserrat">
+                        Feb 1
+                      </span>
+                    </div>
+                    <h3
+                      class="font-playfair font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-2"
+                    >
+                      Advanced Research Methods
+                    </h3>
+                    <p class="font-montserrat text-small text-grey-700 mb-4">
+                      Cohort-based learning
+                    </p>
+
+                    <div class="bg-azurite-blue-50 rounded-lg p-3 mb-4">
+                      <p class="font-montserrat text-xs text-azurite-blue-800">
+                        <span class="font-medium">Reminder:</span> First live
+                        session on February 1 at 2:00 PM EST
+                      </p>
+                    </div>
+
+                    <button
+                      class="w-full border-2 border-azurite-blue text-azurite-blue bg-transparent font-medium py-1.5 px-3.5 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 shadow-gentle text-sm"
+                    >
+                      View Course Details
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Completed Course Card -->
+                <article
+                  class="bg-selenite-white-50 rounded-lg shadow-soft hover:shadow-medium transition-shadow duration-300"
+                >
+                  <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                      <span
+                        class="inline-block px-3 py-1 bg-grey-200 text-grey-700 rounded-full text-xs font-montserrat font-medium"
+                      >
+                        Completed
+                      </span>
+                      <svg
+                        class="w-6 h-6 text-chrysocolla-green"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <h3
+                      class="font-playfair font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-2"
+                    >
+                      Foundations of Trauma Psychology
+                    </h3>
+                    <p class="font-montserrat text-small text-grey-700 mb-4">
+                      Completed: December 15, 2024
+                    </p>
+
+                    <div class="flex flex-col space-y-2">
+                      <button
+                        class="w-full text-azurite-blue bg-transparent font-medium py-1.5 px-3.5 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-sm underline underline-offset-2"
+                      >
+                        Download Certificate
+                      </button>
+                      <button
+                        class="w-full text-grey-600 bg-transparent font-medium py-1.5 px-3.5 rounded-md transition-all duration-300 hover:bg-grey-50 hover:text-grey-800 focus:outline-none focus:ring-4 focus:ring-grey-200 active:bg-grey-100 text-sm"
+                      >
+                        Review Materials
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Quick Actions -->
+              <div class="mt-8 bg-selenite-white-50 rounded-lg p-6">
+                <h4 class="font-montserrat font-medium text-grey-800 mb-4">
+                  Quick Actions
+                </h4>
+                <div
+                  class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+                >
+                  <button
+                    class="flex items-center space-x-3 p-3 rounded-lg border border-grey-200 hover:border-grey-300 transition-colors"
+                  >
+                    <div
+                      class="w-10 h-10 bg-azurite-blue-100 rounded-full flex items-center justify-center"
+                    >
+                      <svg
+                        class="w-5 h-5 text-azurite-blue-700"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"
+                        />
+                      </svg>
+                    </div>
+                    <span class="font-montserrat text-sm text-grey-800"
+                      >Browse Library</span
+                    >
+                  </button>
+
+                  <button
+                    class="flex items-center space-x-3 p-3 rounded-lg border border-grey-200 hover:border-grey-300 transition-colors"
+                  >
+                    <div
+                      class="w-10 h-10 bg-chrysocolla-green-100 rounded-full flex items-center justify-center"
+                    >
+                      <svg
+                        class="w-5 h-5 text-chrysocolla-green-700"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"
+                        />
+                      </svg>
+                    </div>
+                    <span class="font-montserrat text-sm text-grey-800"
+                      >Join Community</span
+                    >
+                  </button>
+
+                  <button
+                    class="flex items-center space-x-3 p-3 rounded-lg border border-grey-200 hover:border-grey-300 transition-colors"
+                  >
+                    <div
+                      class="w-10 h-10 bg-sunstone-orange-100 rounded-full flex items-center justify-center"
+                    >
+                      <svg
+                        class="w-5 h-5 text-sunstone-orange-700"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span class="font-montserrat text-sm text-grey-800"
+                      >View Schedule</span
+                    >
+                  </button>
+
+                  <button
+                    class="flex items-center space-x-3 p-3 rounded-lg border border-grey-200 hover:border-grey-300 transition-colors"
+                  >
+                    <div
+                      class="w-10 h-10 bg-rhodochrosite-rose-100 rounded-full flex items-center justify-center"
+                    >
+                      <svg
+                        class="w-5 h-5 text-rhodochrosite-rose-700"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <span class="font-montserrat text-sm text-grey-800"
+                      >Get Support</span
+                    >
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Progress Tab Content -->
+            <div x-show="activeTab === 'progress'" x-transition>
+              <div class="space-y-6">
+                <!-- Overall Progress -->
+                <div class="bg-selenite-white-50 rounded-lg p-6 shadow-soft">
+                  <h4
+                    class="font-playfair font-bold text-h4-mobile text-azurite-blue-900 mb-4"
+                  >
+                    Your Learning Journey
+                  </h4>
+
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div class="text-center">
+                      <div
+                        class="inline-flex items-center justify-center w-20 h-20 bg-chrysocolla-green-100 rounded-full mb-3"
+                      >
+                        <span
+                          class="font-playfair font-bold text-h2-mobile text-chrysocolla-green"
+                          >3</span
+                        >
+                      </div>
+                      <p class="font-montserrat font-medium text-grey-800">
+                        Courses Completed
+                      </p>
+                    </div>
+                    <div class="text-center">
+                      <div
+                        class="inline-flex items-center justify-center w-20 h-20 bg-azurite-blue-100 rounded-full mb-3"
+                      >
+                        <span
+                          class="font-playfair font-bold text-h2-mobile text-azurite-blue"
+                          >18</span
+                        >
+                      </div>
+                      <p class="font-montserrat font-medium text-grey-800">
+                        Hours Learned
+                      </p>
+                    </div>
+                    <div class="text-center">
+                      <div
+                        class="inline-flex items-center justify-center w-20 h-20 bg-sunstone-orange-100 rounded-full mb-3"
+                      >
+                        <span
+                          class="font-playfair font-bold text-h2-mobile text-sunstone-orange"
+                          >12</span
+                        >
+                      </div>
+                      <p class="font-montserrat font-medium text-grey-800">
+                        Community Posts
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Encouraging Message -->
+                  <div
+                    class="bg-gradient-to-r from-azurite-blue-50 to-chrysocolla-green-50 rounded-lg p-4"
+                  >
+                    <p class="font-montserrat text-body text-grey-800">
+                      <span class="font-medium">You're doing amazing!</span>
+                      Remember that learning is a journey, not a race. Every
+                      step forward is progress to celebrate.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Recent Achievements -->
+                <div class="bg-selenite-white-50 rounded-lg p-6 shadow-soft">
+                  <h4
+                    class="font-playfair font-bold text-h4-mobile text-azurite-blue-900 mb-4"
+                  >
+                    Recent Achievements
+                  </h4>
+                  <div class="space-y-4">
+                    <div
+                      class="flex items-center space-x-4 p-4 bg-selenite-white-100 rounded-lg"
+                    >
+                      <div
+                        class="flex-shrink-0 w-12 h-12 bg-chrysocolla-green-100 rounded-full flex items-center justify-center"
+                      >
+                        <svg
+                          class="w-6 h-6 text-chrysocolla-green"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
+                          <path
+                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                          />
+                        </svg>
+                      </div>
+                      <div>
+                        <p class="font-montserrat font-medium text-grey-800">
+                          Module Completed
+                        </p>
+                        <p class="font-montserrat text-small text-grey-600">
+                          Finished "Understanding Trauma Responses" • 2 days ago
+                        </p>
+                      </div>
+                    </div>
+
+                    <div
+                      class="flex items-center space-x-4 p-4 bg-selenite-white-100 rounded-lg"
+                    >
+                      <div
+                        class="flex-shrink-0 w-12 h-12 bg-azurite-blue-100 rounded-full flex items-center justify-center"
+                      >
+                        <svg
+                          class="w-6 h-6 text-azurite-blue"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z"
+                            clipRule="evenodd"
+                          />
+                        </svg>
+                      </div>
+                      <div>
+                        <p class="font-montserrat font-medium text-grey-800">
+                          5-Day Streak
+                        </p>
+                        <p class="font-montserrat text-small text-grey-600">
+                          Consistent learning for 5 days in a row!
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- List View Variation -->
+        <div class="bg-selenite-white-100 rounded-lg p-8 mb-12">
+          <h3
+            class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-6"
+          >
+            List View
+          </h3>
+
+          <div class="space-y-4">
+            <!-- List Header -->
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="font-montserrat font-medium text-grey-800">
+                My Courses
+              </h4>
+              <div class="flex items-center space-x-4">
+                <select
+                  class="px-3 py-2 border border-grey-300 rounded-md text-sm font-montserrat focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:border-azurite-blue"
+                >
+                  <option>Sort by: Recent Activity</option>
+                  <option>Sort by: Progress</option>
+                  <option>Sort by: Start Date</option>
+                </select>
+                <div class="flex space-x-2">
+                  <button
+                    class="p-2 text-azurite-blue bg-azurite-blue-50 rounded"
+                    aria-label="Grid view"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM13 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2h-2z"
+                      />
+                    </svg>
+                  </button>
+                  <button
+                    class="p-2 text-grey-600 hover:text-grey-800 rounded"
+                    aria-label="List view"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Course List Items -->
+            <div
+              class="bg-selenite-white-50 rounded-lg shadow-soft overflow-hidden"
+            >
+              <!-- Active Course -->
+              <div
+                class="flex items-center p-6 border-b border-grey-200 hover:bg-selenite-white-100 transition-colors"
+              >
+                <div
+                  class="flex-shrink-0 w-16 h-16 bg-chrysocolla-green-100 rounded-lg flex items-center justify-center mr-4"
+                >
+                  <svg
+                    class="w-8 h-8 text-chrysocolla-green"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"
+                    />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-start justify-between">
+                    <div>
+                      <h4
+                        class="font-montserrat font-medium text-grey-800 mb-1"
+                      >
+                        Introduction to Trauma-Informed Design
+                      </h4>
+                      <p class="font-montserrat text-small text-grey-600">
+                        Module 4 of 6 • Last activity: 2 hours ago
+                      </p>
+                    </div>
+                    <span
+                      class="inline-block px-3 py-1 bg-chrysocolla-green-100 text-chrysocolla-green-700 rounded-full text-xs font-montserrat font-medium"
+                    >
+                      65% Complete
+                    </span>
+                  </div>
+                  <div class="mt-3 flex items-center space-x-4">
+                    <div
+                      class="flex-1 bg-grey-200 rounded-full h-2 overflow-hidden"
+                    >
+                      <div
+                        class="bg-chrysocolla-green h-full rounded-full"
+                        style="width: 65%"
+                      ></div>
+                    </div>
+                    <button
+                      class="bg-chrysocolla-green text-selenite-white-50 font-medium py-1.5 px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-sm"
+                    >
+                      Continue
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Upcoming Course -->
+              <div
+                class="flex items-center p-6 border-b border-grey-200 hover:bg-selenite-white-100 transition-colors"
+              >
+                <div
+                  class="flex-shrink-0 w-16 h-16 bg-azurite-blue-100 rounded-lg flex items-center justify-center mr-4"
+                >
+                  <svg
+                    class="w-8 h-8 text-azurite-blue"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-start justify-between">
+                    <div>
+                      <h4
+                        class="font-montserrat font-medium text-grey-800 mb-1"
+                      >
+                        Advanced Research Methods
+                      </h4>
+                      <p class="font-montserrat text-small text-grey-600">
+                        Starts February 1, 2025 • Cohort-based
+                      </p>
+                    </div>
+                    <span
+                      class="inline-block px-3 py-1 bg-azurite-blue-100 text-azurite-blue-700 rounded-full text-xs font-montserrat font-medium"
+                    >
+                      Starting Soon
+                    </span>
+                  </div>
+                  <div class="mt-3">
+                    <button
+                      class="text-azurite-blue bg-transparent font-medium py-1.5 px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-sm underline underline-offset-2"
+                    >
+                      View Details
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Completed Course -->
+              <div
+                class="flex items-center p-6 hover:bg-selenite-white-100 transition-colors"
+              >
+                <div
+                  class="flex-shrink-0 w-16 h-16 bg-grey-200 rounded-lg flex items-center justify-center mr-4"
+                >
+                  <svg
+                    class="w-8 h-8 text-grey-600"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-start justify-between">
+                    <div>
+                      <h4
+                        class="font-montserrat font-medium text-grey-800 mb-1"
+                      >
+                        Foundations of Trauma Psychology
+                      </h4>
+                      <p class="font-montserrat text-small text-grey-600">
+                        Completed December 15, 2024
+                      </p>
+                    </div>
+                    <span
+                      class="inline-block px-3 py-1 bg-grey-200 text-grey-700 rounded-full text-xs font-montserrat font-medium"
+                    >
+                      Completed
+                    </span>
+                  </div>
+                  <div class="mt-3 flex space-x-3">
+                    <button
+                      class="text-azurite-blue bg-transparent font-medium py-1.5 px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-sm underline underline-offset-2"
+                    >
+                      Download Certificate
+                    </button>
+                    <button
+                      class="text-grey-600 bg-transparent font-medium py-1.5 px-4 rounded-md transition-all duration-300 hover:bg-grey-50 hover:text-grey-800 focus:outline-none focus:ring-4 focus:ring-grey-200 active:bg-grey-100 text-sm"
+                    >
+                      Review Materials
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Continue Learning Shortcut -->
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <h3
+            class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-6"
+          >
+            Continue Learning Shortcut
+          </h3>
+
+          <div
+            class="bg-gradient-to-r from-chrysocolla-green-50 to-azurite-blue-50 rounded-lg p-8"
+          >
+            <div class="flex items-center justify-between">
+              <div class="flex-1">
+                <h4
+                  class="font-playfair font-bold text-h2-mobile text-azurite-blue-900 mb-2"
+                >
+                  Ready to continue where you left off?
+                </h4>
+                <p class="font-montserrat text-body text-grey-800 mb-4">
+                  You were working on
+                  <span class="font-medium"
+                    >"Understanding User Research Ethics"</span
+                  >
+                  in the Trauma-Informed Design course.
+                </p>
+                <div class="flex items-center space-x-6">
+                  <button
+                    class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base"
+                  >
+                    Continue Learning
+                  </button>
+                  <button
+                    class="text-azurite-blue bg-transparent font-medium py-3 px-6 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base underline underline-offset-2"
+                  >
+                    Start Something New
+                  </button>
+                </div>
+              </div>
+              <div class="hidden lg:block">
+                <div
+                  class="w-32 h-32 bg-selenite-white-100 rounded-full flex items-center justify-center shadow-soft"
+                >
+                  <svg
+                    class="w-16 h-16 text-chrysocolla-green"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-selenite-white-50 rounded-lg p-6 shadow-soft">
+              <h5 class="font-montserrat font-medium text-grey-800 mb-4">
+                Recent Activity
+              </h5>
+              <div class="space-y-3">
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="w-2 h-2 bg-chrysocolla-green rounded-full mt-2"
+                  ></div>
+                  <div>
+                    <p class="font-montserrat text-small text-grey-800">
+                      Completed lesson: "Ethical Considerations"
+                    </p>
+                    <p class="font-montserrat text-xs text-grey-600">
+                      2 hours ago
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div class="w-2 h-2 bg-azurite-blue rounded-full mt-2"></div>
+                  <div>
+                    <p class="font-montserrat text-small text-grey-800">
+                      Joined community discussion
+                    </p>
+                    <p class="font-montserrat text-xs text-grey-600">
+                      Yesterday
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="w-2 h-2 bg-sunstone-orange rounded-full mt-2"
+                  ></div>
+                  <div>
+                    <p class="font-montserrat text-small text-grey-800">
+                      Downloaded resource: "Research Templates"
+                    </p>
+                    <p class="font-montserrat text-xs text-grey-600">
+                      3 days ago
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-selenite-white-50 rounded-lg p-6 shadow-soft">
+              <h5 class="font-montserrat font-medium text-grey-800 mb-4">
+                Upcoming
+              </h5>
+              <div class="space-y-3">
+                <div class="p-3 bg-azurite-blue-50 rounded-lg">
+                  <p
+                    class="font-montserrat text-small text-azurite-blue-800 font-medium"
+                  >
+                    Live Session: Research Methods
+                  </p>
+                  <p class="font-montserrat text-xs text-azurite-blue-700">
+                    Tomorrow at 2:00 PM EST
+                  </p>
+                </div>
+                <div class="p-3 bg-chrysocolla-green-50 rounded-lg">
+                  <p
+                    class="font-montserrat text-small text-chrysocolla-green-800 font-medium"
+                  >
+                    Assignment Due: Case Study
+                  </p>
+                  <p class="font-montserrat text-xs text-chrysocolla-green-700">
+                    Friday, January 20
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trauma-Informed Guidelines -->
+      <section aria-labelledby="guidelines-heading">
+        <h2
+          id="guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Trauma-Informed Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-6">
+              <div
+                class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+                >
+                  Notification Design
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Soft visual indicators only</li>
+                  <li>• No alarming sounds</li>
+                  <li>• User-controlled frequency</li>
+                  <li>• Clear dismiss options</li>
+                </ul>
+              </div>
+              <div
+                class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-chrysocolla-green-800 mb-3"
+                >
+                  Messaging Tone
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Encouraging, not pressuring</li>
+                  <li>• Celebrate all progress</li>
+                  <li>• No comparison to others</li>
+                  <li>• Supportive reminders</li>
+                </ul>
+              </div>
+            </div>
+            <div class="space-y-6">
+              <div
+                class="bg-sunstone-orange-50 border border-sunstone-orange-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-sunstone-orange-800 mb-3"
+                >
+                  Navigation & Control
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Clear logout button</li>
+                  <li>• Easy preference access</li>
+                  <li>• Multiple view options</li>
+                  <li>• Quick escape routes</li>
+                </ul>
+              </div>
+              <div
+                class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-rhodochrosite-rose-700 mb-3"
+                >
+                  Progress Tracking
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Focus on growth, not speed</li>
+                  <li>• Private by default</li>
+                  <li>• No shame for breaks</li>
+                  <li>• Flexible deadlines</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-24 border-t border-grey-200 pt-12 max-w-4xl mx-auto">
+      <div class="flex items-center justify-between flex-col md:flex-row gap-4">
+        <p class="font-montserrat text-sm text-grey-600">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="../../assets/dgl-logomark.svg"
+          alt="Dr. G's Lab logomark"
+          class="h-12 w-auto"
+        />
+      </div>
+    </footer>
+  </body>
+</html>

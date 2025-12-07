@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="/src/output.css" />
+    <link rel="stylesheet" href="../../output.css" />
     <title>Blog Card System - Trauma-Informed Interface</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
@@ -26,9 +26,9 @@
     <header class="max-w-4xl mx-auto mb-8">
       <!-- Logo and Brand Section -->
       <div class="flex items-center justify-between mb-8">
-        <a href="/src/index.html" class="flex items-center space-x-2">
+        <a href="../../index.html" class="flex items-center space-x-2">
           <img
-            src="/src/assets/dgl-logomark.svg"
+            src="../../assets/dgl-logomark.svg"
             alt="Dr. G's Lab Logo"
             class="h-20 w-auto md:h-28"
             aria-label="Dr. G's Lab Logo"
@@ -36,7 +36,7 @@
         </a>
         <nav>
           <a
-            href="/src/components/atomic-structure.html"
+            href="../../components/atomic-structure.html"
             class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
           >
             ← Back to Components
@@ -69,7 +69,7 @@
       >
         <li>
           <a
-            href="/src/components/atomic-structure.html"
+            href="../../components/atomic-structure.html"
             class="hover:underline text-azurite-blue-600"
             >Atomic Structure</a
           >
@@ -216,7 +216,7 @@
             </h3>
             <div class="max-w-md">
               <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow transition-all duration-300 group"
+                class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md group hover:shadow-gentle transition-shadow duration-300"
               >
                 <!-- Blog image with gentle transition -->
                 <div class="relative aspect-w-16 aspect-h-9 overflow-hidden">
@@ -229,37 +229,55 @@
                   </div>
                 </div>
 
-                <!-- Blog content -->
-                <div class="p-lg">
-                  <!-- Category badge -->
-                  <div class="mb-sm">
+                <!-- Card Header -->
+                <div class="p-5 border-b border-grey-200">
+                  <div class="flex items-center justify-between mb-2">
                     <span
-                      class="bg-azurite-blue-50 text-azurite-blue-600 px-sm py-xs rounded-md text-caption"
+                      class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-azurite-blue-50 text-azurite-blue-800 border border-azurite-blue-100"
                     >
                       Design Theory
                     </span>
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-chrysocolla-green-100 text-chrysocolla-green-800"
+                    >
+                      Published
+                    </span>
                   </div>
-
-                  <!-- Title -->
                   <h4
-                    class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"
+                    class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
                   >
                     Creating Accessible Design Systems
                   </h4>
-
-                  <!-- Excerpt -->
-                  <p
-                    class="font-montserrat text-grey-800 text-body mb-md line-clamp-3"
-                  >
+                  <p class="font-montserrat text-small text-grey-600">
+                    Foundational principles for inclusive design
+                  </p>
+                </div>
+                
+                <!-- Card Body -->
+                <div class="p-5 space-y-4">
+                  <p class="font-montserrat text-body text-grey-800">
                     Learn the foundational principles of building design systems
                     that work for everyone, with focus on inclusivity and user
                     empowerment.
                   </p>
-
-                  <!-- Metadata -->
-                  <div
-                    class="flex items-center justify-between mt-md pt-md border-t border-grey-200"
-                  >
+                  
+                  <div class="flex flex-wrap gap-2">
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                    >
+                      5 min read
+                    </span>
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                    >
+                      Accessibility
+                    </span>
+                  </div>
+                </div>
+                
+                <!-- Card Footer -->
+                <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                  <div class="flex items-center justify-between">
                     <div class="flex items-center">
                       <div
                         class="h-8 w-8 rounded-full bg-chrysocolla-green-100 flex items-center justify-center"
@@ -270,12 +288,12 @@
                         >
                       </div>
                       <span
-                        class="font-montserrat text-small text-grey-600 ml-sm"
+                        class="font-montserrat text-small text-grey-700 ml-2"
                       >
                         Dr. Sarah Johnson
                       </span>
                     </div>
-                    <span class="font-montserrat text-caption text-grey-500">
+                    <span class="font-montserrat text-small text-grey-600">
                       May 15, 2025
                     </span>
                   </div>
@@ -333,53 +351,76 @@
             </h3>
             <div class="max-w-md">
               <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft p-lg hover:shadow transition-all duration-300"
+                class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md group hover:shadow-gentle transition-shadow duration-300"
               >
-                <!-- Category badge -->
-                <div class="mb-sm">
-                  <span
-                    class="bg-chrysocolla-green-50 text-chrysocolla-green px-sm py-xs rounded-md text-caption"
-                  >
-                    Research Insights
-                  </span>
-                </div>
-
-                <!-- Title -->
-                <h4
-                  class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"
-                >
-                  Understanding User Needs in Digital Spaces
-                </h4>
-
-                <!-- Excerpt -->
-                <p class="font-montserrat text-grey-800 text-body mb-md">
-                  Research findings on how users navigate digital environments
-                  and what makes them feel safe and supported throughout their
-                  journey.
-                </p>
-
-                <!-- Metadata -->
-                <div
-                  class="flex items-center justify-between pt-md border-t border-grey-200"
-                >
-                  <div class="flex items-center">
-                    <div
-                      class="h-8 w-8 rounded-full bg-azurite-blue-100 flex items-center justify-center"
-                    >
-                      <span
-                        class="font-montserrat text-xs text-azurite-blue-800 font-medium"
-                        >MR</span
-                      >
-                    </div>
+                <!-- Card Header -->
+                <div class="p-5 border-b border-grey-200">
+                  <div class="flex items-center justify-between mb-2">
                     <span
-                      class="font-montserrat text-small text-grey-600 ml-sm"
+                      class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-chrysocolla-green-50 text-chrysocolla-green-800 border border-chrysocolla-green-100"
                     >
-                      Dr. Maria Rodriguez
+                      Research Insights
+                    </span>
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-azurite-blue-100 text-azurite-blue-800"
+                    >
+                      Featured
                     </span>
                   </div>
-                  <span class="font-montserrat text-caption text-grey-500">
-                    May 10, 2025
-                  </span>
+                  <h4
+                    class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
+                  >
+                    Understanding User Needs in Digital Spaces
+                  </h4>
+                  <p class="font-montserrat text-small text-grey-600">
+                    Research on user navigation and safety
+                  </p>
+                </div>
+                
+                <!-- Card Body -->
+                <div class="p-5 space-y-4">
+                  <p class="font-montserrat text-body text-grey-800">
+                    Research findings on how users navigate digital environments
+                    and what makes them feel safe and supported throughout their
+                    journey.
+                  </p>
+                  
+                  <div class="flex flex-wrap gap-2">
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                    >
+                      8 min read
+                    </span>
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                    >
+                      User Research
+                    </span>
+                  </div>
+                </div>
+                
+                <!-- Card Footer -->
+                <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                      <div
+                        class="h-8 w-8 rounded-full bg-azurite-blue-100 flex items-center justify-center"
+                      >
+                        <span
+                          class="font-montserrat text-xs text-azurite-blue-800 font-medium"
+                          >MR</span
+                        >
+                      </div>
+                      <span
+                        class="font-montserrat text-small text-grey-700 ml-2"
+                      >
+                        Dr. Maria Rodriguez
+                      </span>
+                    </div>
+                    <span class="font-montserrat text-small text-grey-600">
+                      May 10, 2025
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -447,62 +488,88 @@
             </h3>
             <div class="max-w-md">
               <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow transition-all duration-300 group"
+                class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md group hover:shadow-gentle transition-shadow duration-300"
               >
-                <!-- Blog image with content warning overlay -->
-                <div class="relative aspect-w-16 aspect-h-9 overflow-hidden">
-                  <div
-                    class="w-full h-48 bg-gradient-to-br from-rhodochrosite-rose-100 to-sunstone-orange-100 flex items-center justify-center transform group-hover:scale-105 transition-all duration-300"
-                  >
-                    <span
-                      class="font-montserrat text-sm text-rhodochrosite-rose-700"
-                      >Sensitive Content Image</span
+                <!-- Content warning notice -->
+                <div
+                  class="bg-rhodochrosite-rose-50 border-l-4 border-rhodochrosite-rose p-4"
+                >
+                  <div class="flex items-start">
+                    <svg
+                      class="h-4 w-4 text-rhodochrosite-rose mt-0.5 mr-2 flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
                     >
-                  </div>
-
-                  <!-- Content warning overlay -->
-                  <div
-                    class="absolute bottom-0 left-0 right-0 bg-rhodochrosite-rose-50 bg-opacity-95 px-sm py-xs border-t-2 border-rhodochrosite-rose-200"
-                  >
-                    <p
-                      class="font-montserrat text-caption text-rhodochrosite-rose font-medium"
-                    >
-                      Contains discussion of trauma responses
-                    </p>
+                      <path
+                        fill-rule="evenodd"
+                        d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <div>
+                      <p
+                        class="font-montserrat text-caption text-rhodochrosite-rose font-medium"
+                      >
+                        Content Notice
+                      </p>
+                      <p
+                        class="font-montserrat text-caption text-rhodochrosite-rose-700 mt-1"
+                      >
+                        Contains discussion of trauma responses
+                      </p>
+                    </div>
                   </div>
                 </div>
-
-                <!-- Blog content -->
-                <div class="p-lg">
-                  <!-- Category badge -->
-                  <div class="mb-sm">
+                
+                <!-- Card Header -->
+                <div class="p-5 border-b border-grey-200">
+                  <div class="flex items-center justify-between mb-2">
                     <span
-                      class="bg-rhodochrosite-rose-50 text-rhodochrosite-rose px-sm py-xs rounded-md text-caption"
+                      class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-rhodochrosite-rose-50 text-rhodochrosite-rose-800 border border-rhodochrosite-rose-100"
                     >
                       Research & Insights
                     </span>
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-rhodochrosite-rose-100 text-rhodochrosite-rose-800"
+                    >
+                      Sensitive Content
+                    </span>
                   </div>
-
-                  <!-- Title -->
                   <h4
-                    class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"
+                    class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
                   >
                     Building Trust Through Transparent Design
                   </h4>
-
-                  <!-- Excerpt -->
-                  <p
-                    class="font-montserrat text-grey-800 text-body mb-md line-clamp-3"
-                  >
+                  <p class="font-montserrat text-small text-grey-600">
+                    Transparency in design for trauma-affected users
+                  </p>
+                </div>
+                
+                <!-- Card Body -->
+                <div class="p-5 space-y-4">
+                  <p class="font-montserrat text-body text-grey-800">
                     Explore how transparency in design processes can help create
                     more trustworthy digital experiences for trauma-affected
                     users.
                   </p>
-
-                  <!-- Metadata -->
-                  <div
-                    class="flex items-center justify-between mt-md pt-md border-t border-grey-200"
-                  >
+                  
+                  <div class="flex flex-wrap gap-2">
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                    >
+                      12 min read
+                    </span>
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-rhodochrosite-rose-100 text-rhodochrosite-rose-800"
+                    >
+                      Trauma-Informed
+                    </span>
+                  </div>
+                </div>
+                
+                <!-- Card Footer -->
+                <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                  <div class="flex items-center justify-between">
                     <div class="flex items-center">
                       <div
                         class="h-8 w-8 rounded-full bg-rhodochrosite-rose-100 flex items-center justify-center"
@@ -513,12 +580,12 @@
                         >
                       </div>
                       <span
-                        class="font-montserrat text-small text-grey-600 ml-sm"
+                        class="font-montserrat text-small text-grey-700 ml-2"
                       >
                         Dr. Sarah Johnson
                       </span>
                     </div>
-                    <span class="font-montserrat text-caption text-grey-500">
+                    <span class="font-montserrat text-small text-grey-600">
                       May 2, 2025
                     </span>
                   </div>
@@ -701,7 +768,7 @@
             </h3>
             <div class="max-w-md">
               <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow transition-all duration-300 group"
+                class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md group hover:shadow-gentle transition-shadow duration-300"
               >
                 <!-- Blog image -->
                 <div class="relative aspect-w-16 aspect-h-9 overflow-hidden">
@@ -725,69 +792,87 @@
                   </div>
                 </div>
 
-                <!-- Blog content -->
-                <div class="p-lg">
-                  <!-- Category badge -->
-                  <div class="mb-sm">
+                <!-- Card Header -->
+                <div class="p-5 border-b border-grey-200">
+                  <div class="flex items-center justify-between mb-2">
                     <span
-                      class="bg-chrysocolla-green-50 text-chrysocolla-green px-sm py-xs rounded-md text-caption"
+                      class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-chrysocolla-green-50 text-chrysocolla-green-800 border border-chrysocolla-green-100"
                     >
                       UX Research
                     </span>
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-sunstone-orange-100 text-sunstone-orange-800"
+                    >
+                      5 min read
+                    </span>
                   </div>
-
-                  <!-- Title -->
                   <h4
-                    class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"
+                    class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
                   >
                     Ethical Research with Vulnerable Populations
                   </h4>
-
-                  <!-- Excerpt -->
-                  <p
-                    class="font-montserrat text-grey-800 text-body mb-md line-clamp-3"
-                  >
+                  <p class="font-montserrat text-small text-grey-600">
+                    Guidelines for ethical research practices
+                  </p>
+                </div>
+                
+                <!-- Card Body -->
+                <div class="p-5 space-y-4">
+                  <p class="font-montserrat text-body text-grey-800">
                     Guidelines and best practices for conducting research with
                     trauma-affected populations while maintaining ethical
                     standards and participant safety.
                   </p>
-
-                  <!-- Action buttons -->
-                  <div class="flex flex-wrap gap-xs mb-md">
-                    <button
-                      class="text-azurite-blue bg-transparent font-medium py-2 px-4 sm:py-1.5 sm:px-3 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-sm sm:text-xs underline underline-offset-2"
+                  
+                  <div class="flex flex-wrap gap-2">
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
                     >
-                      Read Article
-                    </button>
-                    <button
-                      class="text-grey-600 bg-transparent font-medium py-2 px-4 sm:py-1.5 sm:px-3 rounded-md transition-all duration-300 hover:bg-grey-100 hover:text-grey-700 focus:outline-none focus:ring-4 focus:ring-grey-200 active:bg-grey-150 text-sm sm:text-xs"
+                      Research Ethics
+                    </span>
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
                     >
-                      Save for Later
-                    </button>
+                      Best Practices
+                    </span>
                   </div>
-
-                  <!-- Metadata -->
-                  <div
-                    class="flex items-center justify-between pt-md border-t border-grey-200"
-                  >
-                    <div class="flex items-center">
-                      <div
-                        class="h-8 w-8 rounded-full bg-chrysocolla-green-100 flex items-center justify-center"
-                      >
-                        <span
-                          class="font-montserrat text-xs text-chrysocolla-green-800 font-medium"
-                          >AK</span
+                </div>
+                
+                <!-- Card Footer -->
+                <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                  <div class="flex flex-col space-y-3">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center">
+                        <div
+                          class="h-8 w-8 rounded-full bg-chrysocolla-green-100 flex items-center justify-center"
                         >
+                          <span
+                            class="font-montserrat text-xs text-chrysocolla-green-800 font-medium"
+                            >AK</span
+                          >
+                        </div>
+                        <span
+                          class="font-montserrat text-small text-grey-700 ml-2"
+                        >
+                          Dr. Anna Kim
+                        </span>
                       </div>
-                      <span
-                        class="font-montserrat text-small text-grey-600 ml-sm"
-                      >
-                        Dr. Anna Kim
+                      <span class="font-montserrat text-small text-grey-600">
+                        May 12, 2025
                       </span>
                     </div>
-                    <span class="font-montserrat text-caption text-grey-500">
-                      May 12, 2025
-                    </span>
+                    <div class="flex gap-2">
+                      <button
+                        class="flex-1 bg-chrysocolla-green text-selenite-white-50 font-medium py-xs px-sm rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-700 text-small"
+                      >
+                        Read Article
+                      </button>
+                      <button
+                        class="bg-grey-100 text-grey-700 font-medium py-xs px-sm rounded-md transition-all duration-300 hover:bg-grey-200 focus:outline-none focus:ring-4 focus:ring-grey-300 text-small"
+                      >
+                        Save
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1113,7 +1198,7 @@
           collaboration with Festa Design Studio
         </p>
         <img
-          src="/src/assets/dgl-logomark.svg"
+          src="../../assets/dgl-logomark.svg"
           alt="Dr. G's Lab Logomark"
           class="h-6"
         />

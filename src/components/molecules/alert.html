@@ -3,24 +3,78 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="/src/output.css" />
+    <link rel="stylesheet" href="../../output.css" />
     <title>Alert System - Trauma-Informed Molecules</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <!-- Alpine.js for interactivity -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="../../js/button-components.js"></script>
   </head>
   <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Exit Button (Fixed Position) -->
+    <div class="fixed bottom-4 right-4 z-50" x-data="emergencyExit({ exitUrl: 'https://www.google.com' })">
+      <div x-data="{ hover: false }" class="relative">
+        <button
+          @mouseenter="hover = true"
+          @mouseleave="hover = false"
+          @focus="hover = true"
+          @blur="hover = false"
+          @click="exit()"
+          class="bg-rhodochrosite-rose-600 hover:bg-rhodochrosite-rose-700 text-selenite-white-50 transition-all duration-300 flex items-center space-x-2 rounded-md shadow-soft px-md py-sm focus:ring-2 focus:ring-rhodochrosite-rose-300 focus:outline-none"
+          aria-label="Emergency exit - Click to leave immediately"
+        >
+          <!-- Static X icon (always visible) -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+              clip-rule="evenodd"
+            />
+          </svg>
+          <span>Emergency Exit</span>
+          <!-- Right-side arrow that slides in on hover -->
+          <svg
+            x-show="hover"
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0 transform translate-x-1"
+            x-transition:enter-end="opacity-100 transform translate-x-0"
+            class="h-5 w-5"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+          >
+            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+        <!-- Tooltip -->
+        <div
+          x-show="hover"
+          x-transition:enter="transition ease-out duration-300"
+          x-transition:enter-start="opacity-0 transform -translate-y-2"
+          x-transition:enter-end="opacity-100 transform translate-y-0"
+          class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap"
+        >
+          Click to exit immediately
+        </div>
+      </div>
+    </div>
     <!-- Header Structure -->
     <header class="max-w-4xl mx-auto mb-8">
       <!-- Logo and Brand Section -->
       <div class="flex items-center justify-between mb-8">
         <a
-          href="/src/components/atomic-structure.html"
+          href="../../components/atomic-structure.html"
           class="flex items-center space-x-2"
         >
           <img
-            src="/src/assets/dgl-logomark.svg"
+            src="../../assets/dgl-logomark.svg"
             alt="Dr. G's Lab Logo"
             class="h-20 w-auto md:h-28"
             aria-label="Dr. G's Lab Logo"
@@ -28,7 +82,7 @@
         </a>
         <nav>
           <a
-            href="/src/components/atomic-structure.html"
+            href="../../components/atomic-structure.html"
             class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
           >
             ← Back to Atomic Structure
@@ -60,7 +114,7 @@
       >
         <li>
           <a
-            href="/src/components/atomic-structure.html"
+            href="../../components/atomic-structure.html"
             class="hover:underline text-azurite-blue-600"
             >Interface Design Structure</a
           >
@@ -68,7 +122,7 @@
         <li aria-hidden="true">/</li>
         <li>
           <a
-            href="/src/components/building-blocks.html"
+            href="../../components/building-blocks.html"
             class="hover:underline text-azurite-blue-600"
             >Building Blocks</a
           >
@@ -1464,7 +1518,7 @@
           collaboration with Festa Design Studio
         </p>
         <img
-          src="/src/assets/dgl-logomark.svg"
+          src="../../assets/dgl-logomark.svg"
           alt="Dr. G's Lab Logomark"
           class="h-6"
         />

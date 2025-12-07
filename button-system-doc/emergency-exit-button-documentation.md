@@ -15,8 +15,9 @@ The Emergency Exit Button is a critical trauma-informed UI component that provid
 
 ### Color System
 
-- **Primary Color**: `rhodochrosite-rose` - Warm, urgent but approachable
-- **Hover State**: `rhodochrosite-rose-600` - Darker variant for feedback
+- **Primary Color**: `rhodochrosite-rose-600` - Warm, urgent but approachable
+- **Hover State**: `rhodochrosite-rose-700` - Darker variant for feedback
+- **Focus State**: `focus:ring-2 focus:ring-rhodochrosite-rose-300 focus:outline-none` - Clear accessibility indicator
 - **Text Color**: `selenite-white-50` - High contrast for accessibility
 - **Tooltip**: `selenite-white-50` background with `grey-800` text
 
@@ -265,7 +266,7 @@ Emergency Exit button interactions prioritize immediate accessibility and reliab
         @focus="hover = true"
         @blur="hover = false"
         @click="exit()"
-        class="bg-rhodochrosite-rose hover:bg-rhodochrosite-rose-600 text-selenite-white-50 transition-all duration-300 flex items-center space-x-2 rounded-md shadow-soft"
+        class="bg-rhodochrosite-rose-600 hover:bg-rhodochrosite-rose-700 text-selenite-white-50 transition-all duration-300 flex items-center space-x-2 rounded-md shadow-soft focus:ring-2 focus:ring-rhodochrosite-rose-300 focus:outline-none"
         :class="{
           'px-sm py-xs text-small': window.innerWidth < 768,
           'px-md py-sm': window.innerWidth >= 768

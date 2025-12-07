@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog Section Component - Trauma-Informed UI</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../../output.css" />
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Header Structure: Systematic, reusable for all component pages -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="../../../index.html" class="flex items-center space-x-2">
+          <img
+            src="../../../assets/dgl-logo.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+          />
+        </a>
+        <nav>
+          <a
+            href="atomic-components.html"
+            class="text-azurite-blue-600 hover:text-azurite-blue-700 transition-all duration-300"
+          >
+            ← Back to Main
+          </a>
+        </nav>
+      </div>
+
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Blog Section Component
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4">
+          Blog preview sections designed to share knowledge while maintaining
+          emotional safety through content warnings, clear categorization, and
+          supportive messaging.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="Breadcrumb" class="max-w-4xl mx-auto mb-8">
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="../../atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+          >
+            Atomic Structure
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a
+            href="../featured-sections.html"
+            class="hover:underline text-azurite-blue-600"
+          >
+            Featured Sections
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Blog Section</li>
+      </ol>
+    </nav>
+
+    <main class="max-w-6xl mx-auto space-y-16">
+      <!-- Component Overview Section -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          id="overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Component Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            The Blog Section component showcases recent articles with
+            trauma-informed considerations. It includes content warnings where
+            appropriate, clear categorization for predictable navigation, and
+            limits the number of articles shown to prevent information
+            overwhelm.
+          </p>
+
+          <!-- Visual anatomy -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4"
+            >
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-900 mb-2"
+              >
+                Content Warnings
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Rhodochrosite-rose badges alert users to potentially triggering
+                content
+              </p>
+            </div>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4"
+            >
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-900 mb-2"
+              >
+                Clear Categories
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Color-coded badges help users navigate to relevant content
+              </p>
+            </div>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4"
+            >
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-900 mb-2"
+              >
+                Limited Preview
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Shows only 3 articles to prevent decision fatigue
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Component Variants Section -->
+      <section aria-labelledby="variants-heading">
+        <h2
+          id="variants-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Blog Section Variants
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Different layouts optimized for various contexts while maintaining
+            content safety and accessibility.
+          </p>
+
+          <!-- Variant 1: Three-Column Grid -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Three-Column Article Grid
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+            >
+              <div class="p-8 md:p-12">
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                  <h3
+                    class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-4"
+                  >
+                    Latest Insights & Research
+                  </h3>
+                  <p class="font-montserrat text-grey-700 text-body">
+                    Stay informed with evidence-based articles, practical
+                    guides, and thoughtful perspectives on trauma-informed care.
+                  </p>
+                </div>
+
+                <!-- Blog Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                  <!-- Blog Card 1 -->
+                  <article
+                    class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow-gentle transition-all duration-300"
+                  >
+                    <div class="relative aspect-video">
+                      <img
+                        src="/api/placeholder/400/225"
+                        alt="Blog post thumbnail"
+                        class="w-full h-full object-cover"
+                      />
+                      <span
+                        class="absolute top-4 left-4 bg-azurite-blue-600 text-selenite-white-50 px-3 py-1 rounded-md text-caption font-medium"
+                      >
+                        Research
+                      </span>
+                    </div>
+                    <div class="p-6">
+                      <time class="font-montserrat text-caption text-grey-600"
+                        >June 15, 2025</time
+                      >
+                      <h4
+                        class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mt-2 mb-3"
+                      >
+                        Neuroplasticity and Trauma Recovery
+                      </h4>
+                      <p
+                        class="font-montserrat text-grey-700 text-small line-clamp-2"
+                      >
+                        Recent research reveals promising insights into
+                        healing...
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- Blog Card 2 -->
+                  <article
+                    class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow-gentle transition-all duration-300"
+                  >
+                    <div class="relative aspect-video">
+                      <img
+                        src="/api/placeholder/400/225"
+                        alt="Blog post thumbnail"
+                        class="w-full h-full object-cover"
+                      />
+                      <span
+                        class="absolute top-4 left-4 bg-chrysocolla-green-600 text-selenite-white-50 px-3 py-1 rounded-md text-caption font-medium"
+                      >
+                        Practice
+                      </span>
+                      <div
+                        class="absolute bottom-4 left-4 bg-rhodochrosite-rose-50 px-3 py-1 rounded-md"
+                      >
+                        <span
+                          class="font-montserrat text-caption text-rhodochrosite-rose-700"
+                          >Content Note</span
+                        >
+                      </div>
+                    </div>
+                    <div class="p-6">
+                      <time class="font-montserrat text-caption text-grey-600"
+                        >June 12, 2025</time
+                      >
+                      <h4
+                        class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mt-2 mb-3"
+                      >
+                        Creating Safety in Virtual Sessions
+                      </h4>
+                      <p
+                        class="font-montserrat text-grey-700 text-small line-clamp-2"
+                      >
+                        Practical strategies for digital therapy spaces...
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- Blog Card 3 -->
+                  <article
+                    class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow-gentle transition-all duration-300"
+                  >
+                    <div class="relative aspect-video">
+                      <img
+                        src="/api/placeholder/400/225"
+                        alt="Blog post thumbnail"
+                        class="w-full h-full object-cover"
+                      />
+                      <span
+                        class="absolute top-4 left-4 bg-sunstone-orange-600 text-selenite-white-50 px-3 py-1 rounded-md text-caption font-medium"
+                      >
+                        Resources
+                      </span>
+                    </div>
+                    <div class="p-6">
+                      <time class="font-montserrat text-caption text-grey-600"
+                        >June 10, 2025</time
+                      >
+                      <h4
+                        class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mt-2 mb-3"
+                      >
+                        Free Grounding Exercises
+                      </h4>
+                      <p
+                        class="font-montserrat text-grey-700 text-small line-clamp-2"
+                      >
+                        Accessible techniques for daily practice...
+                      </p>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- CTA Section -->
+                <div class="text-center">
+                  <button
+                    class="border-2 border-chrysocolla-green text-chrysocolla-green font-medium py-3 px-8 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 shadow-gentle"
+                  >
+                    Read All Articles
+                  </button>
+                  <p class="font-montserrat text-small text-grey-600 mt-4">
+                    New insights published weekly • Content warnings provided
+                  </p>
+                </div>
+              </div>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Three-Column Article Grid --&gt;
+&lt;section class="py-16 bg-selenite-white-50"&gt;
+  &lt;div class="container mx-auto px-6"&gt;
+    &lt;!-- Section Header --&gt;
+    &lt;div class="text-center max-w-3xl mx-auto mb-12"&gt;
+      &lt;h3 class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-4"&gt;
+        Latest Insights & Research
+      &lt;/h3&gt;
+      &lt;p class="font-montserrat text-grey-700 text-body"&gt;
+        Stay informed with evidence-based articles...
+      &lt;/p&gt;
+    &lt;/div&gt;
+    
+    &lt;!-- Blog Cards Grid --&gt;
+    &lt;div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12"&gt;
+      &lt;!-- Article cards here --&gt;
+    &lt;/div&gt;
+    
+    &lt;!-- CTA --&gt;
+    &lt;div class="text-center"&gt;
+      &lt;button class="border-2 border-chrysocolla-green..."&gt;
+        Read All Articles
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Variant 2: Featured Article Spotlight -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Featured Article Spotlight
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+            >
+              <div class="p-8 md:p-12">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                  <h3
+                    class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-4"
+                  >
+                    Featured This Week
+                  </h3>
+                </div>
+
+                <article
+                  class="bg-selenite-white-50 border border-grey-200 rounded-lg overflow-hidden shadow-soft"
+                >
+                  <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
+                    <div class="relative aspect-video lg:aspect-auto">
+                      <img
+                        src="/api/placeholder/600/400"
+                        alt="Featured article"
+                        class="w-full h-full object-cover"
+                      />
+                      <span
+                        class="absolute top-6 left-6 bg-azurite-blue-600 text-selenite-white-50 px-4 py-2 rounded-md text-small font-medium"
+                      >
+                        Editor's Pick
+                      </span>
+                    </div>
+                    <div class="p-8 lg:p-12">
+                      <time class="font-montserrat text-small text-grey-600"
+                        >June 15, 2025</time
+                      >
+                      <h4
+                        class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mt-3 mb-4"
+                      >
+                        The Evolution of Trauma-Informed Care
+                      </h4>
+                      <p class="font-montserrat text-grey-700 text-body mb-6">
+                        As we mark two decades since the widespread adoption of
+                        trauma-informed care principles, it's crucial to reflect
+                        on how far we've come. This comprehensive analysis
+                        explores the transformative journey across healthcare,
+                        education, and social services...
+                      </p>
+                      <div class="flex items-center gap-4 mb-6">
+                        <img
+                          src="/api/placeholder/48/48"
+                          alt="Author"
+                          class="w-12 h-12 rounded-full"
+                        />
+                        <div>
+                          <p class="font-montserrat font-medium text-grey-800">
+                            Dr. Patricia Williams
+                          </p>
+                          <p class="font-montserrat text-small text-grey-600">
+                            Director of Research
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200"
+                      >
+                        Read Full Article
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- Variant 3: Two-Column List Layout -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Two-Column List Layout
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+            >
+              <div class="p-8">
+                <div class="text-center mb-8">
+                  <h3
+                    class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-2"
+                  >
+                    Recent Articles
+                  </h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                  <!-- List Item 1 -->
+                  <article class="flex gap-4 pb-4 border-b border-grey-200">
+                    <img
+                      src="/api/placeholder/80/80"
+                      alt="Article thumbnail"
+                      class="w-20 h-20 rounded-lg object-cover flex-shrink-0"
+                    />
+                    <div class="flex-1">
+                      <div class="flex items-center gap-2 mb-2">
+                        <span
+                          class="bg-azurite-blue-50 text-azurite-blue-700 px-2 py-1 rounded text-caption font-medium"
+                          >Research</span
+                        >
+                        <time class="font-montserrat text-caption text-grey-600"
+                          >June 15</time
+                        >
+                      </div>
+                      <h4
+                        class="font-playfair font-bold text-grey-900 text-lg mb-1"
+                      >
+                        Understanding Secondary Trauma
+                      </h4>
+                      <p
+                        class="font-montserrat text-grey-600 text-small line-clamp-2"
+                      >
+                        New findings on supporting healthcare workers...
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- List Item 2 -->
+                  <article class="flex gap-4 pb-4 border-b border-grey-200">
+                    <img
+                      src="/api/placeholder/80/80"
+                      alt="Article thumbnail"
+                      class="w-20 h-20 rounded-lg object-cover flex-shrink-0"
+                    />
+                    <div class="flex-1">
+                      <div class="flex items-center gap-2 mb-2">
+                        <span
+                          class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-2 py-1 rounded text-caption font-medium"
+                          >Practice</span
+                        >
+                        <time class="font-montserrat text-caption text-grey-600"
+                          >June 12</time
+                        >
+                      </div>
+                      <h4
+                        class="font-playfair font-bold text-grey-900 text-lg mb-1"
+                      >
+                        Grounding Techniques Guide
+                      </h4>
+                      <p
+                        class="font-montserrat text-grey-600 text-small line-clamp-2"
+                      >
+                        Practical exercises for daily regulation...
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- List Item 3 -->
+                  <article class="flex gap-4 pb-4 border-b border-grey-200">
+                    <img
+                      src="/api/placeholder/80/80"
+                      alt="Article thumbnail"
+                      class="w-20 h-20 rounded-lg object-cover flex-shrink-0"
+                    />
+                    <div class="flex-1">
+                      <div class="flex items-center gap-2 mb-2">
+                        <span
+                          class="bg-sunstone-orange-50 text-sunstone-orange-700 px-2 py-1 rounded text-caption font-medium"
+                          >Resources</span
+                        >
+                        <span
+                          class="bg-rhodochrosite-rose-50 text-rhodochrosite-rose-700 px-2 py-1 rounded text-caption"
+                          >Content Note</span
+                        >
+                        <time class="font-montserrat text-caption text-grey-600"
+                          >June 10</time
+                        >
+                      </div>
+                      <h4
+                        class="font-playfair font-bold text-grey-900 text-lg mb-1"
+                      >
+                        Crisis Response Protocols
+                      </h4>
+                      <p
+                        class="font-montserrat text-grey-600 text-small line-clamp-2"
+                      >
+                        Updated guidelines for emergency situations...
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- List Item 4 -->
+                  <article class="flex gap-4 pb-4 border-b border-grey-200">
+                    <img
+                      src="/api/placeholder/80/80"
+                      alt="Article thumbnail"
+                      class="w-20 h-20 rounded-lg object-cover flex-shrink-0"
+                    />
+                    <div class="flex-1">
+                      <div class="flex items-center gap-2 mb-2">
+                        <span
+                          class="bg-azurite-blue-50 text-azurite-blue-700 px-2 py-1 rounded text-caption font-medium"
+                          >Research</span
+                        >
+                        <time class="font-montserrat text-caption text-grey-600"
+                          >June 8</time
+                        >
+                      </div>
+                      <h4
+                        class="font-playfair font-bold text-grey-900 text-lg mb-1"
+                      >
+                        Trauma-Informed Leadership
+                      </h4>
+                      <p
+                        class="font-montserrat text-grey-600 text-small line-clamp-2"
+                      >
+                        Creating psychologically safe workplaces...
+                      </p>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="text-center">
+                  <a
+                    href="#"
+                    class="text-azurite-blue-600 hover:text-azurite-blue-700 font-montserrat font-medium"
+                  >
+                    View All Articles →
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Implementation Guidelines Section -->
+      <section aria-labelledby="guidelines-heading">
+        <h2
+          id="guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- Trauma-Informed Principles -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Trauma-Informed Design Decisions
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-montserrat font-medium text-grey-800 mb-2">
+                  Content Safety
+                </h4>
+                <ul class="space-y-2">
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span class="font-montserrat text-small text-grey-700"
+                      >Content notes in rhodochrosite-rose for visibility</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span class="font-montserrat text-small text-grey-700"
+                      >Positioned on image for early warning</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span class="font-montserrat text-small text-grey-700"
+                      >Brief, non-specific warning language</span
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="font-montserrat font-medium text-grey-800 mb-2">
+                  Information Architecture
+                </h4>
+                <ul class="space-y-2">
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span class="font-montserrat text-small text-grey-700"
+                      >Category badges for predictable navigation</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span class="font-montserrat text-small text-grey-700"
+                      >Truncated previews prevent overwhelm</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span class="font-montserrat text-small text-grey-700"
+                      >Limited to 3-4 articles for manageable choices</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessibility Considerations -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Accessibility Implementation
+            </h3>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+            >
+              <ul class="space-y-3">
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green-600 mr-2 mt-0.5">✓</span>
+                  <span class="font-montserrat text-body text-grey-800"
+                    ><strong>Article Structure:</strong> Use semantic article
+                    tags with proper headings</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green-600 mr-2 mt-0.5">✓</span>
+                  <span class="font-montserrat text-body text-grey-800"
+                    ><strong>Time Elements:</strong> Use semantic time tags for
+                    publication dates</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green-600 mr-2 mt-0.5">✓</span>
+                  <span class="font-montserrat text-body text-grey-800"
+                    ><strong>Image Alt Text:</strong> Descriptive alternatives
+                    for all article images</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green-600 mr-2 mt-0.5">✓</span>
+                  <span class="font-montserrat text-body text-grey-800"
+                    ><strong>Content Warnings:</strong> Announced to screen
+                    readers before article title</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green-600 mr-2 mt-0.5">✓</span>
+                  <span class="font-montserrat text-body text-grey-800"
+                    ><strong>Link Context:</strong> Article titles provide clear
+                    link purpose</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Usage Best Practices -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Usage Best Practices
+            </h3>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4 class="font-montserrat font-medium text-grey-800 mb-3">
+                  Homepage
+                </h4>
+                <p class="font-montserrat text-small text-grey-700">
+                  3-column grid showing diverse content categories
+                </p>
+              </div>
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4 class="font-montserrat font-medium text-grey-800 mb-3">
+                  Blog Landing
+                </h4>
+                <p class="font-montserrat text-small text-grey-700">
+                  Featured article spotlight for important content
+                </p>
+              </div>
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4 class="font-montserrat font-medium text-grey-800 mb-3">
+                  Sidebar Widget
+                </h4>
+                <p class="font-montserrat text-small text-grey-700">
+                  Two-column list for space-efficient display
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content Warning Guidelines -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Content Warning Guidelines
+            </h3>
+            <div class="bg-grey-50 rounded-lg p-6">
+              <p class="font-montserrat text-body text-grey-800 mb-4">
+                Content warnings should be applied thoughtfully to maintain
+                safety without creating alarm:
+              </p>
+              <ul class="space-y-2">
+                <li class="font-montserrat text-small text-grey-700">
+                  • Use simple "Content Note" language rather than specific
+                  triggers
+                </li>
+                <li class="font-montserrat text-small text-grey-700">
+                  • Position warnings prominently but not overwhelmingly
+                </li>
+                <li class="font-montserrat text-small text-grey-700">
+                  • Apply consistently based on content guidelines
+                </li>
+                <li class="font-montserrat text-small text-grey-700">
+                  • Consider providing content summaries on article pages
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Structure: Systematic, reusable for all component pages -->
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="../../../assets/dgl-logomark.svg"
+          alt="Dr. G's Lab"
+          class="h-8 w-auto"
+        />
+      </div>
+    </footer>
+  </body>
+</html>

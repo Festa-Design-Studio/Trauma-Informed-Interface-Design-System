@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../output.css" />
+    <title>Newsletter Subscription Section - Organism Components</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;900&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Safe Space Button -->
+    <div class="safe-space-button fixed bottom-6 right-6 z-50">
+      <button
+        id="emergencySafeSpace"
+        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-lg sm:text-base"
+        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+      >
+        Exit to Safe Space ✕
+      </button>
+    </div>
+
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="../../index.html" class="flex items-center space-x-2">
+          <img
+            src="../../assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="../../index.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Main
+          </a>
+        </nav>
+      </div>
+
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Newsletter Subscription Section
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          Invite visitors to opt into email updates with safety, consent, and
+          transparency while avoiding dark patterns or forced signups.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md shadow-soft p-2"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="../../components/atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+            >Interface Design Structure</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a
+            href="../../components/organisms/narrative-sections.html"
+            class="hover:underline text-azurite-blue-600"
+            >Narrative Sections</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">
+          Newsletter Subscription
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Main content -->
+    <main class="max-w-5xl mx-auto space-y-16">
+      <!-- Component System Overview -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          id="overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Newsletter Subscription Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            Newsletter Subscription Sections respect user autonomy by using
+            friendly, calm opt-in language, clearly stating email frequency, and
+            avoiding manipulative dark patterns. These components prioritize
+            consent and transparency while making subscription feel like a
+            supportive choice rather than an obligation.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-6"
+            >
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+              >
+                Friendly Language
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Calm, inviting text that makes subscription feel optional and
+                beneficial
+              </p>
+            </div>
+            <div
+              class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-6"
+            >
+              <h3
+                class="font-montserrat font-medium text-chrysocolla-green-800 mb-3"
+              >
+                Clear Frequency
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Transparent about how often emails will be sent to set
+                expectations
+              </p>
+            </div>
+            <div
+              class="bg-sunstone-orange-50 border border-sunstone-orange-200 rounded-md p-6"
+            >
+              <h3
+                class="font-montserrat font-medium text-sunstone-orange-800 mb-3"
+              >
+                No Dark Patterns
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                No pre-checked boxes, popups, or manipulative messaging
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Newsletter Subscription Variations -->
+      <section aria-labelledby="variations-heading">
+        <h2
+          id="variations-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Newsletter Subscription Variations
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-12">
+          <!-- Inline Section at Bottom -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Inline Section at Bottom
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-8"
+            >
+              <div
+                class="max-w-4xl mx-auto"
+                x-data="{ email: '', subscribed: false, loading: false }"
+              >
+                <div x-show="!subscribed" x-transition>
+                  <div class="text-center max-w-2xl mx-auto">
+                    <h3
+                      class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+                    >
+                      Stay Connected with Gentle Updates
+                    </h3>
+                    <p class="font-montserrat text-body text-grey-800 mb-6">
+                      Join our supportive community and receive thoughtful
+                      resources about trauma-informed design. We send updates
+                      twice a month, and you can unsubscribe anytime.
+                    </p>
+
+                    <form
+                      @submit.prevent="loading = true; setTimeout(() => { subscribed = true; loading = false; }, 1500)"
+                      class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto"
+                    >
+                      <div class="flex-1">
+                        <label for="email-inline" class="sr-only"
+                          >Email address</label
+                        >
+                        <input
+                          type="email"
+                          id="email-inline"
+                          x-model="email"
+                          placeholder="Your email address"
+                          required
+                          class="w-full px-4 py-3 border border-grey-300 rounded-md focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:border-azurite-blue font-montserrat"
+                        />
+                      </div>
+                      <button
+                        type="submit"
+                        :disabled="loading"
+                        class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base disabled:opacity-50"
+                      >
+                        <span x-show="!loading">Subscribe</span>
+                        <span x-show="loading">Subscribing...</span>
+                      </button>
+                    </form>
+
+                    <p class="mt-4 text-small font-montserrat text-grey-600">
+                      We respect your privacy. Read our
+                      <a
+                        href="#"
+                        class="text-azurite-blue underline hover:text-azurite-blue-700"
+                        >privacy policy</a
+                      >.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Success Message -->
+                <div x-show="subscribed" x-transition class="text-center">
+                  <div
+                    class="inline-flex items-center justify-center w-16 h-16 bg-chrysocolla-green-100 rounded-full mb-4"
+                  >
+                    <svg
+                      class="w-8 h-8 text-chrysocolla-green"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                  </div>
+                  <h3
+                    class="font-playfair font-bold text-h3-mobile text-azurite-blue-900 mb-2"
+                  >
+                    Welcome to Our Community!
+                  </h3>
+                  <p class="font-montserrat text-body text-grey-800">
+                    Thank you for subscribing. We've sent a welcome email to
+                    <span class="font-medium" x-text="email"></span>.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;div class="max-w-4xl mx-auto" x-data="{ email: '', subscribed: false, loading: false }"&gt;
+  &lt;div x-show="!subscribed" x-transition&gt;
+    &lt;div class="text-center max-w-2xl mx-auto"&gt;
+      &lt;h3 class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"&gt;
+        Stay Connected with Gentle Updates
+      &lt;/h3&gt;
+      &lt;p class="font-montserrat text-body text-grey-800 mb-6"&gt;
+        Join our supportive community and receive thoughtful resources about trauma-informed design. We send updates twice a month, and you can unsubscribe anytime.
+      &lt;/p&gt;
+      
+      &lt;form @submit.prevent="loading = true; setTimeout(() =&gt; { subscribed = true; loading = false; }, 1500)" class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto"&gt;
+        &lt;div class="flex-1"&gt;
+          &lt;label for="email-inline" class="sr-only"&gt;Email address&lt;/label&gt;
+          &lt;input
+            type="email"
+            id="email-inline"
+            x-model="email"
+            placeholder="Your email address"
+            required
+            class="w-full px-4 py-3 border border-grey-300 rounded-md focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:border-azurite-blue font-montserrat"
+          /&gt;
+        &lt;/div&gt;
+        &lt;button
+          type="submit"
+          :disabled="loading"
+          class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base disabled:opacity-50"
+        &gt;
+          &lt;span x-show="!loading"&gt;Subscribe&lt;/span&gt;
+          &lt;span x-show="loading"&gt;Subscribing...&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/form&gt;
+      
+      &lt;p class="mt-4 text-small font-montserrat text-grey-600"&gt;
+        We respect your privacy. Read our 
+        &lt;a href="#" class="text-azurite-blue underline hover:text-azurite-blue-700"&gt;privacy policy&lt;/a&gt;.
+      &lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Success Message --&gt;
+  &lt;div x-show="subscribed" x-transition class="text-center"&gt;
+    &lt;!-- Success content... --&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Dedicated Block Near Resources/Blog -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Dedicated Block Near Resources/Blog
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+            >
+              <div
+                class="bg-gradient-to-br from-azurite-blue-50 to-chrysocolla-green-50 p-8 lg:p-12"
+              >
+                <div
+                  class="max-w-4xl mx-auto"
+                  x-data="{ email: '', preferences: { articles: true, courses: true, events: false }, showPreferences: false }"
+                >
+                  <div
+                    class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center"
+                  >
+                    <!-- Left Content -->
+                    <div>
+                      <div class="flex items-center space-x-3 mb-4">
+                        <div
+                          class="w-12 h-12 bg-azurite-blue-100 rounded-full flex items-center justify-center"
+                        >
+                          <svg
+                            class="w-6 h-6 text-azurite-blue-700"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path
+                              d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"
+                            />
+                            <path
+                              d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"
+                            />
+                          </svg>
+                        </div>
+                        <h3
+                          class="font-playfair font-bold text-h3-mobile text-azurite-blue-900"
+                        >
+                          Trauma-Informed Design Digest
+                        </h3>
+                      </div>
+                      <p class="font-montserrat text-body text-grey-800 mb-4">
+                        Get the latest insights, research, and practical tips
+                        for creating more compassionate digital experiences. Our
+                        newsletter is carefully curated to support your learning
+                        journey.
+                      </p>
+                      <ul
+                        class="space-y-2 font-montserrat text-body text-grey-700"
+                      >
+                        <li class="flex items-start">
+                          <svg
+                            class="w-5 h-5 text-chrysocolla-green mr-2 mt-0.5 flex-shrink-0"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path
+                              fillRule="evenodd"
+                              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                              clipRule="evenodd"
+                            />
+                          </svg>
+                          Bi-weekly updates (1st and 15th of each month)
+                        </li>
+                        <li class="flex items-start">
+                          <svg
+                            class="w-5 h-5 text-chrysocolla-green mr-2 mt-0.5 flex-shrink-0"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path
+                              fillRule="evenodd"
+                              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                              clipRule="evenodd"
+                            />
+                          </svg>
+                          Practical resources and case studies
+                        </li>
+                        <li class="flex items-start">
+                          <svg
+                            class="w-5 h-5 text-chrysocolla-green mr-2 mt-0.5 flex-shrink-0"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path
+                              fillRule="evenodd"
+                              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                              clipRule="evenodd"
+                            />
+                          </svg>
+                          Community spotlights and success stories
+                        </li>
+                      </ul>
+                    </div>
+
+                    <!-- Right Form -->
+                    <div
+                      class="bg-selenite-white-100 rounded-lg p-6 shadow-soft"
+                    >
+                      <form
+                        @submit.prevent="alert('Subscribed! (This is a demo)')"
+                        class="space-y-4"
+                      >
+                        <div>
+                          <label
+                            for="email-dedicated"
+                            class="block font-montserrat font-medium text-grey-800 mb-2"
+                          >
+                            Email Address
+                          </label>
+                          <input
+                            type="email"
+                            id="email-dedicated"
+                            x-model="email"
+                            required
+                            class="w-full px-4 py-3 border border-grey-300 rounded-md focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:border-azurite-blue font-montserrat"
+                            placeholder="your@email.com"
+                          />
+                        </div>
+
+                        <!-- Preferences Toggle -->
+                        <div>
+                          <button
+                            type="button"
+                            @click="showPreferences = !showPreferences"
+                            class="text-azurite-blue font-montserrat text-sm hover:underline flex items-center"
+                          >
+                            <span
+                              x-text="showPreferences ? 'Hide' : 'Show'"
+                            ></span>
+                            content preferences
+                            <svg
+                              class="w-4 h-4 ml-1 transform transition-transform"
+                              :class="showPreferences ? 'rotate-180' : ''"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M19 9l-7 7-7-7"
+                              />
+                            </svg>
+                          </button>
+                        </div>
+
+                        <!-- Preferences (Hidden by default) -->
+                        <div
+                          x-show="showPreferences"
+                          x-transition
+                          class="space-y-3 pt-2"
+                        >
+                          <p class="font-montserrat text-small text-grey-600">
+                            Choose what content you'd like to receive:
+                          </p>
+                          <label
+                            class="flex items-center space-x-3 cursor-pointer"
+                          >
+                            <input
+                              type="checkbox"
+                              x-model="preferences.articles"
+                              class="w-4 h-4 text-azurite-blue border-grey-300 rounded focus:ring-azurite-blue-200"
+                            />
+                            <span
+                              class="font-montserrat text-body text-grey-800"
+                              >Articles & insights</span
+                            >
+                          </label>
+                          <label
+                            class="flex items-center space-x-3 cursor-pointer"
+                          >
+                            <input
+                              type="checkbox"
+                              x-model="preferences.courses"
+                              class="w-4 h-4 text-azurite-blue border-grey-300 rounded focus:ring-azurite-blue-200"
+                            />
+                            <span
+                              class="font-montserrat text-body text-grey-800"
+                              >Course updates</span
+                            >
+                          </label>
+                          <label
+                            class="flex items-center space-x-3 cursor-pointer"
+                          >
+                            <input
+                              type="checkbox"
+                              x-model="preferences.events"
+                              class="w-4 h-4 text-azurite-blue border-grey-300 rounded focus:ring-azurite-blue-200"
+                            />
+                            <span
+                              class="font-montserrat text-body text-grey-800"
+                              >Event invitations</span
+                            >
+                          </label>
+                        </div>
+
+                        <button
+                          type="submit"
+                          class="w-full bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base"
+                        >
+                          Join Our Community
+                        </button>
+
+                        <p
+                          class="text-small font-montserrat text-grey-600 text-center"
+                        >
+                          Unsubscribe anytime. No spam, ever.
+                        </p>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;div class="bg-gradient-to-br from-azurite-blue-50 to-chrysocolla-green-50 p-8 lg:p-12"&gt;
+  &lt;div class="max-w-4xl mx-auto" x-data="{ email: '', preferences: { articles: true, courses: true, events: false }, showPreferences: false }"&gt;
+    &lt;div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center"&gt;
+      &lt;!-- Left Content --&gt;
+      &lt;div&gt;
+        &lt;div class="flex items-center space-x-3 mb-4"&gt;
+          &lt;div class="w-12 h-12 bg-azurite-blue-100 rounded-full flex items-center justify-center"&gt;
+            &lt;svg class="w-6 h-6 text-azurite-blue-700" fill="currentColor" viewBox="0 0 20 20"&gt;
+              &lt;path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/&gt;
+              &lt;path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/&gt;
+            &lt;/svg&gt;
+          &lt;/div&gt;
+          &lt;h3 class="font-playfair font-bold text-h3-mobile text-azurite-blue-900"&gt;
+            Trauma-Informed Design Digest
+          &lt;/h3&gt;
+        &lt;/div&gt;
+        &lt;!-- Content list... --&gt;
+      &lt;/div&gt;
+      
+      &lt;!-- Right Form --&gt;
+      &lt;div class="bg-selenite-white-100 rounded-lg p-6 shadow-soft"&gt;
+        &lt;form @submit.prevent="alert('Subscribed! (This is a demo)')" class="space-y-4"&gt;
+          &lt;!-- Form fields... --&gt;
+          
+          &lt;!-- Preferences Toggle --&gt;
+          &lt;div&gt;
+            &lt;button
+              type="button"
+              @click="showPreferences = !showPreferences"
+              class="text-azurite-blue font-montserrat text-sm hover:underline flex items-center"
+            &gt;
+              &lt;span x-text="showPreferences ? 'Hide' : 'Show'"&gt;&lt;/span&gt; content preferences
+              &lt;svg 
+                class="w-4 h-4 ml-1 transform transition-transform"
+                :class="showPreferences ? 'rotate-180' : ''"
+                fill="none" 
+                stroke="currentColor" 
+                viewBox="0 0 24 24"
+              &gt;
+                &lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/&gt;
+              &lt;/svg&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+          
+          &lt;!-- Collapsible preferences... --&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Minimal Layout Above Footer -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Minimal Layout Above Footer
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-8"
+            >
+              <div class="border-t-4 border-chrysocolla-green pt-8">
+                <div
+                  class="max-w-2xl mx-auto"
+                  x-data="{ email: '', gdprConsent: false }"
+                >
+                  <div
+                    class="flex flex-col md:flex-row items-center justify-between gap-6"
+                  >
+                    <div class="text-center md:text-left">
+                      <h3
+                        class="font-montserrat font-medium text-grey-800 mb-1"
+                      >
+                        Get trauma-informed design tips
+                      </h3>
+                      <p class="font-montserrat text-small text-grey-600">
+                        Monthly newsletter • Unsubscribe anytime
+                      </p>
+                    </div>
+
+                    <form
+                      @submit.prevent="alert('Subscribed! (This is a demo)')"
+                      class="flex-shrink-0 w-full md:w-auto"
+                    >
+                      <div class="flex gap-3">
+                        <input
+                          type="email"
+                          x-model="email"
+                          placeholder="Email address"
+                          required
+                          aria-label="Email address for newsletter"
+                          class="flex-1 md:w-64 px-4 py-2 border border-grey-300 rounded-md focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:border-azurite-blue font-montserrat text-sm"
+                        />
+                        <button
+                          type="submit"
+                          class="bg-chrysocolla-green text-selenite-white-50 font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-sm"
+                        >
+                          Subscribe
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+
+                  <!-- GDPR Notice (for EU users) -->
+                  <div class="mt-4 text-center">
+                    <label
+                      class="inline-flex items-center space-x-2 cursor-pointer"
+                    >
+                      <input
+                        type="checkbox"
+                        x-model="gdprConsent"
+                        class="w-4 h-4 text-azurite-blue border-grey-300 rounded focus:ring-azurite-blue-200"
+                      />
+                      <span class="font-montserrat text-xs text-grey-600">
+                        I agree to receive emails and accept the
+                        <a href="#" class="underline">privacy policy</a>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;div class="border-t-4 border-chrysocolla-green pt-8"&gt;
+  &lt;div class="max-w-2xl mx-auto" x-data="{ email: '', gdprConsent: false }"&gt;
+    &lt;div class="flex flex-col md:flex-row items-center justify-between gap-6"&gt;
+      &lt;div class="text-center md:text-left"&gt;
+        &lt;h3 class="font-montserrat font-medium text-grey-800 mb-1"&gt;
+          Get trauma-informed design tips
+        &lt;/h3&gt;
+        &lt;p class="font-montserrat text-small text-grey-600"&gt;
+          Monthly newsletter • Unsubscribe anytime
+        &lt;/p&gt;
+      &lt;/div&gt;
+      
+      &lt;form @submit.prevent="alert('Subscribed! (This is a demo)')" class="flex-shrink-0 w-full md:w-auto"&gt;
+        &lt;div class="flex gap-3"&gt;
+          &lt;input
+            type="email"
+            x-model="email"
+            placeholder="Email address"
+            required
+            aria-label="Email address for newsletter"
+            class="flex-1 md:w-64 px-4 py-2 border border-grey-300 rounded-md focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:border-azurite-blue font-montserrat text-sm"
+          /&gt;
+          &lt;button
+            type="submit"
+            class="bg-chrysocolla-green text-selenite-white-50 font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-sm"
+          &gt;
+            Subscribe
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+    
+    &lt;!-- GDPR Notice (for EU users) --&gt;
+    &lt;div class="mt-4 text-center"&gt;
+      &lt;label class="inline-flex items-center space-x-2 cursor-pointer"&gt;
+        &lt;input 
+          type="checkbox" 
+          x-model="gdprConsent"
+          class="w-4 h-4 text-azurite-blue border-grey-300 rounded focus:ring-azurite-blue-200"
+        /&gt;
+        &lt;span class="font-montserrat text-xs text-grey-600"&gt;
+          I agree to receive emails and accept the &lt;a href="#" class="underline"&gt;privacy policy&lt;/a&gt;
+        &lt;/span&gt;
+      &lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Value Proposition Newsletter -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Value Proposition Newsletter
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+            >
+              <div class="bg-selenite-white-100 rounded-lg p-8 lg:p-12">
+                <div
+                  class="max-w-4xl mx-auto text-center"
+                  x-data="{ email: '', selectedBenefit: '' }"
+                >
+                  <div
+                    class="inline-flex items-center justify-center w-16 h-16 bg-chrysocolla-green-100 rounded-full mb-6"
+                  >
+                    <svg
+                      class="w-8 h-8 text-chrysocolla-green"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"
+                      />
+                      <path
+                        d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"
+                      />
+                    </svg>
+                  </div>
+
+                  <h3
+                    class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-4"
+                  >
+                    Transform Your Design Practice
+                  </h3>
+                  <p
+                    class="font-montserrat text-body text-grey-800 mb-8 max-w-2xl mx-auto"
+                  >
+                    Join 5,000+ designers and researchers who are creating more
+                    compassionate digital experiences. Our newsletter delivers
+                    actionable insights right to your inbox.
+                  </p>
+
+                  <!-- Value Props -->
+                  <div
+                    class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 text-left"
+                  >
+                    <label
+                      class="flex items-start p-4 border-2 rounded-lg cursor-pointer transition-all"
+                      :class="selectedBenefit === 'research' ? 'border-azurite-blue bg-azurite-blue-50' : 'border-grey-200 hover:border-grey-300'"
+                    >
+                      <input
+                        type="radio"
+                        name="benefit"
+                        value="research"
+                        x-model="selectedBenefit"
+                        class="sr-only"
+                      />
+                      <div class="space-y-2">
+                        <div class="flex items-center space-x-2">
+                          <div
+                            class="w-8 h-8 bg-azurite-blue-100 rounded-full flex items-center justify-center"
+                          >
+                            <svg
+                              class="w-4 h-4 text-azurite-blue-700"
+                              fill="currentColor"
+                              viewBox="0 0 20 20"
+                            >
+                              <path
+                                fillRule="evenodd"
+                                d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm2 10a1 1 0 10-2 0v3a1 1 0 102 0v-3zm2-3a1 1 0 011 1v5a1 1 0 11-2 0v-5a1 1 0 011-1zm4-1a1 1 0 10-2 0v7a1 1 0 102 0V8z"
+                                clipRule="evenodd"
+                              />
+                            </svg>
+                          </div>
+                          <h4 class="font-montserrat font-medium text-grey-800">
+                            Latest Research
+                          </h4>
+                        </div>
+                        <p class="font-montserrat text-small text-grey-600">
+                          Evidence-based insights from trauma psychology and UX
+                          research
+                        </p>
+                      </div>
+                    </label>
+
+                    <label
+                      class="flex items-start p-4 border-2 rounded-lg cursor-pointer transition-all"
+                      :class="selectedBenefit === 'tools' ? 'border-azurite-blue bg-azurite-blue-50' : 'border-grey-200 hover:border-grey-300'"
+                    >
+                      <input
+                        type="radio"
+                        name="benefit"
+                        value="tools"
+                        x-model="selectedBenefit"
+                        class="sr-only"
+                      />
+                      <div class="space-y-2">
+                        <div class="flex items-center space-x-2">
+                          <div
+                            class="w-8 h-8 bg-chrysocolla-green-100 rounded-full flex items-center justify-center"
+                          >
+                            <svg
+                              class="w-4 h-4 text-chrysocolla-green-700"
+                              fill="currentColor"
+                              viewBox="0 0 20 20"
+                            >
+                              <path
+                                fillRule="evenodd"
+                                d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z"
+                                clipRule="evenodd"
+                              />
+                            </svg>
+                          </div>
+                          <h4 class="font-montserrat font-medium text-grey-800">
+                            Practical Tools
+                          </h4>
+                        </div>
+                        <p class="font-montserrat text-small text-grey-600">
+                          Templates, checklists, and frameworks you can use
+                          immediately
+                        </p>
+                      </div>
+                    </label>
+
+                    <label
+                      class="flex items-start p-4 border-2 rounded-lg cursor-pointer transition-all"
+                      :class="selectedBenefit === 'community' ? 'border-azurite-blue bg-azurite-blue-50' : 'border-grey-200 hover:border-grey-300'"
+                    >
+                      <input
+                        type="radio"
+                        name="benefit"
+                        value="community"
+                        x-model="selectedBenefit"
+                        class="sr-only"
+                      />
+                      <div class="space-y-2">
+                        <div class="flex items-center space-x-2">
+                          <div
+                            class="w-8 h-8 bg-sunstone-orange-100 rounded-full flex items-center justify-center"
+                          >
+                            <svg
+                              class="w-4 h-4 text-sunstone-orange-700"
+                              fill="currentColor"
+                              viewBox="0 0 20 20"
+                            >
+                              <path
+                                d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"
+                              />
+                            </svg>
+                          </div>
+                          <h4 class="font-montserrat font-medium text-grey-800">
+                            Community Stories
+                          </h4>
+                        </div>
+                        <p class="font-montserrat text-small text-grey-600">
+                          Learn from practitioners implementing trauma-informed
+                          design
+                        </p>
+                      </div>
+                    </label>
+                  </div>
+
+                  <!-- Email Form -->
+                  <form
+                    @submit.prevent="alert('Subscribed! (This is a demo)')"
+                    class="max-w-md mx-auto"
+                  >
+                    <div class="flex flex-col sm:flex-row gap-3">
+                      <input
+                        type="email"
+                        x-model="email"
+                        placeholder="Enter your email"
+                        required
+                        class="flex-1 px-4 py-3 border border-grey-300 rounded-md focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:border-azurite-blue font-montserrat"
+                      />
+                      <button
+                        type="submit"
+                        class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base"
+                      >
+                        Get Started
+                      </button>
+                    </div>
+                    <p class="mt-3 text-small font-montserrat text-grey-600">
+                      Free forever. Unsubscribe anytime.
+                      <a href="#" class="text-azurite-blue underline"
+                        >View past issues</a
+                      >
+                    </p>
+                  </form>
+                </div>
+              </div>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;div class="bg-selenite-white-100 rounded-lg p-8 lg:p-12"&gt;
+  &lt;div class="max-w-4xl mx-auto text-center" x-data="{ email: '', selectedBenefit: '' }"&gt;
+    &lt;!-- Icon and heading... --&gt;
+    
+    &lt;!-- Value Props --&gt;
+    &lt;div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 text-left"&gt;
+      &lt;label 
+        class="flex items-start p-4 border-2 rounded-lg cursor-pointer transition-all"
+        :class="selectedBenefit === 'research' ? 'border-azurite-blue bg-azurite-blue-50' : 'border-grey-200 hover:border-grey-300'"
+      &gt;
+        &lt;input 
+          type="radio" 
+          name="benefit" 
+          value="research"
+          x-model="selectedBenefit"
+          class="sr-only"
+        /&gt;
+        &lt;div class="space-y-2"&gt;
+          &lt;div class="flex items-center space-x-2"&gt;
+            &lt;div class="w-8 h-8 bg-azurite-blue-100 rounded-full flex items-center justify-center"&gt;
+              &lt;svg class="w-4 h-4 text-azurite-blue-700" fill="currentColor" viewBox="0 0 20 20"&gt;
+                &lt;path fillRule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm2 10a1 1 0 10-2 0v3a1 1 0 102 0v-3zm2-3a1 1 0 011 1v5a1 1 0 11-2 0v-5a1 1 0 011-1zm4-1a1 1 0 10-2 0v7a1 1 0 102 0V8z" clipRule="evenodd"/&gt;
+              &lt;/svg&gt;
+            &lt;/div&gt;
+            &lt;h4 class="font-montserrat font-medium text-grey-800"&gt;Latest Research&lt;/h4&gt;
+          &lt;/div&gt;
+          &lt;p class="font-montserrat text-small text-grey-600"&gt;
+            Evidence-based insights from trauma psychology and UX research
+          &lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/label&gt;
+      &lt;!-- Additional benefit cards... --&gt;
+    &lt;/div&gt;
+    
+    &lt;!-- Email form... --&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trauma-Informed Guidelines -->
+      <section aria-labelledby="guidelines-heading">
+        <h2
+          id="guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Trauma-Informed Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-6">
+              <div
+                class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+                >
+                  Consent & Control
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• No pre-checked boxes</li>
+                  <li>• Clear unsubscribe info</li>
+                  <li>• Frequency transparency</li>
+                  <li>• Easy preference management</li>
+                </ul>
+              </div>
+              <div
+                class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-chrysocolla-green-800 mb-3"
+                >
+                  Language Tone
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Friendly, not pushy</li>
+                  <li>• Value-focused messaging</li>
+                  <li>• No fear of missing out</li>
+                  <li>• Supportive community feel</li>
+                </ul>
+              </div>
+            </div>
+            <div class="space-y-6">
+              <div
+                class="bg-sunstone-orange-50 border border-sunstone-orange-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-sunstone-orange-800 mb-3"
+                >
+                  Dark Pattern Avoidance
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• No forced popups</li>
+                  <li>• No exit-intent traps</li>
+                  <li>• No shame messaging</li>
+                  <li>• No hidden subscriptions</li>
+                </ul>
+              </div>
+              <div
+                class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-rhodochrosite-rose-700 mb-3"
+                >
+                  Privacy & Trust
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Clear privacy policy links</li>
+                  <li>• Data usage transparency</li>
+                  <li>• GDPR compliance</li>
+                  <li>• No selling of data</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-24 border-t border-grey-200 pt-12 max-w-4xl mx-auto">
+      <div class="flex items-center justify-between flex-col md:flex-row gap-4">
+        <p class="font-montserrat text-sm text-grey-600">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="../../assets/dgl-logomark.svg"
+          alt="Dr. G's Lab logomark"
+          class="h-12 w-auto"
+        />
+      </div>
+    </footer>
+  </body>
+</html>

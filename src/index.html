@@ -13,18 +13,19 @@
   <body class="bg-selenite-white-50 min-h-screen p-8">
     <!-- Emergency Exit Button -->
     <div class="fixed bottom-4 right-4 z-50">
-      <div x-data="emergencyExit">
-        <div x-data="{ hover: false }" class="relative">
+      <div x-data="{ hover: false, isActive: false }" x-init="isActive = localStorage.getItem('safeSpaceActive') === 'true'" class="relative">
           <button
+            id="emergencySafeSpace"
             @mouseenter="hover = true"
             @mouseleave="hover = false"
             @focus="hover = true"
             @blur="hover = false"
-            @click="exit()"
-            class="bg-rhodochrosite-rose hover:bg-rhodochrosite-rose-600 text-selenite-white-50 transition-all duration-300 flex items-center space-x-2 rounded-md shadow-soft"
+            @click="window.emergencySafeSpace.isActive ? window.emergencySafeSpace.deactivateSafeSpace() : window.emergencySafeSpace.activateSafeSpace()"
+            class="bg-rhodochrosite-rose hover:bg-rhodochrosite-rose-600 text-selenite-white-50 transition-all duration-300 flex items-center space-x-2 rounded-md shadow-soft font-medium"
             :class="{
-              'px-sm py-xs text-small': window.innerWidth < 768,
-              'px-md py-sm': window.innerWidth >= 768
+              'px-sm py-xs text-small min-h-[40px]': window.innerWidth < 768,
+              'px-md py-sm text-base min-h-[44px]': window.innerWidth >= 768 && window.innerWidth < 1440,
+              'px-lg py-md text-h4-mobile md:text-h4-tablet lg:text-h4-desktop min-h-[48px]': window.innerWidth >= 1440
             }"
             aria-label="Emergency exit - Click to leave immediately"
           >
@@ -32,9 +33,8 @@
               xmlns="http://www.w3.org/2000/svg"
               :class="{
                 'h-4 w-4': window.innerWidth < 768,
-                'h-5 w-5': window.innerWidth >= 768 && window.innerWidth < 1024,
-                'h-6 w-6': window.innerWidth >= 1024 && window.innerWidth < 1440,
-                'h-7 w-7': window.innerWidth >= 1440
+                'h-5 w-5': window.innerWidth >= 768 && window.innerWidth < 1440,
+                'h-6 w-6': window.innerWidth >= 1440
               }"
               viewBox="0 0 20 20"
               fill="currentColor"
@@ -50,7 +50,7 @@
                 'hidden sm:inline': window.innerWidth < 768,
                 'inline': window.innerWidth >= 768
               }"
-              >Emergency Exit</span
+              x-text="isActive ? '✓ Safe Space Active' : 'Exit to Safe Space '">Exit to Safe Space</span
             >
             <!-- Right-side arrow that slides in on hover -->
             <svg
@@ -60,9 +60,8 @@
               x-transition:enter-end="opacity-100 transform translate-x-0"
               :class="{
                 'h-4 w-4': window.innerWidth < 768,
-                'h-5 w-5': window.innerWidth >= 768 && window.innerWidth < 1024,
-                'h-6 w-6': window.innerWidth >= 1024 && window.innerWidth < 1440,
-                'h-7 w-7': window.innerWidth >= 1440
+                'h-5 w-5': window.innerWidth >= 768 && window.innerWidth < 1440,
+                'h-6 w-6': window.innerWidth >= 1440
               }"
               viewBox="0 0 20 20"
               fill="currentColor"
@@ -380,13 +379,17 @@
           const emergencyButton = document.getElementById("emergencySafeSpace");
           const returnButton = document.getElementById("returnToNormal");
 
-          emergencyButton.addEventListener("click", () => {
-            this.activateSafeSpace();
-          });
+          if (emergencyButton) {
+            emergencyButton.addEventListener("click", () => {
+              this.activateSafeSpace();
+            });
+          }
 
-          returnButton.addEventListener("click", () => {
-            this.deactivateSafeSpace();
-          });
+          if (returnButton) {
+            returnButton.addEventListener("click", () => {
+              this.deactivateSafeSpace();
+            });
+          }
 
           // Emergency activation shortcut (Ctrl/Cmd + Shift + S)
           document.addEventListener("keydown", (e) => {
@@ -419,26 +422,33 @@
 
         updateButtonState() {
           const emergencyButton = document.getElementById("emergencySafeSpace");
-          if (this.isActive) {
-            emergencyButton.textContent = "✓ Safe Space Active";
-            emergencyButton.classList.remove("animate-pulse");
-            emergencyButton.classList.add("bg-chrysocolla-green");
-            emergencyButton.classList.remove(
-              "bg-rhodochrosite-rose",
-              "hover:bg-rhodochrosite-rose-600"
-            );
-            emergencyButton.classList.add("hover:bg-chrysocolla-green-600");
-          } else {
-            emergencyButton.textContent = "Exit to Safe Space ✕";
-            emergencyButton.classList.remove("animate-pulse");
-            emergencyButton.classList.remove(
-              "bg-chrysocolla-green",
-              "hover:bg-chrysocolla-green-600"
-            );
-            emergencyButton.classList.add(
-              "bg-rhodochrosite-rose",
-              "hover:bg-rhodochrosite-rose-600"
-            );
+          if (emergencyButton) {
+            if (this.isActive) {
+              emergencyButton.classList.remove("animate-pulse");
+              emergencyButton.classList.add("bg-chrysocolla-green");
+              emergencyButton.classList.remove(
+                "bg-rhodochrosite-rose",
+                "hover:bg-rhodochrosite-rose-600"
+              );
+              emergencyButton.classList.add("hover:bg-chrysocolla-green-600");
+            } else {
+              emergencyButton.classList.remove("animate-pulse");
+              emergencyButton.classList.remove(
+                "bg-chrysocolla-green",
+                "hover:bg-chrysocolla-green-600"
+              );
+              emergencyButton.classList.add(
+                "bg-rhodochrosite-rose",
+                "hover:bg-rhodochrosite-rose-600"
+              );
+            }
+          }
+          // Update Alpine.js data
+          if (window.Alpine) {
+            const alpineData = Alpine.$data(document.querySelector('[x-data]'));
+            if (alpineData) {
+              alpineData.isActive = this.isActive;
+            }
           }
         }
 
@@ -462,7 +472,7 @@
 
       // Initialize Emergency Safe Space
       document.addEventListener("DOMContentLoaded", () => {
-        new EmergencySafeSpace();
+        window.emergencySafeSpace = new EmergencySafeSpace();
       });
     </script>
   </body>

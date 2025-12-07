@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../output.css" />
+    <title>Case Study Card Section - Organism Components</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;900&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Safe Space Button -->
+    <div class="safe-space-button fixed bottom-6 right-6 z-50">
+      <button
+        id="emergencySafeSpace"
+        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-lg sm:text-base"
+        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+      >
+        Exit to Safe Space ✕
+      </button>
+    </div>
+
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="../../index.html" class="flex items-center space-x-2">
+          <img
+            src="../../assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="../../index.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Main
+          </a>
+        </nav>
+      </div>
+
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Case Study Card Section
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          Showcase design project outcomes and organizational impact through
+          strengths-based storytelling that avoids tokenism and maintains
+          emotional neutrality.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md shadow-soft p-2"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="../../components/atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+            >Interface Design Structure</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a
+            href="../../components/organisms/narrative-sections.html"
+            class="hover:underline text-azurite-blue-600"
+            >Narrative Sections</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">
+          Case Study Card Section
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Main content -->
+    <main class="max-w-5xl mx-auto space-y-16">
+      <!-- Component System Overview -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          id="overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Case Study Card Section Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            Case Study Card Sections present project outcomes and organizational
+            impact in ways that respect all stakeholders. These components use
+            strengths-based narratives, avoid tokenism, and maintain emotional
+            neutrality while demonstrating the value of trauma-informed design
+            approaches.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-6"
+            >
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+              >
+                Strengths-Based Stories
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Focus on positive outcomes and growth rather than dwelling on
+                challenges or deficits
+              </p>
+            </div>
+            <div
+              class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-6"
+            >
+              <h3
+                class="font-montserrat font-medium text-chrysocolla-green-800 mb-3"
+              >
+                Respectful Representation
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Avoid tokenism in language and visuals while honoring all
+                participants
+              </p>
+            </div>
+            <div
+              class="bg-sunstone-orange-50 border border-sunstone-orange-200 rounded-md p-6"
+            >
+              <h3
+                class="font-montserrat font-medium text-sunstone-orange-800 mb-3"
+              >
+                Clean, Neutral Layouts
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Emotionally neutral design that lets the work speak for itself
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Case Study Card Variations Section -->
+      <section aria-labelledby="variations-heading">
+        <h2
+          id="variations-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Case Study Card Variations
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-12">
+          <!-- Text-Heavy Layout -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Text-Heavy Layout
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-8"
+            >
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Case Study Card 1 -->
+                <article
+                  class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft group hover:shadow-gentle transition-shadow duration-300"
+                >
+                  <!-- Card Header -->
+                  <div class="p-5 border-b border-grey-200">
+                    <div class="flex items-center justify-between mb-2">
+                      <span
+                        class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-azurite-blue-50 text-azurite-blue-800 border border-azurite-blue-100"
+                      >
+                        Healthcare
+                      </span>
+                      <span
+                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-chrysocolla-green-100 text-chrysocolla-green-800"
+                      >
+                        2024
+                      </span>
+                    </div>
+                    <h3
+                      class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
+                    >
+                      Redesigning Mental Health Intake Forms
+                    </h3>
+                    <p class="font-montserrat text-small text-grey-600">
+                      Hope Springs Community Health Center
+                    </p>
+                  </div>
+                  
+                  <!-- Card Body -->
+                  <div class="p-5 space-y-4">
+                    <p class="font-montserrat text-body text-grey-800">
+                      Transformed a clinical intake process into a welcoming
+                      experience that increased completion rates by 40% while
+                      reducing patient anxiety. Our trauma-informed approach
+                      prioritized emotional safety throughout the redesign.
+                    </p>
+                    
+                    <div>
+                      <h4
+                        class="font-montserrat font-medium text-small text-grey-800 mb-2"
+                      >
+                        Key Outcomes:
+                      </h4>
+                      <ul class="space-y-1">
+                        <li class="flex items-start">
+                          <svg class="h-4 w-4 text-chrysocolla-green-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                          </svg>
+                          <span class="font-montserrat text-small text-grey-800">40% increase in form completion</span>
+                        </li>
+                        <li class="flex items-start">
+                          <svg class="h-4 w-4 text-chrysocolla-green-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                          </svg>
+                          <span class="font-montserrat text-small text-grey-800">60% reduction in support calls</span>
+                        </li>
+                        <li class="flex items-start">
+                          <svg class="h-4 w-4 text-chrysocolla-green-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                          </svg>
+                          <span class="font-montserrat text-small text-grey-800">95% patient satisfaction rate</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  
+                  <!-- Card Footer -->
+                  <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                    <button
+                      class="w-full bg-chrysocolla-green text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-700 text-small"
+                    >
+                      View Full Case Study
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Case Study Card 2 -->
+                <article
+                  class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft group hover:shadow-gentle transition-shadow duration-300"
+                >
+                  <!-- Card Header -->
+                  <div class="p-5 border-b border-grey-200">
+                    <div class="flex items-center justify-between mb-2">
+                      <span
+                        class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-chrysocolla-green-50 text-chrysocolla-green-800 border border-chrysocolla-green-100"
+                      >
+                        Education
+                      </span>
+                      <span
+                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-azurite-blue-100 text-azurite-blue-800"
+                      >
+                        2024
+                      </span>
+                    </div>
+                    <h3
+                      class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
+                    >
+                      University Support Portal Transformation
+                    </h3>
+                    <p class="font-montserrat text-small text-grey-600">
+                      State University Student Services
+                    </p>
+                  </div>
+                  
+                  <!-- Card Body -->
+                  <div class="p-5 space-y-4">
+                    <p class="font-montserrat text-body text-grey-800">
+                      Created a unified support portal that connects students
+                      with mental health, academic, and crisis resources. The
+                      trauma-informed design ensures students feel supported,
+                      not stigmatized, when seeking help.
+                    </p>
+                    
+                    <div>
+                      <h4
+                        class="font-montserrat font-medium text-small text-grey-800 mb-2"
+                      >
+                        Key Outcomes:
+                      </h4>
+                      <ul class="space-y-1">
+                        <li class="flex items-start">
+                          <svg class="h-4 w-4 text-chrysocolla-green-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                          </svg>
+                          <span class="font-montserrat text-small text-grey-800">250% increase in resource access</span>
+                        </li>
+                        <li class="flex items-start">
+                          <svg class="h-4 w-4 text-chrysocolla-green-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                          </svg>
+                          <span class="font-montserrat text-small text-grey-800">80% faster connection to support</span>
+                        </li>
+                        <li class="flex items-start">
+                          <svg class="h-4 w-4 text-chrysocolla-green-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                          </svg>
+                          <span class="font-montserrat text-small text-grey-800">Reached 15,000+ students</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  
+                  <!-- Card Footer -->
+                  <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                    <button
+                      class="w-full bg-chrysocolla-green text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-700 text-small"
+                    >
+                      View Full Case Study
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Case Study Card 3 -->
+                <article
+                  class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft group hover:shadow-gentle transition-shadow duration-300"
+                >
+                  <!-- Card Header -->
+                  <div class="p-5 border-b border-grey-200">
+                    <div class="flex items-center justify-between mb-2">
+                      <span
+                        class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-sunstone-orange-50 text-sunstone-orange-800 border border-sunstone-orange-100"
+                      >
+                        Non-Profit
+                      </span>
+                      <span
+                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-grey-100 text-grey-700"
+                      >
+                        2023
+                      </span>
+                    </div>
+                    <h3
+                      class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
+                    >
+                      Survivor Resource Platform
+                    </h3>
+                    <p class="font-montserrat text-small text-grey-600">
+                      Safe Harbor Foundation
+                    </p>
+                  </div>
+                  
+                  <!-- Card Body -->
+                  <div class="p-5 space-y-4">
+                    <p class="font-montserrat text-body text-grey-800">
+                      Developed a comprehensive digital platform for domestic
+                      violence survivors that prioritizes safety, privacy, and
+                      empowerment. Every design decision centered on survivor
+                      needs and trauma-informed principles.
+                    </p>
+                    
+                    <div>
+                      <h4
+                        class="font-montserrat font-medium text-small text-grey-800 mb-2"
+                      >
+                        Key Outcomes:
+                      </h4>
+                      <ul class="space-y-1">
+                        <li class="flex items-start">
+                          <svg class="h-4 w-4 text-sunstone-orange-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                          </svg>
+                          <span class="font-montserrat text-small text-grey-800">Served 5,000+ survivors safely</span>
+                        </li>
+                        <li class="flex items-start">
+                          <svg class="h-4 w-4 text-sunstone-orange-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                          </svg>
+                          <span class="font-montserrat text-small text-grey-800">Zero security incidents</span>
+                        </li>
+                        <li class="flex items-start">
+                          <svg class="h-4 w-4 text-sunstone-orange-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                          </svg>
+                          <span class="font-montserrat text-small text-grey-800">98% user trust rating</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  
+                  <!-- Card Footer -->
+                  <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                    <button
+                      class="w-full bg-chrysocolla-green text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-700 text-small"
+                    >
+                      View Full Case Study
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;article class="bg-selenite-white-100 rounded-lg shadow-soft hover:shadow-medium transition-shadow duration-300"&gt;
+  &lt;div class="p-6 space-y-4"&gt;
+    &lt;div class="flex items-center justify-between mb-2"&gt;
+      &lt;span class="inline-block px-3 py-1 bg-azurite-blue-100 text-azurite-blue-700 rounded-full text-xs font-montserrat font-medium"&gt;
+        Healthcare
+      &lt;/span&gt;
+      &lt;span class="text-small text-grey-600 font-montserrat"&gt;
+        2024
+      &lt;/span&gt;
+    &lt;/div&gt;
+    &lt;h3 class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900"&gt;
+      Redesigning Mental Health Intake Forms
+    &lt;/h3&gt;
+    &lt;p class="font-montserrat text-small text-grey-600 mb-2"&gt;
+      Client: Hope Springs Community Health Center
+    &lt;/p&gt;
+    &lt;p class="font-montserrat text-body text-grey-700"&gt;
+      Transformed a clinical intake process into a welcoming experience that increased completion rates by 40% while reducing patient anxiety. Our trauma-informed approach prioritized emotional safety throughout the redesign.
+    &lt;/p&gt;
+    &lt;div class="pt-4 border-t border-grey-200"&gt;
+      &lt;h4 class="font-montserrat font-medium text-small text-grey-800 mb-2"&gt;Key Outcomes:&lt;/h4&gt;
+      &lt;ul class="font-montserrat text-small text-grey-700 space-y-1"&gt;
+        &lt;li&gt;• 40% increase in form completion&lt;/li&gt;
+        &lt;li&gt;• 60% reduction in support calls&lt;/li&gt;
+        &lt;li&gt;• 95% patient satisfaction rate&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;button class="w-full bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm"&gt;
+      View Full Case Study
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Logo-Only Highlight -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Logo-Only Highlight
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-8"
+            >
+              <div class="space-y-8">
+                <div class="text-center">
+                  <h4
+                    class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+                  >
+                    Organizations We've Supported
+                  </h4>
+                  <p
+                    class="font-montserrat text-body text-grey-700 max-w-2xl mx-auto"
+                  >
+                    We're honored to have partnered with these organizations to
+                    create more trauma-informed digital experiences.
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                  <!-- Logo Card 1 -->
+                  <article
+                    class="bg-selenite-white-100 rounded-lg p-6 shadow-soft hover:shadow-medium transition-all duration-300 group cursor-pointer"
+                  >
+                    <div
+                      class="flex flex-col items-center justify-center h-32 space-y-3"
+                    >
+                      <svg
+                        class="h-12 w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
+                        x="0px"
+                        y="0px"
+                        viewBox="0 0 48 48"
+                      >
+                        <path
+                          fill="#42a5f5"
+                          d="M42.911,24.54l-15.679-6.214c-0.402-0.159-0.815-0.278-1.232-0.376V26c0,1.105-0.895,2-2,2	s-2-0.895-2-2v-8.049c-0.417,0.098-0.829,0.216-1.232,0.376L5.089,24.54c-1.4,0.555-1.466,2.488-0.107,3.135l13.365,6.365	c3.572,1.701,7.735,1.701,11.307,0l13.365-6.365C44.377,27.029,44.311,25.095,42.911,24.54z"
+                        ></path>
+                        <ellipse
+                          cx="12"
+                          cy="26.5"
+                          fill="#aed581"
+                          rx="3"
+                          ry="1.5"
+                        ></ellipse>
+                        <path
+                          fill="#1e88e5"
+                          d="M30.42,36.442c-1.99,0.946-4.21,1.446-6.42,1.446s-4.43-0.501-6.421-1.446	c0,0-8.997-4.284-12.344-5.881C4.662,30.287,4,30.701,4,31.329l0,2.319c0,0.33,0.192,0.631,0.494,0.773l12.981,6.12	c4.126,1.945,8.923,1.945,13.049,0l12.981-6.12C43.808,34.279,44,33.978,44,33.648l0-2.314c0-0.63-0.664-1.045-1.239-0.771	C39.41,32.162,30.42,36.442,30.42,36.442z"
+                        ></path>
+                        <circle cx="24" cy="11" r="5"></circle>
+                      </svg>
+                      <p
+                        class="text-xs font-montserrat text-grey-600 text-center"
+                      >
+                        Healthcare
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- Logo Card 2 -->
+                  <article
+                    class="bg-selenite-white-100 rounded-lg p-6 shadow-soft hover:shadow-medium transition-all duration-300 group cursor-pointer"
+                  >
+                    <div
+                      class="flex flex-col items-center justify-center h-32 space-y-3"
+                    >
+                      <img
+                        src="/api/placeholder/120/60"
+                        alt="State University logo"
+                        class="h-12 w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
+                      />
+                      <p
+                        class="text-xs font-montserrat text-grey-600 text-center"
+                      >
+                        Education
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- Logo Card 3 -->
+                  <article
+                    class="bg-selenite-white-100 rounded-lg p-6 shadow-soft hover:shadow-medium transition-all duration-300 group cursor-pointer"
+                  >
+                    <div
+                      class="flex flex-col items-center justify-center h-32 space-y-3"
+                    >
+                      <img
+                        src="/api/placeholder/120/60"
+                        alt="Safe Harbor Foundation logo"
+                        class="h-12 w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
+                      />
+                      <p
+                        class="text-xs font-montserrat text-grey-600 text-center"
+                      >
+                        Non-Profit
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- Logo Card 4 -->
+                  <article
+                    class="bg-selenite-white-100 rounded-lg p-6 shadow-soft hover:shadow-medium transition-all duration-300 group cursor-pointer"
+                  >
+                    <div
+                      class="flex flex-col items-center justify-center h-32 space-y-3"
+                    >
+                      <img
+                        src="/api/placeholder/120/60"
+                        alt="Mindful Tech Co logo"
+                        class="h-12 w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
+                      />
+                      <p
+                        class="text-xs font-montserrat text-grey-600 text-center"
+                      >
+                        Technology
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- Logo Card 5 -->
+                  <article
+                    class="bg-selenite-white-100 rounded-lg p-6 shadow-soft hover:shadow-medium transition-all duration-300 group cursor-pointer"
+                  >
+                    <div
+                      class="flex flex-col items-center justify-center h-32 space-y-3"
+                    >
+                      <img
+                        src="/api/placeholder/120/60"
+                        alt="Healing Arts Center logo"
+                        class="h-12 w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
+                      />
+                      <p
+                        class="text-xs font-montserrat text-grey-600 text-center"
+                      >
+                        Wellness
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- Logo Card 6 -->
+                  <article
+                    class="bg-selenite-white-100 rounded-lg p-6 shadow-soft hover:shadow-medium transition-all duration-300 group cursor-pointer"
+                  >
+                    <div
+                      class="flex flex-col items-center justify-center h-32 space-y-3"
+                    >
+                      <img
+                        src="/api/placeholder/120/60"
+                        alt="Youth Futures Initiative logo"
+                        class="h-12 w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
+                      />
+                      <p
+                        class="text-xs font-montserrat text-grey-600 text-center"
+                      >
+                        Youth Services
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- Logo Card 7 -->
+                  <article
+                    class="bg-selenite-white-100 rounded-lg p-6 shadow-soft hover:shadow-medium transition-all duration-300 group cursor-pointer"
+                  >
+                    <div
+                      class="flex flex-col items-center justify-center h-32 space-y-3"
+                    >
+                      <img
+                        src="/api/placeholder/120/60"
+                        alt="Community Care Network logo"
+                        class="h-12 w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
+                      />
+                      <p
+                        class="text-xs font-montserrat text-grey-600 text-center"
+                      >
+                        Healthcare
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- Logo Card 8 -->
+                  <article
+                    class="bg-selenite-white-100 rounded-lg p-6 shadow-soft hover:shadow-medium transition-all duration-300 group cursor-pointer"
+                  >
+                    <div
+                      class="flex flex-col items-center justify-center h-32 space-y-3"
+                    >
+                      <img
+                        src="/api/placeholder/120/60"
+                        alt="Resilience Lab logo"
+                        class="h-12 w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
+                      />
+                      <p
+                        class="text-xs font-montserrat text-grey-600 text-center"
+                      >
+                        Research
+                      </p>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="text-center mt-8">
+                  <button
+                    class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-2.5 px-5 sm:py-1.5 sm:px-3.5 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-base sm:text-sm"
+                  >
+                    View All Case Studies
+                  </button>
+                </div>
+              </div>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;div class="grid grid-cols-2 md:grid-cols-4 gap-8"&gt;
+  &lt;article class="bg-selenite-white-100 rounded-lg p-6 shadow-soft hover:shadow-medium transition-all duration-300 group cursor-pointer"&gt;
+    &lt;div class="flex flex-col items-center justify-center h-32 space-y-3"&gt;
+      &lt;img 
+        src="/path/to/logo.png" 
+        alt="Hope Springs Community Health Center logo"
+        class="h-12 w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
+      /&gt;
+      &lt;p class="text-xs font-montserrat text-grey-600 text-center"&gt;Healthcare&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+  &lt;!-- Additional logo cards... --&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Quotes or Metrics Summary Variation -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Quotes or Metrics Summary Variation
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-8"
+            >
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Quote-Based Card -->
+                <article
+                  class="bg-selenite-white-100 rounded-lg p-8 shadow-soft"
+                >
+                  <div class="space-y-6">
+                    <div class="flex items-center justify-between">
+                      <span
+                        class="inline-block px-3 py-1 bg-azurite-blue-100 text-azurite-blue-700 rounded-full text-xs font-montserrat font-medium"
+                      >
+                        Healthcare
+                      </span>
+                      <!-- logo of partner-->
+                      <svg
+                        class="h-8 w-auto object-contain opacity-50"
+                        x="0px"
+                        y="0px"
+                        viewBox="0 0 48 48"
+                      >
+                        <path
+                          fill="#42a5f5"
+                          d="M42.911,24.54l-15.679-6.214c-0.402-0.159-0.815-0.278-1.232-0.376V26c0,1.105-0.895,2-2,2	s-2-0.895-2-2v-8.049c-0.417,0.098-0.829,0.216-1.232,0.376L5.089,24.54c-1.4,0.555-1.466,2.488-0.107,3.135l13.365,6.365	c3.572,1.701,7.735,1.701,11.307,0l13.365-6.365C44.377,27.029,44.311,25.095,42.911,24.54z"
+                        ></path>
+                        <ellipse
+                          cx="12"
+                          cy="26.5"
+                          fill="#aed581"
+                          rx="3"
+                          ry="1.5"
+                        ></ellipse>
+                        <path
+                          fill="#1e88e5"
+                          d="M30.42,36.442c-1.99,0.946-4.21,1.446-6.42,1.446s-4.43-0.501-6.421-1.446	c0,0-8.997-4.284-12.344-5.881C4.662,30.287,4,30.701,4,31.329l0,2.319c0,0.33,0.192,0.631,0.494,0.773l12.981,6.12	c4.126,1.945,8.923,1.945,13.049,0l12.981-6.12C43.808,34.279,44,33.978,44,33.648l0-2.314c0-0.63-0.664-1.045-1.239-0.771	C39.41,32.162,30.42,36.442,30.42,36.442z"
+                        ></path>
+                        <circle cx="24" cy="11" r="5"></circle>
+                      </svg>
+                    </div>
+                    <blockquote class="space-y-4">
+                      <p
+                        class="font-playfair text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900"
+                      >
+                        "The redesigned intake process has transformed how our
+                        patients experience their first interaction with our
+                        clinic. We're seeing people who previously avoided
+                        seeking help now feeling welcomed and supported."
+                      </p>
+                      <footer>
+                        <p class="font-montserrat text-body text-grey-700">
+                          — Dr. Elena Martinez, Clinical Director
+                        </p>
+                        <p
+                          class="font-montserrat text-small text-grey-600 mt-1"
+                        >
+                          Hope Springs Community Health Center
+                        </p>
+                      </footer>
+                    </blockquote>
+                    <button
+                      class="w-full border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-2.5 px-5 sm:py-1.5 sm:px-3.5 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-base sm:text-sm"
+                    >
+                      Read Case Study
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Metrics-Based Card -->
+                <article
+                  class="bg-selenite-white-100 rounded-lg p-8 shadow-soft"
+                >
+                  <div class="space-y-6">
+                    <div class="flex items-center justify-between">
+                      <span
+                        class="inline-block px-3 py-1 bg-chrysocolla-green-100 text-chrysocolla-green-700 rounded-full text-xs font-montserrat font-medium"
+                      >
+                        Education
+                      </span>
+                      <svg
+                        class="h-8 w-auto object-contain opacity-50"
+                        x="0px"
+                        y="0px"
+                        viewBox="0 0 48 48"
+                      >
+                        <path
+                          fill="#0d47a1"
+                          d="M34.249,42H13.751C9.47,42,6,38.53,6,34.249V13.751C6,9.47,9.47,6,13.751,6h20.497	C38.53,6,42,9.47,42,13.751v20.497C42,38.53,38.53,42,34.249,42z"
+                        ></path>
+                        <path
+                          fill="#1565c0"
+                          d="M42,13.751C42,9.47,38.53,6,34.249,6H13.751C9.47,6,6,9.47,6,13.751v9.028	c3,3.221,8.502,7.14,13.646,7.106C26.494,29.84,36.654,27.166,42,21.407V13.751z"
+                        ></path>
+                        <path
+                          fill="#1e88e5"
+                          d="M42,13.751C42,9.47,38.53,6,34.249,6H13.751C9.47,6,6,9.47,6,13.751v8.75	c3,3.499,7.219,4.858,13.694,4.905C30.143,27.482,38.328,22.577,42,17.992V13.751z"
+                        ></path>
+                        <path
+                          fill="#29b6f6"
+                          d="M42,13.751C42,9.47,38.53,6,34.249,6H13.751C9.47,6,6,9.47,6,13.751v8.18	c4.408,2.669,9.077,3.262,12.674,3.336C29.161,25.327,38.611,20.031,42,13.869V13.751z"
+                        ></path>
+                        <path
+                          fill="#00e5ff"
+                          d="M34.249,6H13.751C9.47,6,6,9.47,6,13.751v5.98c4.167,2.708,8.472,3.482,12.917,3.446	c7.194,0,18.718-3.832,22.265-12.878C39.911,7.753,37.288,6,34.249,6z"
+                        ></path>
+                        <path
+                          fill="#18ffff"
+                          d="M34.249,6H13.751C9.47,6,6,9.47,6,13.751v3.691c4.748,3.197,10.543,4.603,17.778,2.867	c8.943-2.146,14.011-6.927,15.83-12.149C38.216,6.825,36.33,6,34.249,6z"
+                        ></path>
+                        <path
+                          fill="#448aff"
+                          d="M20.535,6h-6.784C9.47,6,6,9.47,6,13.751v9.534l0.063,0.089c4.25,6,14.75,9.875,21.625,3.563	c4-5,1.688-13.188-1.313-15.875C24.868,9.712,22.51,7.684,20.535,6z"
+                        ></path>
+                        <path
+                          fill="#40c4ff"
+                          d="M20.973,6h-7.222C9.47,6,6,9.47,6,13.751v9.718c5.079,3.953,13.005,5.51,18.563,0.406	c4-5,1.688-13.188-1.313-15.875C22.613,7.43,21.821,6.735,20.973,6z"
+                        ></path>
+                        <path
+                          fill="#00e5ff"
+                          d="M13.751,6C9.47,6,6,9.47,6,13.751v7.932c4.686,1.975,10.315,1.966,14.563-1.933	C23.787,15.72,22.908,9.622,20.875,6H13.751z"
+                        ></path>
+                        <path
+                          fill="#18ffff"
+                          d="M13.751,6C9.47,6,6,9.47,6,13.751v4.726c3.476,0.382,7.055-0.459,9.979-3.144	C18.098,12.684,18.439,9.145,17.85,6H13.751z"
+                        ></path>
+                        <path
+                          fill="#212121"
+                          d="M12.608,14.87c0,0,6.833,10.327,12.578,13.82c-2.174,0.699-6.894,3.555-15.124-1.492	c2.096,2.873,5.807,8.635,14.891,8.092c3.183-0.155,5.124-1.165,6.91-1.863s3.494-0.621,4.969,2.019	c0.311-2.407,0.388-4.659-2.096-7.221c0,0,2.456-9.363-8.001-16.751c2.174,4.348,3.433,6.8,2.411,12.791	c-2.329-1.553-10.931-8.48-12.872-10.732c1.398,2.485,5.419,7.936,6.816,9.334C20.606,21.159,12.608,14.87,12.608,14.87z"
+                        ></path>
+                      </svg>
+                    </div>
+                    <h3
+                      class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+                    >
+                      State University Support Portal
+                    </h3>
+                    <p class="font-montserrat text-body text-grey-700">
+                      Unified platform connecting students with comprehensive
+                      support resources.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                      <div
+                        class="bg-selenite-white-50 rounded-lg p-4 text-center"
+                      >
+                        <p
+                          class="font-playfair font-bold text-h2-mobile md:text-h2-tablet text-chrysocolla-green"
+                        >
+                          250%
+                        </p>
+                        <p class="font-montserrat text-small text-grey-600">
+                          Resource Access Increase
+                        </p>
+                      </div>
+                      <div
+                        class="bg-selenite-white-50 rounded-lg p-4 text-center"
+                      >
+                        <p
+                          class="font-playfair font-bold text-h2-mobile md:text-h2-tablet text-chrysocolla-green"
+                        >
+                          15K+
+                        </p>
+                        <p class="font-montserrat text-small text-grey-600">
+                          Students Reached
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      class="w-full border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-2.5 px-5 sm:py-1.5 sm:px-3.5 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-base sm:text-sm"
+                    >
+                      Read Case Study
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Impact Story Card -->
+                <article
+                  class="bg-gradient-to-br from-sunstone-orange-50 to-selenite-white-100 rounded-lg p-8 shadow-soft"
+                >
+                  <div class="space-y-6">
+                    <div class="flex items-center justify-between">
+                      <span
+                        class="inline-block px-3 py-1 bg-sunstone-orange-100 text-sunstone-orange-700 rounded-full text-xs font-montserrat font-medium"
+                      >
+                        Non-Profit
+                      </span>
+                      <svg
+                        class="h-8 w-auto object-contain opacity-50"
+                        x="0px"
+                        y="0px"
+                        viewBox="0 0 48 48"
+                      >
+                        <path
+                          fill="#263238"
+                          d="M46.023,15.908c-1.872-2.065-6.4-2.72-9.697-2.927c-1.462-0.094-2.919-0.35-4.333-0.762	c-0.639-0.178-1.278-0.403-1.902-0.645c-2.772-1.1-7.345-2.158-12.28-0.138c-0.157,0.069-0.31,0.123-0.453,0.198	c-0.152,0.055-0.306,0.133-0.463,0.202c-4.826,2.246-7.164,6.323-8.24,9.106c-0.246,0.622-0.515,1.244-0.819,1.834	c-0.656,1.317-1.449,2.556-2.373,3.693c-2.092,2.55-4.678,6.313-4.448,9.085c0.037,0.488,0.161,0.948,0.396,1.36	c0.457,0.819,1.197,1.251,1.765,1.518c4.138,1.98,13.728,0.98,24.03-4.266C38.053,30.17,45.301,23.812,46.65,19.434	c0.19-0.598,0.375-1.435,0.086-2.326C46.597,16.665,46.347,16.271,46.023,15.908z"
+                        ></path>
+                        <path
+                          fill="#2962ff"
+                          fill-rule="evenodd"
+                          d="M46.681,16.918c2.105,4.713-6.419,13.004-18.953,18.482	S2.984,41.63,1.289,36.755C0.085,33.293,8.103,24.05,20.637,18.573S45.258,13.732,46.681,16.918z"
+                          clip-rule="evenodd"
+                        ></path>
+                        <path
+                          fill="#fff"
+                          fill-rule="evenodd"
+                          d="M14.073,33.98c-0.881-2.016,3.511-5.881,9.811-8.635	s12.12-3.35,13.001-1.334c0.881,2.016-3.511,5.881-9.811,8.635S14.954,35.997,14.073,33.98z"
+                          clip-rule="evenodd"
+                        ></path>
+                      </svg>
+                    </div>
+                    <h3
+                      class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+                    >
+                      Safe Harbor Survivor Platform
+                    </h3>
+                    <div class="space-y-4">
+                      <div class="flex items-center space-x-3">
+                        <div
+                          class="flex-shrink-0 w-12 h-12 bg-sunstone-orange-100 rounded-full flex items-center justify-center"
+                        >
+                          <svg
+                            class="w-6 h-6 text-sunstone-orange-700"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path
+                              d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"
+                            />
+                          </svg>
+                        </div>
+                        <div>
+                          <p class="font-montserrat font-medium text-grey-800">
+                            5,000+ survivors served
+                          </p>
+                          <p class="font-montserrat text-small text-grey-600">
+                            With complete safety and privacy
+                          </p>
+                        </div>
+                      </div>
+                      <div class="flex items-center space-x-3">
+                        <div
+                          class="flex-shrink-0 w-12 h-12 bg-sunstone-orange-100 rounded-full flex items-center justify-center"
+                        >
+                          <svg
+                            class="w-6 h-6 text-sunstone-orange-700"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path
+                              fillRule="evenodd"
+                              d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                              clipRule="evenodd"
+                            />
+                          </svg>
+                        </div>
+                        <div>
+                          <p class="font-montserrat font-medium text-grey-800">
+                            Zero security incidents
+                          </p>
+                          <p class="font-montserrat text-small text-grey-600">
+                            Comprehensive safety measures
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      class="w-full border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-2.5 px-5 sm:py-1.5 sm:px-3.5 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-base sm:text-sm"
+                    >
+                      Read Case Study
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Visual Impact Card -->
+                <article
+                  class="bg-selenite-white-100 rounded-lg shadow-soft overflow-hidden"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1583847323635-7ad5b93640ad?q=80&w=2944&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="Before and after interface comparison"
+                    class="w-full h-48 object-cover"
+                  />
+                  <div class="p-8 space-y-6">
+                    <div class="flex items-center justify-between">
+                      <span
+                        class="inline-block px-3 py-1 bg-azurite-blue-100 text-azurite-blue-700 rounded-full text-xs font-montserrat font-medium"
+                      >
+                        Interface Redesign
+                      </span>
+                      <span class="text-small text-grey-600 font-montserrat"
+                        >2024</span
+                      >
+                    </div>
+                    <h3
+                      class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+                    >
+                      Crisis Hotline Digital Transformation
+                    </h3>
+                    <p class="font-montserrat text-body text-grey-700">
+                      Reimagined the digital presence of a national crisis
+                      hotline to reduce barriers and increase accessibility
+                      during moments of acute distress.
+                    </p>
+                    <button
+                      class="w-full bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm"
+                    >
+                      View Transformation
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Quote-Based Card --&gt;
+&lt;article class="bg-gradient-to-br from-azurite-blue-50 to-selenite-white-100 rounded-lg p-8 shadow-soft"&gt;
+  &lt;div class="space-y-6"&gt;
+    &lt;div class="flex items-center justify-between"&gt;
+      &lt;span class="inline-block px-3 py-1 bg-azurite-blue-100 text-azurite-blue-700 rounded-full text-xs font-montserrat font-medium"&gt;
+        Healthcare
+      &lt;/span&gt;
+      &lt;img 
+        src="/path/to/logo.png" 
+        alt="Hope Springs logo"
+        class="h-8 w-auto object-contain opacity-50"
+      /&gt;
+    &lt;/div&gt;
+    &lt;blockquote class="space-y-4"&gt;
+      &lt;p class="font-playfair text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900"&gt;
+        "The redesigned intake process has transformed how our patients experience their first interaction with our clinic. We're seeing people who previously avoided seeking help now feeling welcomed and supported."
+      &lt;/p&gt;
+      &lt;footer&gt;
+        &lt;p class="font-montserrat text-body text-grey-700"&gt;
+          — Dr. Elena Martinez, Clinical Director
+        &lt;/p&gt;
+        &lt;p class="font-montserrat text-small text-grey-600 mt-1"&gt;
+          Hope Springs Community Health Center
+        &lt;/p&gt;
+      &lt;/footer&gt;
+    &lt;/blockquote&gt;
+    &lt;button class="w-full border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-2.5 px-5 sm:py-1.5 sm:px-3.5 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-base sm:text-sm"&gt;
+      Read Case Study
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+
+&lt;!-- Metrics-Based Card --&gt;
+&lt;article class="bg-gradient-to-br from-chrysocolla-green-50 to-selenite-white-100 rounded-lg p-8 shadow-soft"&gt;
+  &lt;div class="space-y-6"&gt;
+    &lt;!-- Header content... --&gt;
+    &lt;div class="grid grid-cols-2 gap-4"&gt;
+      &lt;div class="bg-selenite-white-50 rounded-lg p-4 text-center"&gt;
+        &lt;p class="font-playfair font-bold text-h2-mobile md:text-h2-tablet text-chrysocolla-green"&gt;250%&lt;/p&gt;
+        &lt;p class="font-montserrat text-small text-grey-600"&gt;Resource Access Increase&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="bg-selenite-white-50 rounded-lg p-4 text-center"&gt;
+        &lt;p class="font-playfair font-bold text-h2-mobile md:text-h2-tablet text-chrysocolla-green"&gt;15K+&lt;/p&gt;
+        &lt;p class="font-montserrat text-small text-grey-600"&gt;Students Reached&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- Button... --&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trauma-Informed Guidelines -->
+      <section aria-labelledby="guidelines-heading">
+        <h2
+          id="guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Trauma-Informed Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-6">
+              <div
+                class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+                >
+                  Narrative Approach
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Focus on strengths and positive outcomes</li>
+                  <li>• Avoid deficit-based language</li>
+                  <li>• Honor participant dignity</li>
+                  <li>• Use empowering terminology</li>
+                </ul>
+              </div>
+              <div
+                class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-chrysocolla-green-800 mb-3"
+                >
+                  Visual Representation
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Avoid tokenistic imagery</li>
+                  <li>• Use abstract or branded visuals</li>
+                  <li>• Respect participant privacy</li>
+                  <li>• Maintain professional distance</li>
+                </ul>
+              </div>
+            </div>
+            <div class="space-y-6">
+              <div
+                class="bg-sunstone-orange-50 border border-sunstone-orange-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-sunstone-orange-800 mb-3"
+                >
+                  Content Structure
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Lead with impact and results</li>
+                  <li>• Provide context without trauma details</li>
+                  <li>• Use data responsibly</li>
+                  <li>• Keep focus on solutions</li>
+                </ul>
+              </div>
+              <div
+                class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-rhodochrosite-rose-700 mb-3"
+                >
+                  Ethical Considerations
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Obtain proper permissions</li>
+                  <li>• Anonymize sensitive details</li>
+                  <li>• Consider stakeholder impact</li>
+                  <li>• Maintain confidentiality</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-24 border-t border-grey-200 pt-12 max-w-4xl mx-auto">
+      <div class="flex items-center justify-between flex-col md:flex-row gap-4">
+        <p class="font-montserrat text-sm text-grey-600">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="../../assets/dgl-logomark.svg"
+          alt="Dr. G's Lab logomark"
+          class="h-12 w-auto"
+        />
+      </div>
+    </footer>
+  </body>
+</html>

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="/src/output.css" />
+    <link rel="stylesheet" href="../../output.css" />
     <title>Course System Components - Trauma-Informed Interface</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
@@ -26,9 +26,9 @@
     <header class="max-w-4xl mx-auto mb-8">
       <!-- Logo and Brand Section -->
       <div class="flex items-center justify-between mb-8">
-        <a href="/src/index.html" class="flex items-center space-x-2">
+        <a href="../../index.html" class="flex items-center space-x-2">
           <img
-            src="/src/assets/dgl-logomark.svg"
+            src="../../assets/dgl-logomark.svg"
             alt="Dr. G's Lab Logo"
             class="h-20 w-auto md:h-28"
             aria-label="Dr. G's Lab Logo"
@@ -36,7 +36,7 @@
         </a>
         <nav>
           <a
-            href="/src/index.html"
+            href="../../index.html"
             class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
           >
             ← Back to Main
@@ -68,7 +68,7 @@
       >
         <li>
           <a
-            href="/src/components/atomic-structure.html"
+            href="../../components/atomic-structure.html"
             class="hover:underline text-azurite-blue-600"
             >Atomic Structure</a
           >
@@ -173,66 +173,107 @@
           <!-- Component Example -->
           <div class="max-w-md mx-auto">
             <div
-              class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft p-lg hover:shadow transition-all duration-300 group"
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md group hover:shadow-gentle transition-shadow duration-300"
             >
-              <!-- Safe hover indicator -->
-              <div
-                class="w-full h-1 bg-azurite-blue-100 rounded-t-md group-hover:bg-azurite-blue-300 transition-all duration-300"
-              ></div>
-
-              <!-- Course level indicator -->
-              <div class="mb-sm">
-                <span
-                  class="bg-azurite-blue-50 text-azurite-blue-600 px-sm py-xs rounded-md text-caption"
-                  >Core Course</span
+              <!-- Card Header -->
+              <div class="p-5 border-b border-grey-200">
+                <div class="flex items-center justify-between mb-2">
+                  <span
+                    class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-azurite-blue-50 text-azurite-blue-800 border border-azurite-blue-100"
+                  >
+                    Core Course
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-chrysocolla-green-100 text-chrysocolla-green-800"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-3.5 w-3.5 mr-1"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                    Available
+                  </span>
+                </div>
+                <h3
+                  class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
                 >
-              </div>
-
-              <!-- Course title -->
-              <h3
-                class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"
-              >
-                Introduction to Trauma-Informed Design
-              </h3>
-
-              <!-- Course description -->
-              <p class="font-montserrat text-grey-800 text-body mb-lg">
-                This foundational course introduces trauma-informed design
-                principles and their importance in creating safe, inclusive, and
-                empowering user experiences.
-              </p>
-
-              <!-- Course modules preview -->
-              <div class="mb-lg">
-                <p
-                  class="font-montserrat font-medium text-grey-700 text-small mb-xs"
-                >
-                  Course Modules:
+                  Introduction to Trauma-Informed Design
+                </h3>
+                <p class="font-montserrat text-small text-grey-600">
+                  Foundational principles for safe digital experiences
                 </p>
-                <ul class="space-y-xs">
-                  <li
-                    class="font-montserrat text-small text-grey-600 flex items-start"
-                  >
-                    <span class="text-chrysocolla-green mr-xs mt-0.5">•</span>
-                    <span>Why Trauma-Informed Design Matters</span>
+              </div>
+              
+              <!-- Card Body -->
+              <div class="p-5 space-y-4">
+                <p class="font-montserrat text-body text-grey-800">
+                  This foundational course introduces trauma-informed design
+                  principles and their importance in creating safe, inclusive, and
+                  empowering user experiences.
+                </p>
+                
+                <ul class="space-y-2">
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Why Trauma-Informed Design Matters</span>
                   </li>
-                  <li
-                    class="font-montserrat text-small text-grey-600 flex items-start"
-                  >
-                    <span class="text-chrysocolla-green mr-xs mt-0.5">•</span>
-                    <span>Principles of Trauma-Informed Care in Design</span>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Principles of Trauma-Informed Care in Design</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Creating Safe Digital Environments</span>
                   </li>
                 </ul>
-              </div>
 
-              <!-- Action button -->
-              <div class="mt-lg pt-md border-t border-grey-200">
-                <a
-                  href="#"
-                  class="inline-block bg-chrysocolla-green text-selenite-white-50 px-md py-sm rounded-md hover:bg-chrysocolla-green-600 transition-all duration-300 text-center w-full"
-                >
-                  Explore Course
-                </a>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                  >
+                    Foundational
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                  >
+                    6 modules
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                  >
+                    Self-paced
+                  </span>
+                </div>
+              </div>
+              
+              <!-- Card Footer -->
+              <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                <div class="flex flex-col space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-montserrat text-small text-grey-700">Course access</span>
+                    <span class="font-montserrat font-medium text-small text-azurite-blue-900">1 year</span>
+                  </div>
+                  <button
+                    class="w-full bg-chrysocolla-green text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-700 text-small disabled:opacity-70 disabled:cursor-not-allowed"
+                  >
+                    Explore Course
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -282,10 +323,10 @@
             <pre
               class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
             ><code>&lt;div class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft p-lg hover:shadow transition-all duration-300 group"&gt;
-  &lt;div class="w-full h-1 bg-azurite-blue-100 rounded-t-md group-hover:bg-azurite-blue-300 transition-all duration-300"&gt;&lt;/div&gt;
+  &lt;div class="w-full h-1 bg-azurite-blue-100 rounded-t-md group-hover:bg-azurite-blue-300 transition-all duration-300 mb-lg"&gt;&lt;/div&gt;
   
   &lt;div class="mb-sm"&gt;
-    &lt;span class="bg-azurite-blue-50 text-azurite-blue-600 px-sm py-xs rounded-md text-caption"&gt;Core Course&lt;/span&gt;
+    &lt;span class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-azurite-blue-50 text-azurite-blue-800 border border-azurite-blue-100"&gt;Core Course&lt;/span&gt;
   &lt;/div&gt;
   
   &lt;h3 class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"&gt;
@@ -314,98 +355,94 @@
           </p>
 
           <!-- Component Example -->
-          <div class="max-w-2xl mx-auto">
+          <div class="max-w-md mx-auto">
             <div
-              class="bg-gradient-to-r from-selenite-white-50 to-selenite-white-100 border border-grey-200 rounded-lg shadow-soft p-lg mb-lg"
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md group hover:shadow-gentle transition-shadow duration-300"
             >
-              <!-- Module number and title -->
-              <div class="flex items-center mb-md">
-                <div
-                  class="bg-chrysocolla-green text-selenite-white-50 h-8 w-8 flex items-center justify-center rounded-full font-montserrat font-medium"
-                >
-                  1
+              <!-- Card Header -->
+              <div class="p-5 border-b border-grey-200">
+                <div class="flex items-center justify-between mb-2">
+                  <span
+                    class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-chrysocolla-green-50 text-chrysocolla-green-800 border border-chrysocolla-green-100"
+                  >
+                    Module 1
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-azurite-blue-100 text-azurite-blue-800"
+                  >
+                    <div class="w-2 h-2 mr-1.5 relative">
+                      <div
+                        class="absolute inset-0 rounded-full border border-azurite-blue-400"
+                      ></div>
+                      <div
+                        class="absolute inset-0.5 rounded-full bg-azurite-blue-500"
+                        style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%)"
+                      ></div>
+                    </div>
+                    In Progress
+                  </span>
                 </div>
                 <h3
-                  class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop ml-sm"
+                  class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
                 >
                   What is Trauma?
                 </h3>
-              </div>
-
-              <!-- Module description -->
-              <p class="font-montserrat text-grey-800 text-body mb-lg">
-                This module explores definitions and types of trauma, prevalence
-                in different populations, and addresses common myths and
-                misconceptions.
-              </p>
-
-              <!-- Module content list -->
-              <div class="mb-lg">
-                <p class="font-montserrat font-medium text-grey-700 mb-xs">
-                  Module includes:
+                <p class="font-montserrat text-small text-grey-600">
+                  Understanding trauma definitions and types
                 </p>
-                <ul class="space-y-xs">
-                  <li
-                    class="font-montserrat text-small text-grey-600 flex items-start"
-                  >
-                    <span class="text-chrysocolla-green mr-xs mt-0.5">•</span>
-                    <span>Video lesson (15 min)</span>
-                  </li>
-                  <li
-                    class="font-montserrat text-small text-grey-600 flex items-start"
-                  >
-                    <span class="text-chrysocolla-green mr-xs mt-0.5">•</span>
-                    <span>Interactive exercise</span>
-                  </li>
-                  <li
-                    class="font-montserrat text-small text-grey-600 flex items-start"
-                  >
-                    <span class="text-chrysocolla-green mr-xs mt-0.5">•</span>
-                    <span>Reflection questions</span>
-                  </li>
-                  <li
-                    class="font-montserrat text-small text-grey-600 flex items-start"
-                  >
-                    <span class="text-chrysocolla-green mr-xs mt-0.5">•</span>
-                    <span>Additional resources</span>
-                  </li>
-                </ul>
               </div>
-
-              <!-- Module status -->
-              <div
-                class="mt-lg pt-md border-t border-grey-200 flex justify-between items-center"
-              >
-                <!-- In Progress State -->
-                <div class="flex items-center">
-                  <div
-                    class="bg-azurite-blue-300 text-selenite-white-50 h-6 w-6 flex items-center justify-center rounded-full"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      class="h-4 w-4"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M10 3a7 7 0 100 14 7 7 0 000-14zm-1 11a1 1 0 11-2 0 1 1 0 012 0zm0-8a1 1 0 00-1 1v4a1 1 0 102 0V7a1 1 0 00-1-1z"
-                        clip-rule="evenodd"
-                      />
-                    </svg>
-                  </div>
-                  <span
-                    class="font-montserrat text-small font-medium text-azurite-blue-600 ml-xs"
-                    >In Progress</span
-                  >
+              
+              <!-- Card Body -->
+              <div class="p-5 space-y-4">
+                <p class="font-montserrat text-body text-grey-800">
+                  This module explores definitions and types of trauma, prevalence
+                  in different populations, and addresses common myths and
+                  misconceptions.
+                </p>
+                
+                <div>
+                  <p class="font-montserrat font-medium text-grey-700 mb-2">
+                    Module includes:
+                  </p>
+                  <ul class="space-y-2">
+                    <li class="flex items-start">
+                      <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span class="font-montserrat text-small text-grey-800">Video lesson (15 min)</span>
+                    </li>
+                    <li class="flex items-start">
+                      <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span class="font-montserrat text-small text-grey-800">Interactive exercise</span>
+                    </li>
+                    <li class="flex items-start">
+                      <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span class="font-montserrat text-small text-grey-800">Reflection questions</span>
+                    </li>
+                    <li class="flex items-start">
+                      <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span class="font-montserrat text-small text-grey-800">Additional resources</span>
+                    </li>
+                  </ul>
                 </div>
-
-                <a
-                  href="#"
-                  class="font-montserrat text-small text-chrysocolla-green hover:text-chrysocolla-green-600 transition-all duration-300 underline"
-                >
-                  Continue Learning
-                </a>
+              </div>
+              
+              <!-- Card Footer -->
+              <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                <div class="flex items-center justify-between">
+                  <span class="font-montserrat text-small text-grey-700">Progress: 50% complete</span>
+                  <button
+                    class="bg-chrysocolla-green text-selenite-white-50 font-medium py-xs px-sm rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-700 text-small"
+                  >
+                    Continue Learning
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -424,26 +461,25 @@
                 class="bg-selenite-white-50 border border-grey-200 rounded-md p-md"
               >
                 <div class="flex items-center">
-                  <div
-                    class="bg-chrysocolla-green text-selenite-white-50 h-6 w-6 flex items-center justify-center rounded-full"
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-chrysocolla-green-100 text-chrysocolla-green-800"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
-                      class="h-4 w-4"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
+                      class="h-3.5 w-3.5 mr-1"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
                     >
                       <path
-                        fill-rule="evenodd"
-                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                        clip-rule="evenodd"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M5 13l4 4L19 7"
                       />
                     </svg>
-                  </div>
-                  <span
-                    class="font-montserrat text-small font-medium text-chrysocolla-green ml-xs"
-                    >Completed</span
-                  >
+                    Completed
+                  </span>
                 </div>
               </div>
 
@@ -452,26 +488,20 @@
                 class="bg-selenite-white-50 border border-grey-200 rounded-md p-md"
               >
                 <div class="flex items-center">
-                  <div
-                    class="bg-azurite-blue-300 text-selenite-white-50 h-6 w-6 flex items-center justify-center rounded-full"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      class="h-4 w-4"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M10 3a7 7 0 100 14 7 7 0 000-14zm-1 11a1 1 0 11-2 0 1 1 0 012 0zm0-8a1 1 0 00-1 1v4a1 1 0 102 0V7a1 1 0 00-1-1z"
-                        clip-rule="evenodd"
-                      />
-                    </svg>
-                  </div>
                   <span
-                    class="font-montserrat text-small font-medium text-azurite-blue-600 ml-xs"
-                    >In Progress</span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-azurite-blue-100 text-azurite-blue-800"
                   >
+                    <div class="w-2 h-2 mr-1.5 relative">
+                      <div
+                        class="absolute inset-0 rounded-full border border-azurite-blue-400"
+                      ></div>
+                      <div
+                        class="absolute inset-0.5 rounded-full bg-azurite-blue-500"
+                        style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%)"
+                      ></div>
+                    </div>
+                    In Progress
+                  </span>
                 </div>
               </div>
 
@@ -480,26 +510,14 @@
                 class="bg-selenite-white-50 border border-grey-200 rounded-md p-md"
               >
                 <div class="flex items-center">
-                  <div
-                    class="bg-grey-300 text-selenite-white-50 h-6 w-6 flex items-center justify-center rounded-full"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      class="h-4 w-4"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"
-                        clip-rule="evenodd"
-                      />
-                    </svg>
-                  </div>
                   <span
-                    class="font-montserrat text-small font-medium text-grey-600 ml-xs"
-                    >Not Started</span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-grey-200 text-grey-700"
                   >
+                    <div
+                      class="w-2 h-2 mr-1.5 rounded-full border border-grey-400"
+                    ></div>
+                    Ready to Begin
+                  </span>
                 </div>
               </div>
             </div>
@@ -563,7 +581,7 @@
                   Your Course Progress
                 </h3>
                 <span
-                  class="bg-chrysocolla-green-50 text-chrysocolla-green px-sm py-xs rounded-md text-caption font-medium"
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-chrysocolla-green-100 text-chrysocolla-green-800"
                 >
                   42% Complete
                 </span>
@@ -593,8 +611,22 @@
                       Module 1: Understanding Empathy
                     </h4>
                     <span
-                      class="bg-chrysocolla-green-50 text-chrysocolla-green px-xs py-0.5 rounded text-caption"
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-chrysocolla-green-100 text-chrysocolla-green-800"
                     >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-3.5 w-3.5 mr-1"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M5 13l4 4L19 7"
+                        />
+                      </svg>
                       Completed
                     </span>
                   </div>
@@ -615,8 +647,19 @@
                       Module 2: The Science of Empathy
                     </h4>
                     <span
-                      class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-0.5 rounded text-caption"
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-azurite-blue-100 text-azurite-blue-800"
                     >
+                      <div class="w-2 h-2 mr-1.5 relative">
+                        <div
+                          class="absolute inset-0 rounded-full border border-azurite-blue-400"
+                        ></div>
+                        <div
+                          class="absolute inset-0.5 rounded-full bg-azurite-blue-500"
+                          style="
+                            clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+                          "
+                        ></div>
+                      </div>
                       In Progress
                     </span>
                   </div>
@@ -648,9 +691,12 @@
                       Module 3: Designing with Empathy
                     </h4>
                     <span
-                      class="bg-grey-100 text-grey-600 px-xs py-0.5 rounded text-caption"
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-grey-200 text-grey-700"
                     >
-                      Not Started
+                      <div
+                        class="w-2 h-2 mr-1.5 rounded-full border border-grey-400"
+                      ></div>
+                      Ready to Begin
                     </span>
                   </div>
                   <div class="h-1 bg-grey-200 rounded-full overflow-hidden">
@@ -727,53 +773,135 @@
           <!-- Component Example -->
           <div class="max-w-md mx-auto">
             <div
-              class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft p-lg hover:shadow transition-all duration-300 group"
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md group hover:shadow-gentle transition-shadow duration-300"
             >
-              <!-- Safe hover indicator -->
-              <div
-                class="w-full h-1 bg-rhodochrosite-rose-100 rounded-t-md group-hover:bg-rhodochrosite-rose-300 transition-all duration-300"
-              ></div>
-
-              <!-- Course type indicator -->
-              <div class="mb-sm">
-                <span
-                  class="bg-rhodochrosite-rose-50 text-rhodochrosite-rose px-sm py-xs rounded-md text-caption"
-                  >UX Research Specialization</span
+              <!-- Card Header -->
+              <div class="p-5 border-b border-grey-200">
+                <div class="flex items-center justify-between mb-2">
+                  <span
+                    class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-rhodochrosite-rose-50 text-rhodochrosite-rose-800 border border-rhodochrosite-rose-100"
+                  >
+                    UX Research Specialization
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-sunstone-orange-100 text-sunstone-orange-800"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-3.5 w-3.5 mr-1"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
+                    </svg>
+                    Prerequisites Required
+                  </span>
+                </div>
+                <h3
+                  class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
                 >
-              </div>
-
-              <!-- Course title -->
-              <h3
-                class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"
-              >
-                Trauma-Informed Interviewing & Observation
-              </h3>
-
-              <!-- Course description -->
-              <p class="font-montserrat text-grey-800 text-body mb-md">
-                Learn techniques for conducting interviews and observations with
-                trauma-affected populations in an ethical, compassionate manner.
-              </p>
-
-              <!-- Prerequisites notice -->
-              <div
-                class="bg-azurite-blue-50 border border-azurite-blue-100 rounded-md p-sm mb-lg"
-              >
-                <p class="font-montserrat text-small text-azurite-blue-700">
-                  <span class="font-medium">Prerequisites:</span> Introduction
-                  to Trauma-Informed Design, Understanding Trauma and Its
-                  Effects
+                  Trauma-Informed Interviewing & Observation
+                </h3>
+                <p class="font-montserrat text-small text-grey-600">
+                  Advanced ethical research techniques
                 </p>
               </div>
+              
+              <!-- Prerequisites Notice -->
+              <div
+                class="bg-rhodochrosite-rose-50 border-b border-rhodochrosite-rose-200 p-4"
+              >
+                <div class="flex items-center mb-2">
+                  <svg
+                    class="h-4 w-4 text-rhodochrosite-rose mr-2"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L4.732 16.5c-.77.833.192 2.5 1.732 2.5z"
+                    />
+                  </svg>
+                  <span
+                    class="font-montserrat font-medium text-sm text-rhodochrosite-rose-800"
+                  >
+                    Prerequisites Required
+                  </span>
+                </div>
+                <p class="font-montserrat text-small text-rhodochrosite-rose-700">
+                  Complete Introduction to Trauma-Informed Design and Understanding Trauma and Its Effects before enrolling.
+                </p>
+              </div>
+              
+              <!-- Card Body -->
+              <div class="p-5 space-y-4">
+                <p class="font-montserrat text-body text-grey-800">
+                  Learn techniques for conducting interviews and observations with
+                  trauma-affected populations in an ethical, compassionate manner.
+                </p>
+                
+                <ul class="space-y-2">
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Ethical interview techniques</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Compassionate observation methods</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Research participant wellbeing</span>
+                  </li>
+                </ul>
 
-              <!-- Action button -->
-              <div class="mt-lg pt-md border-t border-grey-200">
-                <a
-                  href="#"
-                  class="inline-block bg-chrysocolla-green text-selenite-white-50 px-md py-sm rounded-md hover:bg-chrysocolla-green-600 transition-all duration-300 text-center w-full"
-                >
-                  View Specialization
-                </a>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                  >
+                    Advanced
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                  >
+                    Research Methods
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                  >
+                    Specialization
+                  </span>
+                </div>
+              </div>
+              
+              <!-- Card Footer -->
+              <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                <div class="flex flex-col space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-montserrat text-small text-grey-700">Course duration</span>
+                    <span class="font-montserrat font-medium text-small text-azurite-blue-900">8 weeks</span>
+                  </div>
+                  <button
+                    class="w-full bg-rhodochrosite-rose text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 text-small disabled:opacity-70 disabled:cursor-not-allowed"
+                  >
+                    View Specialization
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -1000,7 +1128,7 @@
           collaboration with Festa Design Studio
         </p>
         <img
-          src="/src/assets/dgl-logomark.svg"
+          src="../../assets/dgl-logomark.svg"
           alt="Dr. G's Lab Logomark"
           class="h-6"
         />

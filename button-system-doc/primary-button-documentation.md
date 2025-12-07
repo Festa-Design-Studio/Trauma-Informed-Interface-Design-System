@@ -17,6 +17,7 @@ The Primary Button is the main action component in the trauma-informed UI design
 
 - **Primary Color**: `chrysocolla-green` - Calming, encouraging green
 - **Hover State**: `chrysocolla-green-600` - Darker variant for feedback
+- **Active/Clicked State**: `chrysocolla-green-700` - Darkest variant for immediate click feedback
 - **Text Color**: `selenite-white-50` - High contrast for accessibility
 - **Shadow**: `shadow-soft` - Gentle elevation for depth
 - **Tooltip**: `selenite-white-50` background with `grey-800` text
@@ -145,17 +146,12 @@ x-data="{ hover: false }"
 - **Extra Large (xl)**: `h-7 w-7` (28px × 28px)
 - **Full Width**: `h-6 w-6` (24px × 24px)
 
-### 5. Click Handler with Feedback
+### 5. Click Handler with Immediate Feedback
 
 ```javascript
 // Alpine.js component definition
 Alpine.data("primaryButton", () => ({
-  loading: false,
-
   async primaryAction() {
-    // Provide immediate visual feedback
-    this.loading = true;
-
     try {
       // Execute primary action
       await this.handlePrimaryAction();
@@ -165,8 +161,6 @@ Alpine.data("primaryButton", () => ({
     } catch (error) {
       // Error handling without startling user
       this.handleError(error);
-    } finally {
-      this.loading = false;
     }
   },
 
@@ -189,7 +183,7 @@ Alpine.data("primaryButton", () => ({
 
 **Implementation Details**:
 
-- **Loading States**: Visual feedback during action processing
+- **Immediate Click Feedback**: CSS active states provide instant visual confirmation
 - **Error Handling**: Gentle, non-judgmental error messaging
 - **Success Feedback**: Positive reinforcement without overwhelming
 - **Async Support**: Handles asynchronous operations smoothly
@@ -549,7 +543,7 @@ role="button" tabindex="0"
 3. **Clear Intent**: Obvious visual hierarchy guides user decisions
 4. **Non-Pressuring**: While prominent, doesn't create anxiety
 5. **Predictable Behavior**: Consistent responses build user confidence
-6. **Loading States**: Clear feedback during processing prevents uncertainty
+6. **Click Feedback**: Immediate active state confirmation builds confidence
 7. **Error Handling**: Gentle, supportive error messages
 
 ## Usage Guidelines
@@ -575,7 +569,7 @@ role="button" tabindex="0"
 - Use clear, action-oriented labels
 - Test with screen readers and keyboard navigation
 - Ensure sufficient color contrast
-- Provide meaningful loading states
+- Provide immediate click feedback with active states
 - Test across all device sizes
 
 ## State Management
@@ -585,7 +579,7 @@ role="button" tabindex="0"
 - **Default**: Ready for interaction
 - **Hover**: Enhanced visual feedback
 - **Focus**: Keyboard navigation indicator
-- **Loading**: Processing user action
+- **Active/Clicked**: Immediate feedback with darker color and scale-down
 - **Disabled**: Temporarily unavailable
 - **Success**: Action completed (brief state)
 - **Error**: Action failed (with recovery options)

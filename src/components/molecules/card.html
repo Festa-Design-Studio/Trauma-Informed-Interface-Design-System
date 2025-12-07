@@ -3,193 +3,94 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../output.css" />
     <title>Card System - Trauma-Informed Interface</title>
+
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;900&family=Montserrat:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              "azurite-blue": {
-                50: "#f0f9fb",
-                100: "#daeff3",
-                200: "#b9dfe8",
-                300: "#89c7d7",
-                400: "#52a6be",
-                500: "#368aa4",
-                600: "#30718a",
-                700: "#2c5d72",
-                800: "#2b4d5f",
-                900: "#284251",
-                950: "#162a36",
-                DEFAULT: "#284251",
-              },
-              "sunstone-orange": {
-                50: "#fbf6f1",
-                100: "#f6e9de",
-                200: "#ecd0bc",
-                300: "#e0af91",
-                400: "#d38864",
-                DEFAULT: "#ce7755",
-                600: "#bc563a",
-                700: "#9c4332",
-                800: "#7e382e",
-                900: "#663028",
-                950: "#361714",
-              },
-              "chrysocolla-green": {
-                50: "#f0fbfb",
-                100: "#d9f4f2",
-                200: "#b7eae9",
-                300: "#86dad9",
-                400: "#4dc3c3",
-                500: "#32a7a8",
-                600: "#2c888e",
-                700: "#2a6e74",
-                800: "#295b61",
-                DEFAULT: "#264c52",
-                950: "#153237",
-              },
-              "rhodochrosite-rose": {
-                50: "#fbf7f5",
-                100: "#f7ede9",
-                200: "#f1dfd7",
-                300: "#e6c8bb",
-                400: "#d4a18c",
-                500: "#c5876e",
-                600: "#af6e53",
-                700: "#925a43",
-                800: "#7a4d3a",
-                900: "#674435",
-                950: "#362119",
-                DEFAULT: "#d4a18c",
-              },
-              "selenite-white": {
-                50: "#faf6f2",
-                100: "#f6f0e9",
-                200: "#e6d4c2",
-                300: "#d5b79c",
-                400: "#c49573",
-                500: "#b77c58",
-                600: "#aa694c",
-                700: "#8d5441",
-                800: "#734639",
-                900: "#5d3b31",
-                950: "#321d18",
-                DEFAULT: "#f6f0e9",
-              },
-              grey: {
-                50: "#f6f6f6",
-                100: "#e7e7e7",
-                200: "#d1d1d1",
-                300: "#b0b0b0",
-                400: "#888888",
-                500: "#6d6d6d",
-                600: "#5d5d5d",
-                700: "#4f4f4f",
-                800: "#454545",
-                900: "#333333",
-                950: "#262626",
-                DEFAULT: "#454545",
-              },
-            },
-            fontFamily: {
-              playfair: ['"Playfair Display"', "serif"],
-              montserrat: ["Montserrat", "sans-serif"],
-            },
-            fontSize: {
-              "h1-desktop": [
-                "48px",
-                { lineHeight: "56px", letterSpacing: "-0.02em" },
-              ],
-              "h2-desktop": [
-                "36px",
-                { lineHeight: "44px", letterSpacing: "-0.02em" },
-              ],
-              "h3-desktop": [
-                "24px",
-                { lineHeight: "32px", letterSpacing: "-0.02em" },
-              ],
-              "h4-desktop": [
-                "20px",
-                { lineHeight: "28px", letterSpacing: "-0.02em" },
-              ],
-              "h1-tablet": [
-                "40px",
-                { lineHeight: "48px", letterSpacing: "-0.02em" },
-              ],
-              "h2-tablet": [
-                "32px",
-                { lineHeight: "40px", letterSpacing: "-0.02em" },
-              ],
-              "h3-tablet": [
-                "22px",
-                { lineHeight: "30px", letterSpacing: "-0.02em" },
-              ],
-              "h4-tablet": [
-                "18px",
-                { lineHeight: "26px", letterSpacing: "-0.02em" },
-              ],
-              "h1-mobile": [
-                "32px",
-                { lineHeight: "40px", letterSpacing: "-0.02em" },
-              ],
-              "h2-mobile": [
-                "28px",
-                { lineHeight: "36px", letterSpacing: "-0.02em" },
-              ],
-              "h3-mobile": [
-                "20px",
-                { lineHeight: "28px", letterSpacing: "-0.02em" },
-              ],
-              "h4-mobile": [
-                "18px",
-                { lineHeight: "24px", letterSpacing: "-0.02em" },
-              ],
-              body: ["16px", { lineHeight: "24px", letterSpacing: "0" }],
-              small: ["14px", { lineHeight: "20px", letterSpacing: "0" }],
-              caption: ["12px", { lineHeight: "16px", letterSpacing: "0" }],
-            },
-            spacing: {
-              xs: "4px",
-              sm: "8px",
-              md: "16px",
-              lg: "24px",
-              xl: "32px",
-              "2xl": "48px",
-            },
-            boxShadow: {
-              soft: "0 2px 4px rgba(0,0,0,0.05)",
-              gentle: "0 2px 8px rgba(0,0,0,0.03)",
-            },
-          },
-        },
-      };
-    </script>
+    <!-- Alpine.js for interactivity -->
+    <script
+      defer
+      src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <script src="../../js/button-components.js"></script>
   </head>
-  <body class="bg-selenite-white-50 min-h-screen">
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Exit Button -->
+    <div class="fixed bottom-4 right-4 z-50">
+      <div x-data="{ hover: false }" class="relative">
+        <button
+          id="emergencySafeSpace"
+          @mouseenter="hover = true"
+          @mouseleave="hover = false"
+          @focus="hover = true"
+          @blur="hover = false"
+          @click="window.emergencySafeSpace?.toggleSafeSpace?.()"
+          class="bg-rhodochrosite-rose hover:bg-rhodochrosite-rose-600 text-selenite-white-50 transition-all duration-300 flex items-center space-x-2 rounded-md shadow-soft focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 font-medium"
+          :class="{
+            'px-sm py-xs text-small min-h-[40px]': window.innerWidth < 768,
+            'px-md py-sm text-base min-h-[44px]': window.innerWidth >= 768 && window.innerWidth < 1440,
+            'px-lg py-md text-h4-mobile md:text-h4-tablet lg:text-h4-desktop min-h-[48px]': window.innerWidth >= 1440
+          }"
+          aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+        >
+          <span x-text="window.emergencySafeSpace?.isActive ? '✓ Safe Space Active' : 'Exit to Safe Space'"
+            >Exit to Safe Space</span
+          >
+          <!-- Right-side arrow that slides in on hover -->
+          <svg
+            x-show="hover && !window.emergencySafeSpace?.isActive"
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0 transform translate-x-1"
+            x-transition:enter-end="opacity-100 transform translate-x-0"
+            :class="{
+              'h-4 w-4': window.innerWidth < 768,
+              'h-5 w-5': window.innerWidth >= 768 && window.innerWidth < 1440,
+              'h-6 w-6': window.innerWidth >= 1440
+            }"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </button>
+        <!-- Tooltip -->
+        <div
+          x-show="hover"
+          x-transition:enter="transition ease-out duration-300"
+          x-transition:enter-start="opacity-0 transform -translate-y-2"
+          x-transition:enter-end="opacity-100 transform translate-y-0"
+          class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap"
+        >
+          <span
+            x-text="window.emergencySafeSpace?.isActive ? 'Click to exit Safe Space' : 'Click to activate Safe Space immediately'"
+            >Click to activate Safe Space immediately</span
+          >
+        </div>
+      </div>
+    </div>
     <!-- Header Structure: Systematic, reusable for all component pages -->
-    <header class="max-w-4xl mx-auto mb-8 p-8">
+    <header class="max-w-4xl mx-auto mb-8">
       <!-- Logo and Brand Section -->
       <div class="flex items-center justify-between mb-8">
-        <a href="/src/index.html" class="flex items-center space-x-2">
-          <div
-            class="h-20 w-20 md:h-28 md:w-28 bg-azurite-blue rounded-full flex items-center justify-center"
-          >
-            <span
-              class="text-selenite-white-50 font-playfair font-bold text-xl md:text-2xl"
-              >DG</span
-            >
-          </div>
+        <a href="../../index.html" class="flex items-center space-x-2">
+          <img
+            src="../../assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
         </a>
         <nav>
           <a
-            href="/src/index.html"
-            class="text-azurite-blue-600 hover:text-azurite-blue-700 transition-all duration-300"
+            href="../../components/building-blocks.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
           >
             ← Back to Main
           </a>
@@ -211,43 +112,42 @@
     </header>
 
     <!-- Breadcrumb Navigation -->
-    <nav aria-label="Breadcrumb" class="mb-2xl max-w-4xl mx-auto px-8">
-      <div
-        class="inline-block bg-selenite-white-100 rounded-md shadow-soft p-2"
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md shadow-soft p-2"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
       >
-        <ol
-          class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
-        >
-          <li>
-            <a
-              href="/src/index.html"
-              class="hover:underline text-azurite-blue-600"
-              >Home</a
-            >
-          </li>
-          <li aria-hidden="true">/</li>
-          <li>
-            <a
-              href="/src/components"
-              class="hover:underline text-azurite-blue-600"
-              >Building Blocks</a
-            >
-          </li>
-          <li aria-hidden="true">/</li>
-          <li class="text-grey-500" aria-current="page">Card System</li>
-        </ol>
-      </div>
+        <li>
+          <a
+            href="../../components/atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+            >Interface Design Structure</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a
+            href="../../components/molecules/design-foundations.html"
+            class="hover:underline text-azurite-blue-600"
+            >Design Foundations</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Card System</li>
+      </ol>
     </nav>
 
     <!-- Main content -->
-    <main class="max-w-4xl mx-auto space-y-16 px-8">
+    <main class="max-w-4xl mx-auto space-y-16">
       <!-- Card System Overview -->
       <section aria-labelledby="overview-heading">
         <h2
           id="overview-heading"
           class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
         >
-          Card System Overview
+          Overview
         </h2>
         <div class="bg-selenite-white-100 rounded-lg p-8">
           <p class="font-montserrat text-grey-800 text-body mb-8">
@@ -407,29 +307,48 @@
             </details>
           </div>
 
-          <!-- Header with Status Badge -->
+          <!-- Header with Category Badge and Status -->
           <div class="space-y-4">
             <h3
               class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
             >
-              Header with Status Badge
+              Header with Category Badge and Status
             </h3>
             <div
               class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md"
             >
               <div class="p-5 border-b border-grey-200">
                 <div class="flex items-center justify-between mb-2">
-                  <h4
-                    class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900"
-                  >
-                    Research Methods
-                  </h4>
                   <span
-                    class="bg-chrysocolla-green-50 text-chrysocolla-green-800 px-2 py-1 rounded text-caption font-medium"
+                    class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-chrysocolla-green-50 text-chrysocolla-green-800 border border-chrysocolla-green-100"
                   >
-                    Completed
+                    Course Module
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-chrysocolla-green-100 text-chrysocolla-green-800"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-3.5 w-3.5 mr-1"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                    Available
                   </span>
                 </div>
+                <h4
+                  class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
+                >
+                  Research Methods
+                </h4>
                 <p class="font-montserrat text-small text-grey-600">
                   Ethical research practices
                 </p>
@@ -450,13 +369,19 @@
                 class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
               ><code>&lt;div class="p-5 border-b border-grey-200"&gt;
   &lt;div class="flex items-center justify-between mb-2"&gt;
-    &lt;h4 class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900"&gt;
-      Research Methods
-    &lt;/h4&gt;
-    &lt;span class="bg-chrysocolla-green-50 text-chrysocolla-green-800 px-2 py-1 rounded text-caption font-medium"&gt;
-      Completed
+    &lt;span class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-chrysocolla-green-50 text-chrysocolla-green-800 border border-chrysocolla-green-100"&gt;
+      Course Module
+    &lt;/span&gt;
+    &lt;span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-chrysocolla-green-100 text-chrysocolla-green-800"&gt;
+      &lt;svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;
+        &lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /&gt;
+      &lt;/svg&gt;
+      Available
     &lt;/span&gt;
   &lt;/div&gt;
+  &lt;h4 class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"&gt;
+    Research Methods
+  &lt;/h4&gt;
   &lt;p class="font-montserrat text-small text-grey-600"&gt;
     Ethical research practices
   &lt;/p&gt;
@@ -591,13 +516,18 @@
               </summary>
               <pre
                 class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
-              ><code>&lt;div class="p-5"&gt;
-  &lt;p class="font-montserrat text-body text-grey-800 mb-4"&gt;
+              ><code>&lt;div class="p-5 space-y-4"&gt;
+  &lt;p class="font-montserrat text-body text-grey-800"&gt;
     This module introduces key concepts in trauma-informed design...
   &lt;/p&gt;
-  &lt;p class="font-montserrat text-body text-grey-800"&gt;
-    You'll learn practical strategies for creating safer digital experiences.
-  &lt;/p&gt;
+  &lt;div class="flex flex-wrap gap-2"&gt;
+    &lt;span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"&gt;
+      Foundations
+    &lt;/span&gt;
+    &lt;span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"&gt;
+      Beginner
+    &lt;/span&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</code></pre>
             </details>
           </div>
@@ -686,16 +616,21 @@
               </summary>
               <pre
                 class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
-              ><code>&lt;div class="p-5"&gt;
-  &lt;ul class="space-y-3"&gt;
+              ><code>&lt;div class="p-5 space-y-4"&gt;
+  &lt;ul class="space-y-2"&gt;
     &lt;li class="flex items-start"&gt;
-      &lt;svg class="h-5 w-5 text-chrysocolla-green-700 mr-3 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;
+      &lt;svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;
         &lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /&gt;
       &lt;/svg&gt;
-      &lt;span class="font-montserrat text-body text-grey-800"&gt;Understand trauma-informed principles&lt;/span&gt;
+      &lt;span class="font-montserrat text-small text-grey-800"&gt;Understand trauma-informed principles&lt;/span&gt;
     &lt;/li&gt;
     &lt;!-- Additional list items --&gt;
   &lt;/ul&gt;
+  &lt;div class="flex flex-wrap gap-2"&gt;
+    &lt;span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"&gt;
+      Learning
+    &lt;/span&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</code></pre>
             </details>
           </div>
@@ -796,12 +731,25 @@
               >
                 Card content preview
               </div>
-              <div class="p-5 border-t border-grey-200">
-                <button
-                  class="w-full bg-chrysocolla-green text-selenite-white-50 font-montserrat font-medium py-3 px-6 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle"
-                >
-                  Continue Learning
-                </button>
+              <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                <div class="flex flex-col space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-montserrat text-small text-grey-700">Estimated time</span>
+                    <span class="font-montserrat font-medium text-small text-azurite-blue-900">30 minutes</span>
+                  </div>
+                  <button
+                    x-data="primaryButton({ 
+                      label: 'Continue Learning',
+                      onClick: async () => { console.log('Continue learning clicked'); }
+                    })"
+                    @click="primaryAction()"
+                    :disabled="loading"
+                    class="w-full bg-chrysocolla-green text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-700 text-small disabled:opacity-70 disabled:cursor-not-allowed"
+                    :class="{ 'bg-chrysocolla-green-400': loading }"
+                  >
+                    <span x-text="getButtonLabel()">Continue Learning</span>
+                  </button>
+                </div>
               </div>
             </div>
             <details class="bg-grey-50 rounded p-4">
@@ -812,10 +760,21 @@
               </summary>
               <pre
                 class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
-              ><code>&lt;div class="p-5 border-t border-grey-200"&gt;
-  &lt;button class="w-full bg-chrysocolla-green text-selenite-white-50 font-montserrat font-medium py-3 px-6 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle"&gt;
-    Continue Learning
-  &lt;/button&gt;
+              ><code>&lt;div class="px-5 py-4 bg-grey-50 border-t border-grey-200"&gt;
+  &lt;div class="flex flex-col space-y-3"&gt;
+    &lt;div class="flex items-center justify-between"&gt;
+      &lt;span class="font-montserrat text-small text-grey-700"&gt;Estimated time&lt;/span&gt;
+      &lt;span class="font-montserrat font-medium text-small text-azurite-blue-900"&gt;30 minutes&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;button
+      x-data="primaryButton({ label: 'Continue Learning', onClick: async () =&gt; { console.log('Continue learning clicked'); } })"
+      @click="primaryAction()"
+      :disabled="loading"
+      class="w-full bg-chrysocolla-green text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-700 text-small disabled:opacity-70 disabled:cursor-not-allowed"
+      :class="{ 'bg-chrysocolla-green-400': loading }"&gt;
+      &lt;span x-text="getButtonLabel()"&gt;Continue Learning&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</code></pre>
             </details>
           </div>
@@ -835,18 +794,37 @@
               >
                 Card content preview
               </div>
-              <div class="p-5 border-t border-grey-200">
-                <div class="flex flex-col sm:flex-row gap-3">
-                  <button
-                    class="flex-1 bg-chrysocolla-green text-selenite-white-50 font-montserrat font-medium py-3 px-6 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle"
-                  >
-                    Start Module
-                  </button>
-                  <button
-                    class="flex-1 border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-montserrat font-medium py-3 px-6 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle"
-                  >
-                    Save for Later
-                  </button>
+              <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                <div class="flex flex-col space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-montserrat text-small text-grey-700">Starting at</span>
+                    <span class="font-montserrat font-bold text-h4-mobile text-azurite-blue-900">$1,200</span>
+                  </div>
+                  <div class="flex space-x-2">
+                    <button
+                      x-data="primaryButton({ 
+                        label: 'Start Module',
+                        onClick: async () => { console.log('Module started'); }
+                      })"
+                      @click="primaryAction()"
+                      :disabled="loading"
+                      class="flex-1 bg-chrysocolla-green text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-700 text-small disabled:opacity-70 disabled:cursor-not-allowed"
+                      :class="{ 'bg-chrysocolla-green-400': loading }"
+                    >
+                      <span x-text="getButtonLabel()">Start Module</span>
+                    </button>
+                    <button
+                      x-data="secondaryButton({
+                        label: 'Save for Later',
+                        onClick: async () => { console.log('Saved for later'); }
+                      })"
+                      @click="secondaryAction()"
+                      :disabled="processing"
+                      class="flex-1 bg-transparent border border-chrysocolla-green text-chrysocolla-green font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 text-small disabled:opacity-70 disabled:cursor-not-allowed"
+                    >
+                      <span x-text="processing ? 'Saving...' : 'Save for Later'">Save for Later</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -858,14 +836,29 @@
               </summary>
               <pre
                 class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
-              ><code>&lt;div class="p-5 border-t border-grey-200"&gt;
-  &lt;div class="flex flex-col sm:flex-row gap-3"&gt;
-    &lt;button class="flex-1 bg-chrysocolla-green text-selenite-white-50 font-montserrat font-medium py-3 px-6 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle"&gt;
-      Start Module
-    &lt;/button&gt;
-    &lt;button class="flex-1 border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-montserrat font-medium py-3 px-6 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle"&gt;
-      Save for Later
-    &lt;/button&gt;
+              ><code>&lt;div class="px-5 py-4 bg-grey-50 border-t border-grey-200"&gt;
+  &lt;div class="flex flex-col space-y-3"&gt;
+    &lt;div class="flex items-center justify-between"&gt;
+      &lt;span class="font-montserrat text-small text-grey-700"&gt;Starting at&lt;/span&gt;
+      &lt;span class="font-montserrat font-bold text-h4-mobile text-azurite-blue-900"&gt;$1,200&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="flex space-x-2"&gt;
+      &lt;button
+        x-data="primaryButton({ label: 'Start Module', onClick: async () =&gt; { console.log('Module started'); } })"
+        @click="primaryAction()"
+        :disabled="loading"
+        class="flex-1 bg-chrysocolla-green text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-700 text-small disabled:opacity-70 disabled:cursor-not-allowed"
+        :class="{ 'bg-chrysocolla-green-400': loading }"&gt;
+        &lt;span x-text="getButtonLabel()"&gt;Start Module&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button
+        x-data="secondaryButton({ label: 'Save for Later', onClick: async () =&gt; { console.log('Saved for later'); } })"
+        @click="secondaryAction()"
+        :disabled="processing"
+        class="flex-1 bg-transparent border border-chrysocolla-green text-chrysocolla-green font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 text-small disabled:opacity-70 disabled:cursor-not-allowed"&gt;
+        &lt;span x-text="processing ? 'Saving...' : 'Save for Later'"&gt;Save for Later&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
             </details>
@@ -889,17 +882,17 @@
               <div class="p-5 border-t border-grey-200">
                 <div class="flex flex-wrap gap-2 mb-4">
                   <span
-                    class="bg-azurite-blue-50 text-azurite-blue-800 px-2 py-1 rounded text-caption font-medium border border-azurite-blue-100"
+                    class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-azurite-blue-50 text-azurite-blue-800 border border-azurite-blue-100"
                   >
                     Beginner
                   </span>
                   <span
-                    class="bg-chrysocolla-green-50 text-chrysocolla-green-800 px-2 py-1 rounded text-caption font-medium border border-chrysocolla-green-100"
+                    class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-chrysocolla-green-50 text-chrysocolla-green-800 border border-chrysocolla-green-100"
                   >
                     Self-Care
                   </span>
                   <span
-                    class="bg-sunstone-orange-50 text-sunstone-orange-800 px-2 py-1 rounded text-caption font-medium border border-sunstone-orange-100"
+                    class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-sunstone-orange-50 text-sunstone-orange-800 border border-sunstone-orange-100"
                   >
                     15 min
                   </span>
@@ -920,21 +913,23 @@
               </summary>
               <pre
                 class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
-              ><code>&lt;div class="p-5 border-t border-grey-200"&gt;
-  &lt;div class="flex flex-wrap gap-2 mb-4"&gt;
-    &lt;span class="bg-azurite-blue-50 text-azurite-blue-800 px-2 py-1 rounded text-caption font-medium border border-azurite-blue-100"&gt;
-      Beginner
-    &lt;/span&gt;
-    &lt;span class="bg-chrysocolla-green-50 text-chrysocolla-green-800 px-2 py-1 rounded text-caption font-medium border border-chrysocolla-green-100"&gt;
-      Self-Care
-    &lt;/span&gt;
-    &lt;span class="bg-sunstone-orange-50 text-sunstone-orange-800 px-2 py-1 rounded text-caption font-medium border border-sunstone-orange-100"&gt;
-      15 min
-    &lt;/span&gt;
-  &lt;/div&gt;
-  &lt;div class="flex items-center justify-between text-caption text-grey-600"&gt;
-    &lt;span class="font-montserrat"&gt;Last updated: May 2025&lt;/span&gt;
-    &lt;span class="font-montserrat"&gt;Dr. Sarah Johnson&lt;/span&gt;
+              ><code>&lt;div class="px-5 py-4 bg-grey-50 border-t border-grey-200"&gt;
+  &lt;div class="flex flex-col space-y-3"&gt;
+    &lt;div class="flex flex-wrap gap-2"&gt;
+      &lt;span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"&gt;
+        Beginner
+      &lt;/span&gt;
+      &lt;span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"&gt;
+        Self-Care
+      &lt;/span&gt;
+      &lt;span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"&gt;
+        15 min
+      &lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="flex items-center justify-between"&gt;
+      &lt;span class="font-montserrat text-small text-grey-700"&gt;Last updated&lt;/span&gt;
+      &lt;span class="font-montserrat font-medium text-small text-azurite-blue-900"&gt;May 2025&lt;/span&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
             </details>
@@ -965,39 +960,55 @@
               Course Module Card
             </h3>
             <div
-              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-lg"
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md group hover:shadow-gentle transition-shadow duration-300"
             >
-              <!-- Header -->
+              <!-- Card Header -->
               <div class="p-5 border-b border-grey-200">
                 <div class="flex items-center justify-between mb-2">
-                  <h4
-                    class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900"
-                  >
-                    Module 1: Foundations
-                  </h4>
                   <span
-                    class="bg-azurite-blue-50 text-azurite-blue-800 px-2 py-1 rounded text-caption font-medium"
+                    class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-azurite-blue-50 text-azurite-blue-800 border border-azurite-blue-100"
                   >
+                    Course Module
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-azurite-blue-100 text-azurite-blue-800"
+                  >
+                    <div class="w-2 h-2 mr-1.5 relative">
+                      <div
+                        class="absolute inset-0 rounded-full border border-azurite-blue-400"
+                      ></div>
+                      <div
+                        class="absolute inset-0.5 rounded-full bg-azurite-blue-500"
+                        style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%)"
+                      ></div>
+                    </div>
                     In Progress
                   </span>
                 </div>
+                <h4
+                  class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
+                >
+                  Module 1: Foundations
+                </h4>
                 <p class="font-montserrat text-small text-grey-600">
                   Understanding trauma-informed design principles
                 </p>
               </div>
 
-              <!-- Body -->
+              <!-- Card Body -->
               <div class="p-5 space-y-4">
                 <p class="font-montserrat text-body text-grey-800">
                   Learn the foundational concepts that guide trauma-informed
                   design practices and their importance in creating safer
                   digital experiences.
                 </p>
+                
+                <!-- Progress Indicator -->
                 <div>
                   <div class="flex justify-between items-center mb-2">
                     <span
                       class="font-montserrat font-medium text-small text-grey-800"
-                      >Progress</span
+                      >Module Progress</span
                     >
                     <span class="font-montserrat text-caption text-grey-600"
                       >2 of 4 lessons</span
@@ -1009,22 +1020,62 @@
                       style="width: 50%"
                     ></div>
                   </div>
+                  <p class="font-montserrat text-caption text-grey-600 mt-2">
+                    Currently in lesson 3: "Creating Safe Spaces". Foundations and principles completed.
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                  >
+                    Foundations
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                  >
+                    Beginner
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                  >
+                    Essential
+                  </span>
                 </div>
               </div>
 
-              <!-- Footer -->
-              <div class="p-5 border-t border-grey-200">
-                <div class="flex flex-col sm:flex-row gap-3">
-                  <button
-                    class="flex-1 bg-chrysocolla-green text-selenite-white-50 font-montserrat font-medium py-3 px-6 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle"
-                  >
-                    Continue Learning
-                  </button>
-                  <button
-                    class="flex-1 border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-montserrat font-medium py-3 px-6 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle"
-                  >
-                    View Resources
-                  </button>
+              <!-- Card Footer -->
+              <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                <div class="flex flex-col space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-montserrat text-small text-grey-700">Estimated time</span>
+                    <span class="font-montserrat font-medium text-small text-azurite-blue-900">45 minutes</span>
+                  </div>
+                  <div class="flex space-x-2">
+                    <button
+                      x-data="primaryButton({ 
+                        label: 'Continue Learning',
+                        onClick: async () => { console.log('Continue learning clicked'); }
+                      })"
+                      @click="primaryAction()"
+                      :disabled="loading"
+                      class="flex-1 bg-chrysocolla-green text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-700 text-small disabled:opacity-70 disabled:cursor-not-allowed"
+                      :class="{ 'bg-chrysocolla-green-400': loading }"
+                    >
+                      <span x-text="getButtonLabel()">Continue Learning</span>
+                    </button>
+                    <button
+                      x-data="secondaryButton({
+                        label: 'View Resources',
+                        onClick: async () => { console.log('Resources opened'); }
+                      })"
+                      @click="secondaryAction()"
+                      :disabled="processing"
+                      class="flex-1 bg-transparent border border-chrysocolla-green text-chrysocolla-green font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 text-small disabled:opacity-70 disabled:cursor-not-allowed"
+                    >
+                      <span x-text="processing ? 'Loading...' : 'View Resources'">View Resources</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1038,7 +1089,7 @@
               Blog Post Card
             </h3>
             <div
-              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-lg"
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md group hover:shadow-gentle transition-shadow duration-300"
             >
               <!-- Content Warning Header -->
               <div
@@ -1070,10 +1121,36 @@
                 </p>
               </div>
 
-              <!-- Header -->
+              <!-- Card Header -->
               <div class="p-5 border-b border-grey-200">
+                <div class="flex items-center justify-between mb-2">
+                  <span
+                    class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-rhodochrosite-rose-50 text-rhodochrosite-rose-800 border border-rhodochrosite-rose-100"
+                  >
+                    Blog Article
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-chrysocolla-green-100 text-chrysocolla-green-800"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-3.5 w-3.5 mr-1"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                    Published
+                  </span>
+                </div>
                 <h4
-                  class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-2"
+                  class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
                 >
                   Building Resilient Design Systems
                 </h4>
@@ -1082,38 +1159,577 @@
                 </p>
               </div>
 
-              <!-- Body -->
-              <div class="p-5">
-                <p class="font-montserrat text-body text-grey-800 mb-4">
+              <!-- Card Body -->
+              <div class="p-5 space-y-4">
+                <p class="font-montserrat text-body text-grey-800">
                   Explore how integrating trauma-informed principles into design
                   systems creates more resilient and inclusive digital
                   experiences that support user wellbeing.
                 </p>
-                <div class="text-caption text-grey-600 font-montserrat">
-                  8 minute read • Dr. Sarah Johnson • Research & Insights
+                
+                <ul class="space-y-2">
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Evidence-based design principles</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Real-world implementation examples</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">User research insights</span>
+                  </li>
+                </ul>
+
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                  >
+                    Research
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                  >
+                    Design Systems
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                  >
+                    Best Practices
+                  </span>
                 </div>
               </div>
 
-              <!-- Footer -->
+              <!-- Card Footer -->
+              <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                <div class="flex flex-col space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-montserrat text-small text-grey-700">Reading time</span>
+                    <span class="font-montserrat font-medium text-small text-azurite-blue-900">8 minutes</span>
+                  </div>
+                  <div class="flex space-x-2">
+                    <button
+                      x-data="primaryButton({ 
+                        label: 'Read Article',
+                        onClick: async () => { console.log('Article opened'); }
+                      })"
+                      @click="primaryAction()"
+                      :disabled="loading"
+                      class="flex-1 bg-azurite-blue text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-azurite-blue-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-700 text-small disabled:opacity-70 disabled:cursor-not-allowed"
+                      :class="{ 'bg-azurite-blue-400': loading }"
+                    >
+                      <span x-text="getButtonLabel()">Read Article</span>
+                    </button>
+                    <button
+                      x-data="tertiaryButton({
+                        label: 'Bookmark',
+                        onClick: async () => { console.log('Article bookmarked'); }
+                      })"
+                      @click="tertiaryAction()"
+                      class="bg-transparent border border-grey-300 text-grey-700 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-grey-50 focus:outline-none focus:ring-4 focus:ring-grey-200 active:bg-grey-100 text-small"
+                    >
+                      <span x-text="confirming ? 'Bookmarked!' : 'Bookmark'">Bookmark</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service Card Example -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Service Card
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-lg group hover:shadow-gentle transition-shadow duration-300"
+            >
+              <!-- Card Header -->
+              <div class="p-5 border-b border-grey-200">
+                <div class="flex items-center justify-between mb-2">
+                  <span
+                    class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-chrysocolla-green-50 text-chrysocolla-green-800 border border-chrysocolla-green-100"
+                  >
+                    UX Research Service
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-chrysocolla-green-100 text-chrysocolla-green-800"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-3.5 w-3.5 mr-1"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                    Available
+                  </span>
+                </div>
+                <h4
+                  class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
+                >
+                  Trauma-Informed UX Audit
+                </h4>
+                <p class="font-montserrat text-small text-grey-600">
+                  Professional evaluation of your digital experience
+                </p>
+              </div>
+              
+              <!-- Card Body -->
+              <div class="p-5 space-y-4">
+                <p class="font-montserrat text-body text-grey-800">
+                  Comprehensive assessment of your digital product through a trauma-informed lens, 
+                  providing actionable recommendations for creating safer user experiences.
+                </p>
+                
+                <ul class="space-y-2">
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Detailed accessibility review</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Trauma-informed design evaluation</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Implementation roadmap</span>
+                  </li>
+                </ul>
+
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                  >
+                    Accessibility
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                  >
+                    Trauma-informed
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                  >
+                    Professional
+                  </span>
+                </div>
+              </div>
+              
+              <!-- Card Footer -->
               <div class="p-5 border-t border-grey-200">
-                <div class="flex items-center justify-between">
+                <div class="flex flex-col space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-montserrat text-small text-grey-700">Starting at</span>
+                    <span class="font-montserrat font-bold text-h4-mobile text-azurite-blue-900">$2,500</span>
+                  </div>
+                  <div class="flex space-x-2">
+                    <button
+                      x-data="primaryButton({ 
+                        label: 'Learn More',
+                        onClick: async () => { console.log('Service inquiry submitted'); }
+                      })"
+                      @click="primaryAction()"
+                      :disabled="loading"
+                      class="flex-1 bg-chrysocolla-green text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-700 text-small disabled:opacity-70 disabled:cursor-not-allowed"
+                      :class="{ 'bg-chrysocolla-green-400': loading }"
+                    >
+                      <span x-text="getButtonLabel()">Learn More</span>
+                    </button>
+                    <button
+                      x-data="secondaryButton({
+                        label: 'Contact Us',
+                        onClick: async () => { console.log('Contact form opened'); }
+                      })"
+                      @click="secondaryAction()"
+                      :disabled="processing"
+                      class="flex-1 bg-transparent border border-chrysocolla-green text-chrysocolla-green font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 text-small disabled:opacity-70 disabled:cursor-not-allowed"
+                    >
+                      <span x-text="processing ? 'Processing...' : 'Contact Us'">Contact Us</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Case Study Card Example -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Case Study Card
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-lg group hover:shadow-gentle transition-shadow duration-300"
+            >
+              <!-- Card Header -->
+              <div class="p-5 border-b border-grey-200">
+                <div class="flex items-center justify-between mb-2">
+                  <span
+                    class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-rhodochrosite-rose-50 text-rhodochrosite-rose-800 border border-rhodochrosite-rose-100"
+                  >
+                    Case Study
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-azurite-blue-100 text-azurite-blue-800"
+                  >
+                    <div class="w-2 h-2 mr-1.5 relative">
+                      <div
+                        class="absolute inset-0 rounded-full border border-azurite-blue-400"
+                      ></div>
+                      <div
+                        class="absolute inset-0.5 rounded-full bg-azurite-blue-500"
+                        style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%)"
+                      ></div>
+                    </div>
+                    In Progress
+                  </span>
+                </div>
+                <h4
+                  class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
+                >
+                  Mental Health Platform Redesign
+                </h4>
+                <p class="font-montserrat text-small text-grey-600">
+                  Applying trauma-informed design to improve user experience
+                </p>
+              </div>
+              
+              <!-- Content Warning Header -->
+              <div
+                class="bg-rhodochrosite-rose-50 border-b border-rhodochrosite-rose-200 p-4"
+              >
+                <div class="flex items-center mb-2">
+                  <svg
+                    class="h-4 w-4 text-rhodochrosite-rose mr-2"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L4.732 16.5c-.77.833.192 2.5 1.732 2.5z"
+                    />
+                  </svg>
+                  <span
+                    class="font-montserrat font-medium text-sm text-rhodochrosite-rose-800"
+                  >
+                    Content Warning
+                  </span>
+                </div>
+                <p
+                  class="font-montserrat text-small text-rhodochrosite-rose-700"
+                >
+                  This case study discusses mental health challenges and may include sensitive content about trauma and anxiety.
+                </p>
+              </div>
+              
+              <!-- Card Body -->
+              <div class="p-5 space-y-4">
+                <p class="font-montserrat text-body text-grey-800">
+                  A comprehensive redesign of a mental health platform focusing on trauma-informed 
+                  design principles to create safer, more supportive user experiences.
+                </p>
+                
+                <!-- Progress Indicator -->
+                <div>
+                  <div class="flex justify-between items-center mb-2">
+                    <span
+                      class="font-montserrat font-medium text-small text-grey-800"
+                      >Case Study Progress</span
+                    >
+                    <span class="font-montserrat text-caption text-grey-600"
+                      >Phase 2 of 4</span
+                    >
+                  </div>
+                  <div class="h-2 bg-grey-200 rounded-full overflow-hidden">
+                    <div
+                      class="h-full bg-azurite-blue-500 rounded-full transition-all duration-300"
+                      style="width: 50%"
+                    ></div>
+                  </div>
+                  <p class="font-montserrat text-caption text-grey-600 mt-2">
+                    Currently in the design development phase. Research and discovery completed.
+                  </p>
+                </div>
+
+                <ul class="space-y-2">
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">User research and interviews</span>
+                  </li>
+                  <li class="flex items-start">
+                    <div class="w-2 h-2 mr-2 mt-1.5 relative">
+                      <div class="absolute inset-0 rounded-full border border-azurite-blue-400"></div>
+                      <div class="absolute inset-0.5 rounded-full bg-azurite-blue-500" style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%)"></div>
+                    </div>
+                    <span class="font-montserrat text-small text-grey-800">Design system development</span>
+                  </li>
+                  <li class="flex items-start">
+                    <div
+                      class="w-2 h-2 mr-2 mt-1.5 rounded-full border border-grey-400 flex-shrink-0"
+                    ></div>
+                    <span class="font-montserrat text-small text-grey-600">Prototype testing</span>
+                  </li>
+                  <li class="flex items-start">
+                    <div
+                      class="w-2 h-2 mr-2 mt-1.5 rounded-full border border-grey-400 flex-shrink-0"
+                    ></div>
+                    <span class="font-montserrat text-small text-grey-600">Implementation support</span>
+                  </li>
+                </ul>
+
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-rhodochrosite-rose-50 text-rhodochrosite-rose-800 border border-rhodochrosite-rose-100"
+                  >
+                    Sensitive
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-azurite-blue-50 text-azurite-blue-800 border border-azurite-blue-100"
+                  >
+                    Research
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-chrysocolla-green-50 text-chrysocolla-green-800 border border-chrysocolla-green-100"
+                  >
+                    Design
+                  </span>
+                </div>
+              </div>
+              
+              <!-- Card Footer -->
+              <div class="p-5 border-t border-grey-200">
+                <div class="flex flex-col space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-montserrat text-small text-grey-700">Estimated reading time</span>
+                    <span class="font-montserrat font-medium text-small text-azurite-blue-900">8 minutes</span>
+                  </div>
+                  <div class="flex space-x-2">
+                    <button
+                      x-data="primaryButton({ 
+                        label: 'Read Case Study',
+                        onClick: async () => { console.log('Case study opened'); }
+                      })"
+                      @click="primaryAction()"
+                      :disabled="loading"
+                      class="flex-1 bg-azurite-blue text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-azurite-blue-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-700 text-small disabled:opacity-70 disabled:cursor-not-allowed"
+                      :class="{ 'bg-azurite-blue-400': loading }"
+                    >
+                      <span x-text="getButtonLabel()">Read Case Study</span>
+                    </button>
+                    <button
+                      x-data="tertiaryButton({
+                        label: 'Bookmark',
+                        onClick: async () => { console.log('Case study bookmarked'); }
+                      })"
+                      @click="tertiaryAction()"
+                      class="bg-transparent border border-grey-300 text-grey-700 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-grey-50 focus:outline-none focus:ring-4 focus:ring-grey-200 active:bg-grey-100 text-small"
+                    >
+                      <span x-text="confirming ? 'Bookmarked!' : 'Bookmark'">Bookmark</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Toolkit Card Example -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Toolkit Card
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-lg group hover:shadow-gentle transition-shadow duration-300"
+            >
+              <!-- Card Header -->
+              <div class="p-5 border-b border-grey-200">
+                <div class="flex items-center justify-between mb-2">
+                  <span
+                    class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-sunstone-orange-50 text-sunstone-orange-800 border border-sunstone-orange-100"
+                  >
+                    Digital Toolkit
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-sunstone-orange-100 text-sunstone-orange-800"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-3.5 w-3.5 mr-1"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
+                    </svg>
+                    Optional
+                  </span>
+                </div>
+                <h4
+                  class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
+                >
+                  Trauma-Informed Design Checklist
+                </h4>
+                <p class="font-montserrat text-small text-grey-600">
+                  Essential guidelines for creating safe digital experiences
+                </p>
+              </div>
+              
+              <!-- Card Body -->
+              <div class="p-5 space-y-4">
+                <p class="font-montserrat text-body text-grey-800">
+                  A comprehensive toolkit with practical checklists, templates, and guidelines 
+                  for implementing trauma-informed design principles in your projects.
+                </p>
+                
+                <!-- Toolkit Content Progress -->
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-montserrat font-medium text-small text-grey-800">Toolkit Completion</span>
+                    <span class="font-montserrat text-caption text-grey-600">7 of 12 resources</span>
+                  </div>
+                  
+                  <!-- Progress Steps -->
+                  <div class="flex space-x-1">
+                    <div class="h-1 rounded-full bg-chrysocolla-green-500 flex-1"></div>
+                    <div class="h-1 rounded-full bg-chrysocolla-green-500 flex-1"></div>
+                    <div class="h-1 rounded-full bg-chrysocolla-green-500 flex-1"></div>
+                    <div class="h-1 rounded-full bg-chrysocolla-green-500 flex-1"></div>
+                    <div class="h-1 rounded-full bg-chrysocolla-green-500 flex-1"></div>
+                    <div class="h-1 rounded-full bg-chrysocolla-green-500 flex-1"></div>
+                    <div class="h-1 rounded-full bg-azurite-blue-500 flex-1"></div>
+                    <div class="h-1 rounded-full bg-grey-300 flex-1"></div>
+                    <div class="h-1 rounded-full bg-grey-300 flex-1"></div>
+                    <div class="h-1 rounded-full bg-grey-300 flex-1"></div>
+                    <div class="h-1 rounded-full bg-grey-300 flex-1"></div>
+                    <div class="h-1 rounded-full bg-grey-300 flex-1"></div>
+                  </div>
+                </div>
+
+                <!-- Resource List -->
+                <ul class="space-y-2">
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Color accessibility checklist</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Content warning guidelines</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Typography best practices</span>
+                  </li>
+                  <li class="flex items-start">
+                    <div class="w-2 h-2 mr-2 mt-1.5 relative">
+                      <div class="absolute inset-0 rounded-full border border-azurite-blue-400"></div>
+                      <div class="absolute inset-0.5 rounded-full bg-azurite-blue-500" style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%)"></div>
+                    </div>
+                    <span class="font-montserrat text-small text-grey-800">Interaction design patterns</span>
+                  </li>
+                  <li class="flex items-start">
+                    <div
+                      class="w-2 h-2 mr-2 mt-1.5 rounded-full border border-grey-400 flex-shrink-0"
+                    ></div>
+                    <span class="font-montserrat text-small text-grey-600">User testing templates</span>
+                  </li>
+                </ul>
+
+                <!-- File Format Options -->
+                <div class="bg-grey-50 rounded-lg p-3">
+                  <h5 class="font-montserrat font-medium text-small text-grey-800 mb-2">Available Formats</h5>
                   <div class="flex flex-wrap gap-2">
                     <span
-                      class="bg-azurite-blue-50 text-azurite-blue-800 px-2 py-1 rounded text-caption font-medium border border-azurite-blue-100"
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
                     >
-                      Research
+                      PDF Checklist
                     </span>
                     <span
-                      class="bg-chrysocolla-green-50 text-chrysocolla-green-800 px-2 py-1 rounded text-caption font-medium border border-chrysocolla-green-100"
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
                     >
-                      Design Systems
+                      Figma Template
+                    </span>
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                    >
+                      Interactive Guide
                     </span>
                   </div>
-                  <button
-                    class="bg-chrysocolla-green text-selenite-white-50 font-montserrat font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-small"
-                  >
-                    Read Article
-                  </button>
+                </div>
+              </div>
+              
+              <!-- Card Footer -->
+              <div class="p-5 border-t border-grey-200">
+                <div class="flex flex-col space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-montserrat text-small text-grey-700">Last updated</span>
+                    <span class="font-montserrat font-medium text-small text-azurite-blue-900">2 days ago</span>
+                  </div>
+                  <div class="flex space-x-2">
+                    <button
+                      x-data="primaryButton({ 
+                        label: 'Download Toolkit',
+                        onClick: async () => { console.log('Toolkit download started'); }
+                      })"
+                      @click="primaryAction()"
+                      :disabled="loading"
+                      class="flex-1 bg-sunstone-orange text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-sunstone-orange-600 focus:outline-none focus:ring-4 focus:ring-sunstone-orange-200 active:bg-sunstone-orange-700 text-small disabled:opacity-70 disabled:cursor-not-allowed"
+                      :class="{ 'bg-sunstone-orange-400': loading }"
+                    >
+                      <span x-text="getButtonLabel()">Download Toolkit</span>
+                    </button>
+                    <button
+                      x-data="secondaryButton({
+                        label: 'Preview',
+                        onClick: async () => { console.log('Toolkit preview opened'); }
+                      })"
+                      @click="secondaryAction()"
+                      :disabled="processing"
+                      class="bg-transparent border border-sunstone-orange text-sunstone-orange font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-sunstone-orange-50 focus:outline-none focus:ring-4 focus:ring-sunstone-orange-200 active:bg-sunstone-orange-100 text-small disabled:opacity-70 disabled:cursor-not-allowed"
+                    >
+                      <span x-text="processing ? 'Loading...' : 'Preview'">Preview</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1271,10 +1887,11 @@
           </div>
         </div>
       </section>
+
     </main>
 
     <!-- Footer Structure: Systematic, reusable for all component pages -->
-    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200 px-8">
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200">
       <div
         class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
       >
@@ -1282,13 +1899,11 @@
           Trauma-informed interfaces is a project of Dr. G's Lab in
           collaboration with Festa Design Studio
         </p>
-        <div
-          class="h-6 w-12 bg-azurite-blue rounded flex items-center justify-center"
-        >
-          <span class="text-selenite-white-50 font-playfair font-bold text-xs"
-            >DG</span
-          >
-        </div>
+        <img
+          src="../../assets/dgl-logomark.svg"
+          alt="Dr. G's Lab Logomark"
+          class="h-6"
+        />
       </div>
     </footer>
   </body>

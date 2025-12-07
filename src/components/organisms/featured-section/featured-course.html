@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Courses Section Component - Trauma-Informed UI</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../../output.css" />
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Header Structure: Systematic, reusable for all component pages -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="../../../index.html" class="flex items-center space-x-2">
+          <img
+            src="../../../assets/dgl-logo.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+          />
+        </a>
+        <nav>
+          <a
+            href="atomic-components.html"
+            class="text-azurite-blue-600 hover:text-azurite-blue-700 transition-all duration-300"
+          >
+            ← Back to Main
+          </a>
+        </nav>
+      </div>
+
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Courses Section Component
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4">
+          Featured course sections designed to showcase educational offerings
+          with trauma-informed principles, providing clear pathways for learners
+          while maintaining emotional safety and predictability.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="Breadcrumb" class="max-w-4xl mx-auto mb-8">
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="../../atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+          >
+            Atomic Structure
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a
+            href="../featured-sections.html"
+            class="hover:underline text-azurite-blue-600"
+          >
+            Featured Sections
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Courses Section</li>
+      </ol>
+    </nav>
+
+    <main class="max-w-6xl mx-auto space-y-16">
+      <!-- Component Overview Section -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          id="overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Component Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            The Courses Section component is an organism-level component that
+            combines multiple atoms and molecules to create a cohesive preview
+            of available courses. It's designed to reduce decision fatigue by
+            showing only 2-3 carefully selected courses while providing a clear
+            path to explore more options.
+          </p>
+
+          <!-- Visual anatomy -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4"
+            >
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-900 mb-2"
+              >
+                Safety First
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Content warnings clearly visible without being alarming
+              </p>
+            </div>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4"
+            >
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-900 mb-2"
+              >
+                Clear Hierarchy
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Section title → description → course cards → single CTA
+              </p>
+            </div>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4"
+            >
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-900 mb-2"
+              >
+                Predictable Layout
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Consistent card structure creates familiarity and trust
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Component Variants Section -->
+      <section aria-labelledby="variants-heading">
+        <h2
+          id="variants-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Course Section Variants
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Different layouts optimized for various contexts and user needs, all
+            maintaining trauma-informed principles.
+          </p>
+
+          <!-- Variant 1: Standard Two-Card Layout -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Standard Two-Card Layout
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+            >
+              <div class="p-8 md:p-12">
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                  <h3
+                    class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-4"
+                  >
+                    Begin Your Trauma-Informed Journey
+                  </h3>
+                  <p class="font-montserrat text-grey-700 text-body">
+                    Our certification courses are designed with your emotional
+                    safety in mind. Learn at your own pace with content
+                    warnings, regular check-ins, and supportive community.
+                  </p>
+                </div>
+
+                <!-- Course Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                  <!-- Core Course Card -->
+                  <div
+                    class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow-gentle transition-all duration-300"
+                  >
+                    <div class="relative">
+                      <img
+                        src="/api/placeholder/400/240"
+                        alt="Trauma-Informed Care Foundations"
+                        class="w-full h-48 object-cover"
+                      />
+                      <span
+                        class="absolute top-4 left-4 bg-chrysocolla-green text-selenite-white-50 px-3 py-1 rounded-md text-caption font-medium"
+                      >
+                        Core Course
+                      </span>
+                    </div>
+                    <div class="p-6">
+                      <h4
+                        class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mb-2"
+                      >
+                        Trauma-Informed Care Foundations
+                      </h4>
+                      <p class="font-montserrat text-grey-700 text-body mb-4">
+                        Build a solid foundation in trauma-informed principles
+                        with self-paced modules.
+                      </p>
+                      <div
+                        class="flex items-center justify-between text-small text-grey-600"
+                      >
+                        <span>12 Modules</span>
+                        <span>6-8 weeks</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Specialized Course Card -->
+                  <div
+                    class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow-gentle transition-all duration-300"
+                  >
+                    <div class="relative">
+                      <img
+                        src="/api/placeholder/400/240"
+                        alt="Somatic Approaches to Healing"
+                        class="w-full h-48 object-cover"
+                      />
+                      <span
+                        class="absolute top-4 left-4 bg-sunstone-orange-500 text-selenite-white-50 px-3 py-1 rounded-md text-caption font-medium"
+                      >
+                        Specialization
+                      </span>
+                      <div
+                        class="absolute bottom-4 right-4 bg-rhodochrosite-rose-50 px-3 py-1 rounded-md"
+                      >
+                        <span
+                          class="font-montserrat text-caption text-rhodochrosite-rose-700"
+                          >Content Note Available</span
+                        >
+                      </div>
+                    </div>
+                    <div class="p-6">
+                      <h4
+                        class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mb-2"
+                      >
+                        Somatic Approaches to Healing
+                      </h4>
+                      <p class="font-montserrat text-grey-700 text-body mb-4">
+                        Explore body-based healing with careful attention to
+                        physical safety.
+                      </p>
+                      <div
+                        class="flex items-center justify-between text-small text-grey-600"
+                      >
+                        <span>8 Modules</span>
+                        <span>4-6 weeks</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CTA Section -->
+                <div class="text-center">
+                  <button
+                    class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-8 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 shadow-gentle"
+                  >
+                    Explore All Courses
+                  </button>
+                  <p class="font-montserrat text-small text-grey-600 mt-4">
+                    All courses include lifetime access and can be paused at any
+                    time
+                  </p>
+                </div>
+              </div>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Standard Two-Card Courses Section --&gt;
+&lt;section class="py-16 bg-selenite-white-50"&gt;
+  &lt;div class="container mx-auto px-6"&gt;
+    &lt;!-- Section Header --&gt;
+    &lt;div class="text-center max-w-3xl mx-auto mb-12"&gt;
+      &lt;h3 class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-4"&gt;
+        Begin Your Trauma-Informed Journey
+      &lt;/h3&gt;
+      &lt;p class="font-montserrat text-grey-700 text-body"&gt;
+        Our certification courses are designed with your emotional safety in mind...
+      &lt;/p&gt;
+    &lt;/div&gt;
+    
+    &lt;!-- Course Cards Grid --&gt;
+    &lt;div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12"&gt;
+      &lt;!-- Course cards here --&gt;
+    &lt;/div&gt;
+    
+    &lt;!-- CTA --&gt;
+    &lt;div class="text-center"&gt;
+      &lt;button class="bg-chrysocolla-green..."&gt;
+        Explore All Courses
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Variant 2: Three-Card Preview -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Three-Card Preview Layout
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+            >
+              <div class="p-8">
+                <div class="text-center mb-8">
+                  <h3
+                    class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-2"
+                  >
+                    Popular Courses This Month
+                  </h3>
+                  <p class="font-montserrat text-grey-700 text-small">
+                    Trending courses based on community feedback
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                  <!-- Compact Course Card 1 -->
+                  <div
+                    class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 hover:shadow-soft transition-all duration-300"
+                  >
+                    <span
+                      class="inline-block bg-chrysocolla-green-50 text-chrysocolla-green-700 px-2 py-1 rounded text-caption font-medium mb-3"
+                    >
+                      Foundation
+                    </span>
+                    <h4
+                      class="font-playfair font-bold text-grey-900 text-lg mb-2"
+                    >
+                      Trauma Basics
+                    </h4>
+                    <p class="font-montserrat text-grey-600 text-small mb-3">
+                      Essential concepts for beginners
+                    </p>
+                    <div
+                      class="flex items-center justify-between text-caption text-grey-500"
+                    >
+                      <span>6 Modules</span>
+                      <span>3 weeks</span>
+                    </div>
+                  </div>
+
+                  <!-- Compact Course Card 2 -->
+                  <div
+                    class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 hover:shadow-soft transition-all duration-300"
+                  >
+                    <span
+                      class="inline-block bg-azurite-blue-50 text-azurite-blue-700 px-2 py-1 rounded text-caption font-medium mb-3"
+                    >
+                      Advanced
+                    </span>
+                    <h4
+                      class="font-playfair font-bold text-grey-900 text-lg mb-2"
+                    >
+                      Clinical Applications
+                    </h4>
+                    <p class="font-montserrat text-grey-600 text-small mb-3">
+                      For practicing therapists
+                    </p>
+                    <div
+                      class="flex items-center justify-between text-caption text-grey-500"
+                    >
+                      <span>12 Modules</span>
+                      <span>8 weeks</span>
+                    </div>
+                  </div>
+
+                  <!-- Compact Course Card 3 -->
+                  <div
+                    class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 hover:shadow-soft transition-all duration-300"
+                  >
+                    <span
+                      class="inline-block bg-sunstone-orange-50 text-sunstone-orange-700 px-2 py-1 rounded text-caption font-medium mb-3"
+                    >
+                      Special
+                    </span>
+                    <h4
+                      class="font-playfair font-bold text-grey-900 text-lg mb-2"
+                    >
+                      Self-Care Practices
+                    </h4>
+                    <p class="font-montserrat text-grey-600 text-small mb-3">
+                      For caregivers and helpers
+                    </p>
+                    <div
+                      class="flex items-center justify-between text-caption text-grey-500"
+                    >
+                      <span>4 Modules</span>
+                      <span>2 weeks</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="text-center">
+                  <a
+                    href="#"
+                    class="text-azurite-blue-600 hover:text-azurite-blue-700 font-montserrat font-medium"
+                  >
+                    View All Courses →
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Variant 3: Single Featured Course -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Single Featured Course
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+            >
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-0">
+                <div class="relative aspect-video md:aspect-auto">
+                  <img
+                    src="/api/placeholder/600/400"
+                    alt="Featured course"
+                    class="w-full h-full object-cover"
+                  />
+                  <span
+                    class="absolute top-6 left-6 bg-chrysocolla-green text-selenite-white-50 px-4 py-2 rounded-md text-small font-medium"
+                  >
+                    New Course
+                  </span>
+                </div>
+                <div class="p-8 md:p-12">
+                  <h3
+                    class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-4"
+                  >
+                    Trauma-Informed Leadership
+                  </h3>
+                  <p class="font-montserrat text-grey-700 text-body mb-6">
+                    Learn to create psychologically safe environments and lead
+                    with empathy. This comprehensive course covers
+                    organizational trauma, secondary stress, and building
+                    resilient teams.
+                  </p>
+                  <ul class="space-y-2 mb-6">
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                        >✓</span
+                      >
+                      <span class="font-montserrat text-small text-grey-700"
+                        >16 self-paced modules</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                        >✓</span
+                      >
+                      <span class="font-montserrat text-small text-grey-700"
+                        >Certificate of completion</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                        >✓</span
+                      >
+                      <span class="font-montserrat text-small text-grey-700"
+                        >Monthly live Q&A sessions</span
+                      >
+                    </li>
+                  </ul>
+                  <button
+                    class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200"
+                  >
+                    Enroll Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Implementation Guidelines Section -->
+      <section aria-labelledby="guidelines-heading">
+        <h2
+          id="guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- Trauma-Informed Principles -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Trauma-Informed Design Decisions
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-montserrat font-medium text-grey-800 mb-2">
+                  Content Presentation
+                </h4>
+                <ul class="space-y-2">
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span class="font-montserrat text-small text-grey-700"
+                      >Limit to 2-3 courses to prevent overwhelm</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span class="font-montserrat text-small text-grey-700"
+                      >Show duration and module count upfront</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span class="font-montserrat text-small text-grey-700"
+                      >Include reassuring copy about pace and flexibility</span
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="font-montserrat font-medium text-grey-800 mb-2">
+                  Safety Features
+                </h4>
+                <ul class="space-y-2">
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span class="font-montserrat text-small text-grey-700"
+                      >Content notes in rhodochrosite-rose for visibility</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span class="font-montserrat text-small text-grey-700"
+                      >Clear course type badges (Core, Advanced, etc.)</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2 mt-0.5"
+                      >•</span
+                    >
+                    <span class="font-montserrat text-small text-grey-700"
+                      >Emphasize self-paced learning and pause options</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessibility Considerations -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Accessibility Implementation
+            </h3>
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+            >
+              <ul class="space-y-3">
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green-600 mr-2 mt-0.5">✓</span>
+                  <span class="font-montserrat text-body text-grey-800"
+                    ><strong>Semantic Structure:</strong> Use section and
+                    article tags appropriately</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green-600 mr-2 mt-0.5">✓</span>
+                  <span class="font-montserrat text-body text-grey-800"
+                    ><strong>Image Alt Text:</strong> Descriptive alt text for
+                    all course images</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green-600 mr-2 mt-0.5">✓</span>
+                  <span class="font-montserrat text-body text-grey-800"
+                    ><strong>Focus Management:</strong> Clear focus states on
+                    interactive elements</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green-600 mr-2 mt-0.5">✓</span>
+                  <span class="font-montserrat text-body text-grey-800"
+                    ><strong>Color Contrast:</strong> All text meets WCAG 2.1 AA
+                    standards</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green-600 mr-2 mt-0.5">✓</span>
+                  <span class="font-montserrat text-body text-grey-800"
+                    ><strong>Screen Reader Support:</strong> Proper heading
+                    hierarchy and ARIA labels</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Usage Best Practices -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Usage Best Practices
+            </h3>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4 class="font-montserrat font-medium text-grey-800 mb-3">
+                  Homepage Usage
+                </h4>
+                <p class="font-montserrat text-small text-grey-700">
+                  Use the two-card layout to showcase one core and one
+                  specialized course
+                </p>
+              </div>
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4 class="font-montserrat font-medium text-grey-800 mb-3">
+                  Landing Pages
+                </h4>
+                <p class="font-montserrat text-small text-grey-700">
+                  Single featured course works best for campaign-specific pages
+                </p>
+              </div>
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4 class="font-montserrat font-medium text-grey-800 mb-3">
+                  Course Hub
+                </h4>
+                <p class="font-montserrat text-small text-grey-700">
+                  Three-card preview for quick browsing of popular options
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Structure: Systematic, reusable for all component pages -->
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="../../../assets/dgl-logomark.svg"
+          alt="Dr. G's Lab"
+          class="h-8 w-auto"
+        />
+      </div>
+    </footer>
+  </body>
+</html>

@@ -18,6 +18,7 @@ The Secondary Button provides alternative or supplementary actions in the trauma
 - **Border Color**: `chrysocolla-green` - Calming, encouraging green
 - **Text Color**: `chrysocolla-green` - Matches border for consistency
 - **Hover Background**: `chrysocolla-green-50` - Subtle background on hover
+- **Active/Clicked State**: `chrysocolla-green-100` - Slightly darker background for click feedback
 - **Background**: Transparent by default
 - **Tooltip**: `selenite-white-50` background with `grey-800` text
 
@@ -146,17 +147,12 @@ x-data="{ hover: false, focused: false }"
 - **Extra Large (xl)**: `h-7 w-7` (28px × 28px)
 - **Full Width**: `h-6 w-6` (24px × 24px)
 
-### 5. Click Handler with Gentle Feedback
+### 5. Click Handler with CSS Active States
 
 ```javascript
 // Alpine.js component definition
 Alpine.data("secondaryButton", () => ({
-  processing: false,
-
   async secondaryAction() {
-    // Provide subtle visual feedback
-    this.processing = true;
-
     try {
       // Execute secondary action
       await this.handleSecondaryAction();
@@ -166,8 +162,6 @@ Alpine.data("secondaryButton", () => ({
     } catch (error) {
       // Non-intrusive error handling
       this.handleError(error);
-    } finally {
-      this.processing = false;
     }
   },
 
@@ -190,7 +184,8 @@ Alpine.data("secondaryButton", () => ({
 
 **Implementation Details**:
 
-- **Subtle Processing States**: Less prominent than primary button loading
+- **Immediate Click Feedback**: CSS active states (`active:bg-chrysocolla-green-100 active:scale-[0.98]`) provide instant visual confirmation
+- **No Loading States**: Buttons maintain clean interaction without loading spinners or processing states
 - **Non-Intrusive Feedback**: Gentle success and error indications
 - **Optional Nature**: Reinforces that action is supplementary
 - **Async Support**: Handles asynchronous operations smoothly
@@ -310,52 +305,48 @@ Secondary button interactions emphasize subtlety and reduced visual pressure:
     @focus="focused = true"
     @blur="focused = false"
     @click="secondaryAction()"
-    class="border-2 border-chrysocolla-green text-chrysocolla-green rounded-md transition-all duration-300 flex items-center justify-center space-x-2"
+    class="border-2 border-chrysocolla-green text-chrysocolla-green rounded-md transition-all duration-300 flex items-center justify-center space-x-2 hover:scale-[1.02] hover:bg-chrysocolla-green-50 active:bg-chrysocolla-green-100 active:scale-[0.98]"
     :class="{
       'px-sm py-xs text-small min-h-[44px] min-w-[44px]': size === 'sm',
       'px-md py-sm text-base min-h-[44px]': size === 'md',
       'px-lg py-md text-h4-mobile md:text-h4-tablet lg:text-h4-desktop min-h-[52px]': size === 'lg',
       'px-xl py-lg text-h3-mobile md:text-h3-tablet lg:text-h3-desktop min-h-[60px]': size === 'xl',
       'w-full': fullWidth,
-      'bg-chrysocolla-green-50': hover || focused,
-      'opacity-75 cursor-wait': processing,
-      'border-chrysocolla-green-300': processing
+      'bg-chrysocolla-green-50': hover || focused
     }"
-    :disabled="processing"
     :aria-label="ariaLabel"
   >
-    <!-- Processing indicator (subtle) -->
+    <!-- Button text -->
+    <span x-text="label"></span>
+    
+    <!-- Right-side hover arrow -->
     <svg
-      x-show="processing"
-      class="animate-pulse h-4 w-4 mr-2"
-      fill="currentColor"
-      viewBox="0 0 20 20"
-    >
-      <circle cx="10" cy="10" r="2"></circle>
-    </svg>
-
-    <!-- Icon (if present) -->
-    <svg
-      x-show="!processing && icon"
+      x-show="hover"
+      x-transition:enter="transition ease-out duration-300"
+      x-transition:enter-start="opacity-0 transform translate-x-1"
+      x-transition:enter-end="opacity-100 transform translate-x-0"
+      xmlns="http://www.w3.org/2000/svg"
       :class="{
         'h-4 w-4': size === 'sm',
         'h-5 w-5': size === 'md',
         'h-6 w-6': size === 'lg',
-        'h-7 w-7': size === 'xl'
+        'h-7 w-7': size === 'xl',
+        'h-6 w-6': size === 'full'
       }"
       viewBox="0 0 20 20"
       fill="currentColor"
     >
-      <!-- Dynamic icon path based on icon prop -->
+      <path
+        fill-rule="evenodd"
+        d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+        clip-rule="evenodd"
+      />
     </svg>
-
-    <!-- Button text -->
-    <span x-text="label"></span>
   </button>
 
   <!-- Enhanced Tooltip -->
   <div
-    x-show="(hover || focused) && !processing"
+    x-show="hover || focused"
     x-transition:enter="transition ease-out duration-300"
     x-transition:enter-start="opacity-0 transform -translate-y-2"
     x-transition:enter-end="opacity-100 transform translate-y-0"
@@ -373,21 +364,15 @@ Secondary button interactions emphasize subtlety and reduced visual pressure:
       size: config.size || "md",
       label: config.label || "Continue Secondary",
       tooltip: config.tooltip || "Alternative option available",
-      icon: config.icon || null,
       fullWidth: config.fullWidth || false,
       ariaLabel: config.ariaLabel || "Secondary action button",
 
       // State
       hover: false,
       focused: false,
-      processing: false,
 
       // Methods
       async secondaryAction() {
-        if (this.processing) return;
-
-        this.processing = true;
-
         try {
           // Call custom action handler if provided
           if (config.onClick) {
@@ -399,8 +384,6 @@ Secondary button interactions emphasize subtlety and reduced visual pressure:
         } catch (error) {
           console.error("Secondary action failed:", error);
           this.handleError(error);
-        } finally {
-          this.processing = false;
         }
       },
 
@@ -514,7 +497,7 @@ Secondary button interactions emphasize subtlety and reduced visual pressure:
 ### ARIA Support
 
 ```html
-aria-label="Secondary action - Save progress for later" :disabled="processing"
+aria-label="Secondary action - Save progress for later"
 role="button" tabindex="0"
 ```
 
@@ -528,7 +511,7 @@ role="button" tabindex="0"
 ### Screen Reader Support
 
 - Descriptive aria-labels indicating optional nature
-- Processing state announcements
+- Active state confirmation
 - Clear distinction from primary actions
 - Alternative action context
 
@@ -572,7 +555,7 @@ role="button" tabindex="0"
 - Use descriptive labels that indicate optional nature
 - Ensure sufficient color contrast for border and text
 - Test with screen readers for clear differentiation
-- Provide meaningful processing states
+- Provide immediate click feedback with active states
 - Consider placement relative to primary actions
 
 ## State Management
@@ -582,7 +565,7 @@ role="button" tabindex="0"
 - **Default**: Ready for interaction, transparent background
 - **Hover**: Subtle background color appears
 - **Focus**: Background color with focus indicators
-- **Processing**: Subtle animation, reduced opacity
+- **Active/Clicked**: Subtle background change and scale-down for click feedback
 - **Disabled**: Temporarily unavailable
 - **Success**: Brief positive feedback (subtle)
 - **Error**: Gentle error state (non-intrusive)
@@ -591,7 +574,7 @@ role="button" tabindex="0"
 
 ```javascript
 // State flow example
-idle → hover/focus → click → processing → success/error → idle
+idle → hover/focus → click → active → success/error → idle
 ```
 
 ## Visual Hierarchy Principles
@@ -624,7 +607,7 @@ idle → hover/focus → click → processing → success/error → idle
 - [ ] Button responds to click/tap
 - [ ] Hover states show subtle background
 - [ ] Focus states work with keyboard navigation
-- [ ] Processing states display correctly
+- [ ] Active/clicked states provide immediate feedback
 - [ ] Tooltip appears on hover and focus
 - [ ] Responsive sizing works across breakpoints
 - [ ] Border visibility maintained in all states
@@ -636,7 +619,7 @@ idle → hover/focus → click → processing → success/error → idle
 - [ ] Focus visible with background change
 - [ ] Touch target meets minimum size requirements
 - [ ] Color contrast sufficient for border and text
-- [ ] Processing states announced to screen readers
+- [ ] Active states provide clear click confirmation
 
 ### Visual Design
 

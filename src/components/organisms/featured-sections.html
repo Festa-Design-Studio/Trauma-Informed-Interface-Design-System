@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../output.css" />
+    <title>Featured Section Components - Trauma-Informed Design System</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <div class="flex items-center justify-between mb-8">
+        <a href="../../index.html" class="flex items-center space-x-2">
+          <img
+            src="../../assets/dgl-logo.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+          />
+        </a>
+        <nav>
+          <a
+            href="atomic-components.html"
+            class="text-azurite-blue-600 hover:text-azurite-blue-700 transition-all duration-300"
+          >
+            ← Back to Main
+          </a>
+        </nav>
+      </div>
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Featured Section Components
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4">
+          Organism-level preview sections designed for homepage and landing
+          pages. Each section provides a curated glimpse of content with
+          trauma-informed design principles.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="Breadcrumb" class="max-w-4xl mx-auto mb-8">
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="../../atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+            >Atomic Structure</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Featured Sections</li>
+      </ol>
+    </nav>
+
+    <main class="max-w-6xl mx-auto space-y-16">
+      <!-- 1. Featured Courses Section -->
+      <section aria-labelledby="courses-section-heading">
+        <h2
+          id="courses-section-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          1. Featured Courses Section
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            A preview section showcasing core and specialized courses with clear
+            CTAs and trauma-informed considerations.
+          </p>
+
+          <!-- Component Preview -->
+          <div
+            class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+          >
+            <div class="p-8 md:p-12">
+              <!-- Section Header -->
+              <div class="text-center max-w-3xl mx-auto mb-12">
+                <h3
+                  class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-4"
+                >
+                  Begin Your Trauma-Informed Journey
+                </h3>
+                <p class="font-montserrat text-grey-700 text-body">
+                  Our certification courses are designed with your emotional
+                  safety in mind. Learn at your own pace with content warnings,
+                  regular check-ins, and supportive community.
+                </p>
+              </div>
+
+              <!-- Course Cards -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <!-- Core Course Card -->
+                <div
+                  class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow-gentle transition-all duration-300"
+                >
+                  <div class="relative">
+                    <img
+                      src="/api/placeholder/400/240"
+                      alt="Trauma-Informed Care Foundations"
+                      class="w-full h-48 object-cover"
+                    />
+                    <span
+                      class="absolute top-4 left-4 bg-chrysocolla-green text-selenite-white-50 px-3 py-1 rounded-md text-caption font-medium"
+                    >
+                      Core Course
+                    </span>
+                  </div>
+                  <div class="p-6">
+                    <h4
+                      class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mb-2"
+                    >
+                      Trauma-Informed Care Foundations
+                    </h4>
+                    <p class="font-montserrat text-grey-700 text-body mb-4">
+                      Build a solid foundation in trauma-informed principles
+                      with self-paced modules.
+                    </p>
+                    <div
+                      class="flex items-center justify-between text-small text-grey-600"
+                    >
+                      <span>12 Modules</span>
+                      <span>6-8 weeks</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Specialized Course Card -->
+                <div
+                  class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow-gentle transition-all duration-300"
+                >
+                  <div class="relative">
+                    <img
+                      src="/api/placeholder/400/240"
+                      alt="Somatic Approaches to Healing"
+                      class="w-full h-48 object-cover"
+                    />
+                    <span
+                      class="absolute top-4 left-4 bg-sunstone-orange-500 text-selenite-white-50 px-3 py-1 rounded-md text-caption font-medium"
+                    >
+                      Specialization
+                    </span>
+                    <div
+                      class="absolute bottom-4 right-4 bg-rhodochrosite-rose-50 px-3 py-1 rounded-md"
+                    >
+                      <span
+                        class="font-montserrat text-caption text-rhodochrosite-rose-700"
+                        >Content Note Available</span
+                      >
+                    </div>
+                  </div>
+                  <div class="p-6">
+                    <h4
+                      class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mb-2"
+                    >
+                      Somatic Approaches to Healing
+                    </h4>
+                    <p class="font-montserrat text-grey-700 text-body mb-4">
+                      Explore body-based healing with careful attention to
+                      physical safety.
+                    </p>
+                    <div
+                      class="flex items-center justify-between text-small text-grey-600"
+                    >
+                      <span>8 Modules</span>
+                      <span>4-6 weeks</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CTA Section -->
+              <div class="text-center">
+                <button
+                  class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-8 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 shadow-gentle"
+                >
+                  Explore All Courses
+                </button>
+                <p class="font-montserrat text-small text-grey-600 mt-4">
+                  All courses include lifetime access and can be paused at any
+                  time
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Code Example -->
+          <details class="bg-grey-50 rounded p-4">
+            <summary
+              class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+            >
+              View Code
+            </summary>
+            <pre
+              class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+            ><code>&lt;section class="py-16 bg-selenite-white-50"&gt;
+  &lt;div class="container mx-auto px-6"&gt;
+    &lt;!-- Section Header --&gt;
+    &lt;div class="text-center max-w-3xl mx-auto mb-12"&gt;
+      &lt;h3 class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-4"&gt;
+        Begin Your Trauma-Informed Journey
+      &lt;/h3&gt;
+      &lt;p class="font-montserrat text-grey-700 text-body"&gt;
+        Our certification courses are designed with your emotional safety in mind...
+      &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;!-- Course cards and CTA... --&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+          </details>
+        </div>
+      </section>
+
+      <!-- 2. Featured Services Section -->
+      <section aria-labelledby="services-section-heading">
+        <h2
+          id="services-section-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          2. Featured Services Section
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            A preview of key services with icon-based cards and clear value
+            propositions.
+          </p>
+
+          <!-- Component Preview -->
+          <div
+            class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+          >
+            <div class="p-8 md:p-12">
+              <!-- Section Header -->
+              <div class="text-center max-w-3xl mx-auto mb-12">
+                <h3
+                  class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-4"
+                >
+                  Transform Your Practice
+                </h3>
+                <p class="font-montserrat text-grey-700 text-body">
+                  Evidence-based services designed to help healthcare
+                  professionals and organizations implement trauma-informed care
+                  with confidence and compassion.
+                </p>
+              </div>
+
+              <!-- Service Cards -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <!-- Service 1 -->
+                <div
+                  class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center hover:shadow-soft transition-all duration-300"
+                >
+                  <div
+                    class="w-16 h-16 bg-chrysocolla-green-100 rounded-full flex items-center justify-center mx-auto mb-4"
+                  >
+                    <svg
+                      class="w-8 h-8 text-chrysocolla-green-600"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                      ></path>
+                    </svg>
+                  </div>
+                  <h4
+                    class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mb-2"
+                  >
+                    Professional Training
+                  </h4>
+                  <p class="font-montserrat text-grey-700 text-small">
+                    Certification programs for healthcare professionals
+                  </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div
+                  class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center hover:shadow-soft transition-all duration-300"
+                >
+                  <div
+                    class="w-16 h-16 bg-azurite-blue-100 rounded-full flex items-center justify-center mx-auto mb-4"
+                  >
+                    <svg
+                      class="w-8 h-8 text-azurite-blue-600"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <h4
+                    class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mb-2"
+                  >
+                    Consultation
+                  </h4>
+                  <p class="font-montserrat text-grey-700 text-small">
+                    Expert guidance for organizational transformation
+                  </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div
+                  class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center hover:shadow-soft transition-all duration-300"
+                >
+                  <div
+                    class="w-16 h-16 bg-sunstone-orange-100 rounded-full flex items-center justify-center mx-auto mb-4"
+                  >
+                    <svg
+                      class="w-8 h-8 text-sunstone-orange-600"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <h4
+                    class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mb-2"
+                  >
+                    Resource Development
+                  </h4>
+                  <p class="font-montserrat text-grey-700 text-small">
+                    Custom materials for trauma-informed practice
+                  </p>
+                </div>
+              </div>
+
+              <!-- CTA Section -->
+              <div class="text-center">
+                <button
+                  class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-8 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 shadow-gentle"
+                >
+                  Discover Our Services
+                </button>
+                <p class="font-montserrat text-small text-grey-600 mt-4">
+                  Free consultation available for all services
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Featured Blog Section -->
+      <section aria-labelledby="blog-section-heading">
+        <h2
+          id="blog-section-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          3. Featured Blog Section
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            A preview of recent blog posts with content warnings and author
+            information.
+          </p>
+
+          <!-- Component Preview -->
+          <div
+            class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+          >
+            <div class="p-8 md:p-12">
+              <!-- Section Header -->
+              <div class="text-center max-w-3xl mx-auto mb-12">
+                <h3
+                  class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-4"
+                >
+                  Latest Insights & Research
+                </h3>
+                <p class="font-montserrat text-grey-700 text-body">
+                  Stay informed with evidence-based articles, practical guides,
+                  and thoughtful perspectives on trauma-informed care.
+                </p>
+              </div>
+
+              <!-- Blog Cards -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <!-- Blog Card 1 -->
+                <article
+                  class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow-gentle transition-all duration-300"
+                >
+                  <div class="relative aspect-video">
+                    <img
+                      src="/api/placeholder/400/225"
+                      alt="Blog post thumbnail"
+                      class="w-full h-full object-cover"
+                    />
+                    <span
+                      class="absolute top-4 left-4 bg-azurite-blue-600 text-selenite-white-50 px-3 py-1 rounded-md text-caption font-medium"
+                    >
+                      Research
+                    </span>
+                  </div>
+                  <div class="p-6">
+                    <time class="font-montserrat text-caption text-grey-600"
+                      >June 15, 2025</time
+                    >
+                    <h4
+                      class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mt-2 mb-3"
+                    >
+                      Neuroplasticity and Trauma Recovery
+                    </h4>
+                    <p
+                      class="font-montserrat text-grey-700 text-small line-clamp-2"
+                    >
+                      Recent research reveals promising insights into healing...
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Blog Card 2 -->
+                <article
+                  class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow-gentle transition-all duration-300"
+                >
+                  <div class="relative aspect-video">
+                    <img
+                      src="/api/placeholder/400/225"
+                      alt="Blog post thumbnail"
+                      class="w-full h-full object-cover"
+                    />
+                    <span
+                      class="absolute top-4 left-4 bg-chrysocolla-green-600 text-selenite-white-50 px-3 py-1 rounded-md text-caption font-medium"
+                    >
+                      Practice
+                    </span>
+                    <div
+                      class="absolute bottom-4 left-4 bg-rhodochrosite-rose-50 px-3 py-1 rounded-md"
+                    >
+                      <span
+                        class="font-montserrat text-caption text-rhodochrosite-rose-700"
+                        >Content Note</span
+                      >
+                    </div>
+                  </div>
+                  <div class="p-6">
+                    <time class="font-montserrat text-caption text-grey-600"
+                      >June 12, 2025</time
+                    >
+                    <h4
+                      class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mt-2 mb-3"
+                    >
+                      Creating Safety in Virtual Sessions
+                    </h4>
+                    <p
+                      class="font-montserrat text-grey-700 text-small line-clamp-2"
+                    >
+                      Practical strategies for digital therapy spaces...
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Blog Card 3 -->
+                <article
+                  class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow-gentle transition-all duration-300"
+                >
+                  <div class="relative aspect-video">
+                    <img
+                      src="/api/placeholder/400/225"
+                      alt="Blog post thumbnail"
+                      class="w-full h-full object-cover"
+                    />
+                    <span
+                      class="absolute top-4 left-4 bg-sunstone-orange-600 text-selenite-white-50 px-3 py-1 rounded-md text-caption font-medium"
+                    >
+                      Resources
+                    </span>
+                  </div>
+                  <div class="p-6">
+                    <time class="font-montserrat text-caption text-grey-600"
+                      >June 10, 2025</time
+                    >
+                    <h4
+                      class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mt-2 mb-3"
+                    >
+                      Free Grounding Exercises
+                    </h4>
+                    <p
+                      class="font-montserrat text-grey-700 text-small line-clamp-2"
+                    >
+                      Accessible techniques for daily practice...
+                    </p>
+                  </div>
+                </article>
+              </div>
+
+              <!-- CTA Section -->
+              <div class="text-center">
+                <button
+                  class="border-2 border-chrysocolla-green text-chrysocolla-green font-medium py-3 px-8 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 shadow-gentle"
+                >
+                  Read All Articles
+                </button>
+                <p class="font-montserrat text-small text-grey-600 mt-4">
+                  New insights published weekly • Content warnings provided
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Featured Toolkit Section -->
+      <section aria-labelledby="toolkit-section-heading">
+        <h2
+          id="toolkit-section-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          4. Featured Toolkit Section
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            A preview of available resources and toolkits with download
+            indicators.
+          </p>
+
+          <!-- Component Preview -->
+          <div
+            class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+          >
+            <div class="p-8 md:p-12">
+              <!-- Section Header -->
+              <div class="text-center max-w-3xl mx-auto mb-12">
+                <h3
+                  class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-4"
+                >
+                  Free Resources & Tools
+                </h3>
+                <p class="font-montserrat text-grey-700 text-body">
+                  Evidence-based resources to support your trauma-informed
+                  practice. Download and use immediately in your work.
+                </p>
+              </div>
+
+              <!-- Toolkit Cards -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <!-- Toolkit 1 -->
+                <div
+                  class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 hover:shadow-soft transition-all duration-300"
+                >
+                  <div class="flex items-start justify-between mb-4">
+                    <div
+                      class="w-12 h-12 bg-chrysocolla-green-100 rounded-lg flex items-center justify-center"
+                    >
+                      <svg
+                        class="w-6 h-6 text-chrysocolla-green-600"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                        ></path>
+                      </svg>
+                    </div>
+                    <span
+                      class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-3 py-1 rounded-md text-caption font-medium"
+                    >
+                      Free
+                    </span>
+                  </div>
+                  <h4
+                    class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mb-2"
+                  >
+                    Grounding Techniques Workbook
+                  </h4>
+                  <p class="font-montserrat text-grey-700 text-small mb-4">
+                    28-page comprehensive guide with exercises and practice logs
+                  </p>
+                  <div class="flex items-center justify-between">
+                    <span class="font-montserrat text-caption text-grey-600"
+                      >PDF • 2.4 MB</span
+                    >
+                    <button
+                      class="text-azurite-blue-600 hover:text-azurite-blue-700 font-montserrat text-small font-medium"
+                    >
+                      Download →
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Toolkit 2 -->
+                <div
+                  class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 hover:shadow-soft transition-all duration-300"
+                >
+                  <div class="flex items-start justify-between mb-4">
+                    <div
+                      class="w-12 h-12 bg-sunstone-orange-100 rounded-lg flex items-center justify-center"
+                    >
+                      <svg
+                        class="w-6 h-6 text-sunstone-orange-600"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                        ></path>
+                      </svg>
+                    </div>
+                    <span
+                      class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-3 py-1 rounded-md text-caption font-medium"
+                    >
+                      Free
+                    </span>
+                  </div>
+                  <h4
+                    class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900 mb-2"
+                  >
+                    Self-Care Planning Guide
+                  </h4>
+                  <p class="font-montserrat text-grey-700 text-small mb-4">
+                    Structured approach to sustainable self-care practices
+                  </p>
+                  <div class="flex items-center justify-between">
+                    <span class="font-montserrat text-caption text-grey-600"
+                      >PDF + Templates</span
+                    >
+                    <button
+                      class="text-azurite-blue-600 hover:text-azurite-blue-700 font-montserrat text-small font-medium"
+                    >
+                      Download →
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CTA Section -->
+              <div class="text-center">
+                <button
+                  class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-8 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 shadow-gentle"
+                >
+                  Browse All Resources
+                </button>
+                <p class="font-montserrat text-small text-grey-600 mt-4">
+                  50+ free resources available • Updated monthly
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Implementation Guidelines -->
+      <section aria-labelledby="guidelines-heading">
+        <h2
+          id="guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- Trauma-Informed Principles -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Trauma-Informed Design Decisions
+            </h3>
+            <ul class="space-y-3">
+              <li
+                class="font-montserrat text-sm text-grey-700 flex items-start"
+              >
+                <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                <span
+                  ><strong>Limited choices:</strong> Show only 2-3 items to
+                  prevent decision fatigue</span
+                >
+              </li>
+              <li
+                class="font-montserrat text-sm text-grey-700 flex items-start"
+              >
+                <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                <span
+                  ><strong>Clear hierarchy:</strong> Section title → description
+                  → content → CTA</span
+                >
+              </li>
+              <li
+                class="font-montserrat text-sm text-grey-700 flex items-start"
+              >
+                <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                <span
+                  ><strong>Safety messaging:</strong> Include reassuring copy
+                  about pace and support</span
+                >
+              </li>
+              <li
+                class="font-montserrat text-sm text-grey-700 flex items-start"
+              >
+                <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                <span
+                  ><strong>Content warnings:</strong> Visible but non-alarming
+                  placement</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Accessibility Considerations -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Accessibility Implementation
+            </h3>
+            <ul class="space-y-3">
+              <li
+                class="font-montserrat text-sm text-grey-700 flex items-start"
+              >
+                <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                Section landmarks with aria-labelledby
+              </li>
+              <li
+                class="font-montserrat text-sm text-grey-700 flex items-start"
+              >
+                <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                Descriptive headings in logical order (h2 → h3 → h4)
+              </li>
+              <li
+                class="font-montserrat text-sm text-grey-700 flex items-start"
+              >
+                <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                Alt text for all images including decorative indicators
+              </li>
+              <li
+                class="font-montserrat text-sm text-grey-700 flex items-start"
+              >
+                <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                Color contrast meets WCAG 2.1 AA standards
+              </li>
+            </ul>
+          </div>
+
+          <!-- Usage Best Practices -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Usage Best Practices
+            </h3>
+            <div class="bg-grey-50 rounded p-4">
+              <p class="font-montserrat text-sm text-grey-700">
+                Featured sections should appear on homepage and landing pages to
+                provide a curated preview of content. Keep each section focused
+                on a single content type and include a clear path to explore
+                more. Always include supportive messaging that reinforces safety
+                and user control.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="../../assets/dgl-logomark.svg"
+          alt="Dr. G's Lab"
+          class="h-8 w-auto"
+        />
+      </div>
+    </footer>
+  </body>
+</html>

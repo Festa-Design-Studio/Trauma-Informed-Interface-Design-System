@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="/src/output.css" />
+    <link rel="stylesheet" href="../../output.css" />
     <title>Course Registration - Trauma-Informed UI</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
@@ -30,9 +30,9 @@
     <header class="max-w-4xl mx-auto mb-8">
       <!-- Logo and Brand Section -->
       <div class="flex items-center justify-between mb-8">
-        <a href="/src/index.html" class="flex items-center space-x-2">
+        <a href="../../index.html" class="flex items-center space-x-2">
           <img
-            src="/src/assets/dgl-logomark.svg"
+            src="../../assets/dgl-logomark.svg"
             alt="Dr. G's Lab Logo"
             class="h-20 w-auto md:h-28"
             aria-label="Dr. G's Lab Logo"
@@ -40,7 +40,7 @@
         </a>
         <nav>
           <a
-            href="/src/index.html"
+            href="../../index.html"
             class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
           >
             ← Back to Main
@@ -73,7 +73,7 @@
       >
         <li>
           <a
-            href="/src/components/atomic-structure.html"
+            href="../../components/atomic-structure.html"
             class="hover:underline text-azurite-blue-600"
             >Atomic Structure</a
           >
@@ -90,14 +90,14 @@
     </nav>
 
     <!-- Main content -->
-    <main class="max-w-4xl mx-auto space-y-16">
+    <main class="max-w-5xl mx-auto space-y-16">
       <!-- Component Overview -->
       <section aria-labelledby="overview-heading">
         <h2
           id="overview-heading"
           class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
         >
-          Course Registration Organism Overview
+          Overview
         </h2>
         <div class="bg-selenite-white-100 rounded-lg p-8">
           <p class="font-montserrat text-grey-800 text-body mb-8">
@@ -165,79 +165,129 @@
             class="bg-gradient-to-r from-selenite-white-50 to-selenite-white-100 px-8 py-6 border-b border-grey-200"
           >
             <div class="max-w-2xl mx-auto">
-              <h3
-                class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4 text-center"
-              >
-                Course Registration
-              </h3>
               <div class="flex items-center justify-between mb-4">
-                <div
-                  class="flex items-center"
-                  :class="currentStep >= 1 ? 'text-chrysocolla-green' : 'text-grey-400'"
+                <h3
+                  class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop"
                 >
-                  <div
-                    class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium border-2"
-                    :class="currentStep >= 1 ? 'bg-chrysocolla-green text-selenite-white-50 border-chrysocolla-green' : 'border-grey-300'"
-                  >
-                    1
-                  </div>
-                  <span class="ml-2 font-montserrat text-sm">Course Info</span>
-                </div>
-                <div class="flex-1 mx-4">
-                  <div
-                    class="h-2 rounded-full"
-                    :class="currentStep >= 2 ? 'bg-chrysocolla-green' : 'bg-grey-200'"
-                  ></div>
-                </div>
+                  Course Registration
+                </h3>
+                <span
+                  class="font-montserrat text-sm text-grey-600"
+                  x-text="'Step ' + currentStep + ' of 4 - Take your time'"
+                ></span>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="w-full bg-grey-200 rounded-full h-2 mb-4">
                 <div
-                  class="flex items-center"
-                  :class="currentStep >= 2 ? 'text-chrysocolla-green' : 'text-grey-400'"
-                >
+                  class="bg-chrysocolla-green h-2 rounded-full transition-all duration-500"
+                  :style="'width: ' + (currentStep * 25) + '%'"
+                ></div>
+              </div>
+
+              <!-- Step Labels -->
+              <div class="flex justify-between text-xs">
+                <div class="flex flex-col items-center">
                   <div
-                    class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium border-2"
-                    :class="currentStep >= 2 ? 'bg-chrysocolla-green text-selenite-white-50 border-chrysocolla-green' : 'border-grey-300'"
+                    class="w-6 h-6 rounded-full flex items-center justify-center mb-1 text-xs font-medium"
+                    :class="currentStep >= 1 ? 'bg-chrysocolla-green text-white' : 'bg-grey-300 text-grey-600'"
                   >
-                    2
+                    <span x-show="currentStep > 1">
+                      <svg
+                        class="w-3 h-3"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clip-rule="evenodd"
+                        ></path>
+                      </svg>
+                    </span>
+                    <span x-show="currentStep === 1">1</span>
+                    <span x-show="currentStep < 1">1</span>
                   </div>
-                  <span class="ml-2 font-montserrat text-sm">Personal</span>
-                </div>
-                <div class="flex-1 mx-4">
-                  <div
-                    class="h-2 rounded-full"
-                    :class="currentStep >= 3 ? 'bg-chrysocolla-green' : 'bg-grey-200'"
-                  ></div>
-                </div>
-                <div
-                  class="flex items-center"
-                  :class="currentStep >= 3 ? 'text-chrysocolla-green' : 'text-grey-400'"
-                >
-                  <div
-                    class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium border-2"
-                    :class="currentStep >= 3 ? 'bg-chrysocolla-green text-selenite-white-50 border-chrysocolla-green' : 'border-grey-300'"
+                  <span
+                    class="font-montserrat"
+                    :class="currentStep >= 1 ? 'text-chrysocolla-green-700 font-medium' : 'text-grey-500'"
+                    >Course</span
                   >
-                    3
-                  </div>
-                  <span class="ml-2 font-montserrat text-sm">Payment</span>
                 </div>
-                <div class="flex-1 mx-4">
+                <div class="flex flex-col items-center">
                   <div
-                    class="h-2 rounded-full"
-                    :class="currentStep >= 4 ? 'bg-chrysocolla-green' : 'bg-grey-200'"
-                  ></div>
-                </div>
-                <div
-                  class="flex items-center"
-                  :class="currentStep >= 4 ? 'text-chrysocolla-green' : 'text-grey-400'"
-                >
-                  <div
-                    class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium border-2"
-                    :class="currentStep >= 4 ? 'bg-chrysocolla-green text-selenite-white-50 border-chrysocolla-green' : 'border-grey-300'"
+                    class="w-6 h-6 rounded-full flex items-center justify-center mb-1 text-xs font-medium"
+                    :class="currentStep >= 2 ? (currentStep > 2 ? 'bg-chrysocolla-green text-white' : 'bg-azurite-blue text-white') : 'bg-grey-300 text-grey-600'"
                   >
-                    4
+                    <span x-show="currentStep > 2">
+                      <svg
+                        class="w-3 h-3"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clip-rule="evenodd"
+                        ></path>
+                      </svg>
+                    </span>
+                    <span x-show="currentStep === 2">2</span>
+                    <span x-show="currentStep < 2">2</span>
                   </div>
-                  <span class="ml-2 font-montserrat text-sm">Confirm</span>
+                  <span
+                    class="font-montserrat"
+                    :class="currentStep >= 2 ? (currentStep === 2 ? 'text-azurite-blue-700 font-medium' : 'text-chrysocolla-green-700 font-medium') : 'text-grey-500'"
+                    >Personal</span
+                  >
+                </div>
+                <div class="flex flex-col items-center">
+                  <div
+                    class="w-6 h-6 rounded-full flex items-center justify-center mb-1 text-xs font-medium"
+                    :class="currentStep >= 3 ? (currentStep > 3 ? 'bg-chrysocolla-green text-white' : 'bg-azurite-blue text-white') : 'bg-grey-300 text-grey-600'"
+                  >
+                    <span x-show="currentStep > 3">
+                      <svg
+                        class="w-3 h-3"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clip-rule="evenodd"
+                        ></path>
+                      </svg>
+                    </span>
+                    <span x-show="currentStep === 3">3</span>
+                    <span x-show="currentStep < 3">3</span>
+                  </div>
+                  <span
+                    class="font-montserrat"
+                    :class="currentStep >= 3 ? (currentStep === 3 ? 'text-azurite-blue-700 font-medium' : 'text-chrysocolla-green-700 font-medium') : 'text-grey-500'"
+                    >Payment</span
+                  >
+                </div>
+                <div class="flex flex-col items-center">
+                  <div
+                    class="w-6 h-6 rounded-full flex items-center justify-center mb-1 text-xs font-medium"
+                    :class="currentStep >= 4 ? 'bg-azurite-blue text-white' : 'bg-grey-300 text-grey-600'"
+                  >
+                    <span x-show="currentStep === 4">4</span>
+                    <span x-show="currentStep < 4">4</span>
+                  </div>
+                  <span
+                    class="font-montserrat"
+                    :class="currentStep >= 4 ? 'text-azurite-blue-700 font-medium' : 'text-grey-500'"
+                    >Complete</span
+                  >
                 </div>
               </div>
+
+              <p class="text-xs text-grey-600 text-center mt-4">
+                You're making great progress! Remember, you can save and
+                continue later at any time.
+              </p>
             </div>
           </div>
 
@@ -259,7 +309,7 @@
 
                 <!-- Course Options -->
                 <div class="space-y-6 mb-8">
-                  <!-- Core Course -->
+                  <!-- Core Group Courses -->
                   <label class="block cursor-pointer">
                     <input
                       type="radio"
@@ -269,45 +319,141 @@
                       class="sr-only"
                     />
                     <div
-                      class="border-2 rounded-lg p-6 transition-all duration-300"
-                      :class="formData.courseType === 'core' ? 'border-chrysocolla-green bg-chrysocolla-green-50' : 'border-grey-300 hover:border-chrysocolla-green-300'"
+                      class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft group hover:shadow-gentle transition-all duration-300"
+                      :class="formData.courseType === 'core' ? 'border-chrysocolla-green shadow-gentle' : 'hover:border-chrysocolla-green-300'"
                     >
-                      <div class="flex items-start justify-between">
-                        <div class="flex-1">
-                          <h5
-                            class="font-playfair font-bold text-azurite-blue-900 text-lg mb-2"
+                      <!-- Card Header -->
+                      <div
+                        class="p-5 border-b border-grey-200"
+                        :class="formData.courseType === 'core' ? 'bg-chrysocolla-green-50' : ''"
+                      >
+                        <div class="flex items-center justify-between mb-2">
+                          <span
+                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-azurite-blue-100 text-azurite-blue-800"
                           >
-                            Core Course: Introduction to Trauma-Informed Design
-                          </h5>
-                          <p class="font-montserrat text-grey-800 text-sm mb-4">
-                            Learn the fundamental principles and practical
-                            techniques for creating safe, empowering digital
-                            experiences.
-                          </p>
-                          <div class="flex items-center space-x-4">
-                            <span
-                              class="font-montserrat font-bold text-azurite-blue-800 text-xl"
-                              >$349</span
+                            Core Group Courses
+                          </span>
+                          <div
+                            class="w-6 h-6 rounded-full border-2 flex items-center justify-center"
+                            :class="formData.courseType === 'core' ? 'border-chrysocolla-green bg-chrysocolla-green' : 'border-grey-300'"
+                          >
+                            <div
+                              class="w-3 h-3 rounded-full bg-selenite-white-50"
+                              x-show="formData.courseType === 'core'"
+                            ></div>
+                          </div>
+                        </div>
+                        <h5
+                          class="font-playfair font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
+                        >
+                          Trauma-Informed Certification - Core Track
+                        </h5>
+                        <p class="font-montserrat text-sm text-grey-600">
+                          Complete foundational program required for all
+                          participants
+                        </p>
+                      </div>
+
+                      <!-- Course List in Body -->
+                      <div
+                        class="p-5 space-y-4"
+                        :class="formData.courseType === 'core' ? 'bg-chrysocolla-green-25' : ''"
+                      >
+                        <p class="font-montserrat text-sm text-grey-800">
+                          Master the foundational principles of trauma-informed
+                          design through our comprehensive 5-course sequence.
+                        </p>
+
+                        <div class="space-y-2">
+                          <div class="flex items-start">
+                            <div
+                              class="w-2 h-2 bg-chrysocolla-green rounded-full mt-2 mr-3 flex-shrink-0"
+                            ></div>
+                            <span class="font-montserrat text-sm text-grey-800"
+                              >Introduction to Trauma-Informed Design</span
                             >
-                            <span class="font-montserrat text-grey-600 text-sm"
-                              >6 modules • 1 year access</span
+                          </div>
+                          <div class="flex items-start">
+                            <div
+                              class="w-2 h-2 bg-chrysocolla-green rounded-full mt-2 mr-3 flex-shrink-0"
+                            ></div>
+                            <span class="font-montserrat text-sm text-grey-800"
+                              >Understanding Trauma and Its Effects</span
+                            >
+                          </div>
+                          <div class="flex items-start">
+                            <div
+                              class="w-2 h-2 bg-chrysocolla-green rounded-full mt-2 mr-3 flex-shrink-0"
+                            ></div>
+                            <span class="font-montserrat text-sm text-grey-800"
+                              >Research Methods in Trauma-Informed Design</span
+                            >
+                          </div>
+                          <div class="flex items-start">
+                            <div
+                              class="w-2 h-2 bg-chrysocolla-green rounded-full mt-2 mr-3 flex-shrink-0"
+                            ></div>
+                            <span class="font-montserrat text-sm text-grey-800"
+                              >Principles of Trauma-Informed UX Design</span
+                            >
+                          </div>
+                          <div class="flex items-start">
+                            <div
+                              class="w-2 h-2 bg-chrysocolla-green rounded-full mt-2 mr-3 flex-shrink-0"
+                            ></div>
+                            <span class="font-montserrat text-sm text-grey-800"
+                              >Empathy and Compassion in Design</span
                             >
                           </div>
                         </div>
-                        <div
-                          class="w-6 h-6 rounded-full border-2 flex items-center justify-center ml-4"
-                          :class="formData.courseType === 'core' ? 'border-chrysocolla-green bg-chrysocolla-green' : 'border-grey-300'"
-                        >
-                          <div
-                            class="w-3 h-3 rounded-full bg-selenite-white-50"
-                            x-show="formData.courseType === 'core'"
-                          ></div>
+
+                        <div class="flex flex-wrap gap-2">
+                          <span
+                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                          >
+                            <div
+                              class="w-2 h-2 mr-1.5 rounded-full border border-grey-400"
+                            ></div>
+                            5 courses
+                          </span>
+                          <span
+                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                          >
+                            <div
+                              class="w-2 h-2 mr-1.5 rounded-full border border-grey-400"
+                            ></div>
+                            Self-paced
+                          </span>
+                          <span
+                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                          >
+                            <div
+                              class="w-2 h-2 mr-1.5 rounded-full border border-grey-400"
+                            ></div>
+                            1 year access
+                          </span>
+                        </div>
+                      </div>
+
+                      <!-- Card Footer -->
+                      <div
+                        class="px-5 py-4 bg-grey-50 border-t border-grey-200"
+                        :class="formData.courseType === 'core' ? 'bg-chrysocolla-green-100' : ''"
+                      >
+                        <div class="flex items-center justify-between">
+                          <span class="font-montserrat text-sm text-grey-700"
+                            >Full Core Track</span
+                          >
+                          <span
+                            class="font-montserrat font-bold text-azurite-blue-800 text-xl"
+                            >$1,299</span
+                          >
                         </div>
                       </div>
                     </div>
                   </label>
 
-                  <!-- Specialization Track -->
+                  <!-- Specialization Tracks -->
                   <label class="block cursor-pointer">
                     <input
                       type="radio"
@@ -317,38 +463,171 @@
                       class="sr-only"
                     />
                     <div
-                      class="border-2 rounded-lg p-6 transition-all duration-300"
-                      :class="formData.courseType === 'specialization' ? 'border-chrysocolla-green bg-chrysocolla-green-50' : 'border-grey-300 hover:border-chrysocolla-green-300'"
+                      class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft group hover:shadow-gentle transition-all duration-300"
+                      :class="formData.courseType === 'specialization' ? 'border-chrysocolla-green shadow-gentle' : 'hover:border-chrysocolla-green-300'"
                     >
-                      <div class="flex items-start justify-between">
-                        <div class="flex-1">
-                          <h5
-                            class="font-playfair font-bold text-azurite-blue-900 text-lg mb-2"
+                      <!-- Card Header -->
+                      <div
+                        class="p-5 border-b border-grey-200"
+                        :class="formData.courseType === 'specialization' ? 'bg-chrysocolla-green-50' : ''"
+                      >
+                        <div class="flex items-center justify-between mb-2">
+                          <span
+                            class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-rhodochrosite-rose-50 text-rhodochrosite-rose-800 border border-rhodochrosite-rose-100"
                           >
-                            UX Research Specialization
-                          </h5>
-                          <p class="font-montserrat text-grey-800 text-sm mb-4">
-                            Deep dive into ethical research methods with
-                            trauma-affected populations. Includes core course.
-                          </p>
-                          <div class="flex items-center space-x-4">
-                            <span
-                              class="font-montserrat font-bold text-azurite-blue-800 text-xl"
-                              >$799</span
+                            Specialized Track
+                          </span>
+                          <div
+                            class="w-6 h-6 rounded-full border-2 flex items-center justify-center"
+                            :class="formData.courseType === 'specialization' ? 'border-chrysocolla-green bg-chrysocolla-green' : 'border-grey-300'"
+                          >
+                            <div
+                              class="w-3 h-3 rounded-full bg-selenite-white-50"
+                              x-show="formData.courseType === 'specialization'"
+                            ></div>
+                          </div>
+                        </div>
+                        <h5
+                          class="font-playfair font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
+                        >
+                          Core + UX Research Specialization
+                        </h5>
+                        <p class="font-montserrat text-sm text-grey-600">
+                          Advanced ethical research methods for trauma-affected
+                          populations
+                        </p>
+                      </div>
+
+                      <!-- Prerequisites Notice -->
+                      <div
+                        class="bg-sunstone-orange-50 border-b border-sunstone-orange-200 p-4"
+                      >
+                        <div class="flex items-center mb-2">
+                          <svg
+                            class="h-4 w-4 text-sunstone-orange mr-2"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L4.732 16.5c-.77.833.192 2.5 1.732 2.5z"
+                            />
+                          </svg>
+                          <span
+                            class="font-montserrat font-medium text-sm text-sunstone-orange-800"
+                          >
+                            Includes Core Track
+                          </span>
+                        </div>
+                        <p
+                          class="font-montserrat text-xs text-sunstone-orange-700"
+                        >
+                          Complete Core Track courses plus specialized UX
+                          Research certification.
+                        </p>
+                      </div>
+
+                      <!-- Specialization Courses -->
+                      <div
+                        class="p-5 space-y-4"
+                        :class="formData.courseType === 'specialization' ? 'bg-chrysocolla-green-25' : ''"
+                      >
+                        <p class="font-montserrat text-sm text-grey-800">
+                          Master ethical, trauma-informed research methods with
+                          specialized training in working with affected
+                          populations.
+                        </p>
+
+                        <div class="space-y-2">
+                          <h6
+                            class="font-montserrat font-medium text-sm text-azurite-blue-900"
+                          >
+                            UX Research Specialization Courses:
+                          </h6>
+                          <div class="flex items-start">
+                            <div
+                              class="w-2 h-2 bg-rhodochrosite-rose rounded-full mt-2 mr-3 flex-shrink-0"
+                            ></div>
+                            <span class="font-montserrat text-sm text-grey-800"
+                              >Trauma-Informed Interviewing & Observation</span
                             >
-                            <span class="font-montserrat text-grey-600 text-sm"
-                              >10 modules • 1 year access</span
+                          </div>
+                          <div class="flex items-start">
+                            <div
+                              class="w-2 h-2 bg-rhodochrosite-rose rounded-full mt-2 mr-3 flex-shrink-0"
+                            ></div>
+                            <span class="font-montserrat text-sm text-grey-800"
+                              >Designing Inclusive Research Protocols</span
+                            >
+                          </div>
+                          <div class="flex items-start">
+                            <div
+                              class="w-2 h-2 bg-rhodochrosite-rose rounded-full mt-2 mr-3 flex-shrink-0"
+                            ></div>
+                            <span class="font-montserrat text-sm text-grey-800"
+                              >Analyzing Data Through a Healing-Centered
+                              Lens</span
+                            >
+                          </div>
+                          <div class="flex items-start">
+                            <div
+                              class="w-2 h-2 bg-rhodochrosite-rose rounded-full mt-2 mr-3 flex-shrink-0"
+                            ></div>
+                            <span class="font-montserrat text-sm text-grey-800"
+                              >Co-Design & Participatory Methods</span
+                            >
+                          </div>
+                          <div class="flex items-start">
+                            <div
+                              class="w-2 h-2 bg-rhodochrosite-rose rounded-full mt-2 mr-3 flex-shrink-0"
+                            ></div>
+                            <span class="font-montserrat text-sm text-grey-800"
+                              >Navigating Institutional Review & Ethics</span
                             >
                           </div>
                         </div>
-                        <div
-                          class="w-6 h-6 rounded-full border-2 flex items-center justify-center ml-4"
-                          :class="formData.courseType === 'specialization' ? 'border-chrysocolla-green bg-chrysocolla-green' : 'border-grey-300'"
-                        >
-                          <div
-                            class="w-3 h-3 rounded-full bg-selenite-white-50"
-                            x-show="formData.courseType === 'specialization'"
-                          ></div>
+
+                        <div class="flex flex-wrap gap-2">
+                          <span
+                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                          >
+                            <div
+                              class="w-2 h-2 mr-1.5 rounded-full border border-grey-400"
+                            ></div>
+                            10 courses total
+                          </span>
+                          <span
+                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                          >
+                            <div
+                              class="w-2 h-2 mr-1.5 rounded-full border border-grey-400"
+                            ></div>
+                            Self-paced
+                          </span>
+                          <span
+                            class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-rhodochrosite-rose-50 text-rhodochrosite-rose-800 border border-rhodochrosite-rose-100"
+                          >
+                            Research Specialization
+                          </span>
+                        </div>
+                      </div>
+
+                      <!-- Card Footer -->
+                      <div
+                        class="px-5 py-4 bg-grey-50 border-t border-grey-200"
+                        :class="formData.courseType === 'specialization' ? 'bg-chrysocolla-green-100' : ''"
+                      >
+                        <div class="flex items-center justify-between">
+                          <span class="font-montserrat text-sm text-grey-700"
+                            >Core + Specialization</span
+                          >
+                          <span
+                            class="font-montserrat font-bold text-azurite-blue-800 text-xl"
+                            >$2,199</span
+                          >
                         </div>
                       </div>
                     </div>
@@ -357,16 +636,15 @@
 
                 <!-- Scholarship Code -->
                 <div class="mb-8">
-                  <label
-                    class="font-montserrat font-medium text-grey-700 mb-2 block"
-                  >
-                    Scholarship Code (Optional)
+                  <label class="font-medium text-sm text-grey-800 block">
+                    Scholarship Code
+                    <span class="text-grey-500 font-normal">(Optional)</span>
                   </label>
                   <input
                     type="text"
                     x-model="formData.scholarshipCode"
                     placeholder="Enter code if you have one"
-                    class="w-full border border-grey-300 rounded-md px-4 py-3 font-montserrat text-grey-800 focus:ring-2 focus:ring-azurite-blue-300 focus:border-azurite-blue-400 focus:outline-none transition-all duration-300"
+                    class="w-full border border-grey-300 bg-selenite-white-50 rounded-md px-4 py-3 text-grey-800 placeholder-grey-500 transition-all duration-300 focus:outline-none focus:border-azurite-blue-400 focus:ring-4 focus:ring-azurite-blue-100"
                   />
                   <p class="font-montserrat text-small text-grey-600 mt-2">
                     Financial assistance is available. Contact us if you need
@@ -405,9 +683,7 @@
                   <!-- Name Fields -->
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label
-                        class="font-montserrat font-medium text-grey-700 mb-2 block"
-                      >
+                      <label class="font-medium text-sm text-grey-800 block">
                         First Name
                         <span class="text-rhodochrosite-rose">*</span>
                       </label>
@@ -415,29 +691,25 @@
                         type="text"
                         x-model="formData.firstName"
                         required
-                        class="w-full border border-grey-300 rounded-md px-4 py-3 font-montserrat text-grey-800 focus:ring-2 focus:ring-azurite-blue-300 focus:border-azurite-blue-400 focus:outline-none transition-all duration-300"
+                        class="w-full border border-grey-300 bg-selenite-white-50 rounded-md px-4 py-3 text-grey-800 placeholder-grey-500 transition-all duration-300 focus:outline-none focus:border-azurite-blue-400 focus:ring-4 focus:ring-azurite-blue-100"
                       />
                     </div>
                     <div>
-                      <label
-                        class="font-montserrat font-medium text-grey-700 mb-2 block"
-                      >
+                      <label class="font-medium text-sm text-grey-800 block">
                         Last Name <span class="text-rhodochrosite-rose">*</span>
                       </label>
                       <input
                         type="text"
                         x-model="formData.lastName"
                         required
-                        class="w-full border border-grey-300 rounded-md px-4 py-3 font-montserrat text-grey-800 focus:ring-2 focus:ring-azurite-blue-300 focus:border-azurite-blue-400 focus:outline-none transition-all duration-300"
+                        class="w-full border border-grey-300 bg-selenite-white-50 rounded-md px-4 py-3 text-grey-800 placeholder-grey-500 transition-all duration-300 focus:outline-none focus:border-azurite-blue-400 focus:ring-4 focus:ring-azurite-blue-100"
                       />
                     </div>
                   </div>
 
                   <!-- Email -->
                   <div>
-                    <label
-                      class="font-montserrat font-medium text-grey-700 mb-2 block"
-                    >
+                    <label class="font-medium text-sm text-grey-800 block">
                       Email Address
                       <span class="text-rhodochrosite-rose">*</span>
                     </label>
@@ -445,7 +717,7 @@
                       type="email"
                       x-model="formData.email"
                       required
-                      class="w-full border border-grey-300 rounded-md px-4 py-3 font-montserrat text-grey-800 focus:ring-2 focus:ring-azurite-blue-300 focus:border-azurite-blue-400 focus:outline-none transition-all duration-300"
+                      class="w-full border border-grey-300 bg-selenite-white-50 rounded-md px-4 py-3 text-grey-800 placeholder-grey-500 transition-all duration-300 focus:outline-none focus:border-azurite-blue-400 focus:ring-4 focus:ring-azurite-blue-100"
                     />
                     <p class="font-montserrat text-small text-grey-600 mt-2">
                       We'll send your course access details to this address.
@@ -454,14 +726,13 @@
 
                   <!-- Learning Preferences -->
                   <div>
-                    <label
-                      class="font-montserrat font-medium text-grey-700 mb-2 block"
-                    >
+                    <label class="font-medium text-sm text-grey-800 block">
                       Preferred Content Format
+                      <span class="text-grey-500 font-normal">(Optional)</span>
                     </label>
                     <select
                       x-model="formData.contentFormat"
-                      class="w-full border border-grey-300 rounded-md px-4 py-3 font-montserrat text-grey-800 focus:ring-2 focus:ring-azurite-blue-300 focus:border-azurite-blue-400 focus:outline-none transition-all duration-300"
+                      class="w-full border border-grey-300 bg-selenite-white-50 rounded-md px-4 py-3 text-grey-800 transition-all duration-300 focus:outline-none focus:border-azurite-blue-400 focus:ring-4 focus:ring-azurite-blue-100"
                     >
                       <option value="">Select an option</option>
                       <option value="video">Video lessons with captions</option>
@@ -475,14 +746,13 @@
 
                   <!-- Content Sensitivity -->
                   <div>
-                    <label
-                      class="font-montserrat font-medium text-grey-700 mb-2 block"
-                    >
+                    <label class="font-medium text-sm text-grey-800 block">
                       Content Sensitivity Preference
+                      <span class="text-grey-500 font-normal">(Optional)</span>
                     </label>
                     <select
                       x-model="formData.contentSensitivity"
-                      class="w-full border border-grey-300 rounded-md px-4 py-3 font-montserrat text-grey-800 focus:ring-2 focus:ring-azurite-blue-300 focus:border-azurite-blue-400 focus:outline-none transition-all duration-300"
+                      class="w-full border border-grey-300 bg-selenite-white-50 rounded-md px-4 py-3 text-grey-800 transition-all duration-300 focus:outline-none focus:border-azurite-blue-400 focus:ring-4 focus:ring-azurite-blue-100"
                     >
                       <option value="">Select an option</option>
                       <option value="detailed-warnings">
@@ -528,11 +798,11 @@
                   <div class="flex justify-between items-center mb-2">
                     <span
                       class="font-montserrat text-grey-700"
-                      x-text="formData.courseType === 'core' ? 'Core Course: Introduction to Trauma-Informed Design' : 'UX Research Specialization'"
+                      x-text="formData.courseType === 'core' ? 'Core Group Courses (5 courses)' : 'Core + UX Research Specialization (10 courses)'"
                     ></span>
                     <span
                       class="font-montserrat font-medium text-grey-800"
-                      x-text="formData.courseType === 'core' ? '$349' : '$799'"
+                      x-text="formData.courseType === 'core' ? '$1,299' : '$2,199'"
                     ></span>
                   </div>
                   <div
@@ -540,7 +810,10 @@
                     class="flex justify-between items-center mb-2 text-chrysocolla-green"
                   >
                     <span class="font-montserrat">Scholarship Applied</span>
-                    <span class="font-montserrat font-medium">-$100</span>
+                    <span
+                      class="font-montserrat font-medium"
+                      x-text="formData.courseType === 'core' ? '-$200' : '-$300'"
+                    ></span>
                   </div>
                   <div
                     class="border-t border-grey-300 pt-2 flex justify-between items-center"
@@ -557,7 +830,7 @@
 
                 <!-- Payment Options -->
                 <div class="space-y-4 mb-6">
-                  <h5 class="font-montserrat font-medium text-grey-800">
+                  <h5 class="font-medium text-sm text-grey-800">
                     Payment Method
                   </h5>
 
@@ -575,7 +848,7 @@
                       :class="formData.paymentMethod === 'full' ? 'border-chrysocolla-green bg-chrysocolla-green-50' : 'border-grey-300'"
                     >
                       <div class="flex items-center justify-between">
-                        <span class="font-montserrat font-medium text-grey-800"
+                        <span class="font-medium text-sm text-grey-800"
                           >Pay in Full</span
                         >
                         <div
@@ -606,12 +879,11 @@
                     >
                       <div class="flex items-center justify-between">
                         <div>
-                          <span
-                            class="font-montserrat font-medium text-grey-800"
+                          <span class="font-medium text-sm text-grey-800"
                             >3-Month Payment Plan</span
                           >
-                          <p class="font-montserrat text-small text-grey-600">
-                            3 payments of
+                          <p class="text-xs text-grey-600">
+                            3 monthly payments of
                             <span x-text="getMonthlyPayment()"></span>
                           </p>
                         </div>
@@ -641,40 +913,34 @@
                   </p>
                   <div class="space-y-4">
                     <div>
-                      <label
-                        class="font-montserrat font-medium text-grey-700 mb-2 block"
-                      >
+                      <label class="font-medium text-sm text-grey-800 block">
                         Card Number
                       </label>
                       <input
                         type="text"
                         placeholder="4242 4242 4242 4242"
-                        class="w-full border border-grey-300 rounded-md px-4 py-3 font-montserrat text-grey-800 focus:ring-2 focus:ring-azurite-blue-300 focus:border-azurite-blue-400 focus:outline-none transition-all duration-300"
+                        class="w-full border border-grey-300 bg-selenite-white-50 rounded-md px-4 py-3 text-grey-800 placeholder-grey-500 transition-all duration-300 focus:outline-none focus:border-azurite-blue-400 focus:ring-4 focus:ring-azurite-blue-100"
                       />
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                       <div>
-                        <label
-                          class="font-montserrat font-medium text-grey-700 mb-2 block"
-                        >
+                        <label class="font-medium text-sm text-grey-800 block">
                           Expiry
                         </label>
                         <input
                           type="text"
                           placeholder="MM/YY"
-                          class="w-full border border-grey-300 rounded-md px-4 py-3 font-montserrat text-grey-800 focus:ring-2 focus:ring-azurite-blue-300 focus:border-azurite-blue-400 focus:outline-none transition-all duration-300"
+                          class="w-full border border-grey-300 bg-selenite-white-50 rounded-md px-4 py-3 text-grey-800 placeholder-grey-500 transition-all duration-300 focus:outline-none focus:border-azurite-blue-400 focus:ring-4 focus:ring-azurite-blue-100"
                         />
                       </div>
                       <div>
-                        <label
-                          class="font-montserrat font-medium text-grey-700 mb-2 block"
-                        >
+                        <label class="font-medium text-sm text-grey-800 block">
                           CVC
                         </label>
                         <input
                           type="text"
                           placeholder="123"
-                          class="w-full border border-grey-300 rounded-md px-4 py-3 font-montserrat text-grey-800 focus:ring-2 focus:ring-azurite-blue-300 focus:border-azurite-blue-400 focus:outline-none transition-all duration-300"
+                          class="w-full border border-grey-300 bg-selenite-white-50 rounded-md px-4 py-3 text-grey-800 placeholder-grey-500 transition-all duration-300 focus:outline-none focus:border-azurite-blue-400 focus:ring-4 focus:ring-azurite-blue-100"
                         />
                       </div>
                     </div>
@@ -791,12 +1057,12 @@
 
                 <div class="flex flex-col sm:flex-row gap-4 justify-center">
                   <button
-                    class="bg-chrysocolla-green text-selenite-white-50 px-8 py-3 rounded-md hover:bg-chrysocolla-green-600 focus:ring-2 focus:ring-chrysocolla-green-300 focus:outline-none transition-all duration-300 font-montserrat font-medium"
+                    class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 font-medium px-lg py-md rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-soft flex items-center justify-center space-x-2 text-base min-h-[44px]"
                   >
                     Access Your Course
                   </button>
                   <button
-                    class="border-2 border-azurite-blue text-azurite-blue px-8 py-3 rounded-md hover:bg-azurite-blue-50 focus:ring-2 focus:ring-azurite-blue-200 focus:outline-none transition-all duration-300 font-montserrat font-medium"
+                    class="border-2 border-azurite-blue text-azurite-blue bg-transparent font-medium px-lg py-md rounded-md transition-all duration-300 hover:bg-azurite-blue-50 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 shadow-gentle flex items-center justify-center space-x-2 text-base min-h-[44px]"
                   >
                     Download Receipt
                   </button>
@@ -820,7 +1086,7 @@
             <div x-show="currentStep < 4" class="flex space-x-4">
               <button
                 @click="saveForLater()"
-                class="text-azurite-blue bg-transparent font-medium px-6 py-3 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 font-montserrat underline underline-offset-2"
+                class="text-azurite-blue bg-transparent font-medium px-md py-sm rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 underline underline-offset-2 flex items-center justify-center space-x-2 text-base min-h-[44px]"
               >
                 Save for Later
               </button>
@@ -828,7 +1094,7 @@
               <button
                 @click="nextStep()"
                 :disabled="!canProceed()"
-                class="bg-chrysocolla-green text-selenite-white-50 px-6 py-3 rounded-md hover:bg-chrysocolla-green-600 focus:ring-2 focus:ring-chrysocolla-green-300 focus:outline-none transition-all duration-300 font-montserrat font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 font-medium px-md py-sm rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-soft flex items-center justify-center space-x-2 text-base min-h-[44px] disabled:opacity-50 disabled:cursor-not-allowed"
                 :class="!canProceed() ? 'opacity-50 cursor-not-allowed' : ''"
               >
                 <span x-show="currentStep < 3">Continue →</span>
@@ -1033,7 +1299,7 @@ function registrationFlow() {
           collaboration with Festa Design Studio
         </p>
         <img
-          src="/src/assets/dgl-logomark.svg"
+          src="../../assets/dgl-logomark.svg"
           alt="Dr. G's Lab Logomark"
           class="h-6"
         />
@@ -1094,14 +1360,22 @@ function registrationFlow() {
           },
 
           getTotal() {
-            const basePrice = this.formData.courseType === "core" ? 349 : 799;
-            const discount = this.formData.scholarshipCode ? 100 : 0;
+            const basePrice = this.formData.courseType === "core" ? 1299 : 2199;
+            const discount = this.formData.scholarshipCode
+              ? this.formData.courseType === "core"
+                ? 200
+                : 300
+              : 0;
             return `$${basePrice - discount}`;
           },
 
           getMonthlyPayment() {
-            const basePrice = this.formData.courseType === "core" ? 349 : 799;
-            const discount = this.formData.scholarshipCode ? 100 : 0;
+            const basePrice = this.formData.courseType === "core" ? 1299 : 2199;
+            const discount = this.formData.scholarshipCode
+              ? this.formData.courseType === "core"
+                ? 200
+                : 300
+              : 0;
             const total = basePrice - discount;
             return `$${Math.ceil(total / 3)}`;
           },

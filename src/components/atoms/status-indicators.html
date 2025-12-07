@@ -3,21 +3,80 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="/src/output.css" />
+    <link rel="stylesheet" href="../../output.css" />
     <title>Status Indicators System - Trauma-Informed Interface</title>
+
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;900&family=Montserrat:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <script
+      defer
+      src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <script src="../../js/button-components.js"></script>
+    <style>
+      /* Custom animations for loading spinners */
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      
+      .spinner {
+        animation: spin 1s linear infinite;
+      }
+      
+      @keyframes pulse-dot {
+        0%, 80%, 100% {
+          transform: scale(0.8);
+          opacity: 0.5;
+        }
+        40% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      
+      .pulse-dot {
+        animation: pulse-dot 1.4s ease-in-out infinite;
+      }
+      
+      .pulse-dot:nth-child(1) {
+        animation-delay: 0s;
+      }
+      
+      .pulse-dot:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      
+      .pulse-dot:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+    </style>
   </head>
   <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Safe Space Button -->
+    <div class="safe-space-button fixed bottom-6 right-6 z-50">
+      <button
+        id="emergencySafeSpace"
+        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-lg sm:text-base"
+        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+      >
+        Exit to Safe Space ✕
+      </button>
+    </div>
+
     <!-- Header Structure: Systematic, reusable for all component pages -->
     <header class="max-w-4xl mx-auto mb-8">
       <!-- Logo and Brand Section -->
       <div class="flex items-center justify-between mb-8">
-        <a href="/src/index.html" class="flex items-center space-x-2">
+        <a href="../../index.html" class="flex items-center space-x-2">
           <img
-            src="/src/assets/dgl-logomark.svg"
+            src="../../assets/dgl-logomark.svg"
             alt="Dr. G's Lab Logo"
             class="h-20 w-auto md:h-28"
             aria-label="Dr. G's Lab Logo"
@@ -25,13 +84,14 @@
         </a>
         <nav>
           <a
-            href="/src/index.html"
+            href="../../index.html"
             class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
           >
             ← Back to Main
           </a>
         </nav>
       </div>
+
       <!-- Page Title Section -->
       <div class="max-w-xl">
         <h1
@@ -42,7 +102,7 @@
         <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
           Trauma-informed status indicators that provide gentle, supportive
           feedback while celebrating progress and respecting user autonomy
-          through encouraging messaging.
+          through encouraging messaging and predictable visual patterns.
         </p>
       </div>
     </header>
@@ -50,1691 +110,1120 @@
     <!-- Breadcrumb Navigation -->
     <nav
       aria-label="Breadcrumb"
-      class="mb-2xl inline-block bg-selenite-white-100 rounded-md px-md py-sm shadow-soft"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md shadow-soft p-2"
     >
       <ol
         class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
       >
         <li>
           <a
-            href="/src/components/atoms/design-foundations.html"
+            href="../../components/atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+            >Interface Design Structure</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a
+            href="../../components/atoms/design-foundations.html"
             class="hover:underline text-azurite-blue-600"
             >Design Foundations</a
           >
         </li>
         <li aria-hidden="true">/</li>
-        <li class="text-grey-500" aria-current="page">
-          Status Indicators System
-        </li>
+        <li class="text-grey-500" aria-current="page">Status Indicators</li>
       </ol>
     </nav>
 
+    <!-- Main content -->
     <main class="max-w-4xl mx-auto space-y-16">
-      <!-- Status Indicators Principles -->
-      <section aria-labelledby="principles-heading">
+      <!-- Component System Overview -->
+      <section aria-labelledby="overview-heading">
         <h2
-          id="principles-heading"
+          id="overview-heading"
           class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
         >
-          Status Indicators Principles
+          Status Indicators Overview
         </h2>
-        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-6">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="space-y-4">
-              <div class="flex items-start space-x-3">
-                <div
-                  class="h-3 w-3 bg-chrysocolla-green rounded-full mt-2 flex-shrink-0"
-                ></div>
-                <p class="font-montserrat text-grey-800 text-sm">
-                  <strong>Encouraging Progress:</strong> All indicators
-                  celebrate progress and achievement without pressure or
-                  judgment
-                </p>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            Status indicators provide essential feedback about system states,
+            user progress, and content categorization. Our trauma-informed
+            approach ensures these components support user autonomy, reduce
+            anxiety, and create predictable, safe interactions through gentle
+            visual language and encouraging messaging.
+          </p>
+
+          <!-- Trauma-Informed Design Principles -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-selenite-white-50 p-6 rounded-md">
+              <div class="flex items-center space-x-2 mb-2">
+                <div class="h-3 w-3 bg-chrysocolla-green rounded-full"></div>
+                <span class="font-montserrat font-medium text-sm text-grey-800"
+                  >Encouraging Progress</span
+                >
               </div>
-              <div class="flex items-start space-x-3">
-                <div
-                  class="h-3 w-3 bg-azurite-blue rounded-full mt-2 flex-shrink-0"
-                ></div>
-                <p class="font-montserrat text-grey-800 text-sm">
-                  <strong>Gentle Feedback:</strong> Visual and textual feedback
-                  that supports rather than overwhelms users
-                </p>
-              </div>
-              <div class="flex items-start space-x-3">
-                <div
-                  class="h-3 w-3 bg-rhodochrosite-rose rounded-full mt-2 flex-shrink-0"
-                ></div>
-                <p class="font-montserrat text-grey-800 text-sm">
-                  <strong>Self-Paced Learning:</strong> No time pressure or
-                  deadlines that could trigger stress or anxiety
-                </p>
-              </div>
+              <p class="font-montserrat text-caption text-grey-700">
+                Celebrates achievement without pressure
+              </p>
             </div>
-            <div class="space-y-4">
-              <div class="flex items-start space-x-3">
-                <div
-                  class="h-3 w-3 bg-sunstone-orange rounded-full mt-2 flex-shrink-0"
-                ></div>
-                <p class="font-montserrat text-grey-800 text-sm">
-                  <strong>Clear Communication:</strong> Status information is
-                  easy to understand and non-threatening
-                </p>
+            <div class="bg-selenite-white-50 p-6 rounded-md">
+              <div class="flex items-center space-x-2 mb-2">
+                <div class="h-3 w-3 bg-azurite-blue rounded-full"></div>
+                <span class="font-montserrat font-medium text-sm text-grey-800"
+                  >Gentle Feedback</span
+                >
               </div>
-              <div class="flex items-start space-x-3">
-                <div
-                  class="h-3 w-3 bg-grey-600 rounded-full mt-2 flex-shrink-0"
-                ></div>
-                <p class="font-montserrat text-grey-800 text-sm">
-                  <strong>Accessible Design:</strong> All indicators work with
-                  screen readers and keyboard navigation
-                </p>
+              <p class="font-montserrat text-caption text-grey-700">
+                Supports rather than overwhelms users
+              </p>
+            </div>
+            <div class="bg-selenite-white-50 p-6 rounded-md">
+              <div class="flex items-center space-x-2 mb-2">
+                <div class="h-3 w-3 bg-sunstone-orange rounded-full"></div>
+                <span class="font-montserrat font-medium text-sm text-grey-800"
+                  >Clear Communication</span
+                >
               </div>
+              <p class="font-montserrat text-caption text-grey-700">
+                Easy to understand and non-threatening
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 1. Progress Bars -->
-      <section aria-labelledby="progress-bars-heading">
+      <!-- Progress Bars Section -->
+      <section aria-labelledby="progress-heading">
         <h2
-          id="progress-bars-heading"
+          id="progress-heading"
           class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
         >
-          1. Progress Bars
+          Progress Bars
         </h2>
         <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
           <p class="font-montserrat text-grey-800 text-body">
-            Trauma-informed progress bars celebrate achievements and provide
-            gentle visual feedback about learning journey progress without
-            creating pressure.
+            Visual feedback on completion status while maintaining
+            trauma-informed design principles for safety and predictability.
           </p>
 
           <!-- Standard Progress Bar -->
-          <div>
+          <div class="space-y-4">
             <h3
-              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
             >
-              Course Progress Indicators
+              Standard Progress Bar Variations
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <!-- Beginning Progress -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
-              >
-                <h4
-                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
-                >
-                  Getting Started (25% Complete)
-                </h4>
-                <div class="space-y-3">
-                  <div class="flex justify-between items-center">
-                    <span class="font-montserrat text-sm text-grey-800"
-                      >Introduction to Trauma-Informed Design</span
-                    >
-                    <span class="font-montserrat text-xs text-grey-600"
-                      >25%</span
-                    >
-                  </div>
-                  <div class="h-3 bg-grey-200 rounded-full overflow-hidden">
-                    <div
-                      class="h-full bg-gradient-to-r from-chrysocolla-green to-chrysocolla-green-600 rounded-full transition-all duration-500"
-                      style="width: 25%"
-                      role="progressbar"
-                      aria-valuenow="25"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                      aria-label="Course progress: 25% complete"
-                    ></div>
-                  </div>
-                  <p class="font-montserrat text-caption text-grey-600">
-                    Great start! You're building important foundations. Take
-                    your time with each section.
-                  </p>
+            <p class="font-montserrat text-grey-800 text-small mb-6">
+              Different states showing the complete user journey from start to finish with trauma-informed messaging.
+            </p>
+            
+            <!-- Grid Layout for Progress Bar States -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <!-- Not Started (0%) -->
+              <div class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-6">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-montserrat font-medium text-small text-grey-800">Getting Started</span>
+                  <span class="font-montserrat font-light text-caption text-grey-600">0%</span>
                 </div>
+                <div class="h-2 bg-grey-200 rounded-full overflow-hidden mb-3">
+                  <div class="h-full bg-azurite-blue-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <p class="font-montserrat text-caption text-grey-600">
+                  Welcome! Your learning journey begins here. Take your time and go at your own pace.
+                </p>
               </div>
 
-              <!-- Mid Progress -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
-              >
-                <h4
-                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
-                >
-                  Making Progress (60% Complete)
-                </h4>
-                <div class="space-y-3">
-                  <div class="flex justify-between items-center">
-                    <span class="font-montserrat text-sm text-grey-800"
-                      >Understanding Trauma and Its Effects</span
-                    >
-                    <span class="font-montserrat text-xs text-grey-600"
-                      >60%</span
-                    >
-                  </div>
-                  <div class="h-3 bg-grey-200 rounded-full overflow-hidden">
-                    <div
-                      class="h-full bg-gradient-to-r from-chrysocolla-green to-chrysocolla-green-600 rounded-full transition-all duration-500"
-                      style="width: 60%"
-                      role="progressbar"
-                      aria-valuenow="60"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                      aria-label="Course progress: 60% complete"
-                    ></div>
-                  </div>
-                  <p class="font-montserrat text-caption text-grey-600">
-                    You're making wonderful progress! Over halfway through this
-                    important learning journey.
-                  </p>
+              <!-- Early Progress (25%) -->
+              <div class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-6">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-montserrat font-medium text-small text-grey-800">Building Foundation</span>
+                  <span class="font-montserrat font-light text-caption text-grey-600">25%</span>
                 </div>
+                <div class="h-2 bg-grey-200 rounded-full overflow-hidden mb-3">
+                  <div class="h-full bg-azurite-blue-500 rounded-full transition-all duration-500" style="width: 25%"></div>
+                </div>
+                <p class="font-montserrat text-caption text-grey-600">
+                  Great start! You're building a solid foundation. Every step forward matters.
+                </p>
               </div>
 
-              <!-- Near Completion -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
-              >
-                <h4
-                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
-                >
-                  Almost Complete (90% Complete)
-                </h4>
-                <div class="space-y-3">
-                  <div class="flex justify-between items-center">
-                    <span class="font-montserrat text-sm text-grey-800"
-                      >Research Methods in Trauma-Informed Design</span
-                    >
-                    <span class="font-montserrat text-xs text-grey-600"
-                      >90%</span
-                    >
-                  </div>
-                  <div class="h-3 bg-grey-200 rounded-full overflow-hidden">
-                    <div
-                      class="h-full bg-gradient-to-r from-chrysocolla-green to-chrysocolla-green-600 rounded-full transition-all duration-500"
-                      style="width: 90%"
-                      role="progressbar"
-                      aria-valuenow="90"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                      aria-label="Course progress: 90% complete"
-                    ></div>
-                  </div>
-                  <p class="font-montserrat text-caption text-grey-600">
-                    Amazing dedication! You're so close to completing this
-                    course. The finish line is in sight!
-                  </p>
+              <!-- Halfway Progress (60%) -->
+              <div class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-6">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-montserrat font-medium text-small text-grey-800">Course Progress</span>
+                  <span class="font-montserrat font-light text-caption text-grey-600">60%</span>
                 </div>
+                <div class="h-2 bg-grey-200 rounded-full overflow-hidden mb-3">
+                  <div class="h-full bg-azurite-blue-500 rounded-full transition-all duration-500" style="width: 60%"></div>
+                </div>
+                <p class="font-montserrat text-caption text-grey-600">
+                  You're making wonderful progress! Over halfway through this important learning journey.
+                </p>
               </div>
 
-              <!-- Complete -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
-              >
-                <h4
-                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
-                >
-                  Course Complete! (100%)
-                </h4>
-                <div class="space-y-3">
-                  <div class="flex justify-between items-center">
-                    <span class="font-montserrat text-sm text-grey-800"
-                      >Principles of Trauma-Informed UX Design</span
-                    >
-                    <span
-                      class="font-montserrat text-xs text-chrysocolla-green-700 font-medium"
-                      >Complete!</span
-                    >
-                  </div>
-                  <div class="h-3 bg-grey-200 rounded-full overflow-hidden">
-                    <div
-                      class="h-full bg-gradient-to-r from-chrysocolla-green to-chrysocolla-green-600 rounded-full transition-all duration-500"
-                      style="width: 100%"
-                      role="progressbar"
-                      aria-valuenow="100"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                      aria-label="Course progress: 100% complete"
-                    ></div>
-                  </div>
-                  <p
-                    class="font-montserrat text-caption text-chrysocolla-green-700 flex items-center"
-                  >
-                    <svg
-                      class="w-4 h-4 mr-2"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                        clip-rule="evenodd"
-                      ></path>
-                    </svg>
-                    Congratulations! You've completed this course and gained
-                    valuable knowledge.
-                  </p>
+              <!-- Nearly Complete (85%) -->
+              <div class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-6">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-montserrat font-medium text-small text-grey-800">Approaching Mastery</span>
+                  <span class="font-montserrat font-light text-caption text-grey-600">85%</span>
                 </div>
+                <div class="h-2 bg-grey-200 rounded-full overflow-hidden mb-3">
+                  <div class="h-full bg-chrysocolla-green-500 rounded-full transition-all duration-500" style="width: 85%"></div>
+                </div>
+                <p class="font-montserrat text-caption text-grey-600">
+                  Excellent work! You're approaching mastery. Just a few more steps to complete your journey.
+                </p>
               </div>
-            </div>
-          </div>
 
-          <!-- Multi-Course Progress -->
-          <div>
-            <h3
-              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
-            >
-              Overall Learning Journey Progress
-            </h3>
-            <div
-              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
-            >
-              <div class="space-y-6">
-                <div class="flex justify-between items-center">
-                  <h4 class="font-montserrat font-medium text-grey-800">
-                    Your Trauma-Informed Design Certification
-                  </h4>
-                  <span class="font-montserrat text-sm text-grey-600"
-                    >3 of 5 courses completed</span
-                  >
+              <!-- Complete (100%) -->
+              <div class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-6">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-montserrat font-medium text-small text-grey-800">Course Complete</span>
+                  <span class="font-montserrat font-light text-caption text-grey-600">100%</span>
                 </div>
-
-                <div class="h-4 bg-grey-200 rounded-full overflow-hidden">
-                  <div
-                    class="h-full bg-gradient-to-r from-azurite-blue-500 via-chrysocolla-green to-chrysocolla-green-600 rounded-full transition-all duration-700"
-                    style="width: 60%"
-                    role="progressbar"
-                    aria-valuenow="60"
-                    aria-valuemin="0"
-                    aria-valuemax="100"
-                    aria-label="Overall certification progress: 60% complete"
-                  ></div>
+                <div class="h-2 bg-grey-200 rounded-full overflow-hidden mb-3">
+                  <div class="h-full bg-chrysocolla-green-500 rounded-full transition-all duration-500" style="width: 100%"></div>
                 </div>
-
-                <div
-                  class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-4"
-                >
-                  <p class="font-montserrat text-sm text-azurite-blue-800">
-                    <span class="font-medium">You're doing amazing!</span>
-                    You've completed 3 of 5 core courses. Each course builds on
-                    your growing expertise in creating safer, more inclusive
-                    digital experiences.
-                  </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div class="space-y-3">
-                    <h5
-                      class="font-montserrat font-medium text-sm text-grey-800"
-                    >
-                      Completed Courses
-                    </h5>
-                    <div class="space-y-2">
-                      <div class="flex items-center space-x-3">
-                        <div
-                          class="w-6 h-6 bg-chrysocolla-green rounded-full flex items-center justify-center"
-                        >
-                          <svg
-                            class="w-4 h-4 text-white"
-                            fill="currentColor"
-                            viewBox="0 0 20 20"
-                          >
-                            <path
-                              fill-rule="evenodd"
-                              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                              clip-rule="evenodd"
-                            ></path>
-                          </svg>
-                        </div>
-                        <span class="font-montserrat text-sm text-grey-800"
-                          >Introduction to Trauma-Informed Design</span
-                        >
-                      </div>
-                      <div class="flex items-center space-x-3">
-                        <div
-                          class="w-6 h-6 bg-chrysocolla-green rounded-full flex items-center justify-center"
-                        >
-                          <svg
-                            class="w-4 h-4 text-white"
-                            fill="currentColor"
-                            viewBox="0 0 20 20"
-                          >
-                            <path
-                              fill-rule="evenodd"
-                              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                              clip-rule="evenodd"
-                            ></path>
-                          </svg>
-                        </div>
-                        <span class="font-montserrat text-sm text-grey-800"
-                          >Understanding Trauma and Its Effects</span
-                        >
-                      </div>
-                      <div class="flex items-center space-x-3">
-                        <div
-                          class="w-6 h-6 bg-chrysocolla-green rounded-full flex items-center justify-center"
-                        >
-                          <svg
-                            class="w-4 h-4 text-white"
-                            fill="currentColor"
-                            viewBox="0 0 20 20"
-                          >
-                            <path
-                              fill-rule="evenodd"
-                              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                              clip-rule="evenodd"
-                            ></path>
-                          </svg>
-                        </div>
-                        <span class="font-montserrat text-sm text-grey-800"
-                          >Research Methods in Trauma-Informed Design</span
-                        >
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="space-y-3">
-                    <h5
-                      class="font-montserrat font-medium text-sm text-grey-800"
-                    >
-                      Upcoming Courses
-                    </h5>
-                    <div class="space-y-2">
-                      <div class="flex items-center space-x-3">
-                        <div
-                          class="w-6 h-6 bg-azurite-blue-300 rounded-full flex items-center justify-center"
-                        >
-                          <div class="w-3 h-3 bg-white rounded-full"></div>
-                        </div>
-                        <span class="font-montserrat text-sm text-grey-700"
-                          >Principles of Trauma-Informed UX Design</span
-                        >
-                      </div>
-                      <div class="flex items-center space-x-3">
-                        <div
-                          class="w-6 h-6 bg-grey-300 rounded-full flex items-center justify-center"
-                        >
-                          <div class="w-3 h-3 bg-white rounded-full"></div>
-                        </div>
-                        <span class="font-montserrat text-sm text-grey-600"
-                          >Empathy and Compassion in Design</span
-                        >
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <p class="font-montserrat text-caption text-grey-600">
+                  🎉 Congratulations! You've successfully completed this learning journey. Celebrate this achievement!
+                </p>
               </div>
-            </div>
-          </div>
 
-          <!-- Accessible Progress Bar with Screen Reader -->
-          <div>
-            <h3
-              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
-            >
-              Accessible Progress Bar Implementation
-            </h3>
-            <div
-              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
-            >
-              <div class="space-y-4">
-                <label
-                  for="accessible-progress"
-                  class="font-montserrat font-medium text-sm text-grey-800"
-                >
-                  Module Progress: Understanding User Needs
-                </label>
-                <div class="relative">
-                  <div class="h-4 bg-grey-200 rounded-full overflow-hidden">
-                    <div
-                      id="accessible-progress"
-                      class="h-full bg-gradient-to-r from-chrysocolla-green to-chrysocolla-green-600 rounded-full transition-all duration-500"
-                      style="width: 75%"
-                      role="progressbar"
-                      aria-valuenow="75"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                      aria-label="Module progress: 75% complete, 3 of 4 lessons finished"
-                      aria-describedby="progress-description"
-                    ></div>
-                  </div>
-                  <div class="absolute inset-y-0 left-0 flex items-center pl-4">
-                    <span
-                      class="text-white text-xs font-medium"
-                      aria-hidden="true"
-                      >75%</span
-                    >
-                  </div>
+              <!-- Additional Example Progress State -->
+              <div class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-6 md:col-span-2 lg:col-span-1">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-montserrat font-medium text-small text-grey-800">Midpoint Check</span>
+                  <span class="font-montserrat font-light text-caption text-grey-600">50%</span>
                 </div>
-                <p
-                  id="progress-description"
-                  class="font-montserrat text-caption text-grey-600"
-                >
-                  You've completed 3 of 4 lessons in this module. One more
-                  lesson to go!
+                <div class="h-2 bg-grey-200 rounded-full overflow-hidden mb-3">
+                  <div class="h-full bg-azurite-blue-500 rounded-full transition-all duration-500" style="width: 50%"></div>
+                </div>
+                <p class="font-montserrat text-caption text-grey-600">
+                  You've reached the halfway point! Take a moment to reflect on your progress and celebrate this milestone.
                 </p>
               </div>
             </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code><!-- Grid Layout for Progress Bar Variations -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <!-- Standard Progress Bar Card -->
+  <div class="border border-grey-200 rounded-lg bg-selenite-white-50 shadow-soft p-6">
+    <div class="flex justify-between items-center mb-2">
+      <span class="font-montserrat font-medium text-small text-grey-800">Course Progress</span>
+      <span class="font-montserrat font-light text-caption text-grey-600">60%</span>
+    </div>
+    <div class="h-2 bg-grey-200 rounded-full overflow-hidden mb-3">
+      <div class="h-full bg-azurite-blue-500 rounded-full transition-all duration-500" style="width: 60%"></div>
+    </div>
+    <p class="font-montserrat text-caption text-grey-600">
+      You're making wonderful progress! Over halfway through this important learning journey.
+    </p>
+  </div>
+</div></code></pre>
+            </details>
           </div>
 
-          <!-- Code Example -->
-          <div>
+          <!-- Progress Bar with Steps -->
+          <div class="space-y-4">
             <h3
-              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
             >
-              Implementation Example
+              Progress Bar with Steps
             </h3>
             <div
-              class="bg-grey-900 text-grey-100 p-6 rounded-lg text-sm overflow-x-auto"
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-6"
             >
-              <pre><code>&lt;!-- Trauma-Informed Progress Bar --&gt;
-&lt;div class="space-y-3"&gt;
-  &lt;div class="flex justify-between items-center"&gt;
-    &lt;span class="font-montserrat text-sm text-grey-800"&gt;Course Progress&lt;/span&gt;
-    &lt;span class="font-montserrat text-xs text-grey-600"&gt;60%&lt;/span&gt;
-  &lt;/div&gt;
-  &lt;div class="h-3 bg-grey-200 rounded-full overflow-hidden"&gt;
-    &lt;div
-      class="h-full bg-gradient-to-r from-chrysocolla-green to-chrysocolla-green-600 rounded-full transition-all duration-500"
-      style="width: 60%"
-      role="progressbar"
-      aria-valuenow="60"
-      aria-valuemin="0"
-      aria-valuemax="100"
-      aria-label="Course progress: 60% complete"
-    &gt;&lt;/div&gt;
-  &lt;/div&gt;
-  &lt;p class="font-montserrat text-caption text-grey-600"&gt;
-    You're making wonderful progress! Over halfway through this important learning journey.
-  &lt;/p&gt;
-&lt;/div&gt;</code></pre>
+              <div class="flex justify-between items-center mb-2">
+                <span
+                  class="font-montserrat font-medium text-small text-grey-800"
+                  >Module Progress</span
+                >
+                <span
+                  class="font-montserrat font-light text-caption text-grey-600"
+                  >Step 3 of 5</span
+                >
+              </div>
+              <div class="flex space-x-1">
+                <div
+                  class="h-1 rounded-full bg-chrysocolla-green-500 flex-1"
+                ></div>
+                <div
+                  class="h-1 rounded-full bg-chrysocolla-green-500 flex-1"
+                ></div>
+                <div class="h-1 rounded-full bg-azurite-blue-500 flex-1"></div>
+                <div class="h-1 rounded-full bg-grey-300 flex-1"></div>
+                <div class="h-1 rounded-full bg-grey-300 flex-1"></div>
+              </div>
             </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code><div class="border border-grey-200 rounded-lg bg-selenite-white-50 shadow-soft p-6">
+  <div class="flex justify-between items-center mb-2">
+    <span class="font-montserrat font-medium text-small text-grey-800">Module Progress</span>
+    <span class="font-montserrat font-light text-caption text-grey-600">Step 3 of 5</span>
+  </div>
+  <div class="flex space-x-1">
+    <div class="h-1 rounded-full bg-chrysocolla-green-500 flex-1"></div>
+    <div class="h-1 rounded-full bg-chrysocolla-green-500 flex-1"></div>
+    <div class="h-1 rounded-full bg-azurite-blue-500 flex-1"></div>
+    <div class="h-1 rounded-full bg-grey-300 flex-1"></div>
+    <div class="h-1 rounded-full bg-grey-300 flex-1"></div>
+  </div>
+</div></code></pre>
+            </details>
+          </div>
+
+          <!-- Progress Circle -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Progress Circle
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-6"
+            >
+              <div class="flex items-center space-x-4">
+                <div class="relative h-16 w-16">
+                  <svg class="h-full w-full" viewBox="0 0 100 100">
+                    <circle
+                      class="text-grey-200 stroke-current"
+                      stroke-width="10"
+                      cx="50"
+                      cy="50"
+                      r="40"
+                      fill="transparent"
+                    ></circle>
+                    <circle
+                      class="text-chrysocolla-green-500 stroke-current"
+                      stroke-width="10"
+                      stroke-linecap="round"
+                      cx="50"
+                      cy="50"
+                      r="40"
+                      fill="transparent"
+                      stroke-dasharray="251.2"
+                      stroke-dashoffset="75.36"
+                      transform="rotate(-90 50 50)"
+                    ></circle>
+                  </svg>
+                  <div
+                    class="absolute inset-0 flex items-center justify-center"
+                  >
+                    <span
+                      class="font-montserrat font-medium text-small text-grey-800"
+                      >70%</span
+                    >
+                  </div>
+                </div>
+                <div>
+                  <p
+                    class="font-montserrat font-medium text-small text-grey-800"
+                  >
+                    Module Completion
+                  </p>
+                  <p
+                    class="font-montserrat font-light text-caption text-grey-600"
+                  >
+                    7 of 10 lessons completed
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Progress Bar with Segments -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Interactive Progress Bar with Segments
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-6"
+            >
+              <div class="flex justify-between items-center mb-1">
+                <span
+                  class="font-montserrat font-medium text-small text-grey-800"
+                  >Course Journey</span
+                >
+              </div>
+              <div class="flex items-center space-x-1 my-3">
+                <button
+                  class="h-2 bg-chrysocolla-green-500 rounded-full flex-1 hover:opacity-80 focus:ring-2 focus:ring-chrysocolla-green-300 focus:ring-offset-2 focus:outline-none transition-opacity duration-300"
+                  aria-label="Module 1: Introduction (Completed)"
+                ></button>
+                <button
+                  class="h-2 bg-chrysocolla-green-500 rounded-full flex-1 hover:opacity-80 focus:ring-2 focus:ring-chrysocolla-green-300 focus:ring-offset-2 focus:outline-none transition-opacity duration-300"
+                  aria-label="Module 2: Foundations (Completed)"
+                ></button>
+                <button
+                  class="h-2 bg-azurite-blue-500 rounded-full flex-1 hover:opacity-80 focus:ring-2 focus:ring-azurite-blue-300 focus:ring-offset-2 focus:outline-none transition-opacity duration-300"
+                  aria-label="Module 3: Core Concepts (In progress)"
+                ></button>
+                <button
+                  class="h-2 bg-grey-300 rounded-full flex-1 hover:bg-grey-400 focus:ring-2 focus:ring-grey-200 focus:ring-offset-2 focus:outline-none transition-all duration-300"
+                  aria-label="Module 4: Advanced Topics (Not started)"
+                ></button>
+                <button
+                  class="h-2 bg-grey-300 rounded-full flex-1 hover:bg-grey-400 focus:ring-2 focus:ring-grey-200 focus:ring-offset-2 focus:outline-none transition-all duration-300"
+                  aria-label="Module 5: Conclusion (Not started)"
+                ></button>
+              </div>
+              <div class="flex justify-between">
+                <span
+                  class="font-montserrat font-light text-caption-small text-grey-600"
+                  >Start</span
+                >
+                <span
+                  class="font-montserrat font-light text-caption-small text-grey-600"
+                  >Finish</span
+                >
+              </div>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code><div class="border border-grey-200 rounded-lg bg-selenite-white-50 shadow-soft p-6">
+  <div class="flex justify-between items-center mb-1">
+    <span class="font-montserrat font-medium text-small text-grey-800">Course Journey</span>
+  </div>
+  <div class="flex items-center space-x-1 my-3">
+    <button class="h-2 bg-chrysocolla-green-500 rounded-full flex-1 hover:opacity-80 focus:ring-2 focus:ring-chrysocolla-green-300 focus:ring-offset-2 focus:outline-none transition-opacity duration-300" aria-label="Module 1: Introduction (Completed)"></button>
+    <button class="h-2 bg-chrysocolla-green-500 rounded-full flex-1 hover:opacity-80 focus:ring-2 focus:ring-chrysocolla-green-300 focus:ring-offset-2 focus:outline-none transition-opacity duration-300" aria-label="Module 2: Foundations (Completed)"></button>
+    <button class="h-2 bg-azurite-blue-500 rounded-full flex-1 hover:opacity-80 focus:ring-2 focus:ring-azurite-blue-300 focus:ring-offset-2 focus:outline-none transition-opacity duration-300" aria-label="Module 3: Core Concepts (In progress)"></button>
+    <button class="h-2 bg-grey-300 rounded-full flex-1 hover:bg-grey-400 focus:ring-2 focus:ring-grey-200 focus:ring-offset-2 focus:outline-none transition-all duration-300" aria-label="Module 4: Advanced Topics (Not started)"></button>
+    <button class="h-2 bg-grey-300 rounded-full flex-1 hover:bg-grey-400 focus:ring-2 focus:ring-grey-200 focus:ring-offset-2 focus:outline-none transition-all duration-300" aria-label="Module 5: Conclusion (Not started)"></button>
+  </div>
+  <div class="flex justify-between">
+    <span class="font-montserrat font-light text-caption-small text-grey-600">Start</span>
+    <span class="font-montserrat font-light text-caption-small text-grey-600">Finish</span>
+  </div>
+</div></code></pre>
+            </details>
           </div>
         </div>
       </section>
 
-      <!-- 2. Status Badges -->
-      <section aria-labelledby="status-badges-heading">
+      <!-- Status Badges Section -->
+      <section aria-labelledby="status-heading">
         <h2
-          id="status-badges-heading"
+          id="status-heading"
           class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
         >
-          2. Status Badges
+          Status Badges
         </h2>
         <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
           <p class="font-montserrat text-grey-800 text-body">
-            Status badges provide clear, non-judgmental feedback about content
-            states, user progress, and system status using gentle colors and
-            supportive language.
+            Clear, non-judgmental feedback about content states using gentle
+            colors and supportive language.
           </p>
 
-          <!-- Course Status Badges -->
-          <div>
+          <!-- Standard Status Badges -->
+          <div class="space-y-4">
             <h3
-              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
             >
-              Course and Module Status Badges
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <!-- Completed Status -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
-              >
-                <h4
-                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
-                >
-                  Completed
-                </h4>
-                <div class="space-y-4">
-                  <span
-                    class="inline-flex items-center bg-chrysocolla-green-50 text-chrysocolla-green-800 px-3 py-1.5 rounded-full text-sm font-medium border border-chrysocolla-green-200"
-                  >
-                    <svg
-                      class="w-4 h-4 mr-2"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                        clip-rule="evenodd"
-                      ></path>
-                    </svg>
-                    Completed
-                  </span>
-                  <p class="font-montserrat text-caption text-grey-600">
-                    Celebrates achievement and progress
-                  </p>
-                </div>
-              </div>
-
-              <!-- In Progress Status -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
-              >
-                <h4
-                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
-                >
-                  In Progress
-                </h4>
-                <div class="space-y-4">
-                  <span
-                    class="inline-flex items-center bg-azurite-blue-50 text-azurite-blue-800 px-3 py-1.5 rounded-full text-sm font-medium border border-azurite-blue-200"
-                  >
-                    <div class="w-4 h-4 mr-2 relative">
-                      <div
-                        class="absolute inset-0 rounded-full border-2 border-azurite-blue-300"
-                      ></div>
-                      <div
-                        class="absolute inset-1 rounded-full bg-azurite-blue-500"
-                        style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%)"
-                      ></div>
-                    </div>
-                    In Progress
-                  </span>
-                  <p class="font-montserrat text-caption text-grey-600">
-                    Encourages continued learning
-                  </p>
-                </div>
-              </div>
-
-              <!-- Not Started Status -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
-              >
-                <h4
-                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
-                >
-                  Ready to Begin
-                </h4>
-                <div class="space-y-4">
-                  <span
-                    class="inline-flex items-center bg-grey-100 text-grey-700 px-3 py-1.5 rounded-full text-sm font-medium border border-grey-300"
-                  >
-                    <div
-                      class="w-4 h-4 mr-2 rounded-full border-2 border-grey-400"
-                    ></div>
-                    Ready to Begin
-                  </span>
-                  <p class="font-montserrat text-caption text-grey-600">
-                    Inviting and non-pressuring
-                  </p>
-                </div>
-              </div>
-
-              <!-- Optional Content -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
-              >
-                <h4
-                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
-                >
-                  Optional Content
-                </h4>
-                <div class="space-y-4">
-                  <span
-                    class="inline-flex items-center bg-selenite-white-200 text-grey-700 px-3 py-1.5 rounded-full text-sm font-medium border border-grey-300"
-                  >
-                    <svg
-                      class="w-4 h-4 mr-2"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                      ></path>
-                    </svg>
-                    Optional
-                  </span>
-                  <p class="font-montserrat text-caption text-grey-600">
-                    Respects user choice and autonomy
-                  </p>
-                </div>
-              </div>
-
-              <!-- Prerequisite Required -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
-              >
-                <h4
-                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
-                >
-                  Prerequisite Required
-                </h4>
-                <div class="space-y-4">
-                  <span
-                    class="inline-flex items-center bg-sunstone-orange-50 text-sunstone-orange-800 px-3 py-1.5 rounded-full text-sm font-medium border border-sunstone-orange-200"
-                  >
-                    <svg
-                      class="w-4 h-4 mr-2"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
-                        clip-rule="evenodd"
-                      ></path>
-                    </svg>
-                    Prerequisites Required
-                  </span>
-                  <p class="font-montserrat text-caption text-grey-600">
-                    Clear guidance without barrier language
-                  </p>
-                </div>
-              </div>
-
-              <!-- Certificate Available -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
-              >
-                <h4
-                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
-                >
-                  Certificate Earned
-                </h4>
-                <div class="space-y-4">
-                  <span
-                    class="inline-flex items-center bg-gradient-to-r from-sunstone-orange-50 to-rhodochrosite-rose-50 text-sunstone-orange-800 px-3 py-1.5 rounded-full text-sm font-medium border border-sunstone-orange-200"
-                  >
-                    <svg
-                      class="w-4 h-4 mr-2"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path
-                        d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
-                      ></path>
-                    </svg>
-                    Certificate Earned
-                  </span>
-                  <p class="font-montserrat text-caption text-grey-600">
-                    Celebrates achievement and accomplishment
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Content Category Badges -->
-          <div>
-            <h3
-              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
-            >
-              Content Category Badges
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              <!-- Core Course -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
-              >
-                <span
-                  class="inline-block bg-azurite-blue-50 text-azurite-blue-800 px-3 py-1 rounded-md text-sm font-medium"
-                >
-                  Core Course
-                </span>
-                <p class="font-montserrat text-caption text-grey-600 mt-2">
-                  Essential learning
-                </p>
-              </div>
-
-              <!-- Specialization -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
-              >
-                <span
-                  class="inline-block bg-rhodochrosite-rose-50 text-rhodochrosite-rose-800 px-3 py-1 rounded-md text-sm font-medium"
-                >
-                  Specialization
-                </span>
-                <p class="font-montserrat text-caption text-grey-600 mt-2">
-                  Advanced focus
-                </p>
-              </div>
-
-              <!-- Research & Insights -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
-              >
-                <span
-                  class="inline-block bg-chrysocolla-green-50 text-chrysocolla-green-800 px-3 py-1 rounded-md text-sm font-medium"
-                >
-                  Research & Insights
-                </span>
-                <p class="font-montserrat text-caption text-grey-600 mt-2">
-                  Evidence-based
-                </p>
-              </div>
-
-              <!-- Practical Tools -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 text-center"
-              >
-                <span
-                  class="inline-block bg-sunstone-orange-50 text-sunstone-orange-800 px-3 py-1 rounded-md text-sm font-medium"
-                >
-                  Practical Tools
-                </span>
-                <p class="font-montserrat text-caption text-grey-600 mt-2">
-                  Hands-on resources
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- System Status Badges -->
-          <div>
-            <h3
-              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
-            >
-              System Status Indicators
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <!-- Content Warning -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
-              >
-                <h4
-                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
-                >
-                  Content Warning
-                </h4>
-                <div class="space-y-4">
-                  <div
-                    class="bg-rhodochrosite-rose-50 border-l-4 border-rhodochrosite-rose rounded-r-lg p-4"
-                  >
-                    <div class="flex items-center space-x-3">
-                      <span
-                        class="inline-flex items-center bg-rhodochrosite-rose text-white px-2 py-1 rounded-full text-xs font-medium"
-                      >
-                        <svg
-                          class="w-3 h-3 mr-1"
-                          fill="currentColor"
-                          viewBox="0 0 20 20"
-                        >
-                          <path
-                            fill-rule="evenodd"
-                            d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
-                            clip-rule="evenodd"
-                          ></path>
-                        </svg>
-                        Content Notice
-                      </span>
-                    </div>
-                    <p
-                      class="font-montserrat text-sm text-rhodochrosite-rose-800 mt-2"
-                    >
-                      This section discusses sensitive topics. You can preview,
-                      skip, or take breaks as needed.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Success Message -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
-              >
-                <h4
-                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
-                >
-                  Success Confirmation
-                </h4>
-                <div class="space-y-4">
-                  <div
-                    class="bg-chrysocolla-green-50 border-l-4 border-chrysocolla-green rounded-r-lg p-4"
-                  >
-                    <div class="flex items-center space-x-3">
-                      <span
-                        class="inline-flex items-center bg-chrysocolla-green text-white px-2 py-1 rounded-full text-xs font-medium"
-                      >
-                        <svg
-                          class="w-3 h-3 mr-1"
-                          fill="currentColor"
-                          viewBox="0 0 20 20"
-                        >
-                          <path
-                            fill-rule="evenodd"
-                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                            clip-rule="evenodd"
-                          ></path>
-                        </svg>
-                        Success
-                      </span>
-                    </div>
-                    <p
-                      class="font-montserrat text-sm text-chrysocolla-green-800 mt-2"
-                    >
-                      Well done! Your progress has been saved. You can continue
-                      whenever you're ready.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Code Example -->
-          <div>
-            <h3
-              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
-            >
-              Implementation Example
+              Standard Status Badges
             </h3>
             <div
-              class="bg-grey-900 text-grey-100 p-6 rounded-lg text-sm overflow-x-auto"
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-6"
             >
-              <pre><code>&lt;!-- Trauma-Informed Status Badge --&gt;
-&lt;span
-  class="inline-flex items-center bg-chrysocolla-green-50 text-chrysocolla-green-800 px-3 py-1.5 rounded-full text-sm font-medium border border-chrysocolla-green-200"
-&gt;
-  &lt;svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"&gt;
-    &lt;path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"&gt;&lt;/path&gt;
-  &lt;/svg&gt;
+              <div class="flex flex-wrap gap-3">
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-chrysocolla-green-100 text-chrysocolla-green-800"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-3.5 w-3.5 mr-1"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  Completed
+                </span>
+
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-azurite-blue-100 text-azurite-blue-800"
+                >
+                  <div class="w-2 h-2 mr-1.5 relative">
+                    <div
+                      class="absolute inset-0 rounded-full border border-azurite-blue-400"
+                    ></div>
+                    <div
+                      class="absolute inset-0.5 rounded-full bg-azurite-blue-500"
+                      style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%)"
+                    ></div>
+                  </div>
+                  In Progress
+                </span>
+
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-grey-200 text-grey-700"
+                >
+                  <div
+                    class="w-2 h-2 mr-1.5 rounded-full border border-grey-400"
+                  ></div>
+                  Ready to Begin
+                </span>
+
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-sunstone-orange-100 text-sunstone-orange-800"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-3.5 w-3.5 mr-1"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  Optional
+                </span>
+              </div>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code><!-- Completed Badge -->
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-chrysocolla-green-100 text-chrysocolla-green-800">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+  </svg>
   Completed
-&lt;/span&gt;</code></pre>
+</span>
+
+<!-- In Progress Badge -->
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-azurite-blue-100 text-azurite-blue-800">
+  <div class="w-2 h-2 mr-1.5 relative">
+    <div class="absolute inset-0 rounded-full border border-azurite-blue-400"></div>
+    <div class="absolute inset-0.5 rounded-full bg-azurite-blue-500" style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%)"></div>
+  </div>
+  In Progress
+</span>
+
+<!-- Ready to Begin Badge -->
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-grey-100 text-grey-800">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+  </svg>
+  Ready to Begin
+</span>
+
+<!-- Optional Badge -->
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-sunstone-orange-100 text-sunstone-orange-800">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+  </svg>
+  Optional
+</span></code></pre>
+            </details>
+          </div>
+
+          <!-- Content Warning Badge -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Content Warning Badge
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-6"
+            >
+              <div
+                class="inline-flex items-center px-3 py-1 rounded-md text-sm font-montserrat font-medium bg-rhodochrosite-rose-50 text-rhodochrosite-rose-800 border border-rhodochrosite-rose-200"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4 mr-1.5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+                Content Warning: Discussion of trauma
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 3. Loading States -->
-      <section aria-labelledby="loading-states-heading">
+      <!-- Category Badges Section -->
+      <section aria-labelledby="category-heading">
         <h2
-          id="loading-states-heading"
+          id="category-heading"
           class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
         >
-          3. Loading States
+          Category Badges
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Help users quickly identify content types, making navigation more
+            predictable and safe.
+          </p>
+
+          <!-- Course Category Badges -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Course Categories
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-6"
+            >
+              <div class="flex flex-wrap gap-3">
+                <span
+                  class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-azurite-blue-50 text-azurite-blue-800 border border-azurite-blue-100"
+                >
+                  Core Course
+                </span>
+                <span
+                  class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-rhodochrosite-rose-50 text-rhodochrosite-rose-800 border border-rhodochrosite-rose-100"
+                >
+                  UX Research Specialization
+                </span>
+                <span
+                  class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-chrysocolla-green-50 text-chrysocolla-green-800 border border-chrysocolla-green-100"
+                >
+                  Design Principles
+                </span>
+                <span
+                  class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-sunstone-orange-50 text-sunstone-orange-800 border border-sunstone-orange-100"
+                >
+                  Advanced Module
+                </span>
+              </div>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code><!-- Core Course Badge -->
+<span class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-azurite-blue-50 text-azurite-blue-800 border border-azurite-blue-100">
+  Core Course
+</span>
+
+<!-- UX Research Specialization Badge -->
+<span class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-rhodochrosite-rose-50 text-rhodochrosite-rose-800 border border-rhodochrosite-rose-100">
+  UX Research Specialization
+</span>
+
+<!-- Design Principles Badge -->
+<span class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-chrysocolla-green-50 text-chrysocolla-green-800 border border-chrysocolla-green-100">
+  Design Principles
+</span>
+
+<!-- Advanced Module Badge -->
+<span class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-sunstone-orange-50 text-sunstone-orange-800 border border-sunstone-orange-100">
+  Advanced Module
+</span></code></pre>
+            </details>
+          </div>
+
+          <!-- Blog Category Badges -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Blog Categories
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-6"
+            >
+              <div class="flex flex-wrap gap-3">
+                <span
+                  class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-azurite-blue-50 text-azurite-blue-800 border border-azurite-blue-100"
+                >
+                  Research & Insights
+                </span>
+                <span
+                  class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-chrysocolla-green-50 text-chrysocolla-green-800 border border-chrysocolla-green-100"
+                >
+                  Best Practices
+                </span>
+                <span
+                  class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-rhodochrosite-rose-50 text-rhodochrosite-rose-800 border border-rhodochrosite-rose-100"
+                >
+                  Case Studies
+                </span>
+                <span
+                  class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-sunstone-orange-50 text-sunstone-orange-800 border border-sunstone-orange-100"
+                >
+                  Community
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tag Pills Section -->
+      <section aria-labelledby="tags-heading">
+        <h2
+          id="tags-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Tag Pills
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Identify content topics and provide visual cues for filtering in a
+            trauma-informed way.
+          </p>
+
+          <!-- Standard Tag Pills -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Standard Tag Pills
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-6"
+            >
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                >
+                  Self-care
+                </span>
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                >
+                  Trauma-informed
+                </span>
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                >
+                  Research
+                </span>
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                >
+                  Design
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Colored Tag Pills -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Colored Tag Pills
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-6"
+            >
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-azurite-blue-50 text-azurite-blue-800 border border-azurite-blue-100"
+                >
+                  Research
+                </span>
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-chrysocolla-green-50 text-chrysocolla-green-800 border border-chrysocolla-green-100"
+                >
+                  Beginner
+                </span>
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-rhodochrosite-rose-50 text-rhodochrosite-rose-800 border border-rhodochrosite-rose-100"
+                >
+                  Sensitive
+                </span>
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-sunstone-orange-50 text-sunstone-orange-800 border border-sunstone-orange-100"
+                >
+                  Practical
+                </span>
+              </div>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code><!-- Standard Tag Pills -->
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200">
+  Self-care
+</span>
+
+<!-- Colored Tag Pills -->
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-azurite-blue-50 text-azurite-blue-800 border border-azurite-blue-100">
+  Research
+</span>
+
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-chrysocolla-green-50 text-chrysocolla-green-800 border border-chrysocolla-green-100">
+  Beginner
+</span>
+
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-rhodochrosite-rose-50 text-rhodochrosite-rose-800 border border-rhodochrosite-rose-100">
+  Sensitive
+</span>
+
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-sunstone-orange-50 text-sunstone-orange-800 border border-sunstone-orange-100">
+  Practical
+</span></code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Loading States Section -->
+      <section aria-labelledby="loading-heading">
+        <h2
+          id="loading-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Loading States
         </h2>
         <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
           <p class="font-montserrat text-grey-800 text-body">
             Gentle loading indicators that reduce anxiety and provide calm
-            feedback during system processes, with supportive messaging that
-            builds trust.
+            feedback during system processes.
           </p>
 
-          <!-- Spinner Loading -->
-          <div>
+          <!-- Loading Spinners -->
+          <div class="space-y-4">
             <h3
-              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
             >
-              Gentle Loading Spinners
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <!-- Simple Spinner -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
-              >
-                <h4
-                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
-                >
-                  Simple Spinner
-                </h4>
-                <div class="flex justify-center mb-4">
-                  <div
-                    class="w-8 h-8 border-3 border-chrysocolla-green-200 border-t-chrysocolla-green rounded-full animate-spin"
-                  ></div>
-                </div>
-                <p class="font-montserrat text-caption text-grey-600">
-                  Loading your content...
-                </p>
-              </div>
-
-              <!-- Pulsing Dots -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
-              >
-                <h4
-                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
-                >
-                  Pulsing Dots
-                </h4>
-                <div class="flex justify-center space-x-2 mb-4">
-                  <div
-                    class="w-3 h-3 bg-azurite-blue-400 rounded-full animate-pulse"
-                    style="animation-delay: 0ms"
-                  ></div>
-                  <div
-                    class="w-3 h-3 bg-azurite-blue-400 rounded-full animate-pulse"
-                    style="animation-delay: 150ms"
-                  ></div>
-                  <div
-                    class="w-3 h-3 bg-azurite-blue-400 rounded-full animate-pulse"
-                    style="animation-delay: 300ms"
-                  ></div>
-                </div>
-                <p class="font-montserrat text-caption text-grey-600">
-                  Preparing your learning materials...
-                </p>
-              </div>
-
-              <!-- Progress Ring -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
-              >
-                <h4
-                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
-                >
-                  Progress Ring
-                </h4>
-                <div class="flex justify-center mb-4">
-                  <div class="relative w-10 h-10">
-                    <svg
-                      class="w-10 h-10 transform -rotate-90"
-                      viewBox="0 0 40 40"
-                    >
-                      <circle
-                        cx="20"
-                        cy="20"
-                        r="18"
-                        stroke="currentColor"
-                        stroke-width="3"
-                        fill="none"
-                        class="text-grey-200"
-                      />
-                      <circle
-                        cx="20"
-                        cy="20"
-                        r="18"
-                        stroke="currentColor"
-                        stroke-width="3"
-                        fill="none"
-                        stroke-linecap="round"
-                        class="text-chrysocolla-green"
-                        style="
-                          stroke-dasharray: 113;
-                          stroke-dashoffset: 28;
-                          animation: progress 2s ease-in-out infinite;
-                        "
-                      />
-                    </svg>
-                  </div>
-                </div>
-                <p class="font-montserrat text-caption text-grey-600">
-                  Almost ready...
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Full Page Loading -->
-          <div>
-            <h3
-              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
-            >
-              Full Page Loading State
+              Loading Spinners
             </h3>
             <div
-              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-8"
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-6"
             >
-              <div class="text-center space-y-6">
-                <div class="flex justify-center">
-                  <div
-                    class="w-12 h-12 border-4 border-azurite-blue-200 border-t-azurite-blue-600 rounded-full animate-spin"
-                  ></div>
-                </div>
-                <div class="space-y-2">
-                  <h4 class="font-montserrat font-medium text-lg text-grey-800">
-                    Setting up your learning space
-                  </h4>
-                  <p
-                    class="font-montserrat text-sm text-grey-600 max-w-md mx-auto"
-                  >
-                    We're preparing a safe and supportive environment for your
-                    learning journey. This will just take a moment.
-                  </p>
-                </div>
-                <div class="w-full max-w-xs mx-auto">
-                  <div class="h-2 bg-grey-200 rounded-full overflow-hidden">
-                    <div
-                      class="h-full bg-gradient-to-r from-azurite-blue-400 to-chrysocolla-green rounded-full transition-all duration-1000"
-                      style="
-                        width: 65%;
-                        animation: loading-progress 3s ease-in-out infinite;
-                      "
-                    ></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Button Loading States -->
-          <div>
-            <h3
-              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
-            >
-              Button Loading States
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <!-- Primary Button Loading -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
-              >
-                <h4
-                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
-                >
-                  Primary Button Loading
-                </h4>
-                <div class="space-y-4">
-                  <!-- Default state -->
-                  <button
-                    class="w-full bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm"
-                  >
-                    Save Progress
-                  </button>
-
-                  <!-- Loading state -->
-                  <button
-                    disabled
-                    class="w-full bg-chrysocolla-green-400 text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md cursor-not-allowed opacity-60 shadow-gentle text-base sm:text-sm flex items-center justify-center space-x-2"
-                  >
-                    <div
-                      class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"
-                    ></div>
-                    <span>Saving your progress...</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Secondary Button Loading -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
-              >
-                <h4
-                  class="font-montserrat font-medium text-sm text-grey-800 mb-4"
-                >
-                  Secondary Button Loading
-                </h4>
-                <div class="space-y-4">
-                  <!-- Default state -->
-                  <button
-                    class="w-full border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-2.5 px-5 sm:py-1.5 sm:px-3.5 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-base sm:text-sm"
-                  >
-                    Load More Content
-                  </button>
-
-                  <!-- Loading state -->
-                  <button
-                    disabled
-                    class="w-full border-2 border-grey-300 text-grey-400 bg-transparent font-medium py-2.5 px-5 sm:py-1.5 sm:px-3.5 rounded-md cursor-not-allowed opacity-60 shadow-gentle text-base sm:text-sm flex items-center justify-center space-x-2"
-                  >
-                    <div
-                      class="w-4 h-4 border-2 border-grey-300 border-t-transparent rounded-full animate-spin"
-                    ></div>
-                    <span>Loading content...</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- CSS Animation Styles -->
-          <style>
-            @keyframes progress {
-              0% {
-                stroke-dashoffset: 113;
-              }
-              50% {
-                stroke-dashoffset: 28;
-              }
-              100% {
-                stroke-dashoffset: 113;
-              }
-            }
-
-            @keyframes loading-progress {
-              0% {
-                width: 20%;
-              }
-              50% {
-                width: 80%;
-              }
-              100% {
-                width: 20%;
-              }
-            }
-          </style>
-
-          <!-- Code Example -->
-          <div>
-            <h3
-              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
-            >
-              Implementation Example
-            </h3>
-            <div
-              class="bg-grey-900 text-grey-100 p-6 rounded-lg text-sm overflow-x-auto"
-            >
-              <pre><code>&lt;!-- Gentle Loading Spinner --&gt;
-&lt;div class="flex justify-center items-center space-x-3"&gt;
-  &lt;div class="w-8 h-8 border-3 border-chrysocolla-green-200 border-t-chrysocolla-green rounded-full animate-spin"&gt;&lt;/div&gt;
-  &lt;span class="font-montserrat text-sm text-grey-600"&gt;
-    Preparing your learning materials...
-  &lt;/span&gt;
-&lt;/div&gt;
-
-&lt;!-- Button Loading State --&gt;
-&lt;button
-  disabled
-  class="bg-chrysocolla-green-400 text-selenite-white-50 font-medium py-3 px-6 rounded-md cursor-not-allowed flex items-center justify-center space-x-2"
-&gt;
-  &lt;div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"&gt;&lt;/div&gt;
-  &lt;span&gt;Saving your progress...&lt;/span&gt;
-&lt;/button&gt;</code></pre>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. Achievement and Completion Indicators -->
-      <section aria-labelledby="achievement-indicators-heading">
-        <h2
-          id="achievement-indicators-heading"
-          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
-        >
-          4. Achievement and Completion Indicators
-        </h2>
-        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
-          <p class="font-montserrat text-grey-800 text-body">
-            Achievement indicators celebrate user progress and milestones with
-            encouraging messaging that builds confidence and recognizes effort.
-          </p>
-
-          <!-- Certificate Achievement -->
-          <div>
-            <h3
-              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
-            >
-              Certificate and Achievement Indicators
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <!-- Course Certificate -->
-              <div
-                class="bg-gradient-to-br from-sunstone-orange-50 to-rhodochrosite-rose-50 border border-sunstone-orange-200 rounded-lg p-6"
-              >
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Simple Spinner -->
                 <div class="text-center space-y-4">
                   <div class="flex justify-center">
                     <div
-                      class="w-16 h-16 bg-gradient-to-br from-sunstone-orange-400 to-rhodochrosite-rose-400 rounded-full flex items-center justify-center"
-                    >
-                      <svg
-                        class="w-8 h-8 text-white"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                      >
-                        <path
-                          d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
-                        ></path>
-                      </svg>
-                    </div>
+                      class="w-8 h-8 border-4 border-chrysocolla-green-200 border-t-chrysocolla-green rounded-full spinner"
+                    ></div>
                   </div>
-                  <div class="space-y-2">
-                    <h4
-                      class="font-playfair font-bold text-lg text-sunstone-orange-800"
-                    >
-                      Certificate Earned!
-                    </h4>
-                    <p class="font-montserrat text-sm text-sunstone-orange-700">
-                      Trauma-Informed Design Foundations
+                  <div>
+                    <p class="font-montserrat font-medium text-small text-grey-800 mb-1">
+                      Simple Spinner
                     </p>
-                  </div>
-                  <div class="bg-white/50 rounded-md p-3">
-                    <p class="font-montserrat text-sm text-grey-800">
-                      Congratulations on completing this important course! Your
-                      dedication to creating safer digital experiences makes a
-                      real difference.
+                    <p class="font-montserrat text-caption text-grey-600">
+                      Loading your content...
                     </p>
-                  </div>
-                  <button
-                    class="bg-sunstone-orange text-white font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-sunstone-orange-600 focus:outline-none focus:ring-4 focus:ring-sunstone-orange-200"
-                  >
-                    Download Certificate
-                  </button>
-                </div>
-              </div>
-
-              <!-- Module Completion -->
-              <div
-                class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-lg p-6"
-              >
-                <div class="space-y-4">
-                  <div class="flex items-center space-x-3">
-                    <div
-                      class="w-12 h-12 bg-chrysocolla-green rounded-full flex items-center justify-center"
-                    >
-                      <svg
-                        class="w-6 h-6 text-white"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                      >
-                        <path
-                          fill-rule="evenodd"
-                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                          clip-rule="evenodd"
-                        ></path>
-                      </svg>
-                    </div>
-                    <div>
-                      <h4
-                        class="font-playfair font-bold text-base text-chrysocolla-green-800"
-                      >
-                        Module Complete
-                      </h4>
-                      <p
-                        class="font-montserrat text-sm text-chrysocolla-green-700"
-                      >
-                        Understanding Trauma Responses
-                      </p>
-                    </div>
-                  </div>
-                  <div class="bg-white/50 rounded-md p-3">
-                    <p class="font-montserrat text-sm text-grey-800">
-                      Well done! You've gained valuable insights into how trauma
-                      affects user interactions. This knowledge will help you
-                      create more empathetic designs.
-                    </p>
-                  </div>
-                  <div class="flex space-x-3">
-                    <button
-                      class="flex-1 bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm"
-                    >
-                      Continue to Next Module
-                    </button>
-                    <button
-                      class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-2 px-4 sm:py-1.5 sm:px-3 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-base sm:text-sm"
-                    >
-                      Review
-                    </button>
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
 
-          <!-- Learning Streaks and Milestones -->
-          <div>
-            <h3
-              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
-            >
-              Learning Milestones
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <!-- Learning Streak -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
-              >
-                <div class="space-y-3">
+                <!-- Pulsing Dots -->
+                <div class="text-center space-y-4">
                   <div class="flex justify-center">
-                    <div
-                      class="w-12 h-12 bg-gradient-to-br from-azurite-blue-400 to-azurite-blue-600 rounded-full flex items-center justify-center"
-                    >
+                    <div class="flex space-x-2">
+                      <div
+                        class="w-3 h-3 bg-azurite-blue-400 rounded-full pulse-dot"
+                      ></div>
+                      <div
+                        class="w-3 h-3 bg-azurite-blue-400 rounded-full pulse-dot"
+                      ></div>
+                      <div
+                        class="w-3 h-3 bg-azurite-blue-400 rounded-full pulse-dot"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <p class="font-montserrat font-medium text-small text-grey-800 mb-1">
+                      Pulsing Dots
+                    </p>
+                    <p class="font-montserrat text-caption text-grey-600">
+                      Preparing materials...
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Progress Ring -->
+                <div class="text-center space-y-4">
+                  <div class="flex justify-center">
+                    <div class="relative w-10 h-10">
                       <svg
-                        class="w-6 h-6 text-white"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
+                        class="w-10 h-10 transform -rotate-90"
+                        viewBox="0 0 40 40"
                       >
-                        <path
-                          fill-rule="evenodd"
-                          d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0112.12 15.12z"
-                          clip-rule="evenodd"
-                        ></path>
+                        <circle
+                          cx="20"
+                          cy="20"
+                          r="18"
+                          stroke="currentColor"
+                          stroke-width="3"
+                          fill="none"
+                          class="text-grey-200"
+                        />
+                        <circle
+                          cx="20"
+                          cy="20"
+                          r="18"
+                          stroke="currentColor"
+                          stroke-width="3"
+                          fill="none"
+                          stroke-linecap="round"
+                          class="text-chrysocolla-green"
+                          style="stroke-dasharray: 113; stroke-dashoffset: 28"
+                        />
                       </svg>
                     </div>
                   </div>
                   <div>
-                    <h4
-                      class="font-montserrat font-bold text-2xl text-azurite-blue-800"
-                    >
-                      7
-                    </h4>
-                    <p class="font-montserrat text-sm text-grey-700">
-                      Days learning
+                    <p class="font-montserrat font-medium text-small text-grey-800 mb-1">
+                      Progress Ring
+                    </p>
+                    <p class="font-montserrat text-caption text-grey-600">
+                      Almost ready...
                     </p>
                   </div>
-                  <p class="font-montserrat text-caption text-grey-600">
-                    Consistent learning builds lasting understanding
-                  </p>
-                </div>
-              </div>
-
-              <!-- Modules Completed -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
-              >
-                <div class="space-y-3">
-                  <div class="flex justify-center">
-                    <div
-                      class="w-12 h-12 bg-gradient-to-br from-chrysocolla-green-400 to-chrysocolla-green-600 rounded-full flex items-center justify-center"
-                    >
-                      <svg
-                        class="w-6 h-6 text-white"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                      >
-                        <path
-                          d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                        ></path>
-                      </svg>
-                    </div>
-                  </div>
-                  <div>
-                    <h4
-                      class="font-montserrat font-bold text-2xl text-chrysocolla-green-800"
-                    >
-                      12
-                    </h4>
-                    <p class="font-montserrat text-sm text-grey-700">
-                      Modules completed
-                    </p>
-                  </div>
-                  <p class="font-montserrat text-caption text-grey-600">
-                    Each module adds to your growing expertise
-                  </p>
-                </div>
-              </div>
-
-              <!-- Knowledge Areas -->
-              <div
-                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6 text-center"
-              >
-                <div class="space-y-3">
-                  <div class="flex justify-center">
-                    <div
-                      class="w-12 h-12 bg-gradient-to-br from-rhodochrosite-rose-400 to-sunstone-orange-400 rounded-full flex items-center justify-center"
-                    >
-                      <svg
-                        class="w-6 h-6 text-white"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                      >
-                        <path
-                          d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"
-                        ></path>
-                      </svg>
-                    </div>
-                  </div>
-                  <div>
-                    <h4
-                      class="font-montserrat font-bold text-2xl text-rhodochrosite-rose-800"
-                    >
-                      4
-                    </h4>
-                    <p class="font-montserrat text-sm text-grey-700">
-                      Knowledge areas
-                    </p>
-                  </div>
-                  <p class="font-montserrat text-caption text-grey-600">
-                    Building diverse trauma-informed skills
-                  </p>
                 </div>
               </div>
             </div>
-          </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code><!-- Custom animations for loading spinners -->
+<style>
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  .spinner {
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes pulse-dot {
+    0%, 80%, 100% {
+      transform: scale(0.8);
+      opacity: 0.5;
+    }
+    40% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  
+  .pulse-dot {
+    animation: pulse-dot 1.4s ease-in-out infinite;
+  }
+  
+  .pulse-dot:nth-child(1) { animation-delay: 0s; }
+  .pulse-dot:nth-child(2) { animation-delay: 0.2s; }
+  .pulse-dot:nth-child(3) { animation-delay: 0.4s; }
+</style>
 
-          <!-- Code Example -->
-          <div>
-            <h3
-              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
-            >
-              Implementation Example
-            </h3>
-            <div
-              class="bg-grey-900 text-grey-100 p-6 rounded-lg text-sm overflow-x-auto"
-            >
-              <pre><code>&lt;!-- Achievement Indicator --&gt;
-&lt;div class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-lg p-6"&gt;
-  &lt;div class="flex items-center space-x-3"&gt;
-    &lt;div class="w-12 h-12 bg-chrysocolla-green rounded-full flex items-center justify-center"&gt;
-      &lt;svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20"&gt;
-        &lt;path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"&gt;&lt;/path&gt;
-      &lt;/svg&gt;
-    &lt;/div&gt;
-    &lt;div&gt;
-      &lt;h4 class="font-playfair font-bold text-base text-chrysocolla-green-800"&gt;
-        Module Complete
-      &lt;/h4&gt;
-      &lt;p class="font-montserrat text-sm text-chrysocolla-green-700"&gt;
-        Understanding Trauma Responses
-      &lt;/p&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class="bg-white/50 rounded-md p-3 mt-4"&gt;
-    &lt;p class="font-montserrat text-sm text-grey-800"&gt;
-      Well done! You've gained valuable insights that will help you create more empathetic designs.
-    &lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre>
-            </div>
+<!-- Simple Spinner -->
+<div class="flex justify-center">
+  <div class="w-8 h-8 border-4 border-chrysocolla-green-200 border-t-chrysocolla-green rounded-full spinner"></div>
+</div>
+
+<!-- Pulsing Dots -->
+<div class="flex justify-center">
+  <div class="flex space-x-2">
+    <div class="w-3 h-3 bg-azurite-blue-400 rounded-full pulse-dot"></div>
+    <div class="w-3 h-3 bg-azurite-blue-400 rounded-full pulse-dot"></div>
+    <div class="w-3 h-3 bg-azurite-blue-400 rounded-full pulse-dot"></div>
+  </div>
+</div>
+
+<!-- Progress Ring -->
+<div class="flex justify-center">
+  <div class="relative w-10 h-10">
+    <svg class="w-10 h-10 transform -rotate-90" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="3" 
+        fill="none" class="text-grey-200" />
+      <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="3" 
+        fill="none" stroke-linecap="round" class="text-chrysocolla-green" 
+        style="stroke-dasharray: 113; stroke-dashoffset: 28" />
+    </svg>
+  </div>
+</div></code></pre>
+            </details>
           </div>
         </div>
       </section>
 
-      <!-- 5. Accessibility and Implementation Notes -->
-      <section aria-labelledby="accessibility-notes-heading">
+      <!-- Implementation Guidelines (Always Last) -->
+      <section aria-labelledby="guidelines-heading">
         <h2
-          id="accessibility-notes-heading"
+          id="guidelines-heading"
           class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
         >
-          5. Accessibility and Implementation Notes
+          Implementation Guidelines
         </h2>
-        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-6">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div>
-              <h3
-                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
-              >
-                Accessibility Guidelines
-              </h3>
-              <ul class="space-y-3 text-sm">
-                <li class="flex items-start space-x-2">
-                  <span class="text-chrysocolla-green-600 mt-1">•</span>
-                  <span class="font-montserrat text-grey-800">
-                    <strong>Progress bars use proper ARIA attributes:</strong>
-                    role="progressbar", aria-valuenow, aria-valuemin,
-                    aria-valuemax, and aria-label
-                  </span>
-                </li>
-                <li class="flex items-start space-x-2">
-                  <span class="text-chrysocolla-green-600 mt-1">•</span>
-                  <span class="font-montserrat text-grey-800">
-                    <strong>Status badges include screen reader text:</strong>
-                    Important state changes are announced to assistive
-                    technologies
-                  </span>
-                </li>
-                <li class="flex items-start space-x-2">
-                  <span class="text-chrysocolla-green-600 mt-1">•</span>
-                  <span class="font-montserrat text-grey-800">
-                    <strong>Loading states disable interaction:</strong> Buttons
-                    become disabled and cursor changes during loading
-                  </span>
-                </li>
-                <li class="flex items-start space-x-2">
-                  <span class="text-chrysocolla-green-600 mt-1">•</span>
-                  <span class="font-montserrat text-grey-800">
-                    <strong>Color is not the only indicator:</strong> Icons,
-                    text, and patterns supplement color information
-                  </span>
-                </li>
-                <li class="flex items-start space-x-2">
-                  <span class="text-chrysocolla-green-600 mt-1">•</span>
-                  <span class="font-montserrat text-grey-800">
-                    <strong>High contrast ratios:</strong> All text and
-                    indicators meet WCAG AA standards (4.5:1 minimum)
-                  </span>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3
-                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
-              >
-                Trauma-Informed Design Guidelines
-              </h3>
-              <ul class="space-y-3 text-sm">
-                <li class="flex items-start space-x-2">
-                  <span class="text-azurite-blue-600 mt-1">•</span>
-                  <span class="font-montserrat text-grey-800">
-                    <strong>Supportive language:</strong> All status messages
-                    use encouraging, non-judgmental language
-                  </span>
-                </li>
-                <li class="flex items-start space-x-2">
-                  <span class="text-azurite-blue-600 mt-1">•</span>
-                  <span class="font-montserrat text-grey-800">
-                    <strong>No time pressure:</strong> Progress indicators
-                    celebrate achievements without creating urgency
-                  </span>
-                </li>
-                <li class="flex items-start space-x-2">
-                  <span class="text-azurite-blue-600 mt-1">•</span>
-                  <span class="font-montserrat text-grey-800">
-                    <strong>Gentle animations:</strong> All motion is smooth,
-                    predictable, and respects user motion preferences
-                  </span>
-                </li>
-                <li class="flex items-start space-x-2">
-                  <span class="text-azurite-blue-600 mt-1">•</span>
-                  <span class="font-montserrat text-grey-800">
-                    <strong>Clear communication:</strong> Status information is
-                    easy to understand and actionable
-                  </span>
-                </li>
-                <li class="flex items-start space-x-2">
-                  <span class="text-azurite-blue-600 mt-1">•</span>
-                  <span class="font-montserrat text-grey-800">
-                    <strong>User control:</strong> Users can pause, skip, or
-                    return to content without penalty
-                  </span>
-                </li>
-              </ul>
-            </div>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- Trauma-Informed Principles -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Trauma-Informed Design Decisions
+            </h3>
+            <ul class="list-disc pl-5 space-y-2 font-montserrat text-grey-700">
+              <li>
+                Supportive language: All status messages use encouraging,
+                non-judgmental language
+              </li>
+              <li>
+                No time pressure: Progress indicators celebrate achievements
+                without creating urgency
+              </li>
+              <li>
+                Gentle animations: All motion is smooth, predictable, and
+                respects user motion preferences
+              </li>
+              <li>
+                Clear communication: Status information is easy to understand
+                and actionable
+              </li>
+              <li>
+                User control: Users can pause, skip, or return to content
+                without penalty
+              </li>
+              <li>
+                Consistent styling creates predictability and reduces cognitive
+                load
+              </li>
+              <li>
+                Soft color palettes reduce visual stress while still providing
+                distinction
+              </li>
+            </ul>
           </div>
 
-          <div
-            class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6"
-          >
-            <h4 class="font-montserrat font-medium text-azurite-blue-900 mb-3">
-              Testing Checklist
-            </h4>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <h5
-                  class="font-montserrat font-medium text-sm text-azurite-blue-800 mb-3"
-                >
-                  Technical Testing
-                </h5>
-                <ul class="space-y-2 text-sm">
-                  <li class="flex items-center">
-                    <input
-                      type="checkbox"
-                      class="mr-2 text-chrysocolla-green"
-                      checked
-                      disabled
-                    />
-                    <span class="font-montserrat text-azurite-blue-700"
-                      >Screen reader compatibility</span
-                    >
-                  </li>
-                  <li class="flex items-center">
-                    <input
-                      type="checkbox"
-                      class="mr-2 text-chrysocolla-green"
-                      checked
-                      disabled
-                    />
-                    <span class="font-montserrat text-azurite-blue-700"
-                      >Keyboard navigation testing</span
-                    >
-                  </li>
-                  <li class="flex items-center">
-                    <input
-                      type="checkbox"
-                      class="mr-2 text-chrysocolla-green"
-                      checked
-                      disabled
-                    />
-                    <span class="font-montserrat text-azurite-blue-700"
-                      >Color contrast validation</span
-                    >
-                  </li>
-                  <li class="flex items-center">
-                    <input
-                      type="checkbox"
-                      class="mr-2 text-chrysocolla-green"
-                      checked
-                      disabled
-                    />
-                    <span class="font-montserrat text-azurite-blue-700"
-                      >ARIA attribute verification</span
-                    >
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h5
-                  class="font-montserrat font-medium text-sm text-azurite-blue-800 mb-3"
-                >
-                  User Experience Testing
-                </h5>
-                <ul class="space-y-2 text-sm">
-                  <li class="flex items-center">
-                    <input
-                      type="checkbox"
-                      class="mr-2 text-chrysocolla-green"
-                      checked
-                      disabled
-                    />
-                    <span class="font-montserrat text-azurite-blue-700"
-                      >Message tone evaluation</span
-                    >
-                  </li>
-                  <li class="flex items-center">
-                    <input
-                      type="checkbox"
-                      class="mr-2 text-chrysocolla-green"
-                      checked
-                      disabled
-                    />
-                    <span class="font-montserrat text-azurite-blue-700"
-                      >Animation smoothness check</span
-                    >
-                  </li>
-                  <li class="flex items-center">
-                    <input
-                      type="checkbox"
-                      class="mr-2 text-chrysocolla-green"
-                      checked
-                      disabled
-                    />
-                    <span class="font-montserrat text-azurite-blue-700"
-                      >User feedback collection</span
-                    >
-                  </li>
-                  <li class="flex items-center">
-                    <input
-                      type="checkbox"
-                      class="mr-2 text-chrysocolla-green"
-                      checked
-                      disabled
-                    />
-                    <span class="font-montserrat text-azurite-blue-700"
-                      >Trauma survivor validation</span
-                    >
-                  </li>
-                </ul>
-              </div>
-            </div>
+          <!-- Accessibility Considerations -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Accessibility Implementation
+            </h3>
+            <ul class="list-disc pl-5 space-y-2 font-montserrat text-grey-700">
+              <li>
+                Progress bars use proper ARIA attributes: role="progressbar",
+                aria-valuenow, aria-valuemin, aria-valuemax
+              </li>
+              <li>
+                Status badges include screen reader text for important state
+                changes
+              </li>
+              <li>
+                Loading states disable interaction and provide clear feedback
+              </li>
+              <li>
+                Color is not the only indicator: icons, text, and patterns
+                supplement color
+              </li>
+              <li>
+                High contrast ratios meet WCAG AA standards (4.5:1 minimum)
+              </li>
+              <li>
+                Interactive elements have minimum touch target sizes (44px)
+              </li>
+              <li>
+                Keyboard navigation is fully supported for all interactive
+                components
+              </li>
+            </ul>
+          </div>
+
+          <!-- Usage Best Practices -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Usage Best Practices
+            </h3>
+            <ul class="list-disc pl-5 space-y-2 font-montserrat text-grey-700">
+              <li>
+                Use progress indicators for multi-step processes to provide
+                orientation and reduce anxiety
+              </li>
+              <li>
+                Implement status badges consistently across similar content
+                types
+              </li>
+              <li>
+                Apply category badges at the top of content cards for quick
+                identification
+              </li>
+              <li>
+                Use tag pills for content filtering and topic-based organization
+              </li>
+              <li>
+                Provide loading states for any process taking longer than 200ms
+              </li>
+              <li>
+                Combine visual indicators with supportive microcopy for clarity
+              </li>
+              <li>
+                Test with users who have experienced trauma to validate design
+                decisions
+              </li>
+            </ul>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- Footer Structure -->
+    <!-- Footer Structure: Systematic, reusable for all component pages -->
     <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200">
       <div
         class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
@@ -1744,11 +1233,147 @@
           collaboration with Festa Design Studio
         </p>
         <img
-          src="/src/assets/dgl-logomark.svg"
+          src="../../assets/dgl-logomark.svg"
           alt="Dr. G's Lab Logomark"
           class="h-6"
         />
       </div>
     </footer>
+
+    <!-- Emergency Safe Space JavaScript and CSS -->
+    <style>
+      /* Safe Mode Styles */
+      .safe-mode {
+        background-color: #fefcfa !important; /* selenite-white-50 - warm, calming */
+      }
+
+      .safe-mode *,
+      .safe-mode *::before,
+      .safe-mode *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .safe-mode main {
+        max-width: 42rem !important; /* narrower content */
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .safe-mode h1 {
+        font-size: 1.75rem !important;
+        color: #284251 !important; /* azurite-blue */
+        margin-bottom: 1.5rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode p {
+        font-size: 1.125rem !important;
+        color: #264c52 !important; /* chrysocolla-green */
+        line-height: 1.8 !important;
+        margin-bottom: 2rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode .safe-space-button button {
+        background-color: #264c52 !important; /* Chrysocolla green when active */
+        animation: none !important; /* Stop pulsing when active */
+      }
+
+      .safe-mode .safe-space-button button:hover {
+        background-color: #1e3d42 !important; /* Darker green on hover */
+      }
+    </style>
+
+    <script>
+      // Emergency Safe Space Implementation
+      class EmergencySafeSpace {
+        constructor() {
+          this.isActive = localStorage.getItem("safeSpaceActive") === "true";
+          this.init();
+        }
+
+        init() {
+          this.bindEvents();
+          if (this.isActive) {
+            this.activateSafeSpace();
+            this.updateButtonState();
+          }
+        }
+
+        bindEvents() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+
+          emergencyButton.addEventListener("click", () => {
+            if (this.isActive) {
+              this.deactivateSafeSpace();
+            } else {
+              this.activateSafeSpace();
+            }
+          });
+
+          // Emergency activation shortcut (Ctrl/Cmd + Shift + S)
+          document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "S") {
+              e.preventDefault();
+              this.activateSafeSpace();
+            }
+          });
+        }
+
+        activateSafeSpace() {
+          document.body.classList.add("safe-mode");
+          this.isActive = true;
+          localStorage.setItem("safeSpaceActive", "true");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Emergency Safe Space activated. Interface simplified immediately. You are in control."
+          );
+        }
+
+        deactivateSafeSpace() {
+          document.body.classList.remove("safe-mode");
+          this.isActive = false;
+          localStorage.setItem("safeSpaceActive", "false");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Safe Space deactivated. Full interface restored."
+          );
+        }
+
+        updateButtonState() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+          if (this.isActive) {
+            emergencyButton.textContent = "✓ Safe Space Active";
+          } else {
+            emergencyButton.textContent = "Exit to Safe Space ✕";
+          }
+        }
+
+        announceStateChange(message) {
+          // Create screen reader announcement
+          const announcement = document.createElement("div");
+          announcement.setAttribute("aria-live", "assertive");
+          announcement.setAttribute("aria-atomic", "true");
+          announcement.className = "sr-only";
+          announcement.textContent = message;
+          document.body.appendChild(announcement);
+
+          // Remove announcement after 2 seconds
+          setTimeout(() => {
+            if (document.body.contains(announcement)) {
+              document.body.removeChild(announcement);
+            }
+          }, 2000);
+        }
+      }
+
+      // Initialize Emergency Safe Space
+      document.addEventListener("DOMContentLoaded", () => {
+        new EmergencySafeSpace();
+      });
+    </script>
   </body>
 </html>

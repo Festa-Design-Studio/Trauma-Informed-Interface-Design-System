@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../output.css" />
+    <title>Dr. G's Lab - Trauma-Informed UX Certification</title>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;900&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-selenite-white-50 font-montserrat" x-data="workflowApp()">
+    <!-- Emergency Safe Space Button -->
+    <div class="fixed bottom-4 right-4 z-50">
+      <button
+        @click="exitToSafeSpace()"
+        class="bg-rhodochrosite-rose text-white font-medium py-4 px-8 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 shadow-lg"
+      >
+        Exit to Safe Space ✕
+      </button>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="bg-white border-b border-grey-200" role="banner">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 lg:h-20">
+          <!-- Logo -->
+          <div class="flex items-center">
+            <a
+              href="#"
+              @click="navigateTo('discovery')"
+              class="flex items-center space-x-3"
+            >
+              <div class="h-10 w-10 bg-azurite-blue rounded-full"></div>
+              <span class="font-playfair font-bold text-xl text-azurite-blue"
+                >Dr. G's Lab</span
+              >
+            </a>
+          </div>
+
+          <!-- Desktop Navigation -->
+          <nav class="hidden lg:flex items-center space-x-8">
+            <a
+              href="#"
+              @click="navigateTo('exploration')"
+              class="text-gray-800 hover:text-chrysocolla-green transition-colors"
+              >Courses</a
+            >
+            <a
+              href="#"
+              class="text-gray-800 hover:text-chrysocolla-green transition-colors"
+              >About</a
+            >
+            <a
+              href="#"
+              class="text-gray-800 hover:text-chrysocolla-green transition-colors"
+              >Resources</a
+            >
+            <a
+              href="#"
+              class="text-gray-800 hover:text-chrysocolla-green transition-colors"
+              >Support</a
+            >
+          </nav>
+
+          <!-- CTA Buttons -->
+          <div class="hidden lg:flex items-center space-x-4">
+            <template x-if="!isLoggedIn">
+              <div class="flex items-center space-x-4">
+                <a
+                  href="#"
+                  @click="navigateTo('login')"
+                  class="text-azurite-blue hover:text-opacity-80"
+                  >Sign In</a
+                >
+                <button
+                  @click="navigateTo('registration')"
+                  class="bg-chrysocolla-green text-white px-4 py-2 rounded-md hover:bg-chrysocolla-green-600 transition-all"
+                >
+                  Start Learning
+                </button>
+              </div>
+            </template>
+            <template x-if="isLoggedIn">
+              <div class="flex items-center space-x-4">
+                <a
+                  href="#"
+                  @click="navigateTo('learning')"
+                  class="text-gray-800"
+                  >Dashboard</a
+                >
+                <div
+                  class="h-8 w-8 bg-chrysocolla-green rounded-full flex items-center justify-center text-white text-sm"
+                >
+                  <span x-text="userInitials"></span>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <!-- Mobile menu button -->
+          <button class="lg:hidden p-2 rounded-md text-gray-700">
+            <svg
+              class="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav
+      aria-label="Breadcrumb"
+      class="max-w-6xl mx-auto px-4 py-4"
+      x-show="currentPage !== 'discovery'"
+    >
+      <ol class="flex items-center space-x-2 text-sm text-gray-600">
+        <li>
+          <a
+            href="#"
+            @click="navigateTo('discovery')"
+            class="hover:text-azurite-blue"
+            >Home</a
+          >
+        </li>
+        <template x-for="crumb in breadcrumbs" :key="crumb">
+          <li class="flex items-center">
+            <span class="mx-2">/</span>
+            <span x-text="crumb" class="text-gray-800"></span>
+          </li>
+        </template>
+      </ol>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+      <!-- 1. Awareness & Discovery Page -->
+      <div
+        x-show="currentPage === 'discovery'"
+        x-transition
+        class="space-y-12 fade-in"
+      >
+        <!-- Hero Section -->
+        <section class="text-center py-16">
+          <h1 class="font-playfair text-h1-desktop text-azurite-blue mb-6">
+            Design with Empathy, Build with Purpose
+          </h1>
+          <p class="text-xl text-gray-700 max-w-3xl mx-auto mb-8">
+            Learn to create trauma-informed digital experiences that heal,
+            empower, and include everyone.
+          </p>
+          <div class="flex justify-center space-x-4">
+            <button
+              @click="navigateTo('exploration')"
+              class="bg-chrysocolla-green text-white px-8 py-3 rounded-md hover:bg-chrysocolla-green-600 transition-all text-lg"
+            >
+              Learn More
+            </button>
+            <button
+              @click="playIntroVideo()"
+              class="border-2 border-azurite-blue text-azurite-blue px-8 py-3 rounded-md hover:bg-azurite-blue hover:text-white transition-all text-lg"
+            >
+              Watch Video
+            </button>
+          </div>
+        </section>
+
+        <!-- Emotional Safety Notice -->
+        <div
+          class="bg-selenite-white-100 rounded-lg p-6 border border-gray-200"
+        >
+          <div class="flex items-start space-x-4">
+            <div class="bg-chrysocolla-green text-white p-2 rounded-full">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                  d="M10 2a8 8 0 100 16 8 8 0 000-16zM8 7a2 2 0 114 0 2 2 0 01-4 0zm2 9a5 5 0 01-4.546-2.916A5.986 5.986 0 0110 11a5.986 5.986 0 014.546 2.084A5 5 0 0110 16z"
+                />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-lg mb-2">Your Safety Matters</h3>
+              <p class="text-gray-700">
+                Our courses include content about trauma and its impacts. We
+                provide trigger warnings, safe exit options, and support
+                resources throughout your learning journey.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Blog Posts -->
+        <section>
+          <h2 class="font-playfair text-h2-desktop text-azurite-blue mb-8">
+            Recent Insights
+          </h2>
+          <div class="grid md:grid-cols-3 gap-8">
+            <article
+              class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow cursor-pointer"
+              @click="openBlogPost('trauma-informed-basics')"
+            >
+              <h3 class="font-semibold text-lg mb-2">
+                Understanding Trauma-Informed Design
+              </h3>
+              <p class="text-gray-600 mb-4">
+                The foundations of creating digital experiences that prioritize
+                emotional safety...
+              </p>
+              <span class="text-azurite-blue hover:underline">Read more →</span>
+            </article>
+            <article
+              class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow cursor-pointer"
+            >
+              <h3 class="font-semibold text-lg mb-2">
+                Case Study: Redesigning Healthcare Portals
+              </h3>
+              <p class="text-gray-600 mb-4">
+                How we transformed a patient portal using trauma-informed
+                principles...
+              </p>
+              <span class="text-azurite-blue hover:underline">Read more →</span>
+            </article>
+            <article
+              class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow cursor-pointer"
+            >
+              <h3 class="font-semibold text-lg mb-2">
+                The Science Behind Safe Interfaces
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Neuroscience research that informs our design decisions...
+              </p>
+              <span class="text-azurite-blue hover:underline">Read more →</span>
+            </article>
+          </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="bg-selenite-white-100 rounded-lg p-8">
+          <h2
+            class="font-playfair text-h2-desktop text-azurite-blue mb-8 text-center"
+          >
+            Real Stories, Real Impact
+          </h2>
+          <div class="max-w-3xl mx-auto">
+            <blockquote class="text-lg text-gray-700 italic">
+              "This certification transformed how I approach design. I now
+              create interfaces that don't just function well, but actively
+              support users' emotional wellbeing."
+            </blockquote>
+            <p class="text-right mt-4 text-gray-600">
+              — Sarah Chen, UX Designer
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <!-- 2. Exploration Page -->
+      <div
+        x-show="currentPage === 'exploration'"
+        x-transition
+        class="space-y-8 fade-in"
+      >
+        <h1 class="font-playfair text-h1-desktop text-azurite-blue mb-8">
+          Trauma-Informed UX Certification Program
+        </h1>
+
+        <!-- Course Overview -->
+        <div class="bg-white rounded-lg shadow-md p-8">
+          <h2 class="font-playfair text-h2-desktop text-azurite-blue mb-4">
+            Program Overview
+          </h2>
+          <p class="text-gray-700 mb-6">
+            Our comprehensive certification program combines theory, practice,
+            and real-world application to help you master trauma-informed design
+            principles.
+          </p>
+
+          <!-- Trigger Warning -->
+          <div
+            class="bg-yellow-50 border border-yellow-200 rounded-md p-4 mb-6"
+          >
+            <p class="text-sm flex items-center">
+              <svg
+                class="w-5 h-5 text-yellow-600 mr-2"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                />
+              </svg>
+              This course includes discussions of trauma and its impacts. View
+              content warnings for each module.
+            </p>
+          </div>
+
+          <!-- Module List -->
+          <div class="space-y-4">
+            <h3 class="font-semibold text-xl mb-4">Course Modules</h3>
+            <div x-data="{ expanded: null }">
+              <template x-for="(module, index) in modules" :key="index">
+                <div class="border border-gray-200 rounded-lg">
+                  <button
+                    @click="expanded = expanded === index ? null : index"
+                    class="w-full p-4 text-left flex justify-between items-center hover:bg-gray-50"
+                  >
+                    <div>
+                      <h4 class="font-semibold" x-text="module.title"></h4>
+                      <p
+                        class="text-sm text-gray-600"
+                        x-text="module.duration"
+                      ></p>
+                    </div>
+                    <svg
+                      class="w-5 h-5 transform transition-transform"
+                      :class="expanded === index ? 'rotate-180' : ''"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  </button>
+                  <div
+                    x-show="expanded === index"
+                    x-transition
+                    class="p-4 border-t border-gray-200 bg-gray-50"
+                  >
+                    <p
+                      class="text-gray-700 mb-3"
+                      x-text="module.description"
+                    ></p>
+                    <div class="flex items-center space-x-4 text-sm">
+                      <span class="text-gray-600">Topics:</span>
+                      <template x-for="topic in module.topics" :key="topic">
+                        <span
+                          class="bg-gray-200 px-2 py-1 rounded"
+                          x-text="topic"
+                        ></span>
+                      </template>
+                    </div>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instructor Bios -->
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <h2 class="font-playfair text-h2-desktop text-azurite-blue mb-6">
+            Meet Your Instructors
+          </h2>
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="flex space-x-4">
+              <div
+                class="w-20 h-20 bg-gray-300 rounded-full flex-shrink-0"
+              ></div>
+              <div>
+                <h3 class="font-semibold text-lg">Dr. Gabrielle Lim</h3>
+                <p class="text-gray-600">
+                  Founder, Trauma-Informed Design Expert
+                </p>
+                <p class="text-sm text-gray-700 mt-2">
+                  20+ years experience in UX research and trauma psychology...
+                </p>
+              </div>
+            </div>
+            <div class="flex space-x-4">
+              <div
+                class="w-20 h-20 bg-gray-300 rounded-full flex-shrink-0"
+              ></div>
+              <div>
+                <h3 class="font-semibold text-lg">Marcus Thompson</h3>
+                <p class="text-gray-600">
+                  Senior UX Designer, Accessibility Advocate
+                </p>
+                <p class="text-sm text-gray-700 mt-2">
+                  Specializes in inclusive design and emotional safety...
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Safety & Accessibility -->
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="font-semibold text-lg mb-4 flex items-center">
+              <svg
+                class="w-6 h-6 text-chrysocolla-green mr-2"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+                <path
+                  fill-rule="evenodd"
+                  d="M4 5a2 2 0 012-2 1 1 0 000 2H6a2 2 0 00-2 2v6a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-1a1 1 0 100-2 2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V5z"
+                />
+              </svg>
+              Safety Features
+            </h3>
+            <ul class="space-y-2 text-gray-700">
+              <li>• Content warnings for sensitive topics</li>
+              <li>• Emotional exit buttons on every page</li>
+              <li>• Self-paced learning with no time limits</li>
+              <li>• Optional peer support groups</li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="font-semibold text-lg mb-4 flex items-center">
+              <svg
+                class="w-6 h-6 text-azurite-blue mr-2"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"
+                />
+              </svg>
+              Accessibility
+            </h3>
+            <ul class="space-y-2 text-gray-700">
+              <li>• All videos include captions and transcripts</li>
+              <li>• Screen reader compatible interface</li>
+              <li>• Adjustable text size and contrast</li>
+              <li>• Alternative formats available on request</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- FAQ Preview -->
+        <div class="bg-white rounded-lg shadow-md p-8">
+          <h2 class="font-playfair text-h2-desktop text-azurite-blue mb-6">
+            Frequently Asked Questions
+          </h2>
+          <div class="space-y-4">
+            <details class="border-b border-gray-200 pb-4">
+              <summary
+                class="cursor-pointer font-semibold hover:text-azurite-blue"
+              >
+                Who is this certification for?
+              </summary>
+              <p class="mt-2 text-gray-700">
+                This program is designed for UX designers, developers, product
+                managers, and anyone interested in creating more inclusive and
+                emotionally safe digital experiences.
+              </p>
+            </details>
+            <details class="border-b border-gray-200 pb-4">
+              <summary
+                class="cursor-pointer font-semibold hover:text-azurite-blue"
+              >
+                How long does the program take?
+              </summary>
+              <p class="mt-2 text-gray-700">
+                The core certification typically takes 8-12 weeks to complete at
+                a comfortable pace. You have up to 6 months to finish all
+                requirements.
+              </p>
+            </details>
+          </div>
+          <button class="text-azurite-blue hover:underline mt-4">
+            View all FAQs →
+          </button>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="text-center py-8">
+          <h3 class="font-playfair text-h3-desktop text-azurite-blue mb-4">
+            Ready to Transform Your Design Practice?
+          </h3>
+          <p class="text-gray-700 mb-6 max-w-2xl mx-auto">
+            Join a community of designers creating safer, more inclusive digital
+            experiences.
+          </p>
+          <div class="space-x-4">
+            <button
+              @click="showPersonaQuiz = true"
+              class="bg-chrysocolla-green text-white px-8 py-3 rounded-md hover:bg-chrysocolla-green-600 transition-all"
+            >
+              Take the Fit Quiz
+            </button>
+            <button
+              @click="navigateTo('registration')"
+              class="border-2 border-chrysocolla-green text-chrysocolla-green px-8 py-3 rounded-md hover:bg-chrysocolla-green hover:text-white transition-all"
+            >
+              Enroll Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Registration Page -->
+      <div
+        x-show="currentPage === 'registration'"
+        x-transition
+        class="max-w-2xl mx-auto space-y-8 fade-in"
+      >
+        <h1 class="font-playfair text-h1-desktop text-azurite-blue mb-8">
+          Start Your Learning Journey
+        </h1>
+
+        <!-- Progress Indicator -->
+        <div class="flex items-center justify-between mb-8">
+          <template x-for="(step, index) in registrationSteps" :key="index">
+            <div class="flex items-center">
+              <div class="flex items-center">
+                <div
+                  class="w-10 h-10 rounded-full flex items-center justify-center text-white"
+                  :class="currentRegistrationStep >= index ? 'bg-chrysocolla-green' : 'bg-gray-300'"
+                >
+                  <span x-text="index + 1"></span>
+                </div>
+                <span
+                  class="ml-2 text-sm"
+                  :class="currentRegistrationStep >= index ? 'text-gray-800' : 'text-gray-500'"
+                  x-text="step"
+                ></span>
+              </div>
+              <div
+                x-show="index < registrationSteps.length - 1"
+                class="w-24 h-1 mx-4"
+                :class="currentRegistrationStep > index ? 'bg-chrysocolla-green' : 'bg-gray-300'"
+              ></div>
+            </div>
+          </template>
+        </div>
+
+        <!-- Registration Form -->
+        <form
+          @submit.prevent="handleRegistration"
+          class="bg-white rounded-lg shadow-md p-8"
+        >
+          <!-- Step 1: Personal Information -->
+          <div x-show="currentRegistrationStep === 0" class="space-y-6">
+            <h2 class="font-semibold text-xl mb-4">Personal Information</h2>
+
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2"
+                  >First Name *</label
+                >
+                <input
+                  type="text"
+                  x-model="registrationData.firstName"
+                  required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-chrysocolla-green focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2"
+                  >Last Name *</label
+                >
+                <input
+                  type="text"
+                  x-model="registrationData.lastName"
+                  required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-chrysocolla-green focus:border-transparent"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Email Address *</label
+              >
+              <input
+                type="email"
+                x-model="registrationData.email"
+                required
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-chrysocolla-green focus:border-transparent"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Password *</label
+              >
+              <input
+                type="password"
+                x-model="registrationData.password"
+                required
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-chrysocolla-green focus:border-transparent"
+              />
+              <p class="text-sm text-gray-600 mt-1">
+                At least 8 characters with a mix of letters and numbers
+              </p>
+            </div>
+
+            <!-- Trauma-Informed Consent -->
+            <div class="bg-selenite-white-100 rounded-lg p-4">
+              <label class="flex items-start">
+                <input
+                  type="checkbox"
+                  x-model="registrationData.traumaConsent"
+                  class="mt-1 mr-3 rounded text-chrysocolla-green focus:ring-chrysocolla-green"
+                />
+                <span class="text-sm text-gray-700">
+                  I understand this course includes content about trauma and its
+                  impacts. I acknowledge that support resources and exit options
+                  are available throughout the program. *
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 2: Learning Preferences -->
+          <div x-show="currentRegistrationStep === 1" class="space-y-6">
+            <h2 class="font-semibold text-xl mb-4">Choose Your Path</h2>
+
+            <div class="space-y-4">
+              <label class="block">
+                <input
+                  type="radio"
+                  x-model="registrationData.track"
+                  value="core"
+                  class="mr-3 text-chrysocolla-green focus:ring-chrysocolla-green"
+                />
+                <span class="font-medium">Core Certification</span>
+                <p class="text-sm text-gray-600 ml-6">
+                  Comprehensive foundation in trauma-informed design
+                </p>
+              </label>
+
+              <label class="block">
+                <input
+                  type="radio"
+                  x-model="registrationData.track"
+                  value="healthcare"
+                  class="mr-3 text-chrysocolla-green focus:ring-chrysocolla-green"
+                />
+                <span class="font-medium">Healthcare Specialization</span>
+                <p class="text-sm text-gray-600 ml-6">
+                  Focus on patient portals and health applications
+                </p>
+              </label>
+
+              <label class="block">
+                <input
+                  type="radio"
+                  x-model="registrationData.track"
+                  value="education"
+                  class="mr-3 text-chrysocolla-green focus:ring-chrysocolla-green"
+                />
+                <span class="font-medium">Education Specialization</span>
+                <p class="text-sm text-gray-600 ml-6">
+                  Design for learning platforms and student wellbeing
+                </p>
+              </label>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">
+                Scholarship Code (if applicable)
+              </label>
+              <input
+                type="text"
+                x-model="registrationData.scholarshipCode"
+                placeholder="Enter code"
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-chrysocolla-green focus:border-transparent"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">
+                How did you hear about us?
+              </label>
+              <select
+                x-model="registrationData.referralSource"
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-chrysocolla-green focus:border-transparent"
+              >
+                <option value="">Select an option</option>
+                <option value="search">Search engine</option>
+                <option value="social">Social media</option>
+                <option value="colleague">Colleague referral</option>
+                <option value="blog">Blog or article</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Step 3: Payment -->
+          <div x-show="currentRegistrationStep === 2" class="space-y-6">
+            <h2 class="font-semibold text-xl mb-4">Payment Information</h2>
+
+            <!-- Pricing Display -->
+            <div class="bg-selenite-white-100 rounded-lg p-6">
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-gray-700">Selected Track:</span>
+                <span
+                  class="font-medium"
+                  x-text="getTrackName(registrationData.track)"
+                ></span>
+              </div>
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-gray-700">Course Fee:</span>
+                <span class="font-medium">$1,299</span>
+              </div>
+              <div
+                x-show="registrationData.scholarshipCode"
+                class="flex justify-between items-center mb-4 text-green-600"
+              >
+                <span>Scholarship Discount:</span>
+                <span>-$300</span>
+              </div>
+              <div class="border-t pt-4 flex justify-between items-center">
+                <span class="font-semibold text-lg">Total:</span>
+                <span
+                  class="font-semibold text-lg"
+                  x-text="registrationData.scholarshipCode ? '$999' : '$1,299'"
+                ></span>
+              </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Payment Method</label
+              >
+              <div class="space-y-2">
+                <label class="block">
+                  <input
+                    type="radio"
+                    x-model="registrationData.paymentMethod"
+                    value="card"
+                    class="mr-3 text-chrysocolla-green focus:ring-chrysocolla-green"
+                  />
+                  Credit/Debit Card
+                </label>
+                <label class="block">
+                  <input
+                    type="radio"
+                    x-model="registrationData.paymentMethod"
+                    value="paypal"
+                    class="mr-3 text-chrysocolla-green focus:ring-chrysocolla-green"
+                  />
+                  PayPal
+                </label>
+                <label class="block">
+                  <input
+                    type="radio"
+                    x-model="registrationData.paymentMethod"
+                    value="installments"
+                    class="mr-3 text-chrysocolla-green focus:ring-chrysocolla-green"
+                  />
+                  Payment Plan (3 monthly installments)
+                </label>
+              </div>
+            </div>
+
+            <!-- Card Details (simplified for demo) -->
+            <div
+              x-show="registrationData.paymentMethod === 'card'"
+              class="space-y-4"
+            >
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2"
+                  >Card Number</label
+                >
+                <input
+                  type="text"
+                  placeholder="1234 5678 9012 3456"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-chrysocolla-green focus:border-transparent"
+                />
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2"
+                    >Expiry Date</label
+                  >
+                  <input
+                    type="text"
+                    placeholder="MM/YY"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-chrysocolla-green focus:border-transparent"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2"
+                    >CVV</label
+                  >
+                  <input
+                    type="text"
+                    placeholder="123"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-chrysocolla-green focus:border-transparent"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation Buttons -->
+          <div class="flex justify-between mt-8">
+            <button
+              type="button"
+              x-show="currentRegistrationStep > 0"
+              @click="currentRegistrationStep--"
+              class="text-gray-600 hover:text-gray-800"
+            >
+              ← Previous
+            </button>
+            <button
+              type="button"
+              x-show="currentRegistrationStep < registrationSteps.length - 1"
+              @click="nextRegistrationStep()"
+              class="bg-chrysocolla-green text-white px-6 py-2 rounded-md hover:bg-chrysocolla-green-600 transition-all"
+            >
+              Next →
+            </button>
+            <button
+              type="submit"
+              x-show="currentRegistrationStep === registrationSteps.length - 1"
+              class="bg-chrysocolla-green text-white px-6 py-2 rounded-md hover:bg-chrysocolla-green-600 transition-all"
+            >
+              Complete Registration
+            </button>
+          </div>
+        </form>
+
+        <!-- Support Popup -->
+        <div
+          class="fixed bottom-20 right-6 bg-white rounded-lg shadow-lg p-4 border border-gray-200"
+        >
+          <p class="text-sm text-gray-700 mb-2">Need help with registration?</p>
+          <button class="text-azurite-blue hover:underline text-sm">
+            Chat with support →
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. Confirmation & Welcome Page -->
+      <div
+        x-show="currentPage === 'confirmation'"
+        x-transition
+        class="text-center space-y-8 fade-in max-w-3xl mx-auto"
+      >
+        <div class="bg-white rounded-lg shadow-md p-12">
+          <div
+            class="w-20 h-20 bg-chrysocolla-green rounded-full flex items-center justify-center mx-auto mb-6"
+          >
+            <svg
+              class="w-10 h-10 text-white"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </div>
+
+          <h1 class="font-playfair text-h1-desktop text-azurite-blue mb-4">
+            Welcome to Dr. G's Lab!
+          </h1>
+          <p class="text-xl text-gray-700 mb-8">
+            Your registration is complete. Check your email for next steps.
+          </p>
+
+          <div class="bg-selenite-white-100 rounded-lg p-6 text-left mb-8">
+            <h3 class="font-semibold text-lg mb-4">What happens next:</h3>
+            <ol class="space-y-3 text-gray-700">
+              <li class="flex items-start">
+                <span
+                  class="bg-chrysocolla-green text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 text-sm flex-shrink-0"
+                  >1</span
+                >
+                <span
+                  >You'll receive a welcome email with your login
+                  credentials</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span
+                  class="bg-chrysocolla-green text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 text-sm flex-shrink-0"
+                  >2</span
+                >
+                <span
+                  >Complete your onboarding to customize your learning
+                  experience</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span
+                  class="bg-chrysocolla-green text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 text-sm flex-shrink-0"
+                  >3</span
+                >
+                <span>Join our welcome orientation on Monday at 2 PM EST</span>
+              </li>
+            </ol>
+          </div>
+
+          <button
+            @click="startOnboarding()"
+            class="bg-chrysocolla-green text-white px-8 py-3 rounded-md hover:bg-chrysocolla-green-600 transition-all text-lg"
+          >
+            Start Onboarding
+          </button>
+        </div>
+
+        <!-- Digital Welcome Kit Preview -->
+        <div class="bg-white rounded-lg shadow-md p-8">
+          <h2 class="font-playfair text-h2-desktop text-azurite-blue mb-6">
+            Your Digital Welcome Kit
+          </h2>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="text-center">
+              <div
+                class="w-16 h-16 bg-azurite-blue rounded-full flex items-center justify-center mx-auto mb-3"
+              >
+                <svg
+                  class="w-8 h-8 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-semibold mb-2">Course Guide</h3>
+              <p class="text-sm text-gray-600">
+                Complete program overview and learning pathways
+              </p>
+            </div>
+            <div class="text-center">
+              <div
+                class="w-16 h-16 bg-chrysocolla-green rounded-full flex items-center justify-center mx-auto mb-3"
+              >
+                <svg
+                  class="w-8 h-8 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-semibold mb-2">Community Access</h3>
+              <p class="text-sm text-gray-600">
+                Connect with peers and mentors
+              </p>
+            </div>
+            <div class="text-center">
+              <div
+                class="w-16 h-16 bg-rhodochrosite-rose rounded-full flex items-center justify-center mx-auto mb-3"
+              >
+                <svg
+                  class="w-8 h-8 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-semibold mb-2">Self-Care Toolkit</h3>
+              <p class="text-sm text-gray-600">
+                Resources for your wellbeing journey
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Onboarding Page -->
+      <div
+        x-show="currentPage === 'onboarding'"
+        x-transition
+        class="space-y-8 fade-in max-w-4xl mx-auto"
+      >
+        <h1 class="font-playfair text-h1-desktop text-azurite-blue mb-8">
+          Let's Personalize Your Learning Experience
+        </h1>
+
+        <!-- Onboarding Steps -->
+        <div class="bg-white rounded-lg shadow-md p-8">
+          <h2 class="font-semibold text-xl mb-6">Choose Your Learner Type</h2>
+
+          <div class="grid md:grid-cols-2 gap-6 mb-8">
+            <button
+              @click="userData.learnerType = 'emerging'"
+              :class="userData.learnerType === 'emerging' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : 'border-gray-300'"
+              class="border-2 rounded-lg p-6 text-left hover:border-chrysocolla-green transition-all"
+            >
+              <h3 class="font-semibold text-lg mb-2">Emerging Designer</h3>
+              <p class="text-gray-600">
+                New to trauma-informed design, seeking foundational knowledge
+              </p>
+            </button>
+            <button
+              @click="userData.learnerType = 'experienced'"
+              :class="userData.learnerType === 'experienced' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : 'border-gray-300'"
+              class="border-2 rounded-lg p-6 text-left hover:border-chrysocolla-green transition-all"
+            >
+              <h3 class="font-semibold text-lg mb-2">
+                Experienced Professional
+              </h3>
+              <p class="text-gray-600">
+                Existing UX background, adding trauma-informed practices
+              </p>
+            </button>
+          </div>
+
+          <!-- Pre-course Reflection -->
+          <div class="mb-8">
+            <h3 class="font-semibold text-lg mb-4">Pre-Course Reflection</h3>
+            <p class="text-gray-600 mb-4">
+              Take a moment to reflect on why you're here. This helps us support
+              your journey.
+            </p>
+            <textarea
+              x-model="userData.reflection"
+              placeholder="What brings you to trauma-informed design? What do you hope to achieve?"
+              class="w-full h-32 px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-chrysocolla-green focus:border-transparent"
+            ></textarea>
+          </div>
+
+          <!-- Safety Settings -->
+          <div class="bg-selenite-white-100 rounded-lg p-6">
+            <h3 class="font-semibold text-lg mb-4">Your Safety Settings</h3>
+            <p class="text-gray-600 mb-6">
+              Customize how you experience course content. You can change these
+              anytime.
+            </p>
+
+            <div class="space-y-4">
+              <label class="flex items-center justify-between">
+                <span class="text-gray-700"
+                  >Show content warnings before sensitive topics</span
+                >
+                <input
+                  type="checkbox"
+                  x-model="userData.safetySettings.showWarnings"
+                  checked
+                  class="rounded text-chrysocolla-green focus:ring-chrysocolla-green"
+                />
+              </label>
+
+              <label class="flex items-center justify-between">
+                <span class="text-gray-700">Enable emotional exit buttons</span>
+                <input
+                  type="checkbox"
+                  x-model="userData.safetySettings.showExitButtons"
+                  checked
+                  class="rounded text-chrysocolla-green focus:ring-chrysocolla-green"
+                />
+              </label>
+
+              <label class="flex items-center justify-between">
+                <span class="text-gray-700"
+                  >Automatic check-ins after intense modules</span
+                >
+                <input
+                  type="checkbox"
+                  x-model="userData.safetySettings.enableCheckIns"
+                  checked
+                  class="rounded text-chrysocolla-green focus:ring-chrysocolla-green"
+                />
+              </label>
+
+              <label class="flex items-center justify-between">
+                <span class="text-gray-700">Join peer support community</span>
+                <input
+                  type="checkbox"
+                  x-model="userData.safetySettings.joinCommunity"
+                  class="rounded text-chrysocolla-green focus:ring-chrysocolla-green"
+                />
+              </label>
+            </div>
+          </div>
+
+          <!-- LMS Tour -->
+          <div class="text-center mt-8">
+            <button
+              @click="startLMSTour()"
+              class="bg-azurite-blue text-white px-6 py-2 rounded-md hover:bg-opacity-90 transition-all"
+            >
+              Take a Quick Platform Tour
+            </button>
+          </div>
+        </div>
+
+        <!-- Complete Onboarding -->
+        <div class="text-center">
+          <button
+            @click="completeOnboarding()"
+            class="bg-chrysocolla-green text-white px-8 py-3 rounded-md hover:bg-chrysocolla-green-600 transition-all text-lg"
+          >
+            Start Learning →
+          </button>
+        </div>
+      </div>
+
+      <!-- 6. Learning Path Page -->
+      <div
+        x-show="currentPage === 'learning'"
+        x-transition
+        class="space-y-8 fade-in"
+      >
+        <div class="flex justify-between items-center mb-8">
+          <h1 class="font-playfair text-h1-desktop text-azurite-blue">
+            Your Learning Dashboard
+          </h1>
+          <div class="text-right">
+            <p class="text-gray-600">
+              Welcome back, <span x-text="userData.name"></span>
+            </p>
+            <p class="text-sm text-gray-500">Level 2 Learner</p>
+          </div>
+        </div>
+
+        <!-- Progress Overview -->
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="font-semibold text-lg mb-2">Overall Progress</h3>
+            <div class="relative pt-1">
+              <div
+                class="overflow-hidden h-3 mb-4 text-xs flex rounded bg-gray-200"
+              >
+                <div
+                  style="width: 35%"
+                  class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-chrysocolla-green"
+                ></div>
+              </div>
+              <p class="text-gray-600">35% Complete</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="font-semibold text-lg mb-2">Current Module</h3>
+            <p class="text-gray-700">Module 3: Emotional Safety in UI</p>
+            <p class="text-sm text-gray-500">2 lessons remaining</p>
+          </div>
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="font-semibold text-lg mb-2">Next Milestone</h3>
+            <p class="text-gray-700">Mid-Course Assessment</p>
+            <p class="text-sm text-gray-500">Due in 2 weeks</p>
+          </div>
+        </div>
+
+        <!-- Current Lesson -->
+        <div class="bg-white rounded-lg shadow-md p-8">
+          <div class="flex justify-between items-start mb-6">
+            <div>
+              <h2 class="font-playfair text-h2-desktop text-azurite-blue mb-2">
+                Lesson 3.2: Color Psychology and Trauma Response
+              </h2>
+              <p class="text-gray-600">Estimated time: 45 minutes</p>
+            </div>
+            <button
+              class="bg-yellow-100 text-yellow-800 px-4 py-2 rounded-md text-sm"
+            >
+              ⚠️ Content Warning
+            </button>
+          </div>
+
+          <!-- Video Player Placeholder -->
+          <div
+            class="bg-gray-200 rounded-lg h-96 flex items-center justify-center mb-6"
+          >
+            <button
+              @click="playLesson()"
+              class="bg-azurite-blue text-white px-8 py-4 rounded-full hover:bg-opacity-90"
+            >
+              ▶ Play Lesson
+            </button>
+          </div>
+
+          <!-- Lesson Resources -->
+          <div class="grid md:grid-cols-3 gap-4">
+            <button
+              class="border border-gray-300 rounded-md p-4 hover:border-azurite-blue transition-all"
+            >
+              📄 Download Transcript
+            </button>
+            <button
+              class="border border-gray-300 rounded-md p-4 hover:border-azurite-blue transition-all"
+            >
+              📝 Lesson Exercises
+            </button>
+            <button
+              class="border border-gray-300 rounded-md p-4 hover:border-azurite-blue transition-all"
+            >
+              💬 Discussion Forum
+            </button>
+          </div>
+        </div>
+
+        <!-- Reflection Journal -->
+        <div class="bg-selenite-white-100 rounded-lg p-6">
+          <h3 class="font-semibold text-lg mb-4">Reflection Journal</h3>
+          <textarea
+            x-model="userData.currentReflection"
+            placeholder="How are you feeling about today's lesson? Any insights or questions?"
+            class="w-full h-32 px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-chrysocolla-green focus:border-transparent mb-4"
+          ></textarea>
+          <div class="flex justify-between items-center">
+            <label class="flex items-center">
+              <input
+                type="checkbox"
+                class="mr-2 rounded text-chrysocolla-green"
+              />
+              <span class="text-sm text-gray-600">Share with my mentor</span>
+            </label>
+            <button
+              @click="saveReflection()"
+              class="bg-chrysocolla-green text-white px-6 py-2 rounded-md hover:bg-chrysocolla-green-600 transition-all"
+            >
+              Save Reflection
+            </button>
+          </div>
+        </div>
+
+        <!-- Emotional Check-in (shown after intense content) -->
+        <div
+          x-show="showEmotionalCheckIn"
+          class="bg-rhodochrosite-rose bg-opacity-10 border border-rhodochrosite-rose rounded-lg p-6"
+        >
+          <h3 class="font-semibold text-lg mb-4 text-rhodochrosite-rose">
+            How are you feeling?
+          </h3>
+          <p class="text-gray-700 mb-4">
+            This lesson covered sensitive topics. Take a moment to check in with
+            yourself.
+          </p>
+          <div class="flex space-x-4">
+            <button
+              @click="emotionalCheckIn('good')"
+              class="flex-1 border border-gray-300 rounded-md py-3 hover:bg-gray-50"
+            >
+              😊 I'm doing well
+            </button>
+            <button
+              @click="emotionalCheckIn('pause')"
+              class="flex-1 border border-gray-300 rounded-md py-3 hover:bg-gray-50"
+            >
+              😐 I need a break
+            </button>
+            <button
+              @click="emotionalCheckIn('support')"
+              class="flex-1 border border-gray-300 rounded-md py-3 hover:bg-gray-50"
+            >
+              😔 I need support
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Feedback & Mentorship Page -->
+      <div
+        x-show="currentPage === 'feedback'"
+        x-transition
+        class="space-y-8 fade-in"
+      >
+        <h1 class="font-playfair text-h1-desktop text-azurite-blue mb-8">
+          Support & Mentorship
+        </h1>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Schedule Mentor Session -->
+          <div class="bg-white rounded-lg shadow-md p-8">
+            <h2 class="font-semibold text-xl mb-6">Schedule Office Hours</h2>
+
+            <div class="mb-6">
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Select Your Mentor</label
+              >
+              <select
+                x-model="selectedMentor"
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-chrysocolla-green focus:border-transparent"
+              >
+                <option value="">Choose a mentor...</option>
+                <option value="dr-lim">Dr. Gabrielle Lim</option>
+                <option value="marcus">Marcus Thompson</option>
+              </select>
+            </div>
+
+            <div class="mb-6">
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Available Times</label
+              >
+              <div class="space-y-2">
+                <label class="flex items-center">
+                  <input
+                    type="radio"
+                    name="time"
+                    class="mr-3 text-chrysocolla-green"
+                  />
+                  <span>Tuesday, March 15 - 2:00 PM EST</span>
+                </label>
+                <label class="flex items-center">
+                  <input
+                    type="radio"
+                    name="time"
+                    class="mr-3 text-chrysocolla-green"
+                  />
+                  <span>Thursday, March 17 - 10:00 AM EST</span>
+                </label>
+                <label class="flex items-center">
+                  <input
+                    type="radio"
+                    name="time"
+                    class="mr-3 text-chrysocolla-green"
+                  />
+                  <span>Friday, March 18 - 3:00 PM EST</span>
+                </label>
+              </div>
+            </div>
+
+            <button
+              @click="bookMentorSession()"
+              class="w-full bg-chrysocolla-green text-white py-3 rounded-md hover:bg-chrysocolla-green-600 transition-all"
+            >
+              Book Session
+            </button>
+          </div>
+
+          <!-- Group Feedback Circle -->
+          <div class="bg-white rounded-lg shadow-md p-8">
+            <h2 class="font-semibold text-xl mb-6">Peer Learning Circles</h2>
+
+            <div class="space-y-4 mb-6">
+              <div class="border border-gray-200 rounded-lg p-4">
+                <h3 class="font-semibold mb-2">Healthcare Design Circle</h3>
+                <p class="text-sm text-gray-600 mb-2">
+                  Meets Wednesdays, 7 PM EST
+                </p>
+                <p class="text-sm text-gray-700">
+                  Focus: Patient portal experiences
+                </p>
+                <button class="text-azurite-blue hover:underline text-sm mt-2">
+                  Join Circle →
+                </button>
+              </div>
+
+              <div class="border border-gray-200 rounded-lg p-4">
+                <h3 class="font-semibold mb-2">Beginner Support Group</h3>
+                <p class="text-sm text-gray-600 mb-2">
+                  Meets Mondays, 6 PM EST
+                </p>
+                <p class="text-sm text-gray-700">
+                  Focus: Foundation concepts & peer support
+                </p>
+                <button class="text-azurite-blue hover:underline text-sm mt-2">
+                  Join Circle →
+                </button>
+              </div>
+            </div>
+
+            <button
+              class="w-full border-2 border-chrysocolla-green text-chrysocolla-green py-3 rounded-md hover:bg-chrysocolla-green hover:text-white transition-all"
+            >
+              Browse All Circles
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Report -->
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <h2 class="font-playfair text-h2-desktop text-azurite-blue mb-6">
+            Your Progress Report
+          </h2>
+
+          <div class="grid md:grid-cols-4 gap-6 mb-8">
+            <div class="text-center">
+              <div class="text-3xl font-bold text-chrysocolla-green mb-2">
+                12
+              </div>
+              <p class="text-gray-600">Lessons Completed</p>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-azurite-blue mb-2">8</div>
+              <p class="text-gray-600">Reflections Submitted</p>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-sunstone-orange mb-2">3</div>
+              <p class="text-gray-600">Peer Discussions</p>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-rhodochrosite-rose mb-2">
+                92%
+              </div>
+              <p class="text-gray-600">Assignment Score</p>
+            </div>
+          </div>
+
+          <!-- Feedback from Mentor -->
+          <div class="bg-white rounded-lg p-6">
+            <h3 class="font-semibold text-lg mb-4">Recent Mentor Feedback</h3>
+            <div class="border-l-4 border-chrysocolla-green pl-4">
+              <p class="text-gray-700 italic mb-2">
+                "Your reflection on color psychology shows deep understanding of
+                trauma responses. Consider exploring how cultural contexts might
+                influence these reactions in your next project."
+              </p>
+              <p class="text-sm text-gray-600">— Dr. Lim, March 10</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Capstone & Certification Page -->
+      <div
+        x-show="currentPage === 'capstone'"
+        x-transition
+        class="space-y-8 fade-in"
+      >
+        <h1 class="font-playfair text-h1-desktop text-azurite-blue mb-8">
+          Capstone Project
+        </h1>
+
+        <!-- Project Guidelines -->
+        <div class="bg-white rounded-lg shadow-md p-8">
+          <h2 class="font-semibold text-xl mb-6">
+            Create Your Trauma-Informed Design Project
+          </h2>
+
+          <div class="space-y-6">
+            <div>
+              <h3 class="font-semibold mb-3">Project Requirements</h3>
+              <ul class="space-y-2 text-gray-700">
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green mr-2">✓</span>
+                  Design a complete user interface that demonstrates
+                  trauma-informed principles
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green mr-2">✓</span>
+                  Include documentation of your design decisions and safety
+                  considerations
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green mr-2">✓</span>
+                  Create a presentation explaining how your design supports user
+                  wellbeing
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green mr-2">✓</span>
+                  Incorporate feedback from at least 3 user testing sessions
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-semibold mb-3">Choose Your Project Type</h3>
+              <div class="grid md:grid-cols-2 gap-4">
+                <button
+                  @click="selectProjectType('healthcare')"
+                  :class="selectedProjectType === 'healthcare' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : 'border-gray-300'"
+                  class="border-2 rounded-lg p-4 text-left hover:border-chrysocolla-green transition-all"
+                >
+                  <h4 class="font-semibold mb-2">Healthcare Application</h4>
+                  <p class="text-sm text-gray-600">
+                    Patient portal, mental health app, or medical dashboard
+                  </p>
+                </button>
+                <button
+                  @click="selectProjectType('education')"
+                  :class="selectedProjectType === 'education' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : 'border-gray-300'"
+                  class="border-2 rounded-lg p-4 text-left hover:border-chrysocolla-green transition-all"
+                >
+                  <h4 class="font-semibold mb-2">Educational Platform</h4>
+                  <p class="text-sm text-gray-600">
+                    Learning management system or student support tool
+                  </p>
+                </button>
+                <button
+                  @click="selectProjectType('community')"
+                  :class="selectedProjectType === 'community' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : 'border-gray-300'"
+                  class="border-2 rounded-lg p-4 text-left hover:border-chrysocolla-green transition-all"
+                >
+                  <h4 class="font-semibold mb-2">Community Platform</h4>
+                  <p class="text-sm text-gray-600">
+                    Support forum, crisis resource, or peer connection tool
+                  </p>
+                </button>
+                <button
+                  @click="selectProjectType('custom')"
+                  :class="selectedProjectType === 'custom' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : 'border-gray-300'"
+                  class="border-2 rounded-lg p-4 text-left hover:border-chrysocolla-green transition-all"
+                >
+                  <h4 class="font-semibold mb-2">Custom Project</h4>
+                  <p class="text-sm text-gray-600">
+                    Propose your own trauma-informed design challenge
+                  </p>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Submission -->
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <h2 class="font-semibold text-xl mb-6">Submit Your Project</h2>
+
+          <form @submit.prevent="submitCapstone()" class="space-y-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Project Title</label
+              >
+              <input
+                type="text"
+                x-model="capstoneData.title"
+                placeholder="Enter your project title"
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-chrysocolla-green focus:border-transparent"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Project Description</label
+              >
+              <textarea
+                x-model="capstoneData.description"
+                placeholder="Describe your project and its trauma-informed features..."
+                class="w-full h-32 px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-chrysocolla-green focus:border-transparent"
+              ></textarea>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Upload Project Files</label
+              >
+              <div
+                class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center"
+              >
+                <svg
+                  class="w-12 h-12 text-gray-400 mx-auto mb-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
+                  />
+                </svg>
+                <p class="text-gray-600 mb-2">
+                  Drop files here or click to upload
+                </p>
+                <p class="text-sm text-gray-500">
+                  Supports: PDF, PNG, JPG, Figma links
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-yellow-50 border border-yellow-200 rounded-md p-4">
+              <p class="text-sm text-yellow-800">
+                <strong>Submission Deadline:</strong> April 15, 2025 at 11:59 PM
+                EST
+              </p>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-chrysocolla-green text-white py-3 rounded-md hover:bg-chrysocolla-green-600 transition-all text-lg"
+            >
+              Submit Final Project
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 9. Alumni Engagement Page -->
+      <div
+        x-show="currentPage === 'alumni'"
+        x-transition
+        class="space-y-8 fade-in"
+      >
+        <div class="text-center py-12">
+          <div
+            class="w-24 h-24 bg-chrysocolla-green rounded-full flex items-center justify-center mx-auto mb-6"
+          >
+            <svg
+              class="w-12 h-12 text-white"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"
+              />
+            </svg>
+          </div>
+
+          <h1 class="font-playfair text-h1-desktop text-azurite-blue mb-4">
+            Congratulations, Certified Trauma-Informed Designer!
+          </h1>
+          <p class="text-xl text-gray-700 max-w-3xl mx-auto">
+            You've completed the certification program. Your journey continues
+            here.
+          </p>
+        </div>
+
+        <!-- Certificate Display -->
+        <div
+          class="bg-white rounded-lg shadow-lg p-12 max-w-4xl mx-auto text-center"
+        >
+          <div class="border-8 border-double border-azurite-blue p-8">
+            <h2 class="font-playfair text-3xl text-azurite-blue mb-4">
+              Certificate of Completion
+            </h2>
+            <p class="text-lg mb-2">This certifies that</p>
+            <p
+              class="font-playfair text-2xl font-bold text-azurite-blue mb-4"
+              x-text="userData.name"
+            ></p>
+            <p class="text-lg mb-6">
+              has successfully completed the<br />
+              <strong>Trauma-Informed UX Design Certification Program</strong>
+            </p>
+            <div class="flex justify-center space-x-12 mb-8">
+              <div>
+                <p class="text-sm text-gray-600">Date</p>
+                <p class="font-semibold">April 20, 2025</p>
+              </div>
+              <div>
+                <p class="text-sm text-gray-600">Certificate ID</p>
+                <p class="font-semibold">#TID-2025-0847</p>
+              </div>
+            </div>
+            <button
+              @click="downloadCertificate()"
+              class="bg-azurite-blue text-white px-6 py-2 rounded-md hover:bg-opacity-90 transition-all"
+            >
+              Download Certificate
+            </button>
+          </div>
+        </div>
+
+        <!-- Digital Badge -->
+        <div class="bg-selenite-white-100 rounded-lg p-8 max-w-4xl mx-auto">
+          <h2
+            class="font-playfair text-h2-desktop text-azurite-blue mb-6 text-center"
+          >
+            Your Digital Credentials
+          </h2>
+
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="text-center">
+              <div
+                class="w-32 h-32 bg-gradient-to-br from-azurite-blue to-chrysocolla-green rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <div
+                  class="w-28 h-28 bg-white rounded-full flex items-center justify-center"
+                >
+                  <span
+                    class="font-playfair font-bold text-2xl text-azurite-blue"
+                    >TID</span
+                  >
+                </div>
+              </div>
+              <h3 class="font-semibold text-lg mb-2">
+                Trauma-Informed Designer
+              </h3>
+              <p class="text-gray-600 mb-4">Verified digital badge</p>
+              <button
+                @click="addToLinkedIn()"
+                class="bg-azurite-blue text-white px-4 py-2 rounded-md hover:bg-opacity-90 transition-all text-sm"
+              >
+                Add to LinkedIn
+              </button>
+            </div>
+
+            <div class="space-y-4">
+              <h3 class="font-semibold text-lg">Skills Verified:</h3>
+              <ul class="space-y-2 text-gray-700">
+                <li class="flex items-center">
+                  <span class="text-chrysocolla-green mr-2">✓</span>
+                  Trauma-informed design principles
+                </li>
+                <li class="flex items-center">
+                  <span class="text-chrysocolla-green mr-2">✓</span>
+                  Emotional safety in UI/UX
+                </li>
+                <li class="flex items-center">
+                  <span class="text-chrysocolla-green mr-2">✓</span>
+                  Inclusive design practices
+                </li>
+                <li class="flex items-center">
+                  <span class="text-chrysocolla-green mr-2">✓</span>
+                  Ethical user research
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alumni Benefits -->
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-lg shadow-md p-6 text-center">
+            <div
+              class="w-16 h-16 bg-azurite-blue rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <svg
+                class="w-8 h-8 text-white"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"
+                />
+              </svg>
+            </div>
+            <h3 class="font-semibold text-lg mb-2">Alumni Network</h3>
+            <p class="text-gray-600 mb-4">
+              Connect with 500+ certified designers worldwide
+            </p>
+            <button
+              @click="joinAlumniNetwork()"
+              class="text-azurite-blue hover:underline"
+            >
+              Access Network →
+            </button>
+          </div>
+
+          <div class="bg-white rounded-lg shadow-md p-6 text-center">
+            <div
+              class="w-16 h-16 bg-chrysocolla-green rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <svg
+                class="w-8 h-8 text-white"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"
+                />
+              </svg>
+            </div>
+            <h3 class="font-semibold text-lg mb-2">Continuing Education</h3>
+            <p class="text-gray-600 mb-4">
+              Access new courses and workshops monthly
+            </p>
+            <button class="text-azurite-blue hover:underline">
+              View Courses →
+            </button>
+          </div>
+
+          <div class="bg-white rounded-lg shadow-md p-6 text-center">
+            <div
+              class="w-16 h-16 bg-rhodochrosite-rose rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <svg
+                class="w-8 h-8 text-white"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </div>
+            <h3 class="font-semibold text-lg mb-2">Mentor Others</h3>
+            <p class="text-gray-600 mb-4">
+              Share your expertise with new learners
+            </p>
+            <button
+              @click="becomeMentor()"
+              class="text-azurite-blue hover:underline"
+            >
+              Apply to Mentor →
+            </button>
+          </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div
+          class="bg-gradient-to-r from-azurite-blue to-chrysocolla-green rounded-lg p-8 text-center text-white"
+        >
+          <h2 class="font-playfair text-h2-desktop mb-4">Share Your Impact</h2>
+          <p class="text-lg mb-6 max-w-2xl mx-auto">
+            Help us spread trauma-informed design. Refer a colleague and both
+            receive exclusive resources.
+          </p>
+          <button
+            @click="openReferralProgram()"
+            class="bg-white text-azurite-blue px-8 py-3 rounded-md hover:bg-gray-100 transition-all"
+          >
+            Start Referring
+          </button>
+        </div>
+      </div>
+
+      <!-- Persona Quiz Modal -->
+      <div
+        x-show="showPersonaQuiz"
+        x-transition
+        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+        x-data="{ currentQuizStep: 0, quizAnswers: {} }"
+      >
+        <div
+          class="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-8"
+        >
+          <!-- Quiz Header -->
+          <div class="mb-6">
+            <h2 class="font-playfair text-h2-desktop text-azurite-blue mb-2">
+              Find Your Learning Path
+            </h2>
+            <p class="text-gray-700">
+              Let's ensure this program is the right fit for you. This takes
+              about 3 minutes.
+            </p>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="mb-8">
+            <div class="flex justify-between text-sm text-gray-600 mb-2">
+              <span
+                >Question <span x-text="currentQuizStep + 1"></span> of 6</span
+              >
+              <span
+                ><span
+                  x-text="Math.round((currentQuizStep + 1) / 6 * 100)"
+                ></span
+                >% Complete</span
+              >
+            </div>
+            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+              <div
+                class="h-full bg-chrysocolla-green transition-all duration-300"
+                :style="`width: ${(currentQuizStep + 1) / 6 * 100}%`"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Quiz Questions -->
+          <div class="mb-8">
+            <!-- Question 1: Current Role -->
+            <div x-show="currentQuizStep === 0" class="space-y-4">
+              <h3 class="font-semibold text-lg mb-4">
+                What best describes your current role?
+              </h3>
+              <div class="space-y-3">
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.role === 'ux-designer' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.role"
+                    value="ux-designer"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">UX/UI Designer</div>
+                    <div class="text-sm text-gray-600">
+                      I design digital interfaces and experiences
+                    </div>
+                  </div>
+                </label>
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.role === 'developer' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.role"
+                    value="developer"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">Developer</div>
+                    <div class="text-sm text-gray-600">
+                      I build websites and applications
+                    </div>
+                  </div>
+                </label>
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.role === 'product' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.role"
+                    value="product"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">Product Manager/Owner</div>
+                    <div class="text-sm text-gray-600">
+                      I guide product strategy and decisions
+                    </div>
+                  </div>
+                </label>
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.role === 'other' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.role"
+                    value="other"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">Other Professional</div>
+                    <div class="text-sm text-gray-600">
+                      Healthcare, education, or other field interested in
+                      ethical design
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Question 2: Experience Level -->
+            <div x-show="currentQuizStep === 1" class="space-y-4">
+              <h3 class="font-semibold text-lg mb-4">
+                How many years of professional experience do you have?
+              </h3>
+              <div class="space-y-3">
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.experience === 'new' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.experience"
+                    value="new"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">Just Starting (0-2 years)</div>
+                    <div class="text-sm text-gray-600">
+                      New to the field or recent graduate
+                    </div>
+                  </div>
+                </label>
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.experience === 'mid' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.experience"
+                    value="mid"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">
+                      Growing Professional (3-7 years)
+                    </div>
+                    <div class="text-sm text-gray-600">
+                      Established in my role with solid experience
+                    </div>
+                  </div>
+                </label>
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.experience === 'senior' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.experience"
+                    value="senior"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">
+                      Experienced Professional (8+ years)
+                    </div>
+                    <div class="text-sm text-gray-600">
+                      Senior level with extensive experience
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Question 3: Primary Motivation -->
+            <div x-show="currentQuizStep === 2" class="space-y-4">
+              <h3 class="font-semibold text-lg mb-4">
+                What's your primary motivation for learning trauma-informed
+                design?
+              </h3>
+              <div class="space-y-3">
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.motivation === 'improve' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.motivation"
+                    value="improve"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">Enhance Current Practice</div>
+                    <div class="text-sm text-gray-600">
+                      Add trauma-informed principles to my existing design work
+                    </div>
+                  </div>
+                </label>
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.motivation === 'career' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.motivation"
+                    value="career"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">Career Advancement</div>
+                    <div class="text-sm text-gray-600">
+                      Specialize in ethical and inclusive design for career
+                      growth
+                    </div>
+                  </div>
+                </label>
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.motivation === 'impact' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.motivation"
+                    value="impact"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">Create Positive Impact</div>
+                    <div class="text-sm text-gray-600">
+                      Design solutions that heal and empower vulnerable users
+                    </div>
+                  </div>
+                </label>
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.motivation === 'personal' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.motivation"
+                    value="personal"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">Personal Journey</div>
+                    <div class="text-sm text-gray-600">
+                      Personal experience drives my interest in trauma-informed
+                      approaches
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Question 4: Current Work Context -->
+            <div x-show="currentQuizStep === 3" class="space-y-4">
+              <h3 class="font-semibold text-lg mb-4">
+                Which industry or context do you primarily work in?
+              </h3>
+              <div class="space-y-3">
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.industry === 'healthcare' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.industry"
+                    value="healthcare"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">Healthcare & Mental Health</div>
+                    <div class="text-sm text-gray-600">
+                      Patient portals, therapy apps, medical systems
+                    </div>
+                  </div>
+                </label>
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.industry === 'education' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.industry"
+                    value="education"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">Education & Learning</div>
+                    <div class="text-sm text-gray-600">
+                      EdTech, e-learning platforms, student systems
+                    </div>
+                  </div>
+                </label>
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.industry === 'nonprofit' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.industry"
+                    value="nonprofit"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">Non-profit & Social Services</div>
+                    <div class="text-sm text-gray-600">
+                      Crisis support, community resources, advocacy
+                    </div>
+                  </div>
+                </label>
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.industry === 'tech' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.industry"
+                    value="tech"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">Technology & General Business</div>
+                    <div class="text-sm text-gray-600">
+                      Consumer apps, SaaS, e-commerce, corporate tools
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Question 5: Learning Preferences -->
+            <div x-show="currentQuizStep === 4" class="space-y-4">
+              <h3 class="font-semibold text-lg mb-4">
+                How do you prefer to learn new skills?
+              </h3>
+              <div class="space-y-3">
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.learning === 'self-paced' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.learning"
+                    value="self-paced"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">Self-Paced Learning</div>
+                    <div class="text-sm text-gray-600">
+                      I prefer to learn on my own schedule with recorded content
+                    </div>
+                  </div>
+                </label>
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.learning === 'cohort' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.learning"
+                    value="cohort"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">Cohort-Based Learning</div>
+                    <div class="text-sm text-gray-600">
+                      I thrive with peer interaction and scheduled sessions
+                    </div>
+                  </div>
+                </label>
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.learning === 'mentorship' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.learning"
+                    value="mentorship"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">1-on-1 Mentorship</div>
+                    <div class="text-sm text-gray-600">
+                      I learn best with personalized guidance and feedback
+                    </div>
+                  </div>
+                </label>
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.learning === 'mixed' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.learning"
+                    value="mixed"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">Mixed Approach</div>
+                    <div class="text-sm text-gray-600">
+                      I like a combination of self-study and live interaction
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Question 6: Readiness Check -->
+            <div x-show="currentQuizStep === 5" class="space-y-4">
+              <h3 class="font-semibold text-lg mb-2">
+                One more thing to consider...
+              </h3>
+              <div
+                class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4"
+              >
+                <p class="text-sm text-yellow-800">
+                  This course includes content about trauma, its impacts, and
+                  real-world examples. While we provide support and safety
+                  features, the material can be emotionally challenging.
+                </p>
+              </div>
+              <p class="font-medium mb-4">
+                How comfortable are you with engaging with potentially sensitive
+                content?
+              </p>
+              <div class="space-y-3">
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.comfort === 'ready' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.comfort"
+                    value="ready"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">Ready to Engage</div>
+                    <div class="text-sm text-gray-600">
+                      I understand and am prepared for the emotional aspects
+                    </div>
+                  </div>
+                </label>
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.comfort === 'cautious' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.comfort"
+                    value="cautious"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">Cautiously Optimistic</div>
+                    <div class="text-sm text-gray-600">
+                      I may need extra support but want to learn
+                    </div>
+                  </div>
+                </label>
+                <label
+                  class="flex items-start p-4 border border-gray-300 rounded-lg hover:border-chrysocolla-green cursor-pointer transition-all"
+                  :class="quizAnswers.comfort === 'unsure' ? 'border-chrysocolla-green bg-chrysocolla-green bg-opacity-10' : ''"
+                >
+                  <input
+                    type="radio"
+                    x-model="quizAnswers.comfort"
+                    value="unsure"
+                    class="mt-1 mr-3 text-chrysocolla-green"
+                  />
+                  <div>
+                    <div class="font-medium">Need More Information</div>
+                    <div class="text-sm text-gray-600">
+                      I'd like to learn more about the support available
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation Buttons -->
+          <div class="flex justify-between">
+            <button
+              @click="currentQuizStep > 0 ? currentQuizStep-- : (showPersonaQuiz = false)"
+              class="text-gray-600 hover:text-gray-800"
+            >
+              <span
+                x-text="currentQuizStep > 0 ? '← Previous' : 'Cancel'"
+              ></span>
+            </button>
+            <button
+              @click="currentQuizStep < 5 ? currentQuizStep++ : completePersonaQuiz(quizAnswers)"
+              :disabled="!Object.keys(quizAnswers).includes(['role', 'experience', 'motivation', 'industry', 'learning', 'comfort'][currentQuizStep])"
+              class="bg-chrysocolla-green text-white px-6 py-2 rounded-md hover:bg-chrysocolla-green-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <span
+                x-text="currentQuizStep < 5 ? 'Next →' : 'Get My Results'"
+              ></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="bg-gradient-to-b from-selenite-white-100 to-gray-100 border-t border-gray-200 mt-16"
+    >
+      <div class="max-w-6xl mx-auto px-4 py-12">
+        <div class="grid md:grid-cols-4 gap-8">
+          <!-- Learning & Courses -->
+          <div>
+            <h3 class="font-playfair font-bold text-lg text-azurite-blue mb-4">
+              Learning & Courses
+            </h3>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <a href="#" class="text-gray-700 hover:text-azurite-blue"
+                  >Browse All Courses</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-700 hover:text-azurite-blue"
+                  >Core Certification</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-700 hover:text-azurite-blue"
+                  >Specializations</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-700 hover:text-azurite-blue"
+                  >Free Resources</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Support -->
+          <div>
+            <h3 class="font-playfair font-bold text-lg text-azurite-blue mb-4">
+              Support
+            </h3>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <a href="#" class="text-gray-700 hover:text-azurite-blue"
+                  >Help Center</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-700 hover:text-azurite-blue"
+                  >Contact Us</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-700 hover:text-azurite-blue"
+                  >FAQ</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-700 hover:text-azurite-blue"
+                  >Accessibility</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Community -->
+          <div>
+            <h3 class="font-playfair font-bold text-lg text-azurite-blue mb-4">
+              Community
+            </h3>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <a href="#" class="text-gray-700 hover:text-azurite-blue"
+                  >Blog</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-700 hover:text-azurite-blue"
+                  >Alumni Network</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-700 hover:text-azurite-blue"
+                  >Events</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-700 hover:text-azurite-blue"
+                  >Newsletter</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Emergency Support -->
+          <div class="bg-rhodochrosite-rose bg-opacity-10 rounded-lg p-4">
+            <h3 class="font-semibold text-rhodochrosite-rose mb-2">
+              Crisis Support
+            </h3>
+            <p class="text-sm text-gray-700 mb-3">24/7 support available</p>
+            <a
+              href="tel:988"
+              class="bg-rhodochrosite-rose text-white px-4 py-2 rounded-md text-sm inline-block"
+            >
+              Call 988
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-8 border-t border-gray-300 text-center">
+          <p class="text-sm text-gray-600">
+            © 2025 Dr. G's Lab. Built with trauma-informed design principles.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Alpine.js Application -->
+    <script>
+      function workflowApp() {
+        return {
+          // State management
+          currentPage: "discovery",
+          isLoggedIn: false,
+          showPersonaQuiz: false,
+          showEmotionalCheckIn: false,
+          currentRegistrationStep: 0,
+          selectedMentor: "",
+          selectedProjectType: "",
+
+          // User data
+          userData: {
+            name: "Jamie Smith",
+            learnerType: "",
+            reflection: "",
+            currentReflection: "",
+            safetySettings: {
+              showWarnings: true,
+              showExitButtons: true,
+              enableCheckIns: true,
+              joinCommunity: false,
+            },
+          },
+
+          // Registration data
+          registrationData: {
+            firstName: "",
+            lastName: "",
+            email: "",
+            password: "",
+            traumaConsent: false,
+            track: "core",
+            scholarshipCode: "",
+            referralSource: "",
+            paymentMethod: "card",
+          },
+
+          // Capstone data
+          capstoneData: {
+            title: "",
+            description: "",
+          },
+
+          // Static data
+          registrationSteps: ["Personal Info", "Learning Path", "Payment"],
+          modules: [
+            {
+              title: "Module 1: Foundations of Trauma-Informed Design",
+              duration: "4 weeks",
+              description:
+                "Understanding trauma, its impacts, and the role of design in healing.",
+              topics: ["Trauma basics", "Neuroscience", "Design ethics"],
+            },
+            {
+              title: "Module 2: Safety by Design",
+              duration: "3 weeks",
+              description:
+                "Creating interfaces that prioritize emotional and psychological safety.",
+              topics: [
+                "Visual hierarchy",
+                "Control patterns",
+                "Exit strategies",
+              ],
+            },
+            {
+              title: "Module 3: Inclusive Color and Typography",
+              duration: "3 weeks",
+              description: "Using color and type to support, not trigger.",
+              topics: [
+                "Color psychology",
+                "Readability",
+                "Cultural considerations",
+              ],
+            },
+          ],
+
+          // Computed properties
+          get breadcrumbs() {
+            const crumbs = {
+              discovery: [],
+              exploration: ["Courses"],
+              registration: ["Courses", "Registration"],
+              confirmation: ["Courses", "Registration", "Confirmation"],
+              onboarding: ["Dashboard", "Onboarding"],
+              learning: ["Dashboard", "My Courses"],
+              feedback: ["Dashboard", "Support"],
+              capstone: ["Dashboard", "Capstone Project"],
+              alumni: ["Alumni"],
+            };
+            return crumbs[this.currentPage] || [];
+          },
+
+          get userInitials() {
+            return this.userData.name
+              .split(" ")
+              .map((n) => n[0])
+              .join("");
+          },
+
+          // Navigation methods
+          navigateTo(page) {
+            this.currentPage = page;
+            window.scrollTo(0, 0);
+
+            // Simulate login state for certain pages
+            if (["learning", "feedback", "capstone", "alumni"].includes(page)) {
+              this.isLoggedIn = true;
+            }
+          },
+
+          // Emergency exit
+          exitToSafeSpace() {
+            if (confirm("This will take you to a calming webpage. Continue?")) {
+              window.location.href = "https://www.calm.com";
+            }
+          },
+
+          // Discovery page methods
+          playIntroVideo() {
+            alert("Video player would open here");
+          },
+
+          openBlogPost(post) {
+            alert(`Opening blog post: ${post}`);
+          },
+
+          // Registration methods
+          nextRegistrationStep() {
+            if (this.validateCurrentStep()) {
+              this.currentRegistrationStep++;
+            }
+          },
+
+          validateCurrentStep() {
+            if (this.currentRegistrationStep === 0) {
+              if (
+                !this.registrationData.firstName ||
+                !this.registrationData.lastName ||
+                !this.registrationData.email ||
+                !this.registrationData.password
+              ) {
+                alert("Please fill in all required fields");
+                return false;
+              }
+              if (!this.registrationData.traumaConsent) {
+                alert("Please acknowledge the trauma content warning");
+                return false;
+              }
+            }
+            return true;
+          },
+
+          handleRegistration() {
+            alert("Registration complete! Redirecting to confirmation...");
+            this.navigateTo("confirmation");
+          },
+
+          getTrackName(track) {
+            const names = {
+              core: "Core Certification",
+              healthcare: "Healthcare Specialization",
+              education: "Education Specialization",
+            };
+            return names[track] || "Core Certification";
+          },
+
+          // Onboarding methods
+          startOnboarding() {
+            this.navigateTo("onboarding");
+          },
+
+          startLMSTour() {
+            alert("Interactive platform tour would start here");
+          },
+
+          completeOnboarding() {
+            this.isLoggedIn = true;
+            this.navigateTo("learning");
+          },
+
+          // Learning methods
+          playLesson() {
+            alert("Lesson video would play here");
+            // Simulate showing emotional check-in after video
+            setTimeout(() => {
+              this.showEmotionalCheckIn = true;
+            }, 2000);
+          },
+
+          saveReflection() {
+            alert("Reflection saved successfully");
+            this.userData.currentReflection = "";
+          },
+
+          emotionalCheckIn(response) {
+            this.showEmotionalCheckIn = false;
+            if (response === "support") {
+              alert("Connecting you with support resources...");
+            } else if (response === "pause") {
+              alert("Take all the time you need. Your progress is saved.");
+            }
+          },
+
+          // Feedback & Mentorship methods
+          bookMentorSession() {
+            alert("Mentor session booked! Check your email for confirmation.");
+          },
+
+          // Capstone methods
+          selectProjectType(type) {
+            this.selectedProjectType = type;
+          },
+
+          submitCapstone() {
+            alert(
+              "Capstone project submitted! You will receive feedback within 5 business days."
+            );
+            setTimeout(() => {
+              this.navigateTo("alumni");
+            }, 2000);
+          },
+
+          // Alumni methods
+          downloadCertificate() {
+            alert("Certificate PDF download would start here");
+          },
+
+          addToLinkedIn() {
+            alert("Opening LinkedIn to add credential...");
+          },
+
+          joinAlumniNetwork() {
+            alert("Welcome to the alumni network!");
+          },
+
+          becomeMentor() {
+            alert("Mentor application form would open here");
+          },
+
+          openReferralProgram() {
+            alert("Referral program details would open here");
+          },
+
+          // Persona quiz
+          completePersonaQuiz(answers) {
+            // Analyze quiz responses
+            let recommendation = {
+              track: "core",
+              support: "standard",
+              pace: "self-paced",
+              message: "",
+            };
+
+            // Determine recommended track based on industry
+            if (answers.industry === "healthcare") {
+              recommendation.track = "healthcare";
+            } else if (answers.industry === "education") {
+              recommendation.track = "education";
+            }
+
+            // Determine support level based on comfort
+            if (answers.comfort === "cautious") {
+              recommendation.support = "enhanced";
+            } else if (answers.comfort === "unsure") {
+              recommendation.support = "comprehensive";
+            }
+
+            // Determine learning format
+            if (answers.learning === "cohort") {
+              recommendation.pace = "cohort-based";
+            } else if (answers.learning === "mentorship") {
+              recommendation.pace = "mentorship-focused";
+            }
+
+            // Create personalized message
+            if (
+              answers.motivation === "personal" &&
+              answers.comfort === "cautious"
+            ) {
+              recommendation.message =
+                "Your personal connection to this work is powerful. We'll provide extra support throughout your journey.";
+            } else if (answers.experience === "new") {
+              recommendation.message =
+                "As someone new to the field, you'll build a strong foundation in both design and trauma-informed principles.";
+            } else if (
+              answers.experience === "senior" &&
+              answers.motivation === "impact"
+            ) {
+              recommendation.message =
+                "Your experience combined with trauma-informed principles can create transformative change in the industry.";
+            } else {
+              recommendation.message =
+                "This program will enhance your skills and deepen your impact as a designer.";
+            }
+
+            this.showPersonaQuiz = false;
+
+            // Show results
+            alert(
+              `Based on your responses:\n\n` +
+                `Recommended Track: ${
+                  recommendation.track.charAt(0).toUpperCase() +
+                  recommendation.track.slice(1)
+                } Certification\n` +
+                `Learning Format: ${recommendation.pace}\n` +
+                `Support Level: ${recommendation.support}\n\n` +
+                recommendation.message +
+                `\n\n` +
+                `Ready to start? We'll customize your experience based on your needs.`
+            );
+          },
+        };
+      }
+    </script>
+  </body>
+</html>

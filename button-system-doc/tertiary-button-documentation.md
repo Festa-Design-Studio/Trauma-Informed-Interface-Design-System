@@ -15,10 +15,10 @@ The Tertiary Button provides the most minimal action option in the trauma-inform
 
 ### Color System
 
-- **Text Color**: `azurite-blue-600` - Calm, trustworthy blue
-- **Hover State**: `azurite-blue-700` - Slightly darker for feedback
+- **Text Color**: `chrysocolla-green` - Calm, consistent with button family
+- **Hover State**: `chrysocolla-green-600` - Slightly darker for feedback
 - **Background**: Transparent (no background or border)
-- **Focus Ring**: `azurite-blue-400` - Clear accessibility indicator
+- **Focus Ring**: `chrysocolla-green-400` - Clear accessibility indicator
 - **Tooltip**: `selenite-white-50` background with `grey-800` text
 
 ### Visual Characteristics
@@ -253,7 +253,7 @@ Alpine.data("tertiaryButton", () => ({
 lg:text-h4-desktop min-h-[52px]': size === 'lg', // Extra large size 'px-xl
 py-lg text-h3-mobile md:text-h3-tablet lg:text-h3-desktop min-h-[60px]': size
 === 'xl', // Full width 'w-full': fullWidth, // Hover state (subtle text color
-change) 'text-azurite-blue-700': hover || focused }"
+change) 'text-chrysocolla-green-600': hover || focused }"
 ```
 
 **Size Variations**:
@@ -297,7 +297,7 @@ Tertiary button interactions emphasize subtlety and non-intrusive feedback:
 - **Text-Only Styling**: Underlined text maintains minimal visual weight
 - **Quick Tooltip**: Faster 200ms animation reduces perceived interruption
 - **Static Icon**: Always-visible skip arrow provides constant context
-- **Color-Only Hover**: Simple text color change (`azurite-blue-600` to `azurite-blue-700`)
+- **Color-Only Hover**: Simple text color change (`chrysocolla-green` to `chrysocolla-green-600`)
 - **Micro Movement**: Subtle `translate-x-0.5` on hover for gentle feedback
 
 ### Trauma-Informed Design Philosophy
@@ -336,14 +336,14 @@ For critical tertiary actions (like "Delete" or "Reset"):
     @focus="focused = true"
     @blur="focused = false"
     @click="tertiaryAction()"
-    class="text-azurite-blue-600 transition-all duration-200 flex items-center justify-center space-x-2 focus:outline-none focus:ring-2 focus:ring-azurite-blue-400 focus:ring-opacity-50 rounded-sm"
+    class="text-chrysocolla-green transition-all duration-200 flex items-center justify-center space-x-2 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-400 focus:ring-opacity-50 rounded-sm"
     :class="{
       'px-sm py-xs text-small min-h-[44px] min-w-[44px]': size === 'sm',
       'px-md py-sm text-base min-h-[44px]': size === 'md',
       'px-lg py-md text-h4-mobile md:text-h4-tablet lg:text-h4-desktop min-h-[52px]': size === 'lg',
       'px-xl py-lg text-h3-mobile md:text-h3-tablet lg:text-h3-desktop min-h-[60px]': size === 'xl',
       'w-full': fullWidth,
-      'text-azurite-blue-700': hover || focused,
+      'text-chrysocolla-green-600': hover || focused,
       'opacity-75': confirming
     }"
     :disabled="confirming"
@@ -544,7 +544,7 @@ aria-label="Optional action - Learn more about this feature"
 
 - Full keyboard accessibility with Tab navigation
 - Enter and Space key activation
-- Clear focus ring indicator (blue)
+- Clear focus ring indicator (green)
 - No keyboard traps
 
 ### Screen Reader Support
@@ -604,7 +604,7 @@ aria-label="Optional action - Learn more about this feature"
 
 - **Default**: Minimal text appearance
 - **Hover**: Subtle text color darkening
-- **Focus**: Blue focus ring with text color change
+- **Focus**: Green focus ring with text color change
 - **Confirming**: Brief confirmation state for critical actions
 - **Disabled**: Reduced opacity (rarely used)
 - **Success**: Usually no visual feedback needed
@@ -624,7 +624,7 @@ idle → hover/focus → click → [confirming] → action → idle
 1. **Emergency Exit**: Red, always visible, immediate action
 2. **Primary Button**: Green solid, main actions
 3. **Secondary Button**: Green outline, alternative actions
-4. **Tertiary Button**: Blue text, optional actions
+4. **Tertiary Button**: Green text, optional actions
 
 ### Interaction Intensity Levels
 
@@ -709,7 +709,7 @@ idle → hover/focus → click → [confirming] → action → idle
 
 - [ ] Button responds to click/tap
 - [ ] Hover states show subtle text color change
-- [ ] Focus states display blue focus ring
+- [ ] Focus states display green focus ring
 - [ ] Confirmation flow works for critical actions
 - [ ] Tooltip appears on hover and focus
 - [ ] Responsive sizing maintains touch targets
@@ -718,7 +718,7 @@ idle → hover/focus → click → [confirming] → action → idle
 
 - [ ] Screen reader identifies as optional action
 - [ ] Keyboard navigation reaches button
-- [ ] Focus ring clearly visible
+- [ ] Green focus ring clearly visible
 - [ ] Touch target meets minimum size requirements
 - [ ] Text color contrast sufficient
 - [ ] Hierarchy clear compared to other buttons
