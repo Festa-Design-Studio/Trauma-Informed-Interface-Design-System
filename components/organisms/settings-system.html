@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Settings Components - Trauma-Informed Interface</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+      defer
+    ></script>
+    <style>
+      /* Custom Tailwind configuration for Dr. G's Lab */
+      :root {
+        --azurite-blue-50: #f0f9fb;
+        --azurite-blue-100: #daeff3;
+        --azurite-blue-200: #b9dfe8;
+        --azurite-blue-300: #89c7d7;
+        --azurite-blue-600: #30718a;
+        --azurite-blue-900: #284251;
+        --chrysocolla-green-50: #f0fbfb;
+        --chrysocolla-green-100: #d9f4f2;
+        --chrysocolla-green-600: #2c888e;
+        --chrysocolla-green: #264c52;
+        --rhodochrosite-rose-50: #fbf7f5;
+        --rhodochrosite-rose-200: #f1dfd7;
+        --rhodochrosite-rose-600: #af6e53;
+        --rhodochrosite-rose: #d4a18c;
+        --selenite-white-50: #faf6f2;
+        --selenite-white-100: #f6f0e9;
+        --grey-200: #d1d1d1;
+        --grey-600: #5d5d5d;
+        --grey-800: #454545;
+      }
+
+      /* Apply color variables */
+      .bg-azurite-blue-50 {
+        background-color: var(--azurite-blue-50);
+      }
+      .bg-azurite-blue-100 {
+        background-color: var(--azurite-blue-100);
+      }
+      .bg-azurite-blue-200 {
+        background-color: var(--azurite-blue-200);
+      }
+      .text-azurite-blue-300 {
+        color: var(--azurite-blue-300);
+      }
+      .text-azurite-blue-600 {
+        color: var(--azurite-blue-600);
+      }
+      .text-azurite-blue-900 {
+        color: var(--azurite-blue-900);
+      }
+      .border-azurite-blue-200 {
+        border-color: var(--azurite-blue-200);
+      }
+      .focus\:ring-azurite-blue-200:focus {
+        --tw-ring-color: var(--azurite-blue-200);
+      }
+
+      .bg-chrysocolla-green-50 {
+        background-color: var(--chrysocolla-green-50);
+      }
+      .bg-chrysocolla-green-100 {
+        background-color: var(--chrysocolla-green-100);
+      }
+      .bg-chrysocolla-green {
+        background-color: var(--chrysocolla-green);
+      }
+      .text-chrysocolla-green {
+        color: var(--chrysocolla-green);
+      }
+      .border-chrysocolla-green {
+        border-color: var(--chrysocolla-green);
+      }
+      .focus\:ring-chrysocolla-green-200:focus {
+        --tw-ring-color: var(--chrysocolla-green-100);
+      }
+      .hover\:bg-chrysocolla-green-600:hover {
+        background-color: var(--chrysocolla-green-600);
+      }
+      .hover\:bg-chrysocolla-green-50:hover {
+        background-color: var(--chrysocolla-green-50);
+      }
+
+      .bg-rhodochrosite-rose-50 {
+        background-color: var(--rhodochrosite-rose-50);
+      }
+      .border-rhodochrosite-rose-200 {
+        border-color: var(--rhodochrosite-rose-200);
+      }
+      .text-rhodochrosite-rose {
+        color: var(--rhodochrosite-rose);
+      }
+      .hover\:bg-rhodochrosite-rose-600:hover {
+        background-color: var(--rhodochrosite-rose-600);
+      }
+
+      .bg-selenite-white-50 {
+        background-color: var(--selenite-white-50);
+      }
+      .bg-selenite-white-100 {
+        background-color: var(--selenite-white-100);
+      }
+      .text-selenite-white-50 {
+        color: var(--selenite-white-50);
+      }
+
+      .border-grey-200 {
+        border-color: var(--grey-200);
+      }
+      .text-grey-600 {
+        color: var(--grey-600);
+      }
+      .text-grey-800 {
+        color: var(--grey-800);
+      }
+
+      /* Typography classes */
+      .text-h1-mobile {
+        font-size: 32px;
+        line-height: 40px;
+        letter-spacing: -0.02em;
+      }
+      .text-h2-mobile {
+        font-size: 28px;
+        line-height: 36px;
+        letter-spacing: -0.02em;
+      }
+      .text-h3-mobile {
+        font-size: 20px;
+        line-height: 28px;
+        letter-spacing: -0.02em;
+      }
+      .text-h4-mobile {
+        font-size: 18px;
+        line-height: 24px;
+        letter-spacing: -0.02em;
+      }
+      .text-body {
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0;
+      }
+      .text-small {
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: 0;
+      }
+      .text-caption {
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: 0;
+      }
+
+      @media (min-width: 768px) {
+        .md\:text-h1-tablet {
+          font-size: 40px;
+          line-height: 48px;
+          letter-spacing: -0.02em;
+        }
+        .md\:text-h2-tablet {
+          font-size: 32px;
+          line-height: 40px;
+          letter-spacing: -0.02em;
+        }
+        .md\:text-h3-tablet {
+          font-size: 22px;
+          line-height: 30px;
+          letter-spacing: -0.02em;
+        }
+        .md\:text-h4-tablet {
+          font-size: 18px;
+          line-height: 26px;
+          letter-spacing: -0.02em;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .lg\:text-h1-desktop {
+          font-size: 48px;
+          line-height: 56px;
+          letter-spacing: -0.02em;
+        }
+        .lg\:text-h2-desktop {
+          font-size: 36px;
+          line-height: 44px;
+          letter-spacing: -0.02em;
+        }
+        .lg\:text-h3-desktop {
+          font-size: 24px;
+          line-height: 32px;
+          letter-spacing: -0.02em;
+        }
+        .lg\:text-h4-desktop {
+          font-size: 20px;
+          line-height: 28px;
+          letter-spacing: -0.02em;
+        }
+      }
+
+      /* Spacing */
+      .space-y-xs > * + * {
+        margin-top: 4px;
+      }
+      .space-y-sm > * + * {
+        margin-top: 8px;
+      }
+      .space-y-md > * + * {
+        margin-top: 16px;
+      }
+      .space-y-lg > * + * {
+        margin-top: 24px;
+      }
+      .space-y-xl > * + * {
+        margin-top: 32px;
+      }
+      .space-y-2xl > * + * {
+        margin-top: 48px;
+      }
+
+      .p-xs {
+        padding: 4px;
+      }
+      .p-sm {
+        padding: 8px;
+      }
+      .p-md {
+        padding: 16px;
+      }
+      .p-lg {
+        padding: 24px;
+      }
+      .p-xl {
+        padding: 32px;
+      }
+      .p-2xl {
+        padding: 48px;
+      }
+
+      .px-xs {
+        padding-left: 4px;
+        padding-right: 4px;
+      }
+      .px-sm {
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+      .px-md {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .px-lg {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      .py-xs {
+        padding-top: 4px;
+        padding-bottom: 4px;
+      }
+      .py-sm {
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+      .py-md {
+        padding-top: 16px;
+        padding-bottom: 16px;
+      }
+      .py-lg {
+        padding-top: 24px;
+        padding-bottom: 24px;
+      }
+
+      .mb-xs {
+        margin-bottom: 4px;
+      }
+      .mb-sm {
+        margin-bottom: 8px;
+      }
+      .mb-md {
+        margin-bottom: 16px;
+      }
+      .mb-lg {
+        margin-bottom: 24px;
+      }
+      .mb-xl {
+        margin-bottom: 32px;
+      }
+      .mb-2xl {
+        margin-bottom: 48px;
+      }
+
+      .mt-xs {
+        margin-top: 4px;
+      }
+      .mt-sm {
+        margin-top: 8px;
+      }
+      .mt-md {
+        margin-top: 16px;
+      }
+      .mt-lg {
+        margin-top: 24px;
+      }
+      .mt-xl {
+        margin-top: 32px;
+      }
+
+      /* Font families */
+      .font-playfair {
+        font-family: "Playfair Display", serif;
+      }
+      .font-montserrat {
+        font-family: "Montserrat", sans-serif;
+      }
+
+      /* Custom styles for better visual hierarchy */
+      .shadow-soft {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+      .transition-all {
+        transition: all 0.3s ease-in-out;
+      }
+      .duration-300 {
+        transition-duration: 300ms;
+      }
+
+      /* Live preview styles */
+      .preview-content {
+        transition: all 0.3s ease-in-out;
+      }
+    </style>
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Safe Space Button -->
+    <div class="safe-space-button fixed bottom-6 right-6 z-50">
+      <button
+        id="emergencySafeSpace"
+        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-soft text-lg sm:text-base"
+        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+      >
+        Exit to Safe Space ✕
+      </button>
+    </div>
+
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/index.html"
+            class="text-azurite-blue-600 bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-100 hover:text-azurite-blue-900 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-200 text-base sm:text-small underline underline-offset-2"
+          >
+            ← Back to Main
+          </a>
+        </nav>
+      </div>
+
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-md"
+        >
+          Settings Components
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-md max-w-xl">
+          Trauma-informed settings components that prioritize user control,
+          emotional safety, and predictable interactions. Includes content
+          filtering and learning preferences with live preview capabilities.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md shadow-soft p-sm"
+    >
+      <ol
+        class="flex items-center space-x-2 text-small font-montserrat text-grey-600"
+      >
+        <li>
+          <a
+            href="/src/components/atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+          >
+            Atomic Structure
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a
+            href="/src/components/organisms/organisms-overview.html"
+            class="hover:underline text-azurite-blue-600"
+          >
+            Organisms
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-800" aria-current="page">Settings Components</li>
+      </ol>
+    </nav>
+
+    <!-- Main content -->
+    <main class="max-w-4xl mx-auto space-y-2xl">
+      <!-- Settings System Overview -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          id="overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-lg"
+        >
+          Settings System Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-lg">
+          <p class="font-montserrat text-grey-800 text-body mb-lg">
+            Our trauma-informed settings system gives users complete control
+            over their learning experience. All settings are designed with safe
+            defaults, clear explanations, and immediate feedback to build trust
+            and reduce anxiety about making changes.
+          </p>
+
+          <!-- Settings Principles Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg mb-lg">
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-md"
+            >
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-900 mb-sm"
+              >
+                User Control
+              </h3>
+              <p class="font-montserrat text-small text-azurite-blue-600">
+                Every setting gives users agency over their experience with
+                clear options and safe defaults.
+              </p>
+            </div>
+            <div
+              class="bg-chrysocolla-green-50 border border-chrysocolla-green rounded-lg p-md"
+            >
+              <h3
+                class="font-montserrat font-medium text-chrysocolla-green mb-sm"
+              >
+                Predictable Feedback
+              </h3>
+              <p class="font-montserrat text-small text-chrysocolla-green">
+                All changes provide immediate, clear feedback so users know
+                exactly what will happen.
+              </p>
+            </div>
+            <div
+              class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-lg p-md"
+            >
+              <h3
+                class="font-montserrat font-medium text-rhodochrosite-rose mb-sm"
+              >
+                Emotional Safety
+              </h3>
+              <p class="font-montserrat text-small text-rhodochrosite-rose">
+                Settings are framed positively with supportive language and
+                gentle visual design.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Content Filtering System -->
+      <section aria-labelledby="content-filtering-heading">
+        <h2
+          id="content-filtering-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-lg"
+        >
+          Content Filtering System
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-lg space-y-lg">
+          <p class="font-montserrat text-grey-800 text-body">
+            Allows users to customize which sensitive topics they want to
+            encounter, with clear explanations and safe defaults that protect
+            emotional wellbeing.
+          </p>
+
+          <!-- Live Content Filtering Component -->
+          <div x-data="contentFiltering()" class="space-y-lg">
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-lg"
+            >
+              <div class="mb-lg">
+                <h3
+                  class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-sm"
+                >
+                  Content Filtering Preferences
+                </h3>
+                <p class="font-montserrat text-grey-800 text-body mb-md">
+                  Choose which topics you'd like to encounter in your learning
+                  journey. You can change these settings at any time, and
+                  content warnings will always be provided.
+                </p>
+                <div
+                  class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-md mb-lg"
+                >
+                  <p class="font-montserrat text-small text-azurite-blue-600">
+                    <span class="font-medium">Safe Default:</span> All sensitive
+                    topics are hidden by default. Only enable topics you feel
+                    comfortable exploring.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Content Categories -->
+              <div class="space-y-lg">
+                <div>
+                  <h4 class="font-montserrat font-medium text-grey-800 mb-md">
+                    Trauma & Mental Health Topics
+                  </h4>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                    <template x-for="topic in traumaTopics" :key="topic.id">
+                      <label
+                        class="flex items-start space-x-3 p-md bg-selenite-white-50 border border-grey-200 rounded-md hover:bg-azurite-blue-50 transition-all duration-300 cursor-pointer"
+                      >
+                        <input
+                          type="checkbox"
+                          :checked="selectedTopics.includes(topic.id)"
+                          @change="toggleTopic(topic.id)"
+                          class="mt-xs h-4 w-4 text-chrysocolla-green border-grey-200 rounded focus:ring-2 focus:ring-chrysocolla-green-100"
+                        />
+                        <div class="flex-1">
+                          <div
+                            class="font-montserrat font-medium text-grey-800 text-small"
+                            x-text="topic.label"
+                          ></div>
+                          <div
+                            class="font-montserrat text-caption text-grey-600 mt-xs"
+                            x-text="topic.description"
+                          ></div>
+                        </div>
+                      </label>
+                    </template>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 class="font-montserrat font-medium text-grey-800 mb-md">
+                    Social & Cultural Topics
+                  </h4>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                    <template x-for="topic in socialTopics" :key="topic.id">
+                      <label
+                        class="flex items-start space-x-3 p-md bg-selenite-white-50 border border-grey-200 rounded-md hover:bg-azurite-blue-50 transition-all duration-300 cursor-pointer"
+                      >
+                        <input
+                          type="checkbox"
+                          :checked="selectedTopics.includes(topic.id)"
+                          @change="toggleTopic(topic.id)"
+                          class="mt-xs h-4 w-4 text-chrysocolla-green border-grey-200 rounded focus:ring-2 focus:ring-chrysocolla-green-100"
+                        />
+                        <div class="flex-1">
+                          <div
+                            class="font-montserrat font-medium text-grey-800 text-small"
+                            x-text="topic.label"
+                          ></div>
+                          <div
+                            class="font-montserrat text-caption text-grey-600 mt-xs"
+                            x-text="topic.description"
+                          ></div>
+                        </div>
+                      </label>
+                    </template>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Content Filtering Actions -->
+              <div class="border-t border-grey-200 pt-lg mt-lg">
+                <div class="flex flex-col sm:flex-row gap-md">
+                  <button
+                    @click="saveSettings()"
+                    class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-100 text-base sm:text-small"
+                  >
+                    Save Preferences
+                  </button>
+                  <button
+                    @click="resetToDefaults()"
+                    class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 text-base sm:text-small"
+                  >
+                    Reset to Safe Defaults
+                  </button>
+                </div>
+
+                <!-- Feedback Message -->
+                <div x-show="showFeedback" x-transition class="mt-md">
+                  <div
+                    class="bg-chrysocolla-green-50 border border-chrysocolla-green rounded-md p-md"
+                  >
+                    <p
+                      class="font-montserrat text-small text-chrysocolla-green"
+                    >
+                      ✓ Your content preferences have been saved successfully.
+                      Changes will take effect immediately.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Content Preview Area -->
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-lg"
+            >
+              <h3
+                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-md"
+              >
+                Content Preview
+              </h3>
+              <p class="font-montserrat text-grey-800 text-body mb-lg">
+                Based on your current settings, here's what content you would
+                see:
+              </p>
+
+              <div class="space-y-md">
+                <div
+                  x-show="selectedTopics.length === 0"
+                  class="bg-chrysocolla-green-50 border border-chrysocolla-green rounded-md p-md"
+                >
+                  <p class="font-montserrat text-small text-chrysocolla-green">
+                    <span class="font-medium">Safe Mode Active:</span> All
+                    sensitive content is currently hidden. You can enable
+                    specific topics above when you feel ready.
+                  </p>
+                </div>
+
+                <div x-show="selectedTopics.length > 0">
+                  <div class="font-montserrat text-small text-grey-600 mb-md">
+                    Topics you've chosen to include:
+                    <span x-text="selectedTopics.length"></span>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                    <template x-for="topicId in selectedTopics" :key="topicId">
+                      <div
+                        class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-sm"
+                      >
+                        <span
+                          class="font-montserrat text-small text-azurite-blue-600"
+                          x-text="getTopicLabel(topicId)"
+                        ></span>
+                      </div>
+                    </template>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Learning Preferences System -->
+      <section aria-labelledby="learning-preferences-heading">
+        <h2
+          id="learning-preferences-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-lg"
+        >
+          Learning Preferences System
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-lg space-y-lg">
+          <p class="font-montserrat text-grey-800 text-body">
+            Customize your learning experience with format preferences, pacing
+            options, and accessibility settings. All changes are applied
+            immediately with live preview.
+          </p>
+
+          <!-- Live Learning Preferences Component -->
+          <div x-data="learningPreferences()" class="space-y-lg">
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-lg"
+            >
+              <div class="mb-lg">
+                <h3
+                  class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-sm"
+                >
+                  Learning Preferences
+                </h3>
+                <p class="font-montserrat text-grey-800 text-body mb-md">
+                  Personalize your learning experience to match your preferences
+                  and needs. All settings can be changed at any time.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+                <!-- Content Format Preferences -->
+                <div class="space-y-md">
+                  <h4 class="font-montserrat font-medium text-grey-800 mb-md">
+                    Content Format Preferences
+                  </h4>
+
+                  <!-- Primary Format -->
+                  <div>
+                    <label
+                      class="block font-montserrat font-medium text-small text-grey-800 mb-sm"
+                    >
+                      Primary Learning Format
+                    </label>
+                    <div class="space-y-sm">
+                      <template x-for="format in formats" :key="format.id">
+                        <label
+                          class="flex items-center space-x-3 p-md bg-selenite-white-50 border border-grey-200 rounded-md hover:bg-azurite-blue-50 transition-all duration-300 cursor-pointer"
+                        >
+                          <input
+                            type="radio"
+                            name="primaryFormat"
+                            :value="format.id"
+                            x-model="preferences.primaryFormat"
+                            class="h-4 w-4 text-chrysocolla-green border-grey-200 focus:ring-2 focus:ring-chrysocolla-green-100"
+                          />
+                          <div class="flex-1">
+                            <div
+                              class="font-montserrat font-medium text-grey-800 text-small"
+                              x-text="format.label"
+                            ></div>
+                            <div
+                              class="font-montserrat text-caption text-grey-600"
+                              x-text="format.description"
+                            ></div>
+                          </div>
+                        </label>
+                      </template>
+                    </div>
+                  </div>
+
+                  <!-- Learning Pace -->
+                  <div>
+                    <label
+                      class="block font-montserrat font-medium text-small text-grey-800 mb-sm"
+                    >
+                      Learning Pace
+                    </label>
+                    <div class="space-y-sm">
+                      <template x-for="pace in paces" :key="pace.id">
+                        <label
+                          class="flex items-center space-x-3 p-md bg-selenite-white-50 border border-grey-200 rounded-md hover:bg-azurite-blue-50 transition-all duration-300 cursor-pointer"
+                        >
+                          <input
+                            type="radio"
+                            name="learningPace"
+                            :value="pace.id"
+                            x-model="preferences.learningPace"
+                            class="h-4 w-4 text-chrysocolla-green border-grey-200 focus:ring-2 focus:ring-chrysocolla-green-100"
+                          />
+                          <div class="flex-1">
+                            <div
+                              class="font-montserrat font-medium text-grey-800 text-small"
+                              x-text="pace.label"
+                            ></div>
+                            <div
+                              class="font-montserrat text-caption text-grey-600"
+                              x-text="pace.description"
+                            ></div>
+                          </div>
+                        </label>
+                      </template>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Accessibility Preferences -->
+                <div class="space-y-md">
+                  <h4 class="font-montserrat font-medium text-grey-800 mb-md">
+                    Accessibility & Display
+                  </h4>
+
+                  <!-- Font Size -->
+                  <div>
+                    <label
+                      class="block font-montserrat font-medium text-small text-grey-800 mb-sm"
+                    >
+                      Font Size: <span x-text="preferences.fontSize"></span>
+                    </label>
+                    <input
+                      type="range"
+                      min="12"
+                      max="24"
+                      step="2"
+                      x-model="preferences.fontSize"
+                      class="w-full h-2 bg-grey-200 rounded-lg appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-100"
+                    />
+                    <div
+                      class="flex justify-between text-caption text-grey-600 mt-xs"
+                    >
+                      <span>Small (12px)</span>
+                      <span>Large (24px)</span>
+                    </div>
+                  </div>
+
+                  <!-- Additional Accessibility Options -->
+                  <div class="space-y-sm">
+                    <label
+                      class="flex items-center space-x-3 p-md bg-selenite-white-50 border border-grey-200 rounded-md hover:bg-azurite-blue-50 transition-all duration-300 cursor-pointer"
+                    >
+                      <input
+                        type="checkbox"
+                        x-model="preferences.highContrast"
+                        class="h-4 w-4 text-chrysocolla-green border-grey-200 rounded focus:ring-2 focus:ring-chrysocolla-green-100"
+                      />
+                      <div class="flex-1">
+                        <div
+                          class="font-montserrat font-medium text-grey-800 text-small"
+                        >
+                          High Contrast Mode
+                        </div>
+                        <div class="font-montserrat text-caption text-grey-600">
+                          Enhanced color contrast for better readability
+                        </div>
+                      </div>
+                    </label>
+
+                    <label
+                      class="flex items-center space-x-3 p-md bg-selenite-white-50 border border-grey-200 rounded-md hover:bg-azurite-blue-50 transition-all duration-300 cursor-pointer"
+                    >
+                      <input
+                        type="checkbox"
+                        x-model="preferences.reducedMotion"
+                        class="h-4 w-4 text-chrysocolla-green border-grey-200 rounded focus:ring-2 focus:ring-chrysocolla-green-100"
+                      />
+                      <div class="flex-1">
+                        <div
+                          class="font-montserrat font-medium text-grey-800 text-small"
+                        >
+                          Reduce Motion
+                        </div>
+                        <div class="font-montserrat text-caption text-grey-600">
+                          Minimize animations and transitions
+                        </div>
+                      </div>
+                    </label>
+
+                    <label
+                      class="flex items-center space-x-3 p-md bg-selenite-white-50 border border-grey-200 rounded-md hover:bg-azurite-blue-50 transition-all duration-300 cursor-pointer"
+                    >
+                      <input
+                        type="checkbox"
+                        x-model="preferences.autoTranscripts"
+                        class="h-4 w-4 text-chrysocolla-green border-grey-200 rounded focus:ring-2 focus:ring-chrysocolla-green-100"
+                      />
+                      <div class="flex-1">
+                        <div
+                          class="font-montserrat font-medium text-grey-800 text-small"
+                        >
+                          Auto-Show Transcripts
+                        </div>
+                        <div class="font-montserrat text-caption text-grey-600">
+                          Automatically display video transcripts
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Learning Preferences Actions -->
+              <div class="border-t border-grey-200 pt-lg mt-lg">
+                <div class="flex flex-col sm:flex-row gap-md">
+                  <button
+                    @click="savePreferences()"
+                    class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-100 text-base sm:text-small"
+                  >
+                    Save Learning Preferences
+                  </button>
+                  <button
+                    @click="resetPreferences()"
+                    class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 text-base sm:text-small"
+                  >
+                    Reset to Defaults
+                  </button>
+                </div>
+
+                <!-- Feedback Message -->
+                <div
+                  x-show="showPreferencesFeedback"
+                  x-transition
+                  class="mt-md"
+                >
+                  <div
+                    class="bg-chrysocolla-green-50 border border-chrysocolla-green rounded-md p-md"
+                  >
+                    <p
+                      class="font-montserrat text-small text-chrysocolla-green"
+                    >
+                      ✓ Your learning preferences have been saved and are now
+                      active.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Preview Area -->
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-lg"
+            >
+              <h3
+                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-md"
+              >
+                Live Preview
+              </h3>
+              <p class="font-montserrat text-grey-800 text-body mb-lg">
+                This preview shows how your content will appear with your
+                current settings:
+              </p>
+
+              <div
+                class="preview-content border border-grey-200 rounded-md p-lg"
+                :class="{
+                     'bg-white': preferences.highContrast,
+                     'bg-selenite-white-50': !preferences.highContrast
+                   }"
+                :style="`font-size: ${preferences.fontSize}px; ${preferences.reducedMotion ? 'animation: none; transition: none;' : ''}`"
+              >
+                <!-- Preview Content Based on Format -->
+                <div
+                  x-show="preferences.primaryFormat === 'video'"
+                  class="space-y-md"
+                >
+                  <div class="bg-azurite-blue-100 rounded-md p-lg text-center">
+                    <div class="text-azurite-blue-600 mb-sm">
+                      🎥 Video Content
+                    </div>
+                    <div class="font-montserrat font-medium text-grey-800">
+                      Sample Video Lesson
+                    </div>
+                  </div>
+                  <div
+                    x-show="preferences.autoTranscripts"
+                    class="bg-selenite-white-100 border border-grey-200 rounded-md p-md"
+                  >
+                    <div
+                      class="font-montserrat font-medium text-small text-grey-800 mb-xs"
+                    >
+                      Auto-Generated Transcript:
+                    </div>
+                    <div class="font-montserrat text-caption text-grey-600">
+                      This is a sample transcript that would automatically
+                      appear with videos...
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  x-show="preferences.primaryFormat === 'audio'"
+                  class="space-y-md"
+                >
+                  <div
+                    class="bg-chrysocolla-green-100 rounded-md p-lg text-center"
+                  >
+                    <div class="text-chrysocolla-green mb-sm">
+                      🎵 Audio Content
+                    </div>
+                    <div class="font-montserrat font-medium text-grey-800">
+                      Sample Audio Lesson
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  x-show="preferences.primaryFormat === 'text'"
+                  class="space-y-md"
+                >
+                  <div class="bg-selenite-white-100 rounded-md p-lg">
+                    <h4 class="font-playfair font-bold text-grey-800 mb-md">
+                      Sample Text Lesson
+                    </h4>
+                    <div class="font-montserrat text-grey-800">
+                      This is how text content will appear with your current
+                      font size and contrast settings. The content is designed
+                      to be easily readable and comfortable for extended reading
+                      sessions.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pace Preview -->
+                <div class="mt-lg pt-md border-t border-grey-200">
+                  <div class="font-montserrat text-small text-grey-600">
+                    <span class="font-medium">Learning Pace:</span>
+                    <span
+                      x-text="getPaceDescription(preferences.learningPace)"
+                    ></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Implementation Guidelines -->
+      <section aria-labelledby="guidelines-heading">
+        <h2
+          id="guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-lg"
+        >
+          Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-lg space-y-lg">
+          <!-- Trauma-Informed Principles -->
+          <div class="space-y-md">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Trauma-Informed Design Decisions
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+              <div class="space-y-md">
+                <div
+                  class="bg-chrysocolla-green-50 border border-chrysocolla-green rounded-md p-md"
+                >
+                  <h4
+                    class="font-montserrat font-medium text-chrysocolla-green mb-sm"
+                  >
+                    User Control
+                  </h4>
+                  <ul
+                    class="font-montserrat text-small text-chrysocolla-green space-y-xs"
+                  >
+                    <li>
+                      • Users control all content filtering with safe defaults
+                    </li>
+                    <li>
+                      • Settings can be changed at any time without restriction
+                    </li>
+                    <li>• Clear explanations for every option</li>
+                    <li>• No judgment in language or interface design</li>
+                  </ul>
+                </div>
+                <div
+                  class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-md"
+                >
+                  <h4
+                    class="font-montserrat font-medium text-azurite-blue-900 mb-sm"
+                  >
+                    Predictable Feedback
+                  </h4>
+                  <ul
+                    class="font-montserrat text-small text-azurite-blue-600 space-y-xs"
+                  >
+                    <li>• Immediate visual feedback for all changes</li>
+                    <li>• Live preview shows exact impact of settings</li>
+                    <li>• Clear success messages after saving</li>
+                    <li>• Consistent interaction patterns throughout</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="space-y-md">
+                <div
+                  class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-md p-md"
+                >
+                  <h4
+                    class="font-montserrat font-medium text-rhodochrosite-rose mb-sm"
+                  >
+                    Emotional Safety
+                  </h4>
+                  <ul
+                    class="font-montserrat text-small text-rhodochrosite-rose space-y-xs"
+                  >
+                    <li>• Gentle language that doesn't pressure or shame</li>
+                    <li>• Safe defaults protect users from harmful content</li>
+                    <li>• Option to reset to safety at any time</li>
+                    <li>• Visual design that feels calm and supportive</li>
+                  </ul>
+                </div>
+                <div
+                  class="bg-selenite-white-100 border border-grey-200 rounded-md p-md"
+                >
+                  <h4 class="font-montserrat font-medium text-grey-800 mb-sm">
+                    Accessibility Focus
+                  </h4>
+                  <ul
+                    class="font-montserrat text-small text-grey-600 space-y-xs"
+                  >
+                    <li>• WCAG 2.1 AA compliant color contrasts</li>
+                    <li>• Keyboard navigation for all interactions</li>
+                    <li>• Screen reader compatible markup</li>
+                    <li>• Font size and motion control options</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Code Examples -->
+          <div class="space-y-md">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Key Implementation Patterns
+            </h3>
+
+            <!-- Alpine.js Data Structure -->
+            <div>
+              <h4 class="font-montserrat font-medium text-grey-800 mb-sm">
+                Alpine.js Data Structure Example
+              </h4>
+              <details class="bg-grey-50 rounded p-md">
+                <summary
+                  class="font-montserrat font-medium text-small text-grey-800 cursor-pointer"
+                >
+                  View Content Filtering Data Structure
+                </summary>
+                <pre
+                  class="bg-grey-900 text-grey-100 p-md rounded mt-sm text-caption overflow-x-auto"
+                ><code>function contentFiltering() {
+  return {
+    selectedTopics: [], // Safe default: nothing selected
+    showFeedback: false,
+    
+    traumaTopics: [
+      {
+        id: 'ptsd',
+        label: 'PTSD & Trauma Responses',
+        description: 'Content about trauma reactions and PTSD symptoms'
+      },
+      {
+        id: 'abuse',
+        label: 'Abuse & Violence',
+        description: 'Discussions of physical, emotional, or sexual abuse'
+      }
+      // ... more topics
+    ],
+    
+    toggleTopic(topicId) {
+      if (this.selectedTopics.includes(topicId)) {
+        this.selectedTopics = this.selectedTopics.filter(id => id !== topicId);
+      } else {
+        this.selectedTopics.push(topicId);
+      }
+    },
+    
+    saveSettings() {
+      // Save to localStorage or backend
+      this.showFeedback = true;
+      setTimeout(() => { this.showFeedback = false; }, 3000);
+    }
+  }
+}</code></pre>
+              </details>
+            </div>
+
+            <!-- Accessible Checkbox Pattern -->
+            <div>
+              <h4 class="font-montserrat font-medium text-grey-800 mb-sm">
+                Accessible Checkbox Component Pattern
+              </h4>
+              <details class="bg-grey-50 rounded p-md">
+                <summary
+                  class="font-montserrat font-medium text-small text-grey-800 cursor-pointer"
+                >
+                  View Checkbox HTML Pattern
+                </summary>
+                <pre
+                  class="bg-grey-900 text-grey-100 p-md rounded mt-sm text-caption overflow-x-auto"
+                ><code>&lt;label class="flex items-start space-x-3 p-md bg-selenite-white-50 border border-grey-200 rounded-md hover:bg-azurite-blue-50 transition-all duration-300 cursor-pointer"&gt;
+  &lt;input 
+    type="checkbox" 
+    class="mt-xs h-4 w-4 text-chrysocolla-green border-grey-200 rounded focus:ring-2 focus:ring-chrysocolla-green-100"
+    aria-describedby="topic-description-id"
+  &gt;
+  &lt;div class="flex-1"&gt;
+    &lt;div class="font-montserrat font-medium text-grey-800 text-small"&gt;
+      Topic Label
+    &lt;/div&gt;
+    &lt;div id="topic-description-id" class="font-montserrat text-caption text-grey-600 mt-xs"&gt;
+      Clear description of what this topic includes
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/label&gt;</code></pre>
+              </details>
+            </div>
+          </div>
+
+          <!-- Usage Best Practices -->
+          <div class="space-y-md">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Usage Best Practices
+            </h3>
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-md"
+            >
+              <ul
+                class="font-montserrat text-small text-azurite-blue-600 space-y-sm"
+              >
+                <li>
+                  <span class="font-medium">Always provide safe defaults:</span>
+                  Start with the most protective settings enabled
+                </li>
+                <li>
+                  <span class="font-medium">Use progressive disclosure:</span>
+                  Don't overwhelm with too many options at once
+                </li>
+                <li>
+                  <span class="font-medium">Provide immediate feedback:</span>
+                  Show users exactly what their choices mean
+                </li>
+                <li>
+                  <span class="font-medium">Allow easy reset:</span> Always
+                  provide a way back to safe defaults
+                </li>
+                <li>
+                  <span class="font-medium">Use supportive language:</span>
+                  Frame choices positively without judgment
+                </li>
+                <li>
+                  <span class="font-medium">Test with users:</span> Validate
+                  settings with people who have lived trauma experience
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Structure -->
+    <footer class="max-w-4xl mx-auto mt-2xl pt-lg border-t border-grey-200">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab Logomark"
+          class="h-6"
+        />
+      </div>
+    </footer>
+
+    <!-- Alpine.js Components -->
+    <script>
+      // Content Filtering Component
+      function contentFiltering() {
+        return {
+          selectedTopics: [],
+          showFeedback: false,
+
+          traumaTopics: [
+            {
+              id: "ptsd",
+              label: "PTSD & Trauma Responses",
+              description: "Content about trauma reactions and PTSD symptoms",
+            },
+            {
+              id: "abuse",
+              label: "Abuse & Violence",
+              description:
+                "Discussions of physical, emotional, or sexual abuse",
+            },
+            {
+              id: "grief",
+              label: "Loss & Grief",
+              description: "Content about death, loss, and grieving processes",
+            },
+            {
+              id: "self-harm",
+              label: "Self-Harm & Suicidal Ideation",
+              description:
+                "Discussion of self-injurious behaviors and suicidal thoughts",
+            },
+          ],
+
+          socialTopics: [
+            {
+              id: "discrimination",
+              label: "Discrimination & Bias",
+              description:
+                "Content about racism, sexism, and other forms of discrimination",
+            },
+            {
+              id: "healthcare",
+              label: "Healthcare Trauma",
+              description: "Medical trauma and healthcare system failures",
+            },
+            {
+              id: "workplace",
+              label: "Workplace Trauma",
+              description: "Bullying, harassment, and toxic work environments",
+            },
+            {
+              id: "family",
+              label: "Family & Relationship Trauma",
+              description: "Difficult family dynamics and relationship trauma",
+            },
+          ],
+
+          toggleTopic(topicId) {
+            if (this.selectedTopics.includes(topicId)) {
+              this.selectedTopics = this.selectedTopics.filter(
+                (id) => id !== topicId
+              );
+            } else {
+              this.selectedTopics.push(topicId);
+            }
+          },
+
+          getTopicLabel(topicId) {
+            const allTopics = [...this.traumaTopics, ...this.socialTopics];
+            const topic = allTopics.find((t) => t.id === topicId);
+            return topic ? topic.label : topicId;
+          },
+
+          saveSettings() {
+            // In a real implementation, this would save to localStorage or backend
+            this.showFeedback = true;
+            setTimeout(() => {
+              this.showFeedback = false;
+            }, 3000);
+          },
+
+          resetToDefaults() {
+            this.selectedTopics = [];
+            this.saveSettings();
+          },
+        };
+      }
+
+      // Learning Preferences Component
+      function learningPreferences() {
+        return {
+          preferences: {
+            primaryFormat: "video",
+            learningPace: "self-paced",
+            fontSize: 16,
+            highContrast: false,
+            reducedMotion: false,
+            autoTranscripts: false,
+          },
+          showPreferencesFeedback: false,
+
+          formats: [
+            {
+              id: "video",
+              label: "Video Content",
+              description:
+                "Learn through video lessons with visual demonstrations",
+            },
+            {
+              id: "audio",
+              label: "Audio Content",
+              description: "Listen to audio lessons and podcasts",
+            },
+            {
+              id: "text",
+              label: "Text Content",
+              description: "Read written materials and articles",
+            },
+          ],
+
+          paces: [
+            {
+              id: "slow",
+              label: "Gentle Pace",
+              description: "Extra time for processing with frequent breaks",
+            },
+            {
+              id: "self-paced",
+              label: "Self-Paced",
+              description: "Learn at your own speed with full control",
+            },
+            {
+              id: "structured",
+              label: "Structured Learning",
+              description: "Suggested timeline with flexible deadlines",
+            },
+          ],
+
+          getPaceDescription(paceId) {
+            const pace = this.paces.find((p) => p.id === paceId);
+            return pace ? pace.description : "";
+          },
+
+          savePreferences() {
+            // In a real implementation, this would save to localStorage or backend
+            this.showPreferencesFeedback = true;
+            setTimeout(() => {
+              this.showPreferencesFeedback = false;
+            }, 3000);
+          },
+
+          resetPreferences() {
+            this.preferences = {
+              primaryFormat: "video",
+              learningPace: "self-paced",
+              fontSize: 16,
+              highContrast: false,
+              reducedMotion: false,
+              autoTranscripts: false,
+            };
+            this.savePreferences();
+          },
+        };
+      }
+
+      // Emergency Safe Space Implementation
+      class EmergencySafeSpace {
+        constructor() {
+          this.isActive = localStorage.getItem("safeSpaceActive") === "true";
+          this.init();
+        }
+
+        init() {
+          this.bindEvents();
+          if (this.isActive) {
+            this.activateSafeSpace();
+            this.updateButtonState();
+          }
+        }
+
+        bindEvents() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+
+          emergencyButton.addEventListener("click", () => {
+            if (this.isActive) {
+              this.deactivateSafeSpace();
+            } else {
+              this.activateSafeSpace();
+            }
+          });
+
+          // Emergency activation shortcut (Ctrl/Cmd + Shift + S)
+          document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "S") {
+              e.preventDefault();
+              this.activateSafeSpace();
+            }
+          });
+        }
+
+        activateSafeSpace() {
+          document.body.classList.add("safe-mode");
+          this.isActive = true;
+          localStorage.setItem("safeSpaceActive", "true");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Emergency Safe Space activated. Interface simplified immediately. You are in control."
+          );
+        }
+
+        deactivateSafeSpace() {
+          document.body.classList.remove("safe-mode");
+          this.isActive = false;
+          localStorage.setItem("safeSpaceActive", "false");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Safe Space deactivated. Full interface restored."
+          );
+        }
+
+        updateButtonState() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+          if (this.isActive) {
+            emergencyButton.textContent = "✓ Safe Space Active";
+          } else {
+            emergencyButton.textContent = "Exit to Safe Space ✕";
+          }
+        }
+
+        announceStateChange(message) {
+          // Create screen reader announcement
+          const announcement = document.createElement("div");
+          announcement.setAttribute("aria-live", "assertive");
+          announcement.setAttribute("aria-atomic", "true");
+          announcement.className = "sr-only";
+          announcement.textContent = message;
+          document.body.appendChild(announcement);
+
+          // Remove announcement after 2 seconds
+          setTimeout(() => {
+            if (document.body.contains(announcement)) {
+              document.body.removeChild(announcement);
+            }
+          }, 2000);
+        }
+      }
+
+      // Initialize Emergency Safe Space
+      document.addEventListener("DOMContentLoaded", () => {
+        new EmergencySafeSpace();
+      });
+    </script>
+  </body>
+</html>

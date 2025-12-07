@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Trauma-Informed Motion Preferences */
+/* Respect users who prefer reduced motion for safety and comfort */
+@media (prefers-reduced-motion: reduce) {
+  /* Disable transitions for users who prefer reduced motion */
+  .transition-all,
+  .transition-colors,
+  .transition-opacity,
+  .transition-transform,
+  .transition-shadow {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  
+  /* Disable animations that could be triggering */
+  .animate-spin,
+  .animate-pulse,
+  .animate-bounce {
+    animation: none !important;
+  }
+  
+  /* Maintain gentle scaling for button interactions but remove duration */
+  .hover\:scale-\[1\.02\]:hover,
+  .active\:scale-95:active {
+    transition: none !important;
+  }
+}
+
+/* Enhanced focus indicators for trauma-informed accessibility */
+@media (prefers-reduced-motion: no-preference) {
+  /* Gentle focus ring animations only when motion is acceptable */
+  .focus\:ring-4:focus {
+    transition: box-shadow 0.15s ease-out;
+  }
+}

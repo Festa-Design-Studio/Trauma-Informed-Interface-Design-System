@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Typography System - Trauma-Informed UI</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../output.css" />
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-12">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/index.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Main
+          </a>
+        </nav>
+      </div>
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Typography System
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          Our typography system is designed to create clear hierarchies and
+          ensure readability while maintaining emotional safety through
+          consistent, predictable text patterns.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md px-md py-sm shadow-soft"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="/src/components/atoms/design-foundations.html"
+            class="hover:underline text-azurite-blue-600"
+            >Design Foundations</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Typography System</li>
+      </ol>
+    </nav>
+
+    <main class="max-w-4xl mx-auto space-y-16">
+      <!-- Font Families Section -->
+      <section>
+        <h2
+          id="font-families-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Font Families
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Playfair Display Card -->
+          <div class="bg-selenite-white-100 rounded-lg p-8">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Playfair Display
+            </h3>
+            <p class="font-montserrat text-grey-800 text-body mb-6">
+              Used for headings and display text to create a sense of stability
+              and authority.
+            </p>
+            <div class="space-y-4">
+              <div>
+                <span class="font-playfair font-bold text-h1-mobile">Aa</span>
+                <span class="text-grey-600 ml-4">Bold (700)</span>
+              </div>
+              <div>
+                <span class="font-playfair font-normal text-h1-mobile">Aa</span>
+                <span class="text-grey-600 ml-4">Regular (400)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Montserrat Card -->
+          <div class="bg-selenite-white-100 rounded-lg p-8">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Montserrat
+            </h3>
+            <p class="font-montserrat text-grey-800 text-body mb-6">
+              Used for body text and UI elements to ensure readability and
+              accessibility.
+            </p>
+            <div class="space-y-4">
+              <div>
+                <span class="font-montserrat font-bold text-h1-mobile">Aa</span>
+                <span class="text-grey-600 ml-4">Bold (700)</span>
+              </div>
+              <div>
+                <span class="font-montserrat font-medium text-h1-mobile"
+                  >Aa</span
+                >
+                <span class="text-grey-600 ml-4">Medium (500)</span>
+              </div>
+              <div>
+                <span class="font-montserrat font-normal text-h1-mobile"
+                  >Aa</span
+                >
+                <span class="text-grey-600 ml-4">Regular (400)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Typography System Overview Section -->
+      <section aria-labelledby="typography-overview-heading">
+        <h2
+          id="typography-overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Typography System Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- System Introduction -->
+          <div
+            class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6"
+          >
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Design Philosophy
+            </h3>
+            <p class="font-montserrat text-body text-azurite-blue-800 mb-4">
+              Our typography system is built on trauma-informed design
+              principles, prioritizing emotional safety, cognitive
+              accessibility, and predictable reading experiences. Every
+              typographic choice supports user autonomy and reduces potential
+              triggers.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="bg-selenite-white-50 rounded-md p-4">
+                <h4
+                  class="font-montserrat font-medium text-azurite-blue-900 mb-2"
+                >
+                  Predictability
+                </h4>
+                <p class="font-montserrat text-small text-azurite-blue-700">
+                  Consistent patterns reduce cognitive load
+                </p>
+              </div>
+              <div class="bg-selenite-white-50 rounded-md p-4">
+                <h4
+                  class="font-montserrat font-medium text-azurite-blue-900 mb-2"
+                >
+                  Accessibility
+                </h4>
+                <p class="font-montserrat text-small text-azurite-blue-700">
+                  WCAG 2.2 AA compliance minimum
+                </p>
+              </div>
+              <div class="bg-selenite-white-50 rounded-md p-4">
+                <h4
+                  class="font-montserrat font-medium text-azurite-blue-900 mb-2"
+                >
+                  Emotional Safety
+                </h4>
+                <p class="font-montserrat text-small text-azurite-blue-700">
+                  Supportive, non-threatening presentation
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Type Hierarchy Visual Guide -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-6"
+            >
+              Complete Type Hierarchy
+            </h3>
+            <div class="space-y-8">
+              <!-- Headings Hierarchy -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4 class="font-montserrat font-medium text-grey-800 mb-4">
+                  Heading Hierarchy
+                </h4>
+                <div class="space-y-4">
+                  <div
+                    class="flex items-baseline justify-between border-b border-grey-200 pb-3"
+                  >
+                    <h1
+                      class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop"
+                    >
+                      H1 Page Title
+                    </h1>
+                    <span class="font-montserrat text-small text-grey-600"
+                      >.text-h1-desktop (48px/56px)</span
+                    >
+                  </div>
+                  <div
+                    class="flex items-baseline justify-between border-b border-grey-200 pb-3"
+                  >
+                    <h2
+                      class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop"
+                    >
+                      H2 Section Title
+                    </h2>
+                    <span class="font-montserrat text-small text-grey-600"
+                      >.text-h2-desktop (36px/44px)</span
+                    >
+                  </div>
+                  <div
+                    class="flex items-baseline justify-between border-b border-grey-200 pb-3"
+                  >
+                    <h3
+                      class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop"
+                    >
+                      H3 Subsection Title
+                    </h3>
+                    <span class="font-montserrat text-small text-grey-600"
+                      >.text-h3-desktop (24px/32px)</span
+                    >
+                  </div>
+                  <div class="flex items-baseline justify-between">
+                    <h4
+                      class="font-playfair font-bold text-azurite-blue-900 text-h4-mobile md:text-h4-tablet lg:text-h4-desktop"
+                    >
+                      H4 Component Title
+                    </h4>
+                    <span class="font-montserrat text-small text-grey-600"
+                      >.text-h4-desktop (20px/28px)</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Body Text Hierarchy -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4 class="font-montserrat font-medium text-grey-800 mb-4">
+                  Body Text Hierarchy
+                </h4>
+                <div class="space-y-4">
+                  <div
+                    class="flex items-baseline justify-between border-b border-grey-200 pb-3"
+                  >
+                    <p class="font-montserrat text-body text-grey-800">
+                      Body text for main content and descriptions
+                    </p>
+                    <span class="font-montserrat text-small text-grey-600"
+                      >.text-body (16px/24px)</span
+                    >
+                  </div>
+                  <div
+                    class="flex items-baseline justify-between border-b border-grey-200 pb-3"
+                  >
+                    <p class="font-montserrat text-small text-grey-800">
+                      Small text for secondary information
+                    </p>
+                    <span class="font-montserrat text-small text-grey-600"
+                      >.text-small (14px/20px)</span
+                    >
+                  </div>
+                  <div class="flex items-baseline justify-between">
+                    <p class="font-montserrat text-caption text-grey-800">
+                      Caption text for metadata and labels
+                    </p>
+                    <span class="font-montserrat text-small text-grey-600"
+                      >.text-caption (12px/16px)</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Usage Guidelines -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-6"
+            >
+              Implementation Guidelines
+            </h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div
+                class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-chrysocolla-green-800 mb-4 flex items-center"
+                >
+                  <svg
+                    class="w-5 h-5 mr-2"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    />
+                  </svg>
+                  Best Practices
+                </h4>
+                <ul class="space-y-3 text-sm">
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2">•</span>
+                    <span class="font-montserrat text-chrysocolla-green-800"
+                      >Use responsive typography classes for all screen
+                      sizes</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2">•</span>
+                    <span class="font-montserrat text-chrysocolla-green-800"
+                      >Maintain 1.5x line height minimum for readability</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2">•</span>
+                    <span class="font-montserrat text-chrysocolla-green-800"
+                      >Use semantic HTML headings (h1-h6) with visual
+                      classes</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green-600 mr-2">•</span>
+                    <span class="font-montserrat text-chrysocolla-green-800"
+                      >Ensure 4.5:1 contrast ratio minimum for body text</span
+                    >
+                  </li>
+                </ul>
+              </div>
+
+              <div
+                class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-4 flex items-center"
+                >
+                  <svg
+                    class="w-5 h-5 mr-2"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                    />
+                  </svg>
+                  Common Mistakes
+                </h4>
+                <ul class="space-y-3 text-sm">
+                  <li class="flex items-start">
+                    <span class="text-rhodochrosite-rose-600 mr-2">•</span>
+                    <span class="font-montserrat text-rhodochrosite-rose-800"
+                      >Using ALL CAPS text (can appear threatening)</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-rhodochrosite-rose-600 mr-2">•</span>
+                    <span class="font-montserrat text-rhodochrosite-rose-800"
+                      >Insufficient color contrast for accessibility</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-rhodochrosite-rose-600 mr-2">•</span>
+                    <span class="font-montserrat text-rhodochrosite-rose-800"
+                      >Mixing too many font weights in one context</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-rhodochrosite-rose-600 mr-2">•</span>
+                    <span class="font-montserrat text-rhodochrosite-rose-800"
+                      >Using red text for general warnings or errors</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trauma-Informed Typography Principles Section -->
+      <section aria-labelledby="trauma-typography-principles-heading">
+        <h2
+          id="trauma-typography-principles-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Trauma-Informed Typography Principles
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+              <h3
+                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+              >
+                Core Typography Principles
+              </h3>
+              <div class="space-y-4">
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-azurite-blue rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Clear hierarchy:</span>
+                    Predictable text patterns reduce cognitive load and support
+                    orientation
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-chrysocolla-green rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Consistent patterns:</span>
+                    Repeated text styles create emotional safety through
+                    predictability
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-rhodochrosite-rose rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Generous spacing:</span> Adequate
+                    line height and margins prevent visual overwhelm
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3
+                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+              >
+                Typography Hierarchy Benefits
+              </h3>
+              <div class="space-y-4">
+                <div
+                  class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-3"
+                >
+                  <p class="font-montserrat text-sm text-azurite-blue-800">
+                    <span class="font-medium">Playfair Display:</span> Creates
+                    authority and stability for headings
+                  </p>
+                </div>
+                <div
+                  class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-3"
+                >
+                  <p class="font-montserrat text-sm text-chrysocolla-green-800">
+                    <span class="font-medium">Montserrat:</span> Ensures
+                    readability and accessibility for body content
+                  </p>
+                </div>
+                <div
+                  class="bg-selenite-white-200 border border-grey-300 rounded-md p-3"
+                >
+                  <p class="font-montserrat text-sm text-grey-800">
+                    <span class="font-medium">Responsive scaling:</span>
+                    Maintains readability across all devices
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Type Scale Section -->
+      <section aria-labelledby="type-scale-heading">
+        <h2
+          id="type-scale-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Type Scale
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-16">
+          <!-- Desktop Headings -->
+          <div class="space-y-6">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Desktop Headings
+            </h3>
+            <div class="space-y-6">
+              <div>
+                <h1
+                  class="font-playfair font-bold text-azurite-blue-900 text-h1-desktop"
+                >
+                  H1 Desktop (48/56)
+                </h1>
+
+                <p class="text-grey-600 text-small mt-2">
+                  48px size / 56px line height / -0.02em letter spacing
+                </p>
+              </div>
+              <div>
+                <h2
+                  class="font-playfair font-bold text-h2-desktop text-azurite-blue-900"
+                >
+                  H2 Desktop (36/44)
+                </h2>
+                <p class="text-grey-600 text-small mt-2">
+                  36px size / 44px line height / -0.02em letter spacing
+                </p>
+              </div>
+              <div>
+                <h3
+                  class="font-playfair font-bold text-h3-desktop text-azurite-blue-900"
+                >
+                  H3 Desktop (24/32)
+                </h3>
+                <p class="text-grey-600 text-small mt-2">
+                  24px size / 32px line height / -0.02em letter spacing
+                </p>
+              </div>
+              <div>
+                <h4
+                  class="font-playfair font-bold text-h4-desktop text-azurite-blue-900"
+                >
+                  H4 Desktop (20/28)
+                </h4>
+                <p class="text-grey-600 text-small mt-2">
+                  20px size / 28px line height / -0.02em letter spacing
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Body Text -->
+          <div class="space-y-6">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Body Text
+            </h3>
+            <div class="space-y-6">
+              <div>
+                <p class="font-montserrat text-body text-grey-800">
+                  Body Text (16/24)
+                </p>
+                <p class="text-grey-600 text-small mt-2">
+                  16px size / 24px line height / 0 letter spacing
+                </p>
+              </div>
+              <div>
+                <p class="font-montserrat text-small text-grey-800">
+                  Small Text (14/20)
+                </p>
+                <p class="text-grey-600 text-small mt-2">
+                  14px size / 20px line height / 0 letter spacing
+                </p>
+              </div>
+              <div>
+                <p class="font-montserrat text-caption text-grey-800">
+                  Caption Text (12/16)
+                </p>
+                <p class="text-grey-600 text-small mt-2">
+                  12px size / 16px line height / 0 letter spacing
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Expanded Headline & Body System Section -->
+      <section aria-labelledby="headline-body-system-heading">
+        <h2
+          id="headline-body-system-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Headline & Body System Reference
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-16">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+              <h3
+                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-5"
+              >
+                Desktop
+              </h3>
+              <!-- Desktop -->
+              <div class="space-y-6">
+                <div>
+                  <span
+                    class="font-playfair font-bold text-h1-desktop text-azurite-blue-900"
+                    >H1 Desktop</span
+                  ><span class="ml-4 text-grey-600">.text-h1-desktop</span>
+                </div>
+                <div>
+                  <span
+                    class="font-playfair font-bold text-h2-desktop text-azurite-blue-900"
+                    >H2 Desktop</span
+                  ><span class="ml-4 text-grey-600">.text-h2-desktop</span>
+                </div>
+                <div>
+                  <span
+                    class="font-playfair font-bold text-h3-desktop text-azurite-blue-900"
+                    >H3 Desktop</span
+                  ><span class="ml-4 text-grey-600">.text-h3-desktop</span>
+                </div>
+                <div>
+                  <span
+                    class="font-playfair font-bold text-h4-desktop text-azurite-blue-900"
+                    >H4 Desktop</span
+                  ><span class="ml-4 text-grey-600">.text-h4-desktop</span>
+                </div>
+                <!-- Body Text -->
+                <div class="space-y-4">
+                  <h3
+                    class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+                  >
+                    Body
+                  </h3>
+                  <div>
+                    <span class="font-montserrat text-body text-grey-800"
+                      >Body</span
+                    ><span class="ml-4 text-grey-600">.text-body</span>
+                  </div>
+                  <div>
+                    <span class="font-montserrat text-small text-grey-800"
+                      >Small</span
+                    ><span class="ml-4 text-grey-600">.text-small</span>
+                  </div>
+                  <div>
+                    <span class="font-montserrat text-caption text-grey-800"
+                      >Caption</span
+                    ><span class="ml-4 text-grey-600">.text-caption</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Tablet & Mobile -->
+            <div class="space-y-6">
+              <h3
+                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+              >
+                Tablet & Mobile
+              </h3>
+              <div class="space-y-4">
+                <div>
+                  <span
+                    class="font-playfair font-bold text-h1-tablet text-azurite-blue-900"
+                    >H1 Tablet</span
+                  ><span class="ml-4 text-grey-600">.text-h1-tablet</span>
+                </div>
+                <div>
+                  <span
+                    class="font-playfair font-bold text-h2-tablet text-azurite-blue-900"
+                    >H2 Tablet</span
+                  ><span class="ml-4 text-grey-600">.text-h2-tablet</span>
+                </div>
+                <div>
+                  <span
+                    class="font-playfair font-bold text-h3-tablet text-azurite-blue-900"
+                    >H3 Tablet</span
+                  ><span class="ml-4 text-grey-600">.text-h3-tablet</span>
+                </div>
+                <div>
+                  <span
+                    class="font-playfair font-bold text-h4-tablet text-azurite-blue-900"
+                    >H4 Tablet</span
+                  ><span class="ml-4 text-grey-600">.text-h4-tablet</span>
+                </div>
+                <!-- Mobile -->
+                <div class="space-y-4">
+                  <div class="mt-8">
+                    <span
+                      class="font-playfair font-bold text-h1-mobile text-azurite-blue-900"
+                      >H1 Mobile</span
+                    ><span class="ml-4 text-grey-600">.text-h1-mobile</span>
+                  </div>
+                  <div>
+                    <span
+                      class="font-playfair font-bold text-h2-mobile text-azurite-blue-900"
+                      >H2 Mobile</span
+                    ><span class="ml-4 text-grey-600">.text-h2-mobile</span>
+                  </div>
+                  <div>
+                    <span
+                      class="font-playfair font-bold text-h3-mobile text-azurite-blue-900"
+                      >H3 Mobile</span
+                    ><span class="ml-4 text-grey-600">.text-h3-mobile</span>
+                  </div>
+                  <div>
+                    <span
+                      class="font-playfair font-bold text-h4-mobile text-azurite-blue-900"
+                      >H4 Mobile</span
+                    ><span class="ml-4 text-grey-600">.text-h4-mobile</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-8">
+            <h4
+              class="font-playfair font-bold text-h4-desktop text-azurite-blue-900 mb-2"
+            >
+              Code Example
+            </h4>
+            <pre
+              class="bg-grey-100 rounded p-4 text-grey-800 text-small overflow-x-auto block w-full max-w-none -mx-8 sm:mx-0"
+            ><code class="text-caption">&lt;h1 class="font-playfair font-bold text-h1-desktop text-azurite-blue-900"&gt; H1 Desktop Example&lt;/h1&gt;
+&lt;p class="font-montserrat text-body text-grey-800"&gt; Body text example&lt;/p&gt;</code></pre>
+          </div>
+          <div class="mt-8">
+            <h4
+              class="font-playfair font-bold text-h4-desktop text-azurite-blue-900 mb-2"
+            >
+              Trauma-Informed Notes
+            </h4>
+            <ul class="list-disc pl-6 text-grey-800 text-sm space-y-2">
+              <li>
+                Clear information hierarchy supports user orientation and
+                reduces cognitive load.
+              </li>
+              <li>
+                Consistent headline and body styles create predictability and
+                emotional safety.
+              </li>
+              <li>All text meets minimum color contrast for accessibility.</li>
+              <li>Responsive scaling ensures readability on all devices.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trauma-Informed Usage Guidelines Section -->
+      <section aria-labelledby="trauma-guidelines-heading">
+        <h2
+          id="trauma-guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Trauma-Informed Typography & Color Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-12">
+          <!-- Core Principles -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-6 text-azurite-blue-900"
+            >
+              Core Trauma-Informed Typography Principles
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div class="space-y-6">
+                <div
+                  class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-6"
+                >
+                  <h4
+                    class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+                  >
+                    1. Predictable Hierarchy
+                  </h4>
+                  <p class="font-montserrat text-sm text-azurite-blue-700 mb-4">
+                    Clear, consistent heading patterns reduce cognitive load and
+                    support user orientation.
+                  </p>
+                  <div class="bg-selenite-white-50 p-4 rounded border">
+                    <h4
+                      class="font-playfair font-bold text-h4-mobile text-azurite-blue-900 mb-2"
+                    >
+                      Main Section
+                    </h4>
+                    <h5
+                      class="font-montserrat font-medium text-base text-grey-800 mb-2"
+                    >
+                      Subsection Title
+                    </h5>
+                    <p class="font-montserrat text-body text-grey-800">
+                      Supporting body text maintains comfortable reading flow.
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-6"
+                >
+                  <h4
+                    class="font-montserrat font-medium text-chrysocolla-green-800 mb-3"
+                  >
+                    2. Generous Spacing
+                  </h4>
+                  <p
+                    class="font-montserrat text-sm text-chrysocolla-green-700 mb-4"
+                  >
+                    Adequate line height and margins prevent visual overwhelm.
+                  </p>
+                  <div
+                    class="bg-selenite-white-50 p-4 rounded border space-y-4"
+                  >
+                    <p
+                      class="font-montserrat text-body text-grey-800 leading-relaxed"
+                    >
+                      This paragraph demonstrates trauma-informed spacing with
+                      1.5x line height.
+                    </p>
+                    <p
+                      class="font-montserrat text-body text-grey-800 leading-relaxed"
+                    >
+                      Generous margins between paragraphs create visual
+                      breathing room.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-6">
+                <div
+                  class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-md p-6"
+                >
+                  <h4
+                    class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-3"
+                  >
+                    3. Calming Color Palette
+                  </h4>
+                  <p
+                    class="font-montserrat text-sm text-rhodochrosite-rose-700 mb-4"
+                  >
+                    Nature-inspired colors reduce anxiety and create emotional
+                    safety.
+                  </p>
+                  <div class="space-y-3">
+                    <div class="flex items-center space-x-3">
+                      <div class="w-6 h-6 bg-azurite-blue rounded"></div>
+                      <span
+                        class="font-montserrat text-sm text-azurite-blue-800"
+                        >Calming blue for headers</span
+                      >
+                    </div>
+                    <div class="flex items-center space-x-3">
+                      <div class="w-6 h-6 bg-chrysocolla-green rounded"></div>
+                      <span
+                        class="font-montserrat text-sm text-chrysocolla-green-800"
+                        >Supportive green for actions</span
+                      >
+                    </div>
+                    <div class="flex items-center space-x-3">
+                      <div class="w-6 h-6 bg-grey-800 rounded"></div>
+                      <span class="font-montserrat text-sm text-grey-800"
+                        >Neutral grey for body text</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="bg-sunstone-orange-50 border border-sunstone-orange-200 rounded-md p-6"
+                >
+                  <h4
+                    class="font-montserrat font-medium text-sunstone-orange-800 mb-3"
+                  >
+                    4. Accessible Contrast
+                  </h4>
+                  <p
+                    class="font-montserrat text-sm text-sunstone-orange-700 mb-4"
+                  >
+                    All text meets WCAG AA standards for readability.
+                  </p>
+                  <div class="space-y-2 text-xs">
+                    <div
+                      class="flex justify-between bg-selenite-white-50 p-2 rounded"
+                    >
+                      <span>Large text (18px+):</span>
+                      <span class="font-medium">3:1 minimum ✓</span>
+                    </div>
+                    <div
+                      class="flex justify-between bg-selenite-white-50 p-2 rounded"
+                    >
+                      <span>Normal text (16px):</span>
+                      <span class="font-medium">4.5:1 minimum ✓</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Typography Examples -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-6 text-azurite-blue-900"
+            >
+              Trauma-Informed Typography Examples
+            </h3>
+
+            <!-- Safe vs Unsafe Examples -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <!-- Trauma-Informed (Good) Example -->
+              <div>
+                <h4
+                  class="font-montserrat font-medium text-base mb-4 text-chrysocolla-green-800 flex items-center"
+                >
+                  <svg
+                    class="w-5 h-5 mr-2"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    />
+                  </svg>
+                  Trauma-Informed Approach
+                </h4>
+                <div
+                  class="bg-selenite-white-50 border border-chrysocolla-green-200 rounded-lg p-6"
+                >
+                  <h5
+                    class="font-playfair font-bold text-h4-mobile text-azurite-blue-900 mb-4 leading-relaxed"
+                  >
+                    Welcome to Your Learning Space
+                  </h5>
+                  <p
+                    class="font-montserrat text-body text-grey-800 mb-4 leading-relaxed"
+                  >
+                    You have complete control over your learning experience.
+                    Take breaks whenever you need them.
+                  </p>
+                  <p
+                    class="font-montserrat text-small text-grey-600 leading-relaxed"
+                  >
+                    <span class="font-medium">Content notice:</span> This module
+                    discusses sensitive topics. You can preview content or skip
+                    sections at any time.
+                  </p>
+                  <div class="mt-4 flex flex-wrap gap-3">
+                    <button
+                      class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm"
+                    >
+                      Continue Learning
+                    </button>
+                    <button
+                      class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-2.5 px-5 sm:py-1.5 sm:px-3.5 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-base sm:text-sm"
+                    >
+                      Preview Content
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Non-Trauma-Informed (Problematic) Example -->
+              <div>
+                <h4
+                  class="font-montserrat font-medium text-base mb-4 text-rhodochrosite-rose-700 flex items-center"
+                >
+                  <svg
+                    class="w-5 h-5 mr-2"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                    />
+                  </svg>
+                  Avoid This Approach
+                </h4>
+                <div
+                  class="bg-grey-50 border border-rhodochrosite-rose-200 rounded-lg p-6 opacity-75"
+                >
+                  <h5
+                    class="font-playfair font-bold text-h4-mobile text-azurite-blue-900 mb-2 leading-tight"
+                  >
+                    COMPLETE YOUR TRAINING NOW
+                  </h5>
+                  <p
+                    class="font-montserrat text-body text-grey-800 mb-2 leading-snug"
+                  >
+                    Time is running out! You must finish this module today or
+                    lose your progress.
+                  </p>
+                  <p
+                    class="font-montserrat text-small text-error leading-tight"
+                  >
+                    Warning: This content contains disturbing material. Continue
+                    at your own risk.
+                  </p>
+                  <div class="mt-3">
+                    <button
+                      class="bg-error text-white font-bold py-2 px-4 rounded text-sm opacity-75"
+                    >
+                      START NOW
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Color Guidelines -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-6 text-azurite-blue-900"
+            >
+              Trauma-Informed Color Usage
+            </h3>
+
+            <div class="space-y-8">
+              <!-- Primary Color Applications -->
+              <div
+                class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-azurite-blue-800 mb-4"
+                >
+                  Primary Colors for Text
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div>
+                    <h5
+                      class="font-playfair font-bold text-azurite-blue-900 mb-2"
+                    >
+                      Azurite Blue
+                    </h5>
+                    <p
+                      class="font-montserrat text-azurite-blue-700 text-sm mb-3"
+                    >
+                      Primary headings, navigation, links
+                    </p>
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between text-xs">
+                        <span>azurite-blue-900</span>
+                        <div class="w-6 h-4 bg-azurite-blue-900 rounded"></div>
+                      </div>
+                      <div class="flex items-center justify-between text-xs">
+                        <span>azurite-blue-700</span>
+                        <div class="w-6 h-4 bg-azurite-blue-700 rounded"></div>
+                      </div>
+                      <div class="flex items-center justify-between text-xs">
+                        <span>azurite-blue-600</span>
+                        <div class="w-6 h-4 bg-azurite-blue-600 rounded"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h5 class="font-montserrat font-medium text-grey-800 mb-2">
+                      Grey Scale
+                    </h5>
+                    <p class="font-montserrat text-grey-700 text-sm mb-3">
+                      Body text, secondary content
+                    </p>
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between text-xs">
+                        <span>grey-800</span>
+                        <div class="w-6 h-4 bg-grey-800 rounded"></div>
+                      </div>
+                      <div class="flex items-center justify-between text-xs">
+                        <span>grey-700</span>
+                        <div class="w-6 h-4 bg-grey-700 rounded"></div>
+                      </div>
+                      <div class="flex items-center justify-between text-xs">
+                        <span>grey-600</span>
+                        <div class="w-6 h-4 bg-grey-600 rounded"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h5
+                      class="font-montserrat font-medium text-chrysocolla-green-800 mb-2"
+                    >
+                      Chrysocolla Green
+                    </h5>
+                    <p
+                      class="font-montserrat text-chrysocolla-green-700 text-sm mb-3"
+                    >
+                      Actions, progress, success states
+                    </p>
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between text-xs">
+                        <span>chrysocolla-green-800</span>
+                        <div
+                          class="w-6 h-4 bg-chrysocolla-green-800 rounded"
+                        ></div>
+                      </div>
+                      <div class="flex items-center justify-between text-xs">
+                        <span>chrysocolla-green-700</span>
+                        <div
+                          class="w-6 h-4 bg-chrysocolla-green-700 rounded"
+                        ></div>
+                      </div>
+                      <div class="flex items-center justify-between text-xs">
+                        <span>chrysocolla-green-600</span>
+                        <div
+                          class="w-6 h-4 bg-chrysocolla-green-600 rounded"
+                        ></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Content Warning Colors -->
+              <div
+                class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-4"
+                >
+                  Content Warning & Alert Colors
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <h5
+                      class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-3"
+                    >
+                      Rhodochrosite Rose
+                    </h5>
+                    <p
+                      class="font-montserrat text-rhodochrosite-rose-700 text-sm mb-4"
+                    >
+                      Used for gentle content warnings and emergency exits. This
+                      warm, nurturing color provides safety without creating
+                      alarm.
+                    </p>
+                    <div
+                      class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded p-4"
+                    >
+                      <p
+                        class="font-montserrat text-sm text-rhodochrosite-rose-800"
+                      >
+                        <span class="font-medium">Content Notice:</span> This
+                        section discusses difficult topics. You can skip ahead
+                        or take a break anytime.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h5
+                      class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+                    >
+                      Emergency Exit Pattern
+                    </h5>
+                    <p
+                      class="font-montserrat text-azurite-blue-700 text-sm mb-4"
+                    >
+                      Emergency exits use rhodochrosite-rose to be noticeable
+                      without being alarming or triggering.
+                    </p>
+                    <button
+                      class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-base sm:text-sm"
+                    >
+                      Exit to Safe Space ✕
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Do's and Don'ts -->
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div
+                  class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-lg p-6"
+                >
+                  <h4
+                    class="font-montserrat font-medium text-chrysocolla-green-800 mb-4 flex items-center"
+                  >
+                    <svg
+                      class="w-5 h-5 mr-2"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      />
+                    </svg>
+                    Do Use
+                  </h4>
+                  <ul class="space-y-3 text-sm">
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green-600 mr-2">•</span>
+                      <span class="font-montserrat text-chrysocolla-green-800"
+                        >Consistent color patterns for predictability</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green-600 mr-2">•</span>
+                      <span class="font-montserrat text-chrysocolla-green-800"
+                        >High contrast ratios (4.5:1 minimum for body
+                        text)</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green-600 mr-2">•</span>
+                      <span class="font-montserrat text-chrysocolla-green-800"
+                        >Calming, nature-inspired color palette</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green-600 mr-2">•</span>
+                      <span class="font-montserrat text-chrysocolla-green-800"
+                        >Color to support hierarchy, not create it</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-chrysocolla-green-600 mr-2">•</span>
+                      <span class="font-montserrat text-chrysocolla-green-800"
+                        >Gentle transitions and subtle hover states</span
+                      >
+                    </li>
+                  </ul>
+                </div>
+
+                <div
+                  class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-lg p-6"
+                >
+                  <h4
+                    class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-4 flex items-center"
+                  >
+                    <svg
+                      class="w-5 h-5 mr-2"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                      />
+                    </svg>
+                    Avoid
+                  </h4>
+                  <ul class="space-y-3 text-sm">
+                    <li class="flex items-start">
+                      <span class="text-rhodochrosite-rose-600 mr-2">•</span>
+                      <span class="font-montserrat text-rhodochrosite-rose-800"
+                        >Harsh reds or aggressive warning colors</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-rhodochrosite-rose-600 mr-2">•</span>
+                      <span class="font-montserrat text-rhodochrosite-rose-800"
+                        >Flashing or rapidly changing colors</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-rhodochrosite-rose-600 mr-2">•</span>
+                      <span class="font-montserrat text-rhodochrosite-rose-800"
+                        >Low contrast combinations that strain reading</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-rhodochrosite-rose-600 mr-2">•</span>
+                      <span class="font-montserrat text-rhodochrosite-rose-800"
+                        >Color as the only way to convey information</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-rhodochrosite-rose-600 mr-2">•</span>
+                      <span class="font-montserrat text-rhodochrosite-rose-800"
+                        >Overwhelming color variety in single views</span
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Implementation Guidelines -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-6 text-azurite-blue-900"
+            >
+              Implementation Guidelines
+            </h3>
+
+            <div class="space-y-6">
+              <div
+                class="bg-selenite-white-200 border border-grey-300 rounded-lg p-6"
+              >
+                <h4 class="font-montserrat font-medium text-grey-800 mb-4">
+                  Code Examples
+                </h4>
+
+                <div class="space-y-4">
+                  <div>
+                    <h5
+                      class="font-montserrat font-medium text-sm text-grey-800 mb-2"
+                    >
+                      Trauma-Informed Heading Pattern
+                    </h5>
+                    <pre
+                      class="bg-grey-100 rounded p-3 text-xs overflow-x-auto"
+                    ><code>&lt;h2 class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-6"&gt;
+  Your Learning Progress
+&lt;/h2&gt;</code></pre>
+                  </div>
+
+                  <div>
+                    <h5
+                      class="font-montserrat font-medium text-sm text-grey-800 mb-2"
+                    >
+                      Content Warning Implementation
+                    </h5>
+                    <pre
+                      class="bg-grey-100 rounded p-3 text-xs overflow-x-auto"
+                    ><code>&lt;div class="bg-rhodochrosite-rose-50 border-l-4 border-rhodochrosite-rose p-md rounded-r-md mb-lg"&gt;
+  &lt;p class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-xs"&gt;
+    Content Notice
+  &lt;/p&gt;
+  &lt;p class="font-montserrat text-small text-rhodochrosite-rose-700"&gt;
+    This section contains discussion of difficult topics...
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+                  </div>
+
+                  <div>
+                    <h5
+                      class="font-montserrat font-medium text-sm text-grey-800 mb-2"
+                    >
+                      Supportive Body Text
+                    </h5>
+                    <pre
+                      class="bg-grey-100 rounded p-3 text-xs overflow-x-auto"
+                    ><code>&lt;p class="font-montserrat text-body text-grey-800 leading-relaxed mb-4"&gt;
+  Take your time with this content. Learning happens at your own pace.
+&lt;/p&gt;</code></pre>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-azurite-blue-800 mb-4"
+                >
+                  Testing Checklist
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <h5
+                      class="font-montserrat font-medium text-sm text-azurite-blue-800 mb-3"
+                    >
+                      Accessibility Testing
+                    </h5>
+                    <ul class="space-y-2 text-sm">
+                      <li class="flex items-center">
+                        <input
+                          type="checkbox"
+                          class="mr-2 text-chrysocolla-green"
+                          checked
+                          disabled
+                        />
+                        <span class="font-montserrat text-azurite-blue-700"
+                          >Color contrast validation (WCAG AA)</span
+                        >
+                      </li>
+                      <li class="flex items-center">
+                        <input
+                          type="checkbox"
+                          class="mr-2 text-chrysocolla-green"
+                          checked
+                          disabled
+                        />
+                        <span class="font-montserrat text-azurite-blue-700"
+                          >Screen reader testing</span
+                        >
+                      </li>
+                      <li class="flex items-center">
+                        <input
+                          type="checkbox"
+                          class="mr-2 text-chrysocolla-green"
+                          checked
+                          disabled
+                        />
+                        <span class="font-montserrat text-azurite-blue-700"
+                          >Keyboard navigation</span
+                        >
+                      </li>
+                      <li class="flex items-center">
+                        <input
+                          type="checkbox"
+                          class="mr-2 text-chrysocolla-green"
+                          checked
+                          disabled
+                        />
+                        <span class="font-montserrat text-azurite-blue-700"
+                          >Responsive typography testing</span
+                        >
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h5
+                      class="font-montserrat font-medium text-sm text-azurite-blue-800 mb-3"
+                    >
+                      Trauma-Informed Testing
+                    </h5>
+                    <ul class="space-y-2 text-sm">
+                      <li class="flex items-center">
+                        <input
+                          type="checkbox"
+                          class="mr-2 text-chrysocolla-green"
+                          checked
+                          disabled
+                        />
+                        <span class="font-montserrat text-azurite-blue-700"
+                          >Test with trauma survivors</span
+                        >
+                      </li>
+                      <li class="flex items-center">
+                        <input
+                          type="checkbox"
+                          class="mr-2 text-chrysocolla-green"
+                          checked
+                          disabled
+                        />
+                        <span class="font-montserrat text-azurite-blue-700"
+                          >Validate emergency exit functionality</span
+                        >
+                      </li>
+                      <li class="flex items-center">
+                        <input
+                          type="checkbox"
+                          class="mr-2 text-chrysocolla-green"
+                          checked
+                          disabled
+                        />
+                        <span class="font-montserrat text-azurite-blue-700"
+                          >Check content warning clarity</span
+                        >
+                      </li>
+                      <li class="flex items-center">
+                        <input
+                          type="checkbox"
+                          class="mr-2 text-chrysocolla-green"
+                          checked
+                          disabled
+                        />
+                        <span class="font-montserrat text-azurite-blue-700"
+                          >Verify calming visual effect</span
+                        >
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Final Guidelines Summary -->
+          <div
+            class="bg-gradient-to-r from-selenite-white-50 to-selenite-white-100 border border-grey-200 rounded-lg p-8"
+          >
+            <h4
+              class="font-playfair font-bold text-h4-mobile text-azurite-blue-900 mb-4"
+            >
+              Essential Trauma-Informed Typography Guidelines
+            </h4>
+            <ul class="list-disc pl-6 text-grey-800 text-sm space-y-3">
+              <li class="font-montserrat">
+                <span class="font-medium"
+                  >Always maintain clear headline and body hierarchy</span
+                >
+                for orientation and comfort - users should never feel lost or
+                confused about content structure.
+              </li>
+              <li class="font-montserrat">
+                <span class="font-medium"
+                  >Use color to gently reinforce structure, not to create
+                  pressure or urgency</span
+                >
+                - avoid aggressive reds or time-pressured color coding.
+              </li>
+              <li class="font-montserrat">
+                <span class="font-medium"
+                  >Ensure all text and color combinations meet or exceed WCAG AA
+                  contrast standards</span
+                >
+                - accessibility is foundational to trauma-informed design.
+              </li>
+              <li class="font-montserrat">
+                <span class="font-medium"
+                  >Favor calm, predictable color and type patterns</span
+                >
+                to reduce cognitive load and support emotional regulation.
+              </li>
+              <li class="font-montserrat">
+                <span class="font-medium"
+                  >Pair Playfair Display (headlines) with Montserrat
+                  (body)</span
+                >
+                for clarity and stability - avoid mixing too many typefaces.
+              </li>
+              <li class="font-montserrat">
+                <span class="font-medium"
+                  >Use trauma-safe spacing and avoid crowding</span
+                >
+                to support psychological safety and comfortable reading.
+              </li>
+              <li class="font-montserrat">
+                <span class="font-medium"
+                  >Provide content warnings and emergency exit options</span
+                >
+                where appropriate - always give users control over their
+                experience.
+              </li>
+              <li class="font-montserrat">
+                <span class="font-medium"
+                  >Test with diverse users, including trauma survivors</span
+                >, for validation - user testing is essential for
+                trauma-informed design.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Practical Implementation & Context Examples Section -->
+      <section aria-labelledby="practical-implementation-heading">
+        <h2
+          id="practical-implementation-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Practical Implementation & Context Examples
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- Learning Interface Examples -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-6"
+            >
+              Learning Interface Examples
+            </h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <!-- Course Module Interface -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4 class="font-montserrat font-medium text-grey-800 mb-4">
+                  Course Module Interface
+                </h4>
+                <div class="space-y-4">
+                  <h5
+                    class="font-playfair font-bold text-h3-mobile text-azurite-blue-900 leading-relaxed"
+                  >
+                    Module 3: Understanding Triggers
+                  </h5>
+                  <div
+                    class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-md p-4"
+                  >
+                    <p
+                      class="font-montserrat text-small text-rhodochrosite-rose-800"
+                    >
+                      <span class="font-medium">Content Notice:</span> This
+                      module discusses trauma responses. You can preview
+                      sections or take breaks at any time.
+                    </p>
+                  </div>
+                  <p
+                    class="font-montserrat text-body text-grey-800 leading-relaxed"
+                  >
+                    In this module, we'll explore common trauma triggers and how
+                    they manifest in daily life. You have complete control over
+                    your learning pace.
+                  </p>
+                  <div class="flex flex-wrap gap-3">
+                    <button
+                      class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm"
+                    >
+                      Begin Module
+                    </button>
+                    <button
+                      class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-2.5 px-5 sm:py-1.5 sm:px-3.5 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-base sm:text-sm"
+                    >
+                      Preview Content
+                    </button>
+                  </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-grey-200">
+                  <p class="font-montserrat text-caption text-grey-600">
+                    Typography: Clear hierarchy, supportive language, gentle
+                    content warnings
+                  </p>
+                </div>
+              </div>
+
+              <!-- Assessment Interface -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4 class="font-montserrat font-medium text-grey-800 mb-4">
+                  Assessment Interface
+                </h4>
+                <div class="space-y-4">
+                  <h5
+                    class="font-playfair font-bold text-h4-mobile text-azurite-blue-900 leading-relaxed"
+                  >
+                    Self-Reflection Exercise
+                  </h5>
+                  <p
+                    class="font-montserrat text-body text-grey-800 leading-relaxed"
+                  >
+                    This is an opportunity to reflect on your learning. There
+                    are no right or wrong answers.
+                  </p>
+                  <div
+                    class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-4"
+                  >
+                    <p class="font-montserrat text-small text-azurite-blue-800">
+                      <span class="font-medium">Reminder:</span> You can skip
+                      questions, take breaks, or return to this exercise later.
+                    </p>
+                  </div>
+                  <div class="space-y-3">
+                    <h6 class="font-montserrat font-medium text-grey-800">
+                      Question 1 of 5
+                    </h6>
+                    <p class="font-montserrat text-body text-grey-800">
+                      How do you typically notice when you're feeling
+                      overwhelmed?
+                    </p>
+                  </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-grey-200">
+                  <p class="font-montserrat text-caption text-grey-600">
+                    Typography: Non-judgmental language, optional completion,
+                    clear progress indicators
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Error and Success States -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-6"
+            >
+              Error and Success State Typography
+            </h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <!-- Trauma-Informed Error -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-grey-800 mb-4 flex items-center"
+                >
+                  <svg
+                    class="w-5 h-5 mr-2 text-chrysocolla-green"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    />
+                  </svg>
+                  Supportive Error Handling
+                </h4>
+                <div
+                  class="bg-sunstone-orange-50 border border-sunstone-orange-200 rounded-md p-4"
+                >
+                  <h5
+                    class="font-montserrat font-medium text-sunstone-orange-800 mb-2"
+                  >
+                    We're here to help
+                  </h5>
+                  <p
+                    class="font-montserrat text-small text-sunstone-orange-700 mb-3"
+                  >
+                    It looks like there was an issue with your submission. This
+                    happens sometimes, and it's not your fault.
+                  </p>
+                  <p
+                    class="font-montserrat text-small text-sunstone-orange-700"
+                  >
+                    <span class="font-medium">What you can try:</span> Check
+                    your internet connection, or try again in a few minutes.
+                    Your progress has been saved.
+                  </p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-grey-200">
+                  <p class="font-montserrat text-caption text-grey-600">
+                    Typography: Reassuring tone, clear next steps, progress
+                    preservation
+                  </p>
+                </div>
+              </div>
+
+              <!-- Celebration Success -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-grey-800 mb-4 flex items-center"
+                >
+                  <svg
+                    class="w-5 h-5 mr-2 text-chrysocolla-green"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    />
+                  </svg>
+                  Gentle Success Celebration
+                </h4>
+                <div
+                  class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-4"
+                >
+                  <h5
+                    class="font-montserrat font-medium text-chrysocolla-green-800 mb-2"
+                  >
+                    Congratulations on your progress!
+                  </h5>
+                  <p
+                    class="font-montserrat text-small text-chrysocolla-green-700 mb-3"
+                  >
+                    You've completed the Introduction to Trauma-Informed Design
+                    module. That's a meaningful step in your learning journey.
+                  </p>
+                  <p
+                    class="font-montserrat text-small text-chrysocolla-green-700"
+                  >
+                    Take a moment to appreciate what you've accomplished. The
+                    next module will be available when you're ready.
+                  </p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-grey-200">
+                  <p class="font-montserrat text-caption text-grey-600">
+                    Typography: Acknowledging achievement without pressure,
+                    self-paced progression
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Typography Implementation Checklist -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-6"
+            >
+              Implementation Checklist
+            </h3>
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6"
+            >
+              <h4
+                class="font-montserrat font-medium text-azurite-blue-800 mb-4"
+              >
+                Pre-Launch Typography Review
+              </h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <h5
+                    class="font-montserrat font-medium text-azurite-blue-900 mb-3"
+                  >
+                    Content & Language
+                  </h5>
+                  <ul class="space-y-2 text-sm">
+                    <li class="flex items-start">
+                      <span class="text-azurite-blue-600 mr-2 mt-1">☐</span>
+                      <span class="font-montserrat text-azurite-blue-800"
+                        >All headings use supportive, non-threatening
+                        language</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-azurite-blue-600 mr-2 mt-1">☐</span>
+                      <span class="font-montserrat text-azurite-blue-800"
+                        >Content warnings are gentle and informative</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-azurite-blue-600 mr-2 mt-1">☐</span>
+                      <span class="font-montserrat text-azurite-blue-800"
+                        >Error messages are reassuring and
+                        solution-focused</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-azurite-blue-600 mr-2 mt-1">☐</span>
+                      <span class="font-montserrat text-azurite-blue-800"
+                        >No ALL CAPS or aggressive formatting</span
+                      >
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h5
+                    class="font-montserrat font-medium text-azurite-blue-900 mb-3"
+                  >
+                    Technical Implementation
+                  </h5>
+                  <ul class="space-y-2 text-sm">
+                    <li class="flex items-start">
+                      <span class="text-azurite-blue-600 mr-2 mt-1">☐</span>
+                      <span class="font-montserrat text-azurite-blue-800"
+                        >Responsive typography classes applied
+                        consistently</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-azurite-blue-600 mr-2 mt-1">☐</span>
+                      <span class="font-montserrat text-azurite-blue-800"
+                        >WCAG 2.2 AA contrast ratios achieved</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-azurite-blue-600 mr-2 mt-1">☐</span>
+                      <span class="font-montserrat text-azurite-blue-800"
+                        >Line height 1.5x minimum for readability</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-azurite-blue-600 mr-2 mt-1">☐</span>
+                      <span class="font-montserrat text-azurite-blue-800"
+                        >Semantic HTML headings with visual classes</span
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Structure -->
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab Logomark"
+          class="h-6"
+        />
+      </div>
+    </footer>
+  </body>
+</html>

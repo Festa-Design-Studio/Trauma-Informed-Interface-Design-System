@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Tag Group System - Trauma-Informed Interface</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Safe Space Button -->
+    <div class="safe-space-button fixed bottom-6 right-6 z-50">
+      <button
+        id="emergencySafeSpace"
+        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-lg sm:text-base"
+        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+      >
+        Exit to Safe Space ✕
+      </button>
+    </div>
+
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/components/atoms/design-foundations.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Design Foundations
+          </a>
+        </nav>
+      </div>
+
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Tag Group System
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          Molecular components that organize and display multiple tags together.
+          Tag groups support content categorization, filtering, and user choice
+          through gentle visual organization.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md shadow-soft px-md py-sm"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="/src/components/atoms/design-foundations.html"
+            class="hover:underline text-azurite-blue-600"
+            >Design Foundations</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Tag Group System</li>
+      </ol>
+    </nav>
+
+    <!-- Main content -->
+    <main class="max-w-4xl mx-auto space-y-16">
+      <!-- Tag Group System Overview -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          id="overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Tag Group Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            Tag groups are molecular components that organize multiple category
+            badges or content tags into cohesive, scannable collections. They
+            support trauma-informed design by providing clear content
+            expectations, reducing cognitive load through visual grouping, and
+            offering users control over their content experience.
+          </p>
+
+          <!-- Trauma-Informed Principles Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div
+              class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-4"
+            >
+              <h4
+                class="font-montserrat font-medium text-sm text-chrysocolla-green-800 mb-2"
+              >
+                Clear Expectations
+              </h4>
+              <p class="font-montserrat text-xs text-chrysocolla-green-700">
+                Tags help users understand content type and intensity before
+                engagement
+              </p>
+            </div>
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-4"
+            >
+              <h4
+                class="font-montserrat font-medium text-sm text-azurite-blue-800 mb-2"
+              >
+                Reduced Overwhelm
+              </h4>
+              <p class="font-montserrat text-xs text-azurite-blue-700">
+                Visual grouping and spacing prevent information overload
+              </p>
+            </div>
+            <div
+              class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-md p-4"
+            >
+              <h4
+                class="font-montserrat font-medium text-sm text-rhodochrosite-rose-800 mb-2"
+              >
+                User Control
+              </h4>
+              <p class="font-montserrat text-xs text-rhodochrosite-rose-700">
+                Enables filtering and content choice for personalized experience
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Content Category Tags -->
+      <section aria-labelledby="category-tags-heading">
+        <h2
+          id="category-tags-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Content Category Tag Groups
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Category tags help users understand content type and make informed
+            choices about engagement. They use calming colors and consistent
+            spacing for visual clarity.
+          </p>
+
+          <!-- Course Category Tags -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Course Category Tags
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg bg-selenite-white-50 p-6"
+            >
+              <div class="flex flex-wrap gap-xs mb-4">
+                <span
+                  class="bg-azurite-blue-50 text-azurite-blue-600 px-sm py-xs rounded-md text-caption font-medium"
+                >
+                  Core Course
+                </span>
+                <span
+                  class="bg-rhodochrosite-rose-50 text-rhodochrosite-rose px-sm py-xs rounded-md text-caption font-medium"
+                >
+                  UX Research Specialization
+                </span>
+                <span
+                  class="bg-chrysocolla-green-50 text-chrysocolla-green px-sm py-xs rounded-md text-caption font-medium"
+                >
+                  UX Design Specialization
+                </span>
+                <span
+                  class="bg-sunstone-orange-50 text-sunstone-orange px-sm py-xs rounded-md text-caption font-medium"
+                >
+                  AI & Trauma-Informed Systems
+                </span>
+              </div>
+              <p class="font-montserrat text-grey-600 text-small">
+                Course type indicators with distinct colors for easy
+                categorization
+              </p>
+            </div>
+
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Course Category Tag Group --&gt;
+&lt;div class="flex flex-wrap gap-xs"&gt;
+  &lt;span class="bg-azurite-blue-50 text-azurite-blue-600 px-sm py-xs rounded-md text-caption font-medium"&gt;
+    Core Course
+  &lt;/span&gt;
+  &lt;span class="bg-rhodochrosite-rose-50 text-rhodochrosite-rose px-sm py-xs rounded-md text-caption font-medium"&gt;
+    UX Research Specialization
+  &lt;/span&gt;
+  &lt;span class="bg-chrysocolla-green-50 text-chrysocolla-green px-sm py-xs rounded-md text-caption font-medium"&gt;
+    UX Design Specialization
+  &lt;/span&gt;
+  &lt;span class="bg-sunstone-orange-50 text-sunstone-orange px-sm py-xs rounded-md text-caption font-medium"&gt;
+    AI &amp; Trauma-Informed Systems
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Content Type Tags -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Content Type Tags
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg bg-selenite-white-50 p-6"
+            >
+              <div class="flex flex-wrap gap-xs mb-4">
+                <span
+                  class="bg-azurite-blue-50 text-azurite-blue-600 px-sm py-xs rounded-md text-caption"
+                >
+                  Research & Insights
+                </span>
+                <span
+                  class="bg-chrysocolla-green-50 text-chrysocolla-green px-sm py-xs rounded-md text-caption"
+                >
+                  Design Methods
+                </span>
+                <span
+                  class="bg-rhodochrosite-rose-50 text-rhodochrosite-rose px-sm py-xs rounded-md text-caption"
+                >
+                  Case Study
+                </span>
+                <span
+                  class="bg-grey-100 text-grey-600 px-sm py-xs rounded-md text-caption"
+                >
+                  Resource
+                </span>
+              </div>
+              <p class="font-montserrat text-grey-600 text-small">
+                Blog post and content type indicators for clear context
+              </p>
+            </div>
+
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Content Type Tag Group --&gt;
+&lt;div class="flex flex-wrap gap-xs"&gt;
+  &lt;span class="bg-azurite-blue-50 text-azurite-blue-600 px-sm py-xs rounded-md text-caption"&gt;
+    Research &amp; Insights
+  &lt;/span&gt;
+  &lt;span class="bg-chrysocolla-green-50 text-chrysocolla-green px-sm py-xs rounded-md text-caption"&gt;
+    Design Methods
+  &lt;/span&gt;
+  &lt;span class="bg-rhodochrosite-rose-50 text-rhodochrosite-rose px-sm py-xs rounded-md text-caption"&gt;
+    Case Study
+  &lt;/span&gt;
+  &lt;span class="bg-grey-100 text-grey-600 px-sm py-xs rounded-md text-caption"&gt;
+    Resource
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skill & Topic Tags -->
+      <section aria-labelledby="skill-tags-heading">
+        <h2
+          id="skill-tags-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Skill & Topic Tag Groups
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Skill and topic tags use neutral colors to avoid overwhelming users
+            while providing clear information about content focus areas.
+          </p>
+
+          <!-- Project Skills Tags -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Project Skills Tags
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg bg-selenite-white-50 p-6"
+            >
+              <div class="flex flex-wrap gap-xs mb-4">
+                <span
+                  class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"
+                >
+                  Healthcare
+                </span>
+                <span
+                  class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"
+                >
+                  Mental Health
+                </span>
+                <span
+                  class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"
+                >
+                  Mobile App
+                </span>
+                <span
+                  class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"
+                >
+                  User Research
+                </span>
+                <span
+                  class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"
+                >
+                  Accessibility
+                </span>
+              </div>
+              <p class="font-montserrat text-grey-600 text-small">
+                Consistent neutral styling for project and skill tags
+              </p>
+            </div>
+
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Project Skills Tag Group --&gt;
+&lt;div class="flex flex-wrap gap-xs"&gt;
+  &lt;span class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"&gt;
+    Healthcare
+  &lt;/span&gt;
+  &lt;span class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"&gt;
+    Mental Health
+  &lt;/span&gt;
+  &lt;span class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"&gt;
+    Mobile App
+  &lt;/span&gt;
+  &lt;span class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"&gt;
+    User Research
+  &lt;/span&gt;
+  &lt;span class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"&gt;
+    Accessibility
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Learning Format Tags -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Learning Format Tags
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg bg-selenite-white-50 p-6"
+            >
+              <div class="flex flex-wrap gap-xs mb-4">
+                <span
+                  class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-sm py-xs rounded-md text-caption"
+                >
+                  Video (15 min)
+                </span>
+                <span
+                  class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-sm py-xs rounded-md text-caption"
+                >
+                  Text Alternative
+                </span>
+                <span
+                  class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-sm py-xs rounded-md text-caption"
+                >
+                  Interactive Exercise
+                </span>
+                <span
+                  class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-sm py-xs rounded-md text-caption"
+                >
+                  Audio Available
+                </span>
+              </div>
+              <p class="font-montserrat text-grey-600 text-small">
+                Format indicators help users choose their preferred learning
+                method
+              </p>
+            </div>
+
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Learning Format Tag Group --&gt;
+&lt;div class="flex flex-wrap gap-xs"&gt;
+  &lt;span class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-sm py-xs rounded-md text-caption"&gt;
+    Video (15 min)
+  &lt;/span&gt;
+  &lt;span class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-sm py-xs rounded-md text-caption"&gt;
+    Text Alternative
+  &lt;/span&gt;
+  &lt;span class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-sm py-xs rounded-md text-caption"&gt;
+    Interactive Exercise
+  &lt;/span&gt;
+  &lt;span class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-sm py-xs rounded-md text-caption"&gt;
+    Audio Available
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Filter Tags -->
+      <section aria-labelledby="filter-tags-heading">
+        <h2
+          id="filter-tags-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Interactive Filter Tag Groups
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Filter tags provide user control over content visibility and
+            experience customization. They include clear active/inactive states
+            with gentle transitions.
+          </p>
+
+          <!-- Content Intensity Filters -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Content Intensity Filters
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg bg-selenite-white-50 p-6"
+            >
+              <div class="flex flex-wrap gap-sm mb-4">
+                <!-- Active filter -->
+                <button
+                  class="bg-chrysocolla-green text-selenite-white-50 px-md py-sm rounded-md text-small font-medium hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-300 transition-all duration-300"
+                >
+                  ✓ Gentle Content
+                </button>
+                <!-- Inactive filters -->
+                <button
+                  class="bg-selenite-white-50 border border-grey-300 text-grey-700 px-md py-sm rounded-md text-small font-medium hover:bg-grey-50 focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 transition-all duration-300"
+                >
+                  Standard Content
+                </button>
+                <button
+                  class="bg-selenite-white-50 border border-grey-300 text-grey-700 px-md py-sm rounded-md text-small font-medium hover:bg-grey-50 focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 transition-all duration-300"
+                >
+                  All Content
+                </button>
+              </div>
+              <p class="font-montserrat text-grey-600 text-small">
+                User-controlled content intensity with clear active state
+              </p>
+            </div>
+
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Content Intensity Filter Group --&gt;
+&lt;div class="flex flex-wrap gap-sm"&gt;
+  &lt;!-- Active filter --&gt;
+  &lt;button class="bg-chrysocolla-green text-selenite-white-50 px-md py-sm rounded-md text-small font-medium hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-300 transition-all duration-300"&gt;
+    ✓ Gentle Content
+  &lt;/button&gt;
+  &lt;!-- Inactive filters --&gt;
+  &lt;button class="bg-selenite-white-50 border border-grey-300 text-grey-700 px-md py-sm rounded-md text-small font-medium hover:bg-grey-50 focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 transition-all duration-300"&gt;
+    Standard Content
+  &lt;/button&gt;
+  &lt;button class="bg-selenite-white-50 border border-grey-300 text-grey-700 px-md py-sm rounded-md text-small font-medium hover:bg-grey-50 focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 transition-all duration-300"&gt;
+    All Content
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Learning Preference Filters -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Learning Preference Filters
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg bg-selenite-white-50 p-6"
+            >
+              <div class="flex flex-wrap gap-sm mb-4">
+                <!-- Multiple active filters allowed -->
+                <button
+                  class="bg-azurite-blue text-selenite-white-50 px-md py-sm rounded-md text-small font-medium hover:bg-azurite-blue-600 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300 transition-all duration-300"
+                >
+                  ✓ Video Content
+                </button>
+                <button
+                  class="bg-selenite-white-50 border border-grey-300 text-grey-700 px-md py-sm rounded-md text-small font-medium hover:bg-grey-50 focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 transition-all duration-300"
+                >
+                  Text Content
+                </button>
+                <button
+                  class="bg-azurite-blue text-selenite-white-50 px-md py-sm rounded-md text-small font-medium hover:bg-azurite-blue-600 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300 transition-all duration-300"
+                >
+                  ✓ Interactive
+                </button>
+                <button
+                  class="bg-selenite-white-50 border border-grey-300 text-grey-700 px-md py-sm rounded-md text-small font-medium hover:bg-grey-50 focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 transition-all duration-300"
+                >
+                  Audio Content
+                </button>
+              </div>
+              <p class="font-montserrat text-grey-600 text-small">
+                Multiple selection filters for learning format preferences
+              </p>
+            </div>
+
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Learning Preference Filter Group --&gt;
+&lt;div class="flex flex-wrap gap-sm"&gt;
+  &lt;!-- Active filters --&gt;
+  &lt;button class="bg-azurite-blue text-selenite-white-50 px-md py-sm rounded-md text-small font-medium hover:bg-azurite-blue-600 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300 transition-all duration-300"&gt;
+    ✓ Video Content
+  &lt;/button&gt;
+  &lt;button class="bg-azurite-blue text-selenite-white-50 px-md py-sm rounded-md text-small font-medium hover:bg-azurite-blue-600 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300 transition-all duration-300"&gt;
+    ✓ Interactive
+  &lt;/button&gt;
+  &lt;!-- Inactive filters --&gt;
+  &lt;button class="bg-selenite-white-50 border border-grey-300 text-grey-700 px-md py-sm rounded-md text-small font-medium hover:bg-grey-50 focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 transition-all duration-300"&gt;
+    Text Content
+  &lt;/button&gt;
+  &lt;button class="bg-selenite-white-50 border border-grey-300 text-grey-700 px-md py-sm rounded-md text-small font-medium hover:bg-grey-50 focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 transition-all duration-300"&gt;
+    Audio Content
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tag Group Layouts -->
+      <section aria-labelledby="layouts-heading">
+        <h2
+          id="layouts-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Tag Group Layouts
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Different layout patterns for tag groups depending on context and
+            content needs. All layouts prioritize readability and reduce visual
+            overwhelm.
+          </p>
+
+          <!-- Compact Layout -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Compact Layout (gap-xs)
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg bg-selenite-white-50 p-6"
+            >
+              <div class="mb-4">
+                <p
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-2"
+                >
+                  Course Tags:
+                </p>
+                <div class="flex flex-wrap gap-xs">
+                  <span
+                    class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"
+                  >
+                    Research
+                  </span>
+                  <span
+                    class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"
+                  >
+                    UX Design
+                  </span>
+                  <span
+                    class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"
+                  >
+                    Healthcare
+                  </span>
+                  <span
+                    class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"
+                  >
+                    Mobile
+                  </span>
+                </div>
+              </div>
+              <p class="font-montserrat text-grey-600 text-small">
+                Minimal spacing for card metadata and compact displays
+              </p>
+            </div>
+          </div>
+
+          <!-- Standard Layout -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Standard Layout (gap-sm)
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg bg-selenite-white-50 p-6"
+            >
+              <div class="mb-4">
+                <p
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-2"
+                >
+                  Content Categories:
+                </p>
+                <div class="flex flex-wrap gap-sm">
+                  <span
+                    class="bg-chrysocolla-green-50 text-chrysocolla-green px-sm py-xs rounded-md text-caption font-medium"
+                  >
+                    Design Methods
+                  </span>
+                  <span
+                    class="bg-rhodochrosite-rose-50 text-rhodochrosite-rose px-sm py-xs rounded-md text-caption font-medium"
+                  >
+                    Case Study
+                  </span>
+                  <span
+                    class="bg-azurite-blue-50 text-azurite-blue-600 px-sm py-xs rounded-md text-caption font-medium"
+                  >
+                    Research Insights
+                  </span>
+                </div>
+              </div>
+              <p class="font-montserrat text-grey-600 text-small">
+                Comfortable spacing for main content areas and navigation
+              </p>
+            </div>
+          </div>
+
+          <!-- Spacious Layout -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Spacious Layout (gap-md)
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg bg-selenite-white-50 p-6"
+            >
+              <div class="mb-4">
+                <p
+                  class="font-montserrat font-medium text-sm text-grey-800 mb-2"
+                >
+                  Learning Preferences:
+                </p>
+                <div class="flex flex-wrap gap-md">
+                  <button
+                    class="bg-chrysocolla-green text-selenite-white-50 px-md py-sm rounded-md text-small font-medium hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-300 transition-all duration-300"
+                  >
+                    ✓ Video Learning
+                  </button>
+                  <button
+                    class="bg-selenite-white-50 border border-grey-300 text-grey-700 px-md py-sm rounded-md text-small font-medium hover:bg-grey-50 focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 transition-all duration-300"
+                  >
+                    Text Learning
+                  </button>
+                  <button
+                    class="bg-selenite-white-50 border border-grey-300 text-grey-700 px-md py-sm rounded-md text-small font-medium hover:bg-grey-50 focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 transition-all duration-300"
+                  >
+                    Audio Learning
+                  </button>
+                </div>
+              </div>
+              <p class="font-montserrat text-grey-600 text-small">
+                Generous spacing for interactive filters and important controls
+              </p>
+            </div>
+          </div>
+
+          <!-- Layout Code Examples -->
+          <details class="bg-grey-50 rounded p-4">
+            <summary
+              class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+            >
+              View Layout Code Examples
+            </summary>
+            <div class="mt-4 space-y-4">
+              <div>
+                <h4 class="font-montserrat font-medium text-sm mb-2">
+                  Compact (gap-xs)
+                </h4>
+                <pre
+                  class="bg-grey-900 text-grey-100 p-3 rounded text-xs overflow-x-auto"
+                ><code>&lt;div class="flex flex-wrap gap-xs"&gt;
+  &lt;span class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"&gt;
+    Tag
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+              </div>
+              <div>
+                <h4 class="font-montserrat font-medium text-sm mb-2">
+                  Standard (gap-sm)
+                </h4>
+                <pre
+                  class="bg-grey-900 text-grey-100 p-3 rounded text-xs overflow-x-auto"
+                ><code>&lt;div class="flex flex-wrap gap-sm"&gt;
+  &lt;span class="bg-chrysocolla-green-50 text-chrysocolla-green px-sm py-xs rounded-md text-caption font-medium"&gt;
+    Tag
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+              </div>
+              <div>
+                <h4 class="font-montserrat font-medium text-sm mb-2">
+                  Spacious (gap-md)
+                </h4>
+                <pre
+                  class="bg-grey-900 text-grey-100 p-3 rounded text-xs overflow-x-auto"
+                ><code>&lt;div class="flex flex-wrap gap-md"&gt;
+  &lt;button class="bg-chrysocolla-green text-selenite-white-50 px-md py-sm rounded-md text-small font-medium transition-all duration-300"&gt;
+    Interactive Tag
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Complete Implementation Example -->
+      <section aria-labelledby="complete-implementation-example">
+        <h2
+          id="layouts-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Complete Implementation Example
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Different layout patterns for tag groups depending on context and
+            content needs. All layouts prioritize readability and reduce visual
+            overwhelm.
+          </p>
+
+          <!-- Course Card with Tag Groups -->
+          <div
+            class="bg-selenite-white-50 border border-grey-200 rounded-lg p-lg"
+          >
+            <!-- Course Type Badge -->
+            <div class="mb-sm">
+              <span
+                class="bg-azurite-blue-50 text-azurite-blue-600 px-sm py-xs rounded-md text-caption font-medium"
+              >
+                Core Course
+              </span>
+            </div>
+
+            <h3
+              class="font-playfair font-bold text-h3-mobile text-azurite-blue-900 mb-sm"
+            >
+              Introduction to Trauma-Informed Design
+            </h3>
+
+            <p class="font-montserrat text-grey-800 text-body mb-lg">
+              This foundational course introduces trauma-informed design
+              principles...
+            </p>
+
+            <!-- Skill Tags -->
+            <div class="mb-lg" role="group" aria-labelledby="skills-label">
+              <p
+                id="skills-label"
+                class="font-montserrat font-medium text-small text-grey-700 mb-xs"
+              >
+                Skills Covered:
+              </p>
+              <div class="flex flex-wrap gap-xs">
+                <span
+                  class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"
+                >
+                  UX Research
+                </span>
+                <span
+                  class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"
+                >
+                  Empathy Mapping
+                </span>
+                <span
+                  class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"
+                >
+                  Safety Design
+                </span>
+              </div>
+            </div>
+
+            <!-- Learning Format Tags -->
+            <div class="mb-lg" role="group" aria-labelledby="format-label">
+              <p
+                id="format-label"
+                class="font-montserrat font-medium text-small text-grey-700 mb-xs"
+              >
+                Available Formats:
+              </p>
+              <div class="flex flex-wrap gap-xs">
+                <span
+                  class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-sm py-xs rounded-md text-caption"
+                >
+                  Video (15 min)
+                </span>
+                <span
+                  class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-sm py-xs rounded-md text-caption"
+                >
+                  Text Alternative
+                </span>
+                <span
+                  class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-sm py-xs rounded-md text-caption"
+                >
+                  Audio Available
+                </span>
+              </div>
+            </div>
+
+            <!-- Action Button -->
+            <div class="mt-lg pt-md border-t border-grey-200">
+              <button
+                class="bg-chrysocolla-green text-selenite-white-50 px-md py-sm rounded-md hover:bg-chrysocolla-green-600 focus:ring-2 focus:ring-chrysocolla-green-300 focus:outline-none transition-all duration-300 w-full"
+              >
+                Explore Course
+              </button>
+            </div>
+          </div>
+
+          <!-- Layout Code Examples -->
+          <details class="bg-grey-50 rounded p-4">
+            <summary
+              class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+            >
+              View Complete Implementation Example Code
+            </summary>
+            <div class="mt-4 space-y-4">
+              <div>
+                <h4 class="font-montserrat font-medium text-sm mb-2">
+                  Complete Implementation Example Code
+                </h4>
+                <pre
+                  class="bg-grey-900 text-grey-100 p-4 rounded text-xs overflow-x-auto"
+                ><code>&lt;!-- Course Card with Tag Groups --&gt;
+&lt;div class="bg-selenite-white-50 border border-grey-200 rounded-lg p-lg"&gt;
+  &lt;!-- Course Type Badge --&gt;
+  &lt;div class="mb-sm"&gt;
+    &lt;span class="bg-azurite-blue-50 text-azurite-blue-600 px-sm py-xs rounded-md text-caption font-medium"&gt;
+      Core Course
+    &lt;/span&gt;
+  &lt;/div&gt;
+  
+  &lt;h3 class="font-playfair font-bold text-h3-mobile text-azurite-blue-900 mb-sm"&gt;
+    Introduction to Trauma-Informed Design
+  &lt;/h3&gt;
+  
+  &lt;p class="font-montserrat text-grey-800 text-body mb-lg"&gt;
+    This foundational course introduces trauma-informed design principles...
+  &lt;/p&gt;
+  
+  &lt;!-- Skill Tags --&gt;
+  &lt;div class="mb-lg" role="group" aria-labelledby="skills-label"&gt;
+    &lt;p id="skills-label" class="font-montserrat font-medium text-small text-grey-700 mb-xs"&gt;
+      Skills Covered:
+    &lt;/p&gt;
+    &lt;div class="flex flex-wrap gap-xs"&gt;
+      &lt;span class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"&gt;
+        UX Research
+      &lt;/span&gt;
+      &lt;span class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"&gt;
+        Empathy Mapping
+      &lt;/span&gt;
+      &lt;span class="bg-azurite-blue-50 text-azurite-blue-600 px-xs py-xs rounded text-caption"&gt;
+        Safety Design
+      &lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Learning Format Tags --&gt;
+  &lt;div class="mb-lg" role="group" aria-labelledby="format-label"&gt;
+    &lt;p id="format-label" class="font-montserrat font-medium text-small text-grey-700 mb-xs"&gt;
+      Available Formats:
+    &lt;/p&gt;
+    &lt;div class="flex flex-wrap gap-xs"&gt;
+      &lt;span class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-sm py-xs rounded-md text-caption"&gt;
+        Video (15 min)
+      &lt;/span&gt;
+      &lt;span class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-sm py-xs rounded-md text-caption"&gt;
+        Text Alternative
+      &lt;/span&gt;
+      &lt;span class="bg-chrysocolla-green-50 text-chrysocolla-green-700 px-sm py-xs rounded-md text-caption"&gt;
+        Audio Available
+      &lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Action Button --&gt;
+  &lt;div class="mt-lg pt-md border-t border-grey-200"&gt;
+    &lt;button class="bg-chrysocolla-green text-selenite-white-50 px-md py-sm rounded-md hover:bg-chrysocolla-green-600 focus:ring-2 focus:ring-chrysocolla-green-300 focus:outline-none transition-all duration-300 w-full"&gt;
+      Explore Course
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Implementation Guidelines -->
+      <section aria-labelledby="guidelines-heading">
+        <h2
+          id="guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- Trauma-Informed Principles -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Trauma-Informed Design Decisions
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-4">
+                <div
+                  class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-4"
+                >
+                  <h4
+                    class="font-montserrat font-medium text-sm text-chrysocolla-green-800 mb-2"
+                  >
+                    ✓ Do Use
+                  </h4>
+                  <ul class="space-y-2 text-sm">
+                    <li class="font-montserrat text-chrysocolla-green-700">
+                      • Calm, nature-inspired colors for content categories
+                    </li>
+                    <li class="font-montserrat text-chrysocolla-green-700">
+                      • Consistent spacing patterns (gap-xs, gap-sm, gap-md)
+                    </li>
+                    <li class="font-montserrat text-chrysocolla-green-700">
+                      • Clear visual states for interactive tags
+                    </li>
+                    <li class="font-montserrat text-chrysocolla-green-700">
+                      • Gentle transitions (300ms duration)
+                    </li>
+                    <li class="font-montserrat text-chrysocolla-green-700">
+                      • Descriptive, supportive tag text
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="space-y-4">
+                <div
+                  class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-md p-4"
+                >
+                  <h4
+                    class="font-montserrat font-medium text-sm text-rhodochrosite-rose-800 mb-2"
+                  >
+                    ✗ Avoid
+                  </h4>
+                  <ul class="space-y-2 text-sm">
+                    <li class="font-montserrat text-rhodochrosite-rose-700">
+                      • Harsh colors or high contrast combinations
+                    </li>
+                    <li class="font-montserrat text-rhodochrosite-rose-700">
+                      • Crowded layouts without adequate spacing
+                    </li>
+                    <li class="font-montserrat text-rhodochrosite-rose-700">
+                      • Sudden color changes or jarring animations
+                    </li>
+                    <li class="font-montserrat text-rhodochrosite-rose-700">
+                      • Overwhelming number of tags (limit to 5-7 visible)
+                    </li>
+                    <li class="font-montserrat text-rhodochrosite-rose-700">
+                      • Judgmental or pressuring language in tags
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessibility Implementation -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Accessibility Implementation
+            </h3>
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-6"
+            >
+              <div class="space-y-4">
+                <div>
+                  <h4
+                    class="font-montserrat font-medium text-sm text-azurite-blue-800 mb-2"
+                  >
+                    Keyboard Navigation
+                  </h4>
+                  <p class="font-montserrat text-sm text-azurite-blue-700 mb-3">
+                    Interactive tag groups must support full keyboard navigation
+                    with visible focus states.
+                  </p>
+                  <pre
+                    class="bg-grey-900 text-grey-100 p-3 rounded text-xs overflow-x-auto"
+                  ><code>&lt;button 
+  class="focus:outline-none focus:ring-2 focus:ring-azurite-blue-200"
+  role="button"
+  tabindex="0"
+&gt;
+  Interactive Tag
+&lt;/button&gt;</code></pre>
+                </div>
+                <div>
+                  <h4
+                    class="font-montserrat font-medium text-sm text-azurite-blue-800 mb-2"
+                  >
+                    Screen Reader Support
+                  </h4>
+                  <p class="font-montserrat text-sm text-azurite-blue-700 mb-3">
+                    Use proper ARIA labels and grouping for tag collections.
+                  </p>
+                  <pre
+                    class="bg-grey-900 text-grey-100 p-3 rounded text-xs overflow-x-auto"
+                  ><code>&lt;div role="group" aria-labelledby="tag-group-label"&gt;
+  &lt;p id="tag-group-label" class="sr-only"&gt;Content Categories&lt;/p&gt;
+  &lt;span aria-label="Category: Research and Insights"&gt;
+    Research &amp; Insights
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+                <div>
+                  <h4
+                    class="font-montserrat font-medium text-sm text-azurite-blue-800 mb-2"
+                  >
+                    Color Contrast
+                  </h4>
+                  <p class="font-montserrat text-sm text-azurite-blue-700">
+                    All tag text must meet WCAG AA contrast requirements (4.5:1
+                    minimum) against their background colors.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Usage Best Practices -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Usage Best Practices
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-4">
+                <div
+                  class="bg-selenite-white-200 border border-grey-300 rounded-md p-4"
+                >
+                  <h4
+                    class="font-montserrat font-medium text-sm text-grey-800 mb-3"
+                  >
+                    Content Organization
+                  </h4>
+                  <ul class="space-y-2 text-sm">
+                    <li class="font-montserrat text-grey-700">
+                      • Group related tags together logically
+                    </li>
+                    <li class="font-montserrat text-grey-700">
+                      • Use consistent color coding within categories
+                    </li>
+                    <li class="font-montserrat text-grey-700">
+                      • Limit tag groups to 3-7 items for optimal scanning
+                    </li>
+                    <li class="font-montserrat text-grey-700">
+                      • Place most important tags first (left to right)
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="space-y-4">
+                <div
+                  class="bg-selenite-white-200 border border-grey-300 rounded-md p-4"
+                >
+                  <h4
+                    class="font-montserrat font-medium text-sm text-grey-800 mb-3"
+                  >
+                    Responsive Behavior
+                  </h4>
+                  <ul class="space-y-2 text-sm">
+                    <li class="font-montserrat text-grey-700">
+                      • Tags wrap naturally on smaller screens
+                    </li>
+                    <li class="font-montserrat text-grey-700">
+                      • Maintain consistent spacing across breakpoints
+                    </li>
+                    <li class="font-montserrat text-grey-700">
+                      • Consider showing fewer tags on mobile if space is
+                      limited
+                    </li>
+                    <li class="font-montserrat text-grey-700">
+                      • Ensure touch targets meet minimum 44px requirement
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Structure -->
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab Logomark"
+          class="h-6"
+        />
+      </div>
+    </footer>
+
+    <!-- Emergency Safe Space JavaScript and CSS -->
+    <style>
+      /* Safe Mode Styles */
+      .safe-mode {
+        background-color: #fefcfa !important; /* selenite-white-50 - warm, calming */
+      }
+
+      .safe-mode *,
+      .safe-mode *::before,
+      .safe-mode *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .safe-mode main {
+        max-width: 42rem !important; /* narrower content */
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .safe-mode h1 {
+        font-size: 1.75rem !important;
+        color: #284251 !important; /* azurite-blue */
+        margin-bottom: 1.5rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode p {
+        font-size: 1.125rem !important;
+        color: #264c52 !important; /* chrysocolla-green */
+        line-height: 1.8 !important;
+        margin-bottom: 2rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode .safe-space-button button {
+        background-color: #264c52 !important; /* Chrysocolla green when active */
+        animation: none !important; /* Stop pulsing when active */
+      }
+
+      .safe-mode .safe-space-button button:hover {
+        background-color: #1e3d42 !important; /* Darker green on hover */
+      }
+    </style>
+
+    <script>
+      // Emergency Safe Space Implementation
+      class EmergencySafeSpace {
+        constructor() {
+          this.isActive = localStorage.getItem("safeSpaceActive") === "true";
+          this.init();
+        }
+
+        init() {
+          this.bindEvents();
+          if (this.isActive) {
+            this.activateSafeSpace();
+            this.updateButtonState();
+          }
+        }
+
+        bindEvents() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+
+          emergencyButton.addEventListener("click", () => {
+            if (this.isActive) {
+              this.deactivateSafeSpace();
+            } else {
+              this.activateSafeSpace();
+            }
+          });
+
+          // Emergency activation shortcut (Ctrl/Cmd + Shift + S)
+          document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "S") {
+              e.preventDefault();
+              this.activateSafeSpace();
+            }
+          });
+        }
+
+        activateSafeSpace() {
+          document.body.classList.add("safe-mode");
+          this.isActive = true;
+          localStorage.setItem("safeSpaceActive", "true");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Emergency Safe Space activated. Interface simplified immediately. You are in control."
+          );
+        }
+
+        deactivateSafeSpace() {
+          document.body.classList.remove("safe-mode");
+          this.isActive = false;
+          localStorage.setItem("safeSpaceActive", "false");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Safe Space deactivated. Full interface restored."
+          );
+        }
+
+        updateButtonState() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+          if (this.isActive) {
+            emergencyButton.textContent = "✓ Safe Space Active";
+          } else {
+            emergencyButton.textContent = "Exit to Safe Space ✕";
+          }
+        }
+
+        announceStateChange(message) {
+          // Create screen reader announcement
+          const announcement = document.createElement("div");
+          announcement.setAttribute("aria-live", "assertive");
+          announcement.setAttribute("aria-atomic", "true");
+          announcement.className = "sr-only";
+          announcement.textContent = message;
+          document.body.appendChild(announcement);
+
+          // Remove announcement after 2 seconds
+          setTimeout(() => {
+            if (document.body.contains(announcement)) {
+              document.body.removeChild(announcement);
+            }
+          }, 2000);
+        }
+      }
+
+      // Initialize Emergency Safe Space
+      document.addEventListener("DOMContentLoaded", () => {
+        new EmergencySafeSpace();
+      });
+    </script>
+  </body>
+</html>

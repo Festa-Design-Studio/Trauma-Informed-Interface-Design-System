@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layout & Spacing System - Trauma-Informed UI</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../output.css" />
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8 ">
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/components/atomic-structure.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Main
+          </a>
+        </nav>
+      </div>
+
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Layout & Spacing System
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4">
+          Our layout system creates predictable, calming spaces that reduce
+          cognitive load and provide clear visual hierarchy through consistent
+          spacing and structure.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md p-2 shadow-soft"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="/src/components/atoms/design-foundations.html"
+            class="hover:underline text-azurite-blue-600"
+            >Design Foundations</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">
+          Layout & Spacing System
+        </li>
+      </ol>
+    </nav>
+
+    <main class="max-w-4xl mx-auto space-y-16">
+      <!-- Layout System Overview -->
+      <section aria-labelledby="layout-overview-heading">
+        <h2
+          id="layout-overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Layout System Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- System Introduction -->
+          <div class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6">
+            <h3 class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4">
+              Trauma-Informed Layout Philosophy
+            </h3>
+            <p class="font-montserrat text-body text-azurite-blue-800 mb-4">
+              Our layout system is built on trauma-informed design principles that prioritize emotional safety, predictability, and user control. Every spacing decision reduces cognitive load and creates breathing room for processing information.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-3">
+                <div class="flex items-start space-x-3">
+                  <div class="h-3 w-3 bg-chrysocolla-green rounded-full mt-2 flex-shrink-0"></div>
+                  <p class="font-montserrat text-azurite-blue-800 text-sm">
+                    <span class="font-medium">Predictable Structure:</span> Consistent spacing patterns reduce anxiety
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div class="h-3 w-3 bg-chrysocolla-green rounded-full mt-2 flex-shrink-0"></div>
+                  <p class="font-montserrat text-azurite-blue-800 text-sm">
+                    <span class="font-medium">Breathing Room:</span> Adequate whitespace prevents overwhelm
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div class="h-3 w-3 bg-chrysocolla-green rounded-full mt-2 flex-shrink-0"></div>
+                  <p class="font-montserrat text-azurite-blue-800 text-sm">
+                    <span class="font-medium">Clear Hierarchy:</span> Visual organization supports comprehension
+                  </p>
+                </div>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-start space-x-3">
+                  <div class="h-3 w-3 bg-azurite-blue rounded-full mt-2 flex-shrink-0"></div>
+                  <p class="font-montserrat text-azurite-blue-800 text-sm">
+                    <span class="font-medium">Mobile-First:</span> Prioritizes accessibility across devices
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div class="h-3 w-3 bg-azurite-blue rounded-full mt-2 flex-shrink-0"></div>
+                  <p class="font-montserrat text-azurite-blue-800 text-sm">
+                    <span class="font-medium">8px Base Unit:</span> Mathematical consistency for harmony
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div class="h-3 w-3 bg-azurite-blue rounded-full mt-2 flex-shrink-0"></div>
+                  <p class="font-montserrat text-azurite-blue-800 text-sm">
+                    <span class="font-medium">Progressive Enhancement:</span> Graceful scaling across screen sizes
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Reference Guide -->
+          <div class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6">
+            <h3 class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4">
+              Quick Reference: Trauma-Informed Spacing
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="bg-selenite-white-100 rounded-md p-4">
+                <h4 class="font-montserrat font-semibold text-sm text-chrysocolla-green-800 mb-2">Micro Spacing</h4>
+                <p class="font-montserrat text-xs text-grey-800 mb-1"><strong>xs (4px):</strong> Icon gaps</p>
+                <p class="font-montserrat text-xs text-grey-800"><strong>sm (8px):</strong> Label spacing</p>
+              </div>
+              <div class="bg-selenite-white-100 rounded-md p-4">
+                <h4 class="font-montserrat font-semibold text-sm text-chrysocolla-green-800 mb-2">Component Spacing</h4>
+                <p class="font-montserrat text-xs text-grey-800 mb-1"><strong>md (16px):</strong> Form elements</p>
+                <p class="font-montserrat text-xs text-grey-800"><strong>lg (24px):</strong> Card padding</p>
+              </div>
+              <div class="bg-selenite-white-100 rounded-md p-4">
+                <h4 class="font-montserrat font-semibold text-sm text-chrysocolla-green-800 mb-2">Layout Spacing</h4>
+                <p class="font-montserrat text-xs text-grey-800 mb-1"><strong>xl (32px):</strong> Section gaps</p>
+                <p class="font-montserrat text-xs text-grey-800"><strong>2xl (48px):</strong> Major divisions</p>
+              </div>
+              <div class="bg-selenite-white-100 rounded-md p-4">
+                <h4 class="font-montserrat font-semibold text-sm text-chrysocolla-green-800 mb-2">Responsive Behavior</h4>
+                <p class="font-montserrat text-xs text-grey-800 mb-1">Mobile: Tighter spacing</p>
+                <p class="font-montserrat text-xs text-grey-800">Desktop: Generous spacing</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Spacing System Section -->
+      <section aria-labelledby="spacing-system-heading">
+        <h2
+          id="spacing-system-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Spacing System
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            Built on an 8px base unit, our spacing system creates consistent
+            rhythm and reduces visual stress.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Horizontal Spacing Scale -->
+            <div>
+              <h3
+                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+              >
+                Horizontal Spacing Scale
+              </h3>
+              <div class="space-y-6">
+                <div class="bg-selenite-white-50 border border-grey-200 rounded-md p-4">
+                  <div class="flex items-center space-x-4">
+                    <div class="w-4 h-4 bg-azurite-blue-200 rounded-sm"></div>
+                    <div>
+                      <p class="font-montserrat font-medium">xs (4px)</p>
+                      <p class="text-grey-600 text-small">0.5x base unit - Icon spacing, fine details</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-selenite-white-50 border border-grey-200 rounded-md p-4">
+                  <div class="flex items-center space-x-4">
+                    <div class="w-8 h-4 bg-azurite-blue-300 rounded-sm"></div>
+                    <div>
+                      <p class="font-montserrat font-medium">sm (8px)</p>
+                      <p class="text-grey-600 text-small">1x base unit - Button internal padding, labels</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-selenite-white-50 border border-grey-200 rounded-md p-4">
+                  <div class="flex items-center space-x-4">
+                    <div class="w-16 h-4 bg-azurite-blue-400 rounded-sm"></div>
+                    <div>
+                      <p class="font-montserrat font-medium">md (16px)</p>
+                      <p class="text-grey-600 text-small">2x base unit - Form gaps, card padding</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-selenite-white-50 border border-grey-200 rounded-md p-4">
+                  <div class="flex items-center space-x-4">
+                    <div class="w-24 h-4 bg-azurite-blue-500 rounded-sm"></div>
+                    <div>
+                      <p class="font-montserrat font-medium">lg (24px)</p>
+                      <p class="text-grey-600 text-small">3x base unit - Section margins</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-selenite-white-50 border border-grey-200 rounded-md p-4">
+                  <div class="flex items-center space-x-4">
+                    <div class="w-32 h-4 bg-azurite-blue-600 rounded-sm"></div>
+                    <div>
+                      <p class="font-montserrat font-medium">xl (32px)</p>
+                      <p class="text-grey-600 text-sm">4x base unit - Container spacing</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-selenite-white-50 border border-grey-200 rounded-md p-4">
+                  <div class="flex items-center space-x-4">
+                    <div class="w-48 h-4 bg-azurite-blue-700 rounded-sm"></div>
+                    <div>
+                      <p class="font-montserrat font-medium text-base">
+                        2xl (48px)
+                      </p>
+                      <p class="text-grey-600 text-sm">6x base unit - Layout divisions</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vertical Spacing Scale -->
+            <div>
+              <h3
+                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+              >
+                Vertical Spacing Scale
+              </h3>
+              <div class="space-y-6">
+                <div class="bg-selenite-white-50 border border-grey-200 rounded-md p-4">
+                  <div class="flex items-start space-x-4">
+                    <div class="w-4 h-4 bg-azurite-blue-200 rounded-sm"></div>
+                    <div>
+                      <p class="font-montserrat font-medium">xs (4px)</p>
+                      <p class="text-grey-600 text-small">0.5x base unit - Text line adjustments</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-selenite-white-50 border border-grey-200 rounded-md p-4">
+                  <div class="flex items-start space-x-4">
+                    <div class="w-4 h-8 bg-azurite-blue-300 rounded-sm"></div>
+                    <div>
+                      <p class="font-montserrat font-medium">sm (8px)</p>
+                      <p class="text-grey-600 text-small">1x base unit - Component internal spacing</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-selenite-white-50 border border-grey-200 rounded-md p-4">
+                  <div class="flex items-start space-x-4">
+                    <div class="w-4 h-16 bg-azurite-blue-400 rounded-sm"></div>
+                    <div>
+                      <p class="font-montserrat font-medium">md (16px)</p>
+                      <p class="text-grey-600 text-small">2x base unit - Paragraph spacing, list gaps</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-selenite-white-50 border border-grey-200 rounded-md p-4">
+                  <div class="flex items-start space-x-4">
+                    <div class="w-4 h-24 bg-azurite-blue-500 rounded-sm"></div>
+                    <div>
+                      <p class="font-montserrat font-medium">lg (24px)</p>
+                      <p class="text-grey-600 text-small">3x base unit - Section breaks</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-selenite-white-50 border border-grey-200 rounded-md p-4">
+                  <div class="flex items-start space-x-4">
+                    <div class="w-4 h-32 bg-azurite-blue-600 rounded-sm"></div>
+                    <div>
+                      <p class="font-montserrat font-medium">xl (32px)</p>
+                      <p class="text-grey-600 text-sm">4x base unit - Content blocks</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-selenite-white-50 border border-grey-200 rounded-md p-4">
+                  <div class="flex items-start space-x-4">
+                    <div class="w-4 h-48 bg-azurite-blue-700 rounded-sm"></div>
+                    <div>
+                      <p class="font-montserrat font-medium text-base">
+                        2xl (48px)
+                      </p>
+                      <p class="text-grey-600 text-sm">6x base unit - Major content divisions</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trauma-Informed Spacing Applications -->
+          <div class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6 mt-8">
+            <h3 class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-6">
+              Trauma-Informed Spacing Applications
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <!-- Safe Content Grouping -->
+              <div class="bg-selenite-white-50 rounded-md p-4">
+                <h4 class="font-montserrat font-semibold text-sm text-chrysocolla-green-800 mb-3">Safe Content Grouping</h4>
+                <div class="space-y-2">
+                  <p class="font-montserrat text-xs text-grey-800"><strong>lg (24px):</strong> Creates breathing room between content sections</p>
+                  <p class="font-montserrat text-xs text-grey-800"><strong>xl (32px):</strong> Prevents cognitive overwhelm with generous spacing</p>
+                </div>
+              </div>
+              
+              <!-- Clear Visual Hierarchy -->
+              <div class="bg-selenite-white-50 rounded-md p-4">
+                <h4 class="font-montserrat font-semibold text-sm text-chrysocolla-green-800 mb-3">Clear Visual Hierarchy</h4>
+                <div class="space-y-2">
+                  <p class="font-montserrat text-xs text-grey-800"><strong>md (16px):</strong> Separates related elements clearly</p>
+                  <p class="font-montserrat text-xs text-grey-800"><strong>2xl (48px):</strong> Creates major section divisions</p>
+                </div>
+              </div>
+              
+              <!-- Accessible Touch Targets -->
+              <div class="bg-selenite-white-50 rounded-md p-4">
+                <h4 class="font-montserrat font-semibold text-sm text-chrysocolla-green-800 mb-3">Accessible Interactions</h4>
+                <div class="space-y-2">
+                  <p class="font-montserrat text-xs text-grey-800"><strong>sm (8px):</strong> Minimum button internal padding</p>
+                  <p class="font-montserrat text-xs text-grey-800"><strong>md (16px):</strong> Comfortable tap target spacing</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grid System Section -->
+      <section aria-labelledby="grid-system-heading">
+        <h2
+          id="grid-system-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Grid System
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- Grid Philosophy -->
+          <div class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6">
+            <h3 class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4">
+              Trauma-Informed Grid Philosophy
+            </h3>
+            <p class="font-montserrat text-azurite-blue-800 text-sm mb-4">
+              Our grid system prioritizes user comfort and accessibility. Generous gutters prevent content from feeling cramped, while responsive margins ensure optimal reading experiences across all devices.
+            </p>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Grid Structure -->
+            <div>
+              <h3
+                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+              >
+                Grid Structure
+              </h3>
+              <div class="space-y-4">
+                <div class="bg-selenite-white-50 border border-grey-200 rounded-md p-4">
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Columns:</span> 12-column responsive grid for maximum flexibility
+                  </p>
+                </div>
+                <div class="bg-selenite-white-50 border border-grey-200 rounded-md p-4">
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Gutters:</span> 24px (lg spacing) - generous for breathing room
+                  </p>
+                </div>
+                <div class="bg-selenite-white-50 border border-grey-200 rounded-md p-4">
+                  <p class="font-montserrat text-grey-800 text-sm mb-2">
+                    <span class="font-medium">Responsive Margins:</span>
+                  </p>
+                  <ul class="space-y-1 text-sm">
+                    <li class="font-montserrat text-grey-700">📱 Mobile: 16px - comfortable for thumb navigation</li>
+                    <li class="font-montserrat text-grey-700">📱 Tablet: 32px - balanced for mixed usage</li>
+                    <li class="font-montserrat text-grey-700">💻 Desktop: 64px - generous for focus and clarity</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Grid Example -->
+            <div>
+              <h3
+                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+              >
+                Interactive Grid Example
+              </h3>
+              <div
+                class="bg-selenite-white-200 p-4 rounded-md border-2 border-dashed border-azurite-blue-300"
+              >
+                <div class="grid grid-cols-12 gap-6">
+                  <div class="col-span-12 md:col-span-6 lg:col-span-4 h-16 bg-chrysocolla-green-100 rounded-md flex items-center justify-center">
+                    <span class="font-montserrat text-xs text-chrysocolla-green-800 font-medium">12/6/4 cols</span>
+                  </div>
+                  <div class="col-span-12 md:col-span-6 lg:col-span-4 h-16 bg-azurite-blue-100 rounded-md flex items-center justify-center">
+                    <span class="font-montserrat text-xs text-azurite-blue-800 font-medium">12/6/4 cols</span>
+                  </div>
+                  <div class="col-span-12 md:col-span-12 lg:col-span-4 h-16 bg-rhodochrosite-rose-100 rounded-md flex items-center justify-center">
+                    <span class="font-montserrat text-xs text-rhodochrosite-rose-800 font-medium">12/12/4 cols</span>
+                  </div>
+                </div>
+              </div>
+              <p class="font-montserrat text-grey-600 text-small mt-4">
+                <strong>Responsive behavior:</strong> Full width → Half width → Third width<br>
+                <em>Resize your browser to see the adaptive layout</em>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Responsive Breakpoints Section -->
+      <section aria-labelledby="breakpoints-heading">
+        <h2
+          id="breakpoints-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Responsive Breakpoints
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <div class="space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <!-- Mobile -->
+              <div class="bg-selenite-white-200 p-6 rounded-lg">
+                <h3
+                  class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+                >
+                  Mobile
+                </h3>
+                <p class="font-montserrat text-grey-800 text-body mb-2">
+                  320px - 767px
+                </p>
+                <p class="text-grey-600 text-small">
+                  Single column layout, stacked components
+                </p>
+              </div>
+
+              <!-- Tablet -->
+              <div class="bg-selenite-white-200 p-6 rounded-lg">
+                <h3
+                  class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+                >
+                  Tablet
+                </h3>
+                <p class="font-montserrat text-grey-800 text-body mb-2">
+                  768px - 1023px
+                </p>
+                <p class="text-grey-600 text-small">
+                  Two column layouts, adaptive navigation
+                </p>
+              </div>
+
+              <!-- Desktop -->
+              <div class="bg-selenite-white-200 p-6 rounded-lg">
+                <h3
+                  class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+                >
+                  Desktop
+                </h3>
+                <p class="font-montserrat text-grey-800 text-body mb-2">
+                  1024px and above
+                </p>
+                <p class="text-grey-600 text-small">
+                  Multi-column layouts, full navigation
+                </p>
+              </div>
+            </div>
+
+            <!-- Responsive Guidelines -->
+            <div>
+              <h3
+                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+              >
+                Responsive Guidelines
+              </h3>
+              <div class="space-y-4">
+                <p class="font-montserrat text-grey-800 text-sm">
+                  - Use mobile-first approach in development
+                </p>
+                <p class="font-montserrat text-grey-800 text-sm">
+                  - Maintain content hierarchy across breakpoints
+                </p>
+                <p class="font-montserrat text-grey-800 text-sm">
+                  - Adjust spacing and typography for readability
+                </p>
+                <p class="font-montserrat text-grey-800 text-sm">
+                  - Ensure touch targets are accessible (minimum 44x44px)
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Layout Patterns Section -->
+      <section aria-labelledby="layout-patterns-heading">
+        <h2
+          id="layout-patterns-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Layout Patterns
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            Common layout patterns that implement our trauma-informed spacing
+            principles in real-world components.
+          </p>
+
+          <div class="space-y-12">
+            <!-- Card Layout Pattern -->
+            <div>
+              <h3
+                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-6"
+              >
+                Card Layout Pattern
+              </h3>
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Example -->
+                <div>
+                  <div
+                    class="bg-selenite-white-50 border border-grey-200 rounded-lg overflow-hidden"
+                  >
+                    <div class="h-32 bg-azurite-blue-100"></div>
+                    <div class="p-6">
+                      <h4
+                        class="font-playfair font-bold text-lg text-azurite-blue-900 mb-4"
+                      >
+                        Card Title
+                      </h4>
+                      <p class="font-montserrat text-grey-800 text-sm mb-6">
+                        Card description with adequate space below for
+                        separation from action.
+                      </p>
+                      <button
+                        class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm w-full"
+                      >
+                        Card Action
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Code Example -->
+                <div>
+                  <h4
+                    class="font-playfair font-bold text-base text-azurite-blue-900 mb-4"
+                  >
+                    Implementation
+                  </h4>
+                  <div
+                    class="bg-grey-900 text-grey-100 p-4 rounded-lg text-sm overflow-x-auto"
+                  >
+                    <pre><code>&lt;div class="bg-selenite-white-50 border rounded-lg"&gt;
+  &lt;div class="p-lg"&gt;
+    &lt;h3 class="mb-md"&gt;Card Title&lt;/h3&gt;
+    &lt;p class="mb-lg"&gt;Description&lt;/p&gt;
+    &lt;button class="px-lg py-md w-full"&gt;
+      Action
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                  </div>
+                  <div class="mt-4 space-y-2">
+                    <p class="font-montserrat text-grey-800 text-sm">
+                      <span class="font-medium">Container padding:</span> lg
+                      (24px)
+                    </p>
+                    <p class="font-montserrat text-grey-800 text-sm">
+                      <span class="font-medium">Title spacing:</span> md (16px)
+                      below
+                    </p>
+                    <p class="font-montserrat text-grey-800 text-sm">
+                      <span class="font-medium">Action spacing:</span> lg (24px)
+                      above
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Form Layout Pattern -->
+            <div>
+              <h3
+                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-6"
+              >
+                Form Layout Pattern
+              </h3>
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Example -->
+                <div>
+                  <form
+                    class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+                  >
+                    <h4
+                      class="font-playfair font-bold text-lg text-chrysocolla-green mb-6"
+                    >
+                      Contact Form
+                    </h4>
+                    <div class="space-y-6">
+                      <div>
+                        <label
+                          class="font-montserrat font-medium text-sm text-grey-800 block mb-2"
+                        >
+                          Name
+                        </label>
+                        <input
+                          type="text"
+                          class="border border-grey-200 bg-selenite-white-50 p-3 rounded-md w-full focus:border-azurite-blue-300 transition-all duration-300"
+                          placeholder="Enter your name"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          class="font-montserrat font-medium text-sm text-grey-800 block mb-2"
+                        >
+                          Message
+                        </label>
+                        <textarea
+                          class="border border-grey-200 bg-selenite-white-50 p-3 rounded-md w-full focus:border-azurite-blue-300 transition-all duration-300"
+                          rows="3"
+                          placeholder="Your message"
+                        ></textarea>
+                      </div>
+                    </div>
+                    <div class="flex justify-end space-x-4 mt-6">
+                      <button
+                        type="button"
+                        class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-2 px-4 sm:py-1.5 sm:px-3 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-base sm:text-sm"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm"
+                      >
+                        Submit
+                      </button>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- Usage Guidelines -->
+                <div>
+                  <h4
+                    class="font-playfair font-bold text-base text-azurite-blue-900 mb-4"
+                  >
+                    Spacing Guidelines
+                  </h4>
+                  <div class="space-y-4">
+                    <p class="font-montserrat text-grey-800 text-sm">
+                      <span class="font-medium">Field spacing:</span> lg (24px)
+                      between form groups
+                    </p>
+                    <p class="font-montserrat text-grey-800 text-sm">
+                      <span class="font-medium">Label spacing:</span> sm (8px)
+                      below labels
+                    </p>
+                    <p class="font-montserrat text-grey-800 text-sm">
+                      <span class="font-medium">Button spacing:</span> md (16px)
+                      between actions
+                    </p>
+                    <p class="font-montserrat text-grey-800 text-sm">
+                      <span class="font-medium">Container padding:</span> lg
+                      (24px) for breathing room
+                    </p>
+                  </div>
+
+                  <h4
+                    class="font-playfair font-bold text-base text-azurite-blue-900 mb-4 mt-6"
+                  >
+                    Code Structure
+                  </h4>
+                  <div
+                    class="bg-grey-900 text-grey-100 p-4 rounded-lg text-sm overflow-x-auto"
+                  >
+                    <pre><code>&lt;form class="p-lg"&gt;
+  &lt;div class="space-y-lg"&gt;
+    &lt;div&gt;
+      &lt;label class="mb-sm"&gt;Label&lt;/label&gt;
+      &lt;input class="p-md" /&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="flex space-x-md mt-lg"&gt;
+    &lt;button&gt;Cancel&lt;/button&gt;
+    &lt;button&gt;Submit&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Two-Column Layout Pattern -->
+            <div>
+              <h3
+                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-6"
+              >
+                Two-Column Layout Pattern
+              </h3>
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6"
+              >
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                  <!-- Main content column -->
+                  <div class="order-2 lg:order-1">
+                    <h4
+                      class="font-playfair font-bold text-lg text-chrysocolla-green mb-6"
+                    >
+                      Main Content Title
+                    </h4>
+                    <div class="space-y-6">
+                      <p class="font-montserrat text-grey-800 text-sm">
+                        This demonstrates a responsive two-column layout that
+                        stacks on mobile and displays side-by-side on larger
+                        screens.
+                      </p>
+                      <p class="font-montserrat text-grey-800 text-sm">
+                        The main content takes priority on mobile by appearing
+                        first, while the sidebar provides supplementary
+                        information.
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Sidebar column -->
+                  <div class="order-1 lg:order-2">
+                    <div class="bg-selenite-white-100 p-6 rounded-lg">
+                      <h5
+                        class="font-playfair font-bold text-base text-azurite-blue-900 mb-4"
+                      >
+                        Sidebar Content
+                      </h5>
+                      <p class="font-montserrat text-grey-800 text-sm mb-6">
+                        Supplementary information that supports the main
+                        content.
+                      </p>
+                      <button
+                        class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm w-full"
+                      >
+                        Sidebar Action
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-grey-200">
+                  <h4
+                    class="font-playfair font-bold text-base text-azurite-blue-900 mb-4"
+                  >
+                    Implementation Notes
+                  </h4>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <p class="font-montserrat text-grey-800 text-sm mb-2">
+                        <span class="font-medium">Responsive behavior:</span>
+                        Sidebar appears first on mobile for important
+                        supplementary content
+                      </p>
+                      <p class="font-montserrat text-grey-800 text-sm">
+                        <span class="font-medium">Column gap:</span> xl (32px)
+                        for clear separation
+                      </p>
+                    </div>
+                    <div
+                      class="bg-grey-900 text-grey-100 p-3 rounded text-xs overflow-x-auto"
+                    >
+                      <pre><code>&lt;div class="grid grid-cols-1 lg:grid-cols-2 gap-xl"&gt;
+  &lt;div class="order-2 lg:order-1"&gt;Main&lt;/div&gt;
+  &lt;div class="order-1 lg:order-2"&gt;Sidebar&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Animation & Transitions Section -->
+      <section aria-labelledby="animations-heading">
+        <h2
+          id="animations-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Animation & Transitions
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            Gentle, predictable animations that support trauma-informed design
+            principles by reducing jarring movements and providing clear
+            feedback.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Animation Principles -->
+            <div>
+              <h3
+                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+              >
+                Trauma-Informed Motion Principles
+              </h3>
+              <div class="space-y-4">
+                <p class="font-montserrat text-grey-800 text-sm">
+                  <span class="font-medium">Gentle:</span> Slow, smooth
+                  transitions (300ms)
+                </p>
+                <p class="font-montserrat text-grey-800 text-sm">
+                  <span class="font-medium">Predictable:</span> Consistent
+                  easing (ease-in-out)
+                </p>
+                <p class="font-montserrat text-grey-800 text-sm">
+                  <span class="font-medium">Purposeful:</span> Animations
+                  provide clear feedback
+                </p>
+                <p class="font-montserrat text-grey-800 text-sm">
+                  <span class="font-medium">Respectful:</span> Users can control
+                  or disable motion
+                </p>
+                <p class="font-montserrat text-grey-800 text-sm">
+                  <span class="font-medium">Performance-conscious:</span>
+                  Lightweight and battery-efficient
+                </p>
+              </div>
+
+              <h4
+                class="font-playfair font-bold text-base text-azurite-blue-900 mb-4 mt-6"
+              >
+                Implementation Guidelines
+              </h4>
+              <div
+                class="bg-grey-900 text-grey-100 p-4 rounded-lg text-sm overflow-x-auto"
+              >
+                <pre><code>/* Tailwind config for trauma-informed motion */
+transitionDuration: {
+  DEFAULT: '300ms',
+  mobile: '200ms'
+},
+transitionTimingFunction: {
+  DEFAULT: 'ease-in-out',
+  mobile: 'ease-out'
+}</code></pre>
+              </div>
+            </div>
+
+            <!-- Interactive Examples -->
+            <div>
+              <h3
+                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+              >
+                Interactive Examples
+              </h3>
+              <div class="space-y-6">
+                <!-- Hover Example -->
+                <div>
+                  <p class="font-montserrat font-medium text-sm mb-2">
+                    Button Hover State
+                  </p>
+                  <button
+                    class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm"
+                  >
+                    Hover me
+                  </button>
+                  <p class="font-montserrat text-grey-600 text-xs mt-1">
+                    Gentle color transition on hover
+                  </p>
+                </div>
+
+                <!-- Scale Example -->
+                <div>
+                  <p class="font-montserrat font-medium text-sm mb-2">
+                    Card Hover Growth
+                  </p>
+                  <div
+                    class="bg-selenite-white-50 p-4 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 hover:scale-[1.02] cursor-pointer border border-grey-200"
+                  >
+                    <p class="font-montserrat text-grey-800 text-sm">
+                      Hover for subtle scale
+                    </p>
+                  </div>
+                  <p class="font-montserrat text-grey-600 text-xs mt-1">
+                    Subtle 2% scale increase with shadow enhancement
+                  </p>
+                </div>
+
+                <!-- Fade Example -->
+                <div>
+                  <p class="font-montserrat font-medium text-sm mb-2">
+                    Fade In/Out
+                  </p>
+                  <div
+                    class="bg-azurite-blue-100 p-4 rounded-lg opacity-50 hover:opacity-100 transition-opacity duration-300 cursor-pointer"
+                  >
+                    <p class="font-montserrat text-grey-800 text-sm">
+                      Hover to reveal
+                    </p>
+                  </div>
+                  <p class="font-montserrat text-grey-600 text-xs mt-1">
+                    Smooth opacity transition for progressive disclosure
+                  </p>
+                </div>
+
+                <!-- Focus State Example -->
+                <div>
+                  <p class="font-montserrat font-medium text-sm mb-2">
+                    Focus States
+                  </p>
+                  <input
+                    type="text"
+                    class="border border-grey-200 bg-selenite-white-50 focus:border-azurite-blue-300 focus:ring-2 focus:ring-azurite-blue-100 transition-all duration-300 p-3 rounded-md w-full"
+                    placeholder="Click to focus"
+                  />
+                  <p class="font-montserrat text-grey-600 text-xs mt-1">
+                    Clear visual feedback for accessibility
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Motion Implementation Examples -->
+          <div class="mt-8 pt-6 border-t border-grey-200">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+            >
+              Common Motion Patterns
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <h4
+                  class="font-playfair font-bold text-base text-azurite-blue-900 mb-3"
+                >
+                  Button Interactions
+                </h4>
+                <div
+                  class="bg-grey-900 text-grey-100 p-4 rounded-lg text-sm overflow-x-auto"
+                >
+                  <pre><code>&lt;button class="transition-all duration-300 
+               hover:bg-sunstone-orange-600 
+               focus:ring-2 focus:ring-azurite-blue-100"&gt;
+  Gentle Button
+&lt;/button&gt;</code></pre>
+                </div>
+              </div>
+
+              <div>
+                <h4
+                  class="font-playfair font-bold text-base text-azurite-blue-900 mb-3"
+                >
+                  Card Hover Effects
+                </h4>
+                <div
+                  class="bg-grey-900 text-grey-100 p-4 rounded-lg text-sm overflow-x-auto"
+                >
+                  <pre><code>&lt;div class="transition-all duration-300 
+            hover:shadow-md 
+            hover:scale-[1.02]"&gt;
+  Subtle Growth
+&lt;/div&gt;</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Spacing Demonstration Section -->
+      <section aria-labelledby="interactive-spacing-heading">
+        <h2
+          id="interactive-spacing-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Interactive Spacing Demonstration
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            See how our spacing system adapts responsively across different
+            screen sizes and content types.
+          </p>
+
+          <div class="space-y-8">
+            <!-- Responsive Container Example -->
+            <div>
+              <h3
+                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+              >
+                Responsive Container Spacing
+              </h3>
+              <div
+                class="border-2 border-dashed border-azurite-blue-300 p-4 lg:p-8 rounded-lg"
+              >
+                <div class="bg-selenite-white-50 p-4 md:p-6 lg:p-8 rounded-lg">
+                  <h4
+                    class="font-playfair font-bold text-lg text-azurite-blue-900 mb-4 md:mb-6"
+                  >
+                    Container Content
+                  </h4>
+                  <p class="font-montserrat text-grey-800 text-sm mb-4 md:mb-6">
+                    This container demonstrates responsive padding: 16px on
+                    mobile, 24px on tablet, 32px on desktop.
+                  </p>
+                  <div
+                    class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 lg:gap-8"
+                  >
+                    <div class="bg-azurite-blue-100 p-3 md:p-4 rounded">
+                      <p class="font-montserrat text-grey-800 text-sm">
+                        Item 1
+                      </p>
+                    </div>
+                    <div class="bg-azurite-blue-100 p-3 md:p-4 rounded">
+                      <p class="font-montserrat text-grey-800 text-sm">
+                        Item 2
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <p
+                  class="font-montserrat text-grey-600 text-xs mt-4 text-center"
+                >
+                  Resize your browser to see spacing adapt
+                </p>
+              </div>
+            </div>
+
+            <!-- Progressive Disclosure Example -->
+            <div>
+              <h3
+                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+              >
+                Progressive Disclosure Pattern
+              </h3>
+              <details
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg"
+              >
+                <summary
+                  class="font-montserrat font-medium text-grey-800 cursor-pointer p-6 hover:bg-grey-50 transition-colors duration-200"
+                >
+                  Click to reveal additional content
+                </summary>
+                <div class="px-6 pb-6 pt-0 border-t border-grey-200">
+                  <div class="pt-6 space-y-4">
+                    <p class="font-montserrat text-grey-800 text-sm">
+                      This expanded content demonstrates how spacing creates
+                      clear visual hierarchy and breathing room.
+                    </p>
+                    <p class="font-montserrat text-grey-800 text-sm">
+                      Notice the consistent lg (24px) spacing between content
+                      blocks and the gentle transition effect.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                      <div class="bg-selenite-white-100 p-4 rounded">
+                        <h5
+                          class="font-playfair font-bold text-sm text-azurite-blue-900 mb-2"
+                        >
+                          Trauma-Informed Benefits
+                        </h5>
+                        <ul
+                          class="font-montserrat text-grey-800 text-xs space-y-1"
+                        >
+                          <li>• Reduces cognitive overwhelm</li>
+                          <li>• Provides user control</li>
+                          <li>• Creates predictable interactions</li>
+                        </ul>
+                      </div>
+                      <div class="bg-selenite-white-100 p-4 rounded">
+                        <h5
+                          class="font-playfair font-bold text-sm text-azurite-blue-900 mb-2"
+                        >
+                          Technical Implementation
+                        </h5>
+                        <p class="font-montserrat text-grey-800 text-xs">
+                          Uses HTML &lt;details&gt; element with consistent
+                          spacing classes for accessibility and trauma-informed
+                          design.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <!-- Mobile-First Spacing Demonstration -->
+            <div>
+              <h3
+                class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4"
+              >
+                Mobile-First Spacing Strategy
+              </h3>
+              <div class="space-y-6">
+                <div
+                  class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4 sm:p-6 lg:p-8"
+                >
+                  <div class="space-y-4 sm:space-y-6">
+                    <h4
+                      class="font-playfair font-bold text-base sm:text-lg text-chrysocolla-green"
+                    >
+                      Responsive Text & Spacing
+                    </h4>
+                    <p
+                      class="font-montserrat text-grey-800 text-sm sm:text-base"
+                    >
+                      This content demonstrates mobile-first responsive spacing.
+                      Text and spacing scale appropriately for comfort on all
+                      devices.
+                    </p>
+                    <div class="flex sm:flex-col md:flex-row gap-4 sm:gap-6">
+                      <button
+                        class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm"
+                      >
+                        Mobile-Optimized Button
+                      </button>
+                      <button
+                        class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-2 px-4 sm:py-1.5 sm:px-3 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-base sm:text-sm"
+                      >
+                        Secondary Action
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="bg-grey-900 text-grey-100 p-4 rounded-lg text-sm overflow-x-auto"
+                >
+                  <pre><code>/* Mobile-first responsive spacing */
+&lt;div class="p-4 sm:p-6 lg:p-8"&gt;
+  &lt;div class="space-y-4 sm:space-y-6"&gt;
+    &lt;button class="py-3 px-6 sm:py-2 sm:px-4 text-base sm:text-sm"&gt;
+      Mobile-Optimized
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Practical Trauma-Informed Spacing Examples -->
+      <section aria-labelledby="practical-examples-heading">
+        <h2
+          id="practical-examples-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Practical Trauma-Informed Spacing Examples
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-12">
+          <p class="font-montserrat text-grey-800 text-body">
+            Real-world examples showing how our spacing system creates safe, accessible, and calming user experiences in learning environments.
+          </p>
+
+          <!-- Learning Content Card Example -->
+          <div>
+            <h3 class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-6">
+              Learning Content Cards
+            </h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <!-- Example -->
+              <div>
+                <h4 class="font-montserrat font-medium text-sm text-grey-800 mb-4">Trauma-Informed Implementation</h4>
+                <div class="bg-selenite-white-50 border border-grey-200 rounded-lg overflow-hidden">
+                  <!-- Card Header with generous padding -->
+                  <div class="bg-gradient-to-r from-chrysocolla-green-50 to-azurite-blue-50 p-6">
+                    <div class="flex items-start justify-between">
+                      <div>
+                        <h5 class="font-playfair font-bold text-lg text-azurite-blue-900 mb-2">
+                          Understanding Trauma Responses
+                        </h5>
+                        <p class="font-montserrat text-sm text-azurite-blue-800">
+                          Module 1 • 15 minutes
+                        </p>
+                      </div>
+                      <div class="bg-selenite-white-50 rounded-full p-2">
+                        <svg class="w-5 h-5 text-chrysocolla-green" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Card Content with breathing space -->
+                  <div class="p-6">
+                    <div class="space-y-6">
+                      <p class="font-montserrat text-grey-800 text-sm leading-relaxed">
+                        Learn about common trauma responses and how they affect learning. This module provides essential foundation knowledge in a supportive environment.
+                      </p>
+                      
+                      <!-- Progress indicator with comfortable spacing -->
+                      <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                          <span class="font-montserrat text-xs text-grey-600">Progress</span>
+                          <span class="font-montserrat text-xs text-chrysocolla-green-700 font-medium">Complete</span>
+                        </div>
+                        <div class="w-full bg-grey-200 rounded-full h-2">
+                          <div class="bg-chrysocolla-green h-2 rounded-full w-full transition-all duration-500"></div>
+                        </div>
+                      </div>
+                      
+                      <!-- Action area with clear separation -->
+                      <div class="pt-4 border-t border-grey-200">
+                        <div class="flex flex-col sm:flex-row gap-3">
+                          <button class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm flex-1">
+                            Review Content
+                          </button>
+                          <button class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-2 px-4 sm:py-1.5 sm:px-3 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-base sm:text-sm">
+                            View Certificate
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Spacing Analysis -->
+              <div>
+                <h4 class="font-montserrat font-medium text-sm text-grey-800 mb-4">Spacing Analysis</h4>
+                <div class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6">
+                  <div class="space-y-4">
+                    <div class="flex items-start space-x-3">
+                      <div class="h-3 w-3 bg-chrysocolla-green rounded-full mt-1 flex-shrink-0"></div>
+                      <div>
+                        <p class="font-montserrat text-azurite-blue-800 text-sm">
+                          <strong>Header padding (24px):</strong> Creates comfortable breathing room around title and status
+                        </p>
+                      </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                      <div class="h-3 w-3 bg-azurite-blue rounded-full mt-1 flex-shrink-0"></div>
+                      <div>
+                        <p class="font-montserrat text-azurite-blue-800 text-sm">
+                          <strong>Content spacing (24px):</strong> Prevents cognitive overwhelm with generous gaps between sections
+                        </p>
+                      </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                      <div class="h-3 w-3 bg-rhodochrosite-rose rounded-full mt-1 flex-shrink-0"></div>
+                      <div>
+                        <p class="font-montserrat text-azurite-blue-800 text-sm">
+                          <strong>Action separation (16px + border):</strong> Clear visual distinction for primary actions
+                        </p>
+                      </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                      <div class="h-3 w-3 bg-sunstone-orange rounded-full mt-1 flex-shrink-0"></div>
+                      <div>
+                        <p class="font-montserrat text-azurite-blue-800 text-sm">
+                          <strong>Button gaps (12px):</strong> Prevents accidental taps while maintaining visual connection
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Safe Form Layout Example -->
+          <div>
+            <h3 class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-6">
+              Safe Form Layout
+            </h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <!-- Form Example -->
+              <div>
+                <h4 class="font-montserrat font-medium text-sm text-grey-800 mb-4">Personal Information Form</h4>
+                <form class="bg-selenite-white-50 border border-grey-200 rounded-lg p-6">
+                  <!-- Form Header with supportive messaging -->
+                  <div class="mb-8">
+                    <h5 class="font-playfair font-bold text-lg text-chrysocolla-green mb-3">
+                      Share What Feels Comfortable
+                    </h5>
+                    <p class="font-montserrat text-sm text-grey-700 mb-4">
+                      We only collect information necessary for your learning experience. You can update or remove this information at any time.
+                    </p>
+                    <div class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-3">
+                      <p class="font-montserrat text-xs text-azurite-blue-800">
+                        🔒 All information is encrypted and stored securely
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <!-- Form Fields with trauma-informed spacing -->
+                  <div class="space-y-6">
+                    <div>
+                      <label class="font-montserrat font-medium text-sm text-grey-800 block mb-2">
+                        Preferred Name
+                      </label>
+                      <input
+                        type="text"
+                        class="border border-grey-200 bg-selenite-white-50 p-3 rounded-md w-full focus:border-azurite-blue-300 focus:ring-2 focus:ring-azurite-blue-100 transition-all duration-300"
+                        placeholder="What would you like us to call you?"
+                      />
+                      <p class="font-montserrat text-xs text-grey-600 mt-1">
+                        This can be different from your legal name
+                      </p>
+                    </div>
+                    
+                    <div>
+                      <label class="font-montserrat font-medium text-sm text-grey-800 block mb-2">
+                        Learning Goals (Optional)
+                      </label>
+                      <textarea
+                        class="border border-grey-200 bg-selenite-white-50 p-3 rounded-md w-full focus:border-azurite-blue-300 focus:ring-2 focus:ring-azurite-blue-100 transition-all duration-300"
+                        rows="4"
+                        placeholder="What do you hope to learn or achieve? This helps us personalize your experience."
+                      ></textarea>
+                      <p class="font-montserrat text-xs text-grey-600 mt-1">
+                        You can skip this and add it later
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <!-- Action area with clear choices -->
+                  <div class="mt-8 pt-6 border-t border-grey-200">
+                    <div class="flex flex-col sm:flex-row gap-4">
+                      <button
+                        type="submit"
+                        class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm flex-1"
+                      >
+                        Save and Continue
+                      </button>
+                      <button
+                        type="button"
+                        class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-2 px-4 sm:py-1.5 sm:px-3 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-base sm:text-sm"
+                      >
+                        Skip for Now
+                      </button>
+                    </div>
+                    <p class="font-montserrat text-xs text-grey-600 mt-3 text-center">
+                      You can always come back to complete this later
+                    </p>
+                  </div>
+                </form>
+              </div>
+              
+              <!-- Form Spacing Guidelines -->
+              <div>
+                <h4 class="font-montserrat font-medium text-sm text-grey-800 mb-4">Trauma-Informed Form Spacing</h4>
+                <div class="space-y-6">
+                  <div class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4">
+                    <h5 class="font-montserrat font-semibold text-sm text-chrysocolla-green-800 mb-3">Trust-Building Elements</h5>
+                    <ul class="space-y-2">
+                      <li class="font-montserrat text-xs text-grey-800">
+                        • <strong>Header space (32px):</strong> Clear separation from form content
+                      </li>
+                      <li class="font-montserrat text-xs text-grey-800">
+                        • <strong>Security notice:</strong> Visible reassurance about data protection
+                      </li>
+                      <li class="font-montserrat text-xs text-grey-800">
+                        • <strong>Supportive messaging:</strong> Reduces anxiety about sharing information
+                      </li>
+                    </ul>
+                  </div>
+                  
+                  <div class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4">
+                    <h5 class="font-montserrat font-semibold text-sm text-chrysocolla-green-800 mb-3">Field Spacing Strategy</h5>
+                    <ul class="space-y-2">
+                      <li class="font-montserrat text-xs text-grey-800">
+                        • <strong>Between fields (24px):</strong> Prevents rushing through form
+                      </li>
+                      <li class="font-montserrat text-xs text-grey-800">
+                        • <strong>Label to input (8px):</strong> Clear association without cramping
+                      </li>
+                      <li class="font-montserrat text-xs text-grey-800">
+                        • <strong>Help text (4px):</strong> Close connection to related field
+                      </li>
+                    </ul>
+                  </div>
+                  
+                  <div class="bg-selenite-white-50 border border-grey-200 rounded-lg p-4">
+                    <h5 class="font-montserrat font-semibold text-sm text-chrysocolla-green-800 mb-3">Choice Architecture</h5>
+                    <ul class="space-y-2">
+                      <li class="font-montserrat text-xs text-grey-800">
+                        • <strong>Action separation (24px + border):</strong> Clear decision boundary
+                      </li>
+                      <li class="font-montserrat text-xs text-grey-800">
+                        • <strong>Button gaps (16px):</strong> Prevents accidental submission
+                      </li>
+                      <li class="font-montserrat text-xs text-grey-800">
+                        • <strong>Reassurance text:</strong> Reduces commitment anxiety
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Implementation Checklist -->
+          <div class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6">
+            <h3 class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900 mb-4">
+              Pre-Launch Spacing Checklist
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-montserrat font-semibold text-sm text-azurite-blue-800 mb-3">Essential Spacing Checks</h4>
+                <div class="space-y-2">
+                  <label class="flex items-start space-x-3 cursor-pointer">
+                    <input type="checkbox" class="mt-1 text-chrysocolla-green focus:ring-azurite-blue-200 rounded">
+                    <span class="font-montserrat text-xs text-azurite-blue-800">Touch targets are minimum 44x44px</span>
+                  </label>
+                  <label class="flex items-start space-x-3 cursor-pointer">
+                    <input type="checkbox" class="mt-1 text-chrysocolla-green focus:ring-azurite-blue-200 rounded">
+                    <span class="font-montserrat text-xs text-azurite-blue-800">Form fields have 24px vertical spacing</span>
+                  </label>
+                  <label class="flex items-start space-x-3 cursor-pointer">
+                    <input type="checkbox" class="mt-1 text-chrysocolla-green focus:ring-azurite-blue-200 rounded">
+                    <span class="font-montserrat text-xs text-azurite-blue-800">Content sections have breathing room (32px+)</span>
+                  </label>
+                  <label class="flex items-start space-x-3 cursor-pointer">
+                    <input type="checkbox" class="mt-1 text-chrysocolla-green focus:ring-azurite-blue-200 rounded">
+                    <span class="font-montserrat text-xs text-azurite-blue-800">Actions are clearly separated from content</span>
+                  </label>
+                </div>
+              </div>
+              <div>
+                <h4 class="font-montserrat font-semibold text-sm text-azurite-blue-800 mb-3">Trauma-Informed Considerations</h4>
+                <div class="space-y-2">
+                  <label class="flex items-start space-x-3 cursor-pointer">
+                    <input type="checkbox" class="mt-1 text-chrysocolla-green focus:ring-azurite-blue-200 rounded">
+                    <span class="font-montserrat text-xs text-azurite-blue-800">Exit options are always visible and accessible</span>
+                  </label>
+                  <label class="flex items-start space-x-3 cursor-pointer">
+                    <input type="checkbox" class="mt-1 text-chrysocolla-green focus:ring-azurite-blue-200 rounded">
+                    <span class="font-montserrat text-xs text-azurite-blue-800">Content doesn't feel cramped or overwhelming</span>
+                  </label>
+                  <label class="flex items-start space-x-3 cursor-pointer">
+                    <input type="checkbox" class="mt-1 text-chrysocolla-green focus:ring-azurite-blue-200 rounded">
+                    <span class="font-montserrat text-xs text-azurite-blue-800">Users have clear choices and control</span>
+                  </label>
+                  <label class="flex items-start space-x-3 cursor-pointer">
+                    <input type="checkbox" class="mt-1 text-chrysocolla-green focus:ring-azurite-blue-200 rounded">
+                    <span class="font-montserrat text-xs text-azurite-blue-800">Responsive spacing works across all devices</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Structure -->
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab Logomark"
+          class="h-6"
+        />
+      </div>
+    </footer>
+  </body>
+</html>

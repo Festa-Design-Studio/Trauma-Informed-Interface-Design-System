@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Course System Components - Trauma-Informed Interface</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Safe Space Button -->
+    <div class="safe-space-button fixed bottom-6 right-6 z-50">
+      <button
+        id="emergencySafeSpace"
+        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-lg sm:text-base"
+        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+      >
+        Exit to Safe Space ✕
+      </button>
+    </div>
+
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/index.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Main
+          </a>
+        </nav>
+      </div>
+
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Course System Components
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          Comprehensive organism-level components for the trauma-informed UX
+          certification platform learning experience.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md shadow-soft p-2"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="/src/components/atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+            >Atomic Structure</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">
+          Course System Components
+        </li>
+      </ol>
+    </nav>
+
+    <main class="max-w-4xl mx-auto space-y-16">
+      <!-- Course System Overview -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          id="overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Course System Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            Our course system components support trauma-informed learning by
+            providing clear progress tracking, gentle visual feedback, and user
+            control over the learning experience. Each component prioritizes
+            emotional safety while maintaining clear educational structure.
+          </p>
+
+          <!-- Feature Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div
+              class="bg-selenite-white-50 p-6 rounded-lg border border-grey-200"
+            >
+              <h3
+                class="font-montserrat font-medium text-chrysocolla-green-800 mb-3"
+              >
+                Self-Paced Learning
+              </h3>
+              <p class="font-montserrat text-grey-800 text-sm">
+                All components support learner autonomy with no time pressure
+                and clear break options.
+              </p>
+            </div>
+            <div
+              class="bg-selenite-white-50 p-6 rounded-lg border border-grey-200"
+            >
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+              >
+                Clear Expectations
+              </h3>
+              <p class="font-montserrat text-grey-800 text-sm">
+                Content previews and module descriptions eliminate uncertainty
+                about learning activities.
+              </p>
+            </div>
+            <div
+              class="bg-selenite-white-50 p-6 rounded-lg border border-grey-200"
+            >
+              <h3
+                class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-3"
+              >
+                Gentle Progress Tracking
+              </h3>
+              <p class="font-montserrat text-grey-800 text-sm">
+                Progress indicators celebrate achievement without creating
+                pressure or judgment.
+              </p>
+            </div>
+            <div
+              class="bg-selenite-white-50 p-6 rounded-lg border border-grey-200"
+            >
+              <h3
+                class="font-montserrat font-medium text-sunstone-orange-800 mb-3"
+              >
+                Visual Hierarchy
+              </h3>
+              <p class="font-montserrat text-grey-800 text-sm">
+                Clear visual distinction between course types and learning
+                states supports orientation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Course Card Component -->
+      <section aria-labelledby="core-course-heading">
+        <h2
+          id="core-course-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          1. Core Course Card
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Core course cards present foundational learning opportunities with
+            clear content previews and invitational language that reduces
+            anxiety about course content.
+          </p>
+
+          <!-- Component Example -->
+          <div class="max-w-md mx-auto">
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md group hover:shadow-gentle transition-shadow duration-300"
+            >
+              <!-- Card Header -->
+              <div class="p-5 border-b border-grey-200">
+                <div class="flex items-center justify-between mb-2">
+                  <span
+                    class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-azurite-blue-50 text-azurite-blue-800 border border-azurite-blue-100"
+                  >
+                    Core Course
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-chrysocolla-green-100 text-chrysocolla-green-800"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-3.5 w-3.5 mr-1"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                    Available
+                  </span>
+                </div>
+                <h3
+                  class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
+                >
+                  Introduction to Trauma-Informed Design
+                </h3>
+                <p class="font-montserrat text-small text-grey-600">
+                  Foundational principles for safe digital experiences
+                </p>
+              </div>
+              
+              <!-- Card Body -->
+              <div class="p-5 space-y-4">
+                <p class="font-montserrat text-body text-grey-800">
+                  This foundational course introduces trauma-informed design
+                  principles and their importance in creating safe, inclusive, and
+                  empowering user experiences.
+                </p>
+                
+                <ul class="space-y-2">
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Why Trauma-Informed Design Matters</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Principles of Trauma-Informed Care in Design</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Creating Safe Digital Environments</span>
+                  </li>
+                </ul>
+
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                  >
+                    Foundational
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                  >
+                    6 modules
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                  >
+                    Self-paced
+                  </span>
+                </div>
+              </div>
+              
+              <!-- Card Footer -->
+              <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                <div class="flex flex-col space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-montserrat text-small text-grey-700">Course access</span>
+                    <span class="font-montserrat font-medium text-small text-azurite-blue-900">1 year</span>
+                  </div>
+                  <button
+                    class="w-full bg-chrysocolla-green text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-700 text-small disabled:opacity-70 disabled:cursor-not-allowed"
+                  >
+                    Explore Course
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trauma-Informed Features -->
+          <div
+            class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6"
+          >
+            <h3 class="font-montserrat font-medium text-azurite-blue-800 mb-4">
+              Trauma-Informed Design Features
+            </h3>
+            <ul class="space-y-2 text-sm">
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                <span class="font-montserrat text-azurite-blue-700">
+                  Gentle color transitions on hover provide predictability
+                </span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                <span class="font-montserrat text-azurite-blue-700">
+                  Content previews reduce anxiety about course material
+                </span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                <span class="font-montserrat text-azurite-blue-700">
+                  "Explore" language is invitational rather than demanding
+                </span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                <span class="font-montserrat text-azurite-blue-700">
+                  Consistent structure creates predictable interactions
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Code Example -->
+          <details class="bg-grey-50 rounded p-4">
+            <summary
+              class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+            >
+              View Implementation Code
+            </summary>
+            <pre
+              class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+            ><code>&lt;div class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft p-lg hover:shadow transition-all duration-300 group"&gt;
+  &lt;div class="w-full h-1 bg-azurite-blue-100 rounded-t-md group-hover:bg-azurite-blue-300 transition-all duration-300 mb-lg"&gt;&lt;/div&gt;
+  
+  &lt;div class="mb-sm"&gt;
+    &lt;span class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-azurite-blue-50 text-azurite-blue-800 border border-azurite-blue-100"&gt;Core Course&lt;/span&gt;
+  &lt;/div&gt;
+  
+  &lt;h3 class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"&gt;
+    Course Title
+  &lt;/h3&gt;
+  
+  &lt;!-- Additional content... --&gt;
+&lt;/div&gt;</code></pre>
+          </details>
+        </div>
+      </section>
+
+      <!-- Module Card Component -->
+      <section aria-labelledby="module-card-heading">
+        <h2
+          id="module-card-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          2. Module Card Component
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Module cards provide clear structure within courses, with numbered
+            organization and content previews that help learners understand what
+            to expect from each learning unit.
+          </p>
+
+          <!-- Component Example -->
+          <div class="max-w-md mx-auto">
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md group hover:shadow-gentle transition-shadow duration-300"
+            >
+              <!-- Card Header -->
+              <div class="p-5 border-b border-grey-200">
+                <div class="flex items-center justify-between mb-2">
+                  <span
+                    class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-chrysocolla-green-50 text-chrysocolla-green-800 border border-chrysocolla-green-100"
+                  >
+                    Module 1
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-azurite-blue-100 text-azurite-blue-800"
+                  >
+                    <div class="w-2 h-2 mr-1.5 relative">
+                      <div
+                        class="absolute inset-0 rounded-full border border-azurite-blue-400"
+                      ></div>
+                      <div
+                        class="absolute inset-0.5 rounded-full bg-azurite-blue-500"
+                        style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%)"
+                      ></div>
+                    </div>
+                    In Progress
+                  </span>
+                </div>
+                <h3
+                  class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
+                >
+                  What is Trauma?
+                </h3>
+                <p class="font-montserrat text-small text-grey-600">
+                  Understanding trauma definitions and types
+                </p>
+              </div>
+              
+              <!-- Card Body -->
+              <div class="p-5 space-y-4">
+                <p class="font-montserrat text-body text-grey-800">
+                  This module explores definitions and types of trauma, prevalence
+                  in different populations, and addresses common myths and
+                  misconceptions.
+                </p>
+                
+                <div>
+                  <p class="font-montserrat font-medium text-grey-700 mb-2">
+                    Module includes:
+                  </p>
+                  <ul class="space-y-2">
+                    <li class="flex items-start">
+                      <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span class="font-montserrat text-small text-grey-800">Video lesson (15 min)</span>
+                    </li>
+                    <li class="flex items-start">
+                      <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span class="font-montserrat text-small text-grey-800">Interactive exercise</span>
+                    </li>
+                    <li class="flex items-start">
+                      <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span class="font-montserrat text-small text-grey-800">Reflection questions</span>
+                    </li>
+                    <li class="flex items-start">
+                      <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span class="font-montserrat text-small text-grey-800">Additional resources</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              
+              <!-- Card Footer -->
+              <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                <div class="flex items-center justify-between">
+                  <span class="font-montserrat text-small text-grey-700">Progress: 50% complete</span>
+                  <button
+                    class="bg-chrysocolla-green text-selenite-white-50 font-medium py-xs px-sm rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-700 text-small"
+                  >
+                    Continue Learning
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Status Variations -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Module Status Variations
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- Completed Status -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-md p-md"
+              >
+                <div class="flex items-center">
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-chrysocolla-green-100 text-chrysocolla-green-800"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-3.5 w-3.5 mr-1"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                    Completed
+                  </span>
+                </div>
+              </div>
+
+              <!-- In Progress Status -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-md p-md"
+              >
+                <div class="flex items-center">
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-azurite-blue-100 text-azurite-blue-800"
+                  >
+                    <div class="w-2 h-2 mr-1.5 relative">
+                      <div
+                        class="absolute inset-0 rounded-full border border-azurite-blue-400"
+                      ></div>
+                      <div
+                        class="absolute inset-0.5 rounded-full bg-azurite-blue-500"
+                        style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%)"
+                      ></div>
+                    </div>
+                    In Progress
+                  </span>
+                </div>
+              </div>
+
+              <!-- Not Started Status -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-md p-md"
+              >
+                <div class="flex items-center">
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-grey-200 text-grey-700"
+                  >
+                    <div
+                      class="w-2 h-2 mr-1.5 rounded-full border border-grey-400"
+                    ></div>
+                    Ready to Begin
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trauma-Informed Features -->
+          <div
+            class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-lg p-6"
+          >
+            <h3
+              class="font-montserrat font-medium text-chrysocolla-green-800 mb-4"
+            >
+              Trauma-Informed Design Features
+            </h3>
+            <ul class="space-y-2 text-sm">
+              <li class="flex items-start">
+                <span class="text-azurite-blue mr-2 mt-0.5">✓</span>
+                <span class="font-montserrat text-chrysocolla-green-700">
+                  Clear module numbering provides predictability and orientation
+                </span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-azurite-blue mr-2 mt-0.5">✓</span>
+                <span class="font-montserrat text-chrysocolla-green-700">
+                  Content preview reduces uncertainty about learning activities
+                </span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-azurite-blue mr-2 mt-0.5">✓</span>
+                <span class="font-montserrat text-chrysocolla-green-700">
+                  Supportive language emphasizes progress over completion
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Progress Tracker Component -->
+      <section aria-labelledby="progress-tracker-heading">
+        <h2
+          id="progress-tracker-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          3. Progress Tracker Component
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            The progress tracker celebrates learner achievements while
+            maintaining a supportive, non-pressuring approach to completion. It
+            emphasizes self-paced learning and validates taking breaks.
+          </p>
+
+          <!-- Component Example -->
+          <div class="max-w-2xl mx-auto">
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg p-lg mb-lg"
+            >
+              <div class="flex justify-between items-center mb-md">
+                <h3 class="font-montserrat font-medium text-azurite-blue-900">
+                  Your Course Progress
+                </h3>
+                <span
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-chrysocolla-green-100 text-chrysocolla-green-800"
+                >
+                  42% Complete
+                </span>
+              </div>
+
+              <!-- Overall Progress Bar -->
+              <div class="mb-lg">
+                <div class="h-2 bg-grey-200 rounded-full overflow-hidden">
+                  <div
+                    class="h-full bg-chrysocolla-green rounded-full"
+                    style="width: 42%"
+                  ></div>
+                </div>
+                <p class="font-montserrat text-caption text-grey-600 mt-xs">
+                  3 of 7 modules completed - You're making steady progress!
+                </p>
+              </div>
+
+              <!-- Module Progress Cards -->
+              <div class="space-y-md">
+                <!-- Module 1 - Completed -->
+                <div
+                  class="bg-selenite-white-100 border border-grey-200 rounded-md p-md"
+                >
+                  <div class="flex justify-between items-center mb-xs">
+                    <h4 class="font-montserrat font-medium text-grey-800">
+                      Module 1: Understanding Empathy
+                    </h4>
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-chrysocolla-green-100 text-chrysocolla-green-800"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-3.5 w-3.5 mr-1"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M5 13l4 4L19 7"
+                        />
+                      </svg>
+                      Completed
+                    </span>
+                  </div>
+                  <div class="h-1 bg-grey-200 rounded-full overflow-hidden">
+                    <div
+                      class="h-full bg-chrysocolla-green rounded-full"
+                      style="width: 100%"
+                    ></div>
+                  </div>
+                </div>
+
+                <!-- Module 2 - In Progress -->
+                <div
+                  class="bg-selenite-white-100 border border-grey-200 rounded-md p-md"
+                >
+                  <div class="flex justify-between items-center mb-xs">
+                    <h4 class="font-montserrat font-medium text-grey-800">
+                      Module 2: The Science of Empathy
+                    </h4>
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-azurite-blue-100 text-azurite-blue-800"
+                    >
+                      <div class="w-2 h-2 mr-1.5 relative">
+                        <div
+                          class="absolute inset-0 rounded-full border border-azurite-blue-400"
+                        ></div>
+                        <div
+                          class="absolute inset-0.5 rounded-full bg-azurite-blue-500"
+                          style="
+                            clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+                          "
+                        ></div>
+                      </div>
+                      In Progress
+                    </span>
+                  </div>
+                  <div class="h-1 bg-grey-200 rounded-full overflow-hidden">
+                    <div
+                      class="h-full bg-azurite-blue-600 rounded-full"
+                      style="width: 60%"
+                    ></div>
+                  </div>
+                  <div class="flex justify-between items-center mt-xs">
+                    <span class="font-montserrat text-caption text-grey-600"
+                      >3 of 5 lessons completed</span
+                    >
+                    <a
+                      href="#"
+                      class="font-montserrat text-caption text-azurite-blue-600 hover:text-azurite-blue-700"
+                    >
+                      Continue
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Module 3 - Not Started -->
+                <div
+                  class="bg-selenite-white-100 border border-grey-200 rounded-md p-md"
+                >
+                  <div class="flex justify-between items-center mb-xs">
+                    <h4 class="font-montserrat font-medium text-grey-800">
+                      Module 3: Designing with Empathy
+                    </h4>
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-grey-200 text-grey-700"
+                    >
+                      <div
+                        class="w-2 h-2 mr-1.5 rounded-full border border-grey-400"
+                      ></div>
+                      Ready to Begin
+                    </span>
+                  </div>
+                  <div class="h-1 bg-grey-200 rounded-full overflow-hidden">
+                    <div
+                      class="h-full bg-grey-400 rounded-full"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Encouraging Message -->
+              <div class="mt-lg pt-lg border-t border-grey-200">
+                <div class="bg-chrysocolla-green-50 rounded-md p-md">
+                  <p class="font-montserrat text-small text-grey-800">
+                    <span class="font-medium">Friendly reminder:</span> Learning
+                    at your own pace is important. There's no rush to complete
+                    the course, and you can take breaks whenever needed.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trauma-Informed Features -->
+          <div
+            class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-lg p-6"
+          >
+            <h3
+              class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-4"
+            >
+              Trauma-Informed Design Features
+            </h3>
+            <ul class="space-y-2 text-sm">
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                <span class="font-montserrat text-rhodochrosite-rose-700">
+                  Progress tracking without judgment or time pressure
+                </span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                <span class="font-montserrat text-rhodochrosite-rose-700">
+                  Explicit validation for taking breaks and self-paced learning
+                </span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                <span class="font-montserrat text-rhodochrosite-rose-700">
+                  Celebrates progress made rather than focusing on remaining
+                  work
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Specialization Course Card Component -->
+      <section aria-labelledby="specialization-course-heading">
+        <h2
+          id="specialization-course-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          4. Specialization Course Card
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Specialization course cards distinguish advanced learning paths with
+            clear prerequisite information and rhodochrosite color coding to
+            differentiate from core courses.
+          </p>
+
+          <!-- Component Example -->
+          <div class="max-w-md mx-auto">
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft max-w-md group hover:shadow-gentle transition-shadow duration-300"
+            >
+              <!-- Card Header -->
+              <div class="p-5 border-b border-grey-200">
+                <div class="flex items-center justify-between mb-2">
+                  <span
+                    class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-rhodochrosite-rose-50 text-rhodochrosite-rose-800 border border-rhodochrosite-rose-100"
+                  >
+                    UX Research Specialization
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-sunstone-orange-100 text-sunstone-orange-800"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-3.5 w-3.5 mr-1"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
+                    </svg>
+                    Prerequisites Required
+                  </span>
+                </div>
+                <h3
+                  class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
+                >
+                  Trauma-Informed Interviewing & Observation
+                </h3>
+                <p class="font-montserrat text-small text-grey-600">
+                  Advanced ethical research techniques
+                </p>
+              </div>
+              
+              <!-- Prerequisites Notice -->
+              <div
+                class="bg-rhodochrosite-rose-50 border-b border-rhodochrosite-rose-200 p-4"
+              >
+                <div class="flex items-center mb-2">
+                  <svg
+                    class="h-4 w-4 text-rhodochrosite-rose mr-2"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L4.732 16.5c-.77.833.192 2.5 1.732 2.5z"
+                    />
+                  </svg>
+                  <span
+                    class="font-montserrat font-medium text-sm text-rhodochrosite-rose-800"
+                  >
+                    Prerequisites Required
+                  </span>
+                </div>
+                <p class="font-montserrat text-small text-rhodochrosite-rose-700">
+                  Complete Introduction to Trauma-Informed Design and Understanding Trauma and Its Effects before enrolling.
+                </p>
+              </div>
+              
+              <!-- Card Body -->
+              <div class="p-5 space-y-4">
+                <p class="font-montserrat text-body text-grey-800">
+                  Learn techniques for conducting interviews and observations with
+                  trauma-affected populations in an ethical, compassionate manner.
+                </p>
+                
+                <ul class="space-y-2">
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Ethical interview techniques</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Compassionate observation methods</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-4 w-4 text-chrysocolla-green-700 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="font-montserrat text-small text-grey-800">Research participant wellbeing</span>
+                  </li>
+                </ul>
+
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                  >
+                    Advanced
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                  >
+                    Research Methods
+                  </span>
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-selenite-white-50 text-grey-700 border border-grey-200"
+                  >
+                    Specialization
+                  </span>
+                </div>
+              </div>
+              
+              <!-- Card Footer -->
+              <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                <div class="flex flex-col space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-montserrat text-small text-grey-700">Course duration</span>
+                    <span class="font-montserrat font-medium text-small text-azurite-blue-900">8 weeks</span>
+                  </div>
+                  <button
+                    class="w-full bg-rhodochrosite-rose text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 text-small disabled:opacity-70 disabled:cursor-not-allowed"
+                  >
+                    View Specialization
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trauma-Informed Features -->
+          <div
+            class="bg-sunstone-orange-50 border border-sunstone-orange-200 rounded-lg p-6"
+          >
+            <h3
+              class="font-montserrat font-medium text-sunstone-orange-800 mb-4"
+            >
+              Trauma-Informed Design Features
+            </h3>
+            <ul class="space-y-2 text-sm">
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                <span class="font-montserrat text-sunstone-orange-700">
+                  Clear color distinction between specialization and core
+                  courses
+                </span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                <span class="font-montserrat text-sunstone-orange-700">
+                  Prerequisites clearly stated to prevent surprises
+                </span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                <span class="font-montserrat text-sunstone-orange-700">
+                  Consistent structure maintains predictable interactions
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Implementation Guidelines -->
+      <section aria-labelledby="guidelines-heading">
+        <h2
+          id="guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- Trauma-Informed Principles -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Trauma-Informed Design Principles
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-4">
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-chrysocolla-green rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Predictable Structure:</span> All
+                    course components follow consistent layouts and interaction
+                    patterns
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-azurite-blue rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Clear Expectations:</span> Content
+                    previews and prerequisites eliminate uncertainty
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-rhodochrosite-rose rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">User Control:</span> Self-paced
+                    learning with break reminders and no time pressure
+                  </p>
+                </div>
+              </div>
+              <div class="space-y-4">
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-sunstone-orange rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Gentle Feedback:</span> Progress
+                    indicators celebrate achievement without creating pressure
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-grey-600 rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Visual Safety:</span> Calming
+                    colors and generous spacing create emotional comfort
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-selenite-white-200 border border-grey-300 rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Supportive Language:</span>
+                    Invitational rather than demanding text throughout
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessibility Implementation -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Accessibility Implementation
+            </h3>
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-100 rounded-md p-6"
+            >
+              <ul class="space-y-3 text-sm">
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                  <span class="font-montserrat text-azurite-blue-800">
+                    All color combinations meet WCAG AA contrast requirements
+                    (4.5:1 minimum)
+                  </span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                  <span class="font-montserrat text-azurite-blue-800">
+                    Progress is communicated through both visual and text
+                    indicators
+                  </span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                  <span class="font-montserrat text-azurite-blue-800">
+                    All interactive elements have proper focus states and
+                    keyboard navigation
+                  </span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                  <span class="font-montserrat text-azurite-blue-800">
+                    Semantic HTML structure supports screen readers and
+                    assistive technology
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Usage Best Practices -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Usage Best Practices
+            </h3>
+            <div class="space-y-6">
+              <div
+                class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-4"
+              >
+                <h4
+                  class="font-montserrat font-medium text-chrysocolla-green-800 mb-2"
+                >
+                  Course Content Organization
+                </h4>
+                <p class="font-montserrat text-sm text-chrysocolla-green-700">
+                  Always provide content previews and clear module descriptions.
+                  Use consistent numbering and maintain predictable structure
+                  across all course materials.
+                </p>
+              </div>
+              <div
+                class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-4"
+              >
+                <h4
+                  class="font-montserrat font-medium text-azurite-blue-800 mb-2"
+                >
+                  Progress Communication
+                </h4>
+                <p class="font-montserrat text-sm text-azurite-blue-700">
+                  Focus on celebrating progress made rather than emphasizing
+                  remaining work. Always include supportive messaging that
+                  validates self-paced learning.
+                </p>
+              </div>
+              <div
+                class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-md p-4"
+              >
+                <h4
+                  class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-2"
+                >
+                  Visual Hierarchy
+                </h4>
+                <p class="font-montserrat text-sm text-rhodochrosite-rose-700">
+                  Use color coding consistently to distinguish course types.
+                  Ensure hover states are gentle and predictable. Maintain
+                  adequate spacing for visual breathing room.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Structure -->
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab Logomark"
+          class="h-6"
+        />
+      </div>
+    </footer>
+
+    <!-- Emergency Safe Space JavaScript and CSS -->
+    <style>
+      /* Safe Mode Styles */
+      .safe-mode {
+        background-color: #fefcfa !important;
+      }
+
+      .safe-mode *,
+      .safe-mode *::before,
+      .safe-mode *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .safe-mode main {
+        max-width: 42rem !important;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .safe-mode h1 {
+        font-size: 1.75rem !important;
+        color: #284251 !important;
+        margin-bottom: 1.5rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode p {
+        font-size: 1.125rem !important;
+        color: #264c52 !important;
+        line-height: 1.8 !important;
+        margin-bottom: 2rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode .safe-space-button button {
+        background-color: #264c52 !important;
+        animation: none !important;
+      }
+
+      .safe-mode .safe-space-button button:hover {
+        background-color: #1e3d42 !important;
+      }
+    </style>
+
+    <script>
+      // Emergency Safe Space Implementation
+      class EmergencySafeSpace {
+        constructor() {
+          this.isActive = localStorage.getItem("safeSpaceActive") === "true";
+          this.init();
+        }
+
+        init() {
+          this.bindEvents();
+          if (this.isActive) {
+            this.activateSafeSpace();
+            this.updateButtonState();
+          }
+        }
+
+        bindEvents() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+
+          emergencyButton.addEventListener("click", () => {
+            if (this.isActive) {
+              this.deactivateSafeSpace();
+            } else {
+              this.activateSafeSpace();
+            }
+          });
+
+          // Emergency activation shortcut (Ctrl/Cmd + Shift + S)
+          document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "S") {
+              e.preventDefault();
+              this.activateSafeSpace();
+            }
+          });
+        }
+
+        activateSafeSpace() {
+          document.body.classList.add("safe-mode");
+          this.isActive = true;
+          localStorage.setItem("safeSpaceActive", "true");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Emergency Safe Space activated. Interface simplified immediately. You are in control."
+          );
+        }
+
+        deactivateSafeSpace() {
+          document.body.classList.remove("safe-mode");
+          this.isActive = false;
+          localStorage.setItem("safeSpaceActive", "false");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Safe Space deactivated. Full interface restored."
+          );
+        }
+
+        updateButtonState() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+          if (this.isActive) {
+            emergencyButton.textContent = "✓ Safe Space Active";
+          } else {
+            emergencyButton.textContent = "Exit to Safe Space ✕";
+          }
+        }
+
+        announceStateChange(message) {
+          // Create screen reader announcement
+          const announcement = document.createElement("div");
+          announcement.setAttribute("aria-live", "assertive");
+          announcement.setAttribute("aria-atomic", "true");
+          announcement.className = "sr-only";
+          announcement.textContent = message;
+          document.body.appendChild(announcement);
+
+          // Remove announcement after 2 seconds
+          setTimeout(() => {
+            if (document.body.contains(announcement)) {
+              document.body.removeChild(announcement);
+            }
+          }, 2000);
+        }
+      }
+
+      // Initialize Emergency Safe Space
+      document.addEventListener("DOMContentLoaded", () => {
+        new EmergencySafeSpace();
+      });
+    </script>
+  </body>
+</html>

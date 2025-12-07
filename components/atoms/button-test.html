@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Button System Test Page - Trauma-Informed Interface</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Alpine.js for interactivity -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="/src/js/button-components.js"></script>
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Exit Button (Fixed Position) -->
+    <div class="fixed bottom-4 right-4 z-50" x-data="emergencyExit({ exitUrl: 'https://www.google.com' })">
+      <div x-data="{ hover: false }" class="relative">
+        <button
+          @mouseenter="hover = true"
+          @mouseleave="hover = false"
+          @focus="hover = true"
+          @blur="hover = false"
+          @click="exit()"
+          class="bg-rhodochrosite-rose-600 hover:bg-rhodochrosite-rose-700 text-selenite-white-50 transition-all duration-300 flex items-center space-x-2 rounded-md shadow-soft px-md py-sm focus:ring-2 focus:ring-rhodochrosite-rose-300 focus:outline-none"
+          aria-label="Emergency exit - Click to leave immediately"
+        >
+          <!-- Static X icon (always visible) -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+              clip-rule="evenodd"
+            />
+          </svg>
+          <span>Emergency Exit</span>
+          <!-- Right-side arrow that slides in on hover -->
+          <svg
+            x-show="hover"
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0 transform translate-x-1"
+            x-transition:enter-end="opacity-100 transform translate-x-0"
+            class="h-5 w-5"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+          >
+            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+        <!-- Tooltip -->
+        <div
+          x-show="hover"
+          x-transition:enter="transition ease-out duration-300"
+          x-transition:enter-start="opacity-0 transform -translate-y-2"
+          x-transition:enter-end="opacity-100 transform translate-y-0"
+          class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap"
+        >
+          Click to exit immediately
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="max-w-6xl mx-auto mb-8">
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/components/atoms/buttons.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Button System
+          </a>
+        </nav>
+      </div>
+      <div class="max-w-xl">
+        <h1 class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4">
+          Button System Test Page
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4">
+          Interactive demonstration of all button types with their dynamic Alpine.js functionality, 
+          hover states, tooltips, and responsive behaviors.
+        </p>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto space-y-16">
+      <!-- Primary Buttons Section -->
+      <section aria-labelledby="primary-heading" class="bg-selenite-white-100 rounded-lg p-8">
+        <h2 id="primary-heading" class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6">
+          Primary Buttons
+        </h2>
+        <p class="font-montserrat text-grey-700 text-body mb-8">
+          Main action buttons with hover arrows and tooltips.
+        </p>
+
+        <div class="space-y-8">
+          <!-- Small Primary -->
+          <div class="space-y-4">
+            <h3 class="font-montserrat font-semibold text-h4-mobile">Small (sm)</h3>
+            <div class="flex flex-wrap gap-4" x-data="buttonDemo">
+              <div x-data="primaryButton({ size: 'sm', label: 'Continue', tooltip: 'Proceed to next step', onClick: handlePrimaryClick })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="hover = true"
+                  @blur="hover = false"
+                  @click="primaryAction()"
+                  class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 hover:scale-[1.02] active:bg-chrysocolla-green-700 active:scale-[0.98] text-selenite-white-50 rounded-md shadow-soft transition-all duration-300 flex items-center justify-center space-x-2 px-sm py-xs text-small min-h-[44px] min-w-[44px]"
+                  aria-label="Primary action - Continue to next section"
+                >
+                  <span x-text="label"></span>
+                  <!-- Right arrow on hover -->
+                  <svg
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-1"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-4 w-4"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                </button>
+                <!-- Tooltip -->
+                <div
+                  x-show="hover"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Medium Primary (Default) -->
+          <div class="space-y-4">
+            <h3 class="font-montserrat font-semibold text-h4-mobile">Medium (md) - Default</h3>
+            <div class="flex flex-wrap gap-4" x-data="buttonDemo">
+              <div x-data="primaryButton({ size: 'md', label: 'Continue Learning', tooltip: 'Click to proceed', onClick: handlePrimaryClick })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="hover = true"
+                  @blur="hover = false"
+                  @click="primaryAction()"
+                  class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 hover:scale-[1.02] active:bg-chrysocolla-green-700 active:scale-[0.98] text-selenite-white-50 rounded-md shadow-soft transition-all duration-300 flex items-center justify-center space-x-2 px-md py-sm text-base min-h-[44px]"
+                  aria-label="Primary action - Continue to next section"
+                >
+                  <span x-text="label"></span>
+                  <svg
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-1"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-5 w-5"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                </button>
+                <div
+                  x-show="hover"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Large Primary -->
+          <div class="space-y-4">
+            <h3 class="font-montserrat font-semibold text-h4-mobile">Large (lg)</h3>
+            <div class="flex flex-wrap gap-4" x-data="buttonDemo">
+              <div x-data="primaryButton({ size: 'lg', label: 'Continue Learning', tooltip: 'Proceed to next module', onClick: handlePrimaryClick })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="hover = true"
+                  @blur="hover = false"
+                  @click="primaryAction()"
+                  class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 hover:scale-[1.02] active:bg-chrysocolla-green-700 active:scale-[0.98] text-selenite-white-50 rounded-md shadow-soft transition-all duration-300 flex items-center justify-center space-x-2 px-lg py-md text-h4-mobile md:text-h4-tablet lg:text-h4-desktop min-h-[52px]"
+                  aria-label="Primary action - Continue to next section"
+                >
+                  <span x-text="label"></span>
+                  <svg
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-1"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-6 w-6"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                </button>
+                <div
+                  x-show="hover"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Extra Large Primary -->
+          <div class="space-y-4">
+            <h3 class="font-montserrat font-semibold text-h4-mobile">Extra Large (xl)</h3>
+            <div class="flex flex-wrap gap-4" x-data="buttonDemo">
+              <div x-data="primaryButton({ size: 'xl', label: 'Continue Learning', tooltip: 'Start your journey', onClick: handlePrimaryClick })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="hover = true"
+                  @blur="hover = false"
+                  @click="primaryAction()"
+                  class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 hover:scale-[1.02] active:bg-chrysocolla-green-700 active:scale-[0.98] text-selenite-white-50 rounded-md shadow-soft transition-all duration-300 flex items-center justify-center space-x-2 px-xl py-lg text-h3-mobile md:text-h3-tablet lg:text-h3-desktop min-h-[60px]"
+                  aria-label="Primary action - Continue to next section"
+                >
+                  <span x-text="label"></span>
+                  <svg
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-1"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-7 w-7"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                </button>
+                <div
+                  x-show="hover"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full Width Primary -->
+          <div class="space-y-4">
+            <h3 class="font-montserrat font-semibold text-h4-mobile">Full Width</h3>
+            <div x-data="buttonDemo">
+              <div x-data="primaryButton({ size: 'md', fullWidth: true, label: 'Get Started', tooltip: 'Begin your learning journey', onClick: handlePrimaryClick })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="hover = true"
+                  @blur="hover = false"
+                  @click="primaryAction()"
+                  class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 hover:scale-[1.02] active:bg-chrysocolla-green-700 active:scale-[0.98] text-selenite-white-50 rounded-md shadow-soft transition-all duration-300 flex items-center justify-center space-x-2 px-md py-sm text-base min-h-[44px] w-full"
+                  aria-label="Primary action - Get started"
+                >
+                  <span x-text="label"></span>
+                  <svg
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-1"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-5 w-5"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                </button>
+                <div
+                  x-show="hover"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Secondary Buttons Section -->
+      <section aria-labelledby="secondary-heading" class="bg-selenite-white-100 rounded-lg p-8">
+        <h2 id="secondary-heading" class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6">
+          Secondary Buttons
+        </h2>
+        <p class="font-montserrat text-grey-700 text-body mb-8">
+          Alternative action buttons with outline style and hover backgrounds.
+        </p>
+
+        <div class="space-y-8">
+          <!-- Small Secondary -->
+          <div class="space-y-4">
+            <h3 class="font-montserrat font-semibold text-h4-mobile">Small (sm)</h3>
+            <div class="flex flex-wrap gap-4" x-data="buttonDemo">
+              <div x-data="secondaryButton({ size: 'sm', label: 'Browse', tooltip: 'See other options', onClick: handleSecondaryClick })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="focused = true"
+                  @blur="focused = false"
+                  @click="secondaryAction()"
+                  class="border-2 border-chrysocolla-green text-chrysocolla-green rounded-md transition-all duration-300 flex items-center justify-center space-x-2 px-sm py-xs text-small min-h-[44px] min-w-[44px] hover:scale-[1.02] hover:bg-chrysocolla-green-50 active:bg-chrysocolla-green-100 active:scale-[0.98]"
+                  :class="{ 'bg-chrysocolla-green-50': hover || focused }"
+                  aria-label="Secondary action - Browse options"
+                >
+                  <span x-text="label"></span>
+                  <svg
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-1"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-4 w-4"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                </button>
+                <div
+                  x-show="hover || focused"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Medium Secondary (Default) -->
+          <div class="space-y-4">
+            <h3 class="font-montserrat font-semibold text-h4-mobile">Medium (md) - Default</h3>
+            <div class="flex flex-wrap gap-4" x-data="buttonDemo">
+              <div x-data="secondaryButton({ size: 'md', label: 'Browse Options', tooltip: 'Alternative option available', onClick: handleSecondaryClick })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="focused = true"
+                  @blur="focused = false"
+                  @click="secondaryAction()"
+                  class="border-2 border-chrysocolla-green text-chrysocolla-green rounded-md transition-all duration-300 flex items-center justify-center space-x-2 px-md py-sm text-base min-h-[44px] hover:scale-[1.02] hover:bg-chrysocolla-green-50 active:bg-chrysocolla-green-100 active:scale-[0.98]"
+                  :class="{ 'bg-chrysocolla-green-50': hover || focused }"
+                  aria-label="Secondary action button"
+                >
+                  <span x-text="label"></span>
+                  <svg
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-1"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-5 w-5"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                </button>
+                <div
+                  x-show="hover || focused"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Large Secondary -->
+          <div class="space-y-4">
+            <h3 class="font-montserrat font-semibold text-h4-mobile">Large (lg)</h3>
+            <div class="flex flex-wrap gap-4" x-data="buttonDemo">
+              <div x-data="secondaryButton({ size: 'lg', label: 'Save for Later', tooltip: 'Save your progress', onClick: handleSecondaryClick })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="focused = true"
+                  @blur="focused = false"
+                  @click="secondaryAction()"
+                  class="border-2 border-chrysocolla-green text-chrysocolla-green rounded-md transition-all duration-300 flex items-center justify-center space-x-2 px-lg py-md text-h4-mobile md:text-h4-tablet lg:text-h4-desktop min-h-[52px] hover:scale-[1.02] hover:bg-chrysocolla-green-50 active:bg-chrysocolla-green-100 active:scale-[0.98]"
+                  :class="{ 'bg-chrysocolla-green-50': hover || focused }"
+                  aria-label="Secondary action button"
+                >
+                  <span x-text="label"></span>
+                  <svg
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-1"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-6 w-6"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                </button>
+                <div
+                  x-show="hover || focused"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Extra Large Secondary -->
+          <div class="space-y-4">
+            <h3 class="font-montserrat font-semibold text-h4-mobile">Extra Large (xl)</h3>
+            <div class="flex flex-wrap gap-4" x-data="buttonDemo">
+              <div x-data="secondaryButton({ size: 'xl', label: 'Preview Changes', tooltip: 'See preview before saving', onClick: handleSecondaryClick })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="focused = true"
+                  @blur="focused = false"
+                  @click="secondaryAction()"
+                  class="border-2 border-chrysocolla-green text-chrysocolla-green rounded-md transition-all duration-300 flex items-center justify-center space-x-2 px-xl py-lg text-h3-mobile md:text-h3-tablet lg:text-h3-desktop min-h-[60px] hover:scale-[1.02] hover:bg-chrysocolla-green-50 active:bg-chrysocolla-green-100 active:scale-[0.98]"
+                  :class="{ 'bg-chrysocolla-green-50': hover || focused }"
+                  aria-label="Secondary action button"
+                >
+                  <span x-text="label"></span>
+                  <svg
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-1"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-7 w-7"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                </button>
+                <div
+                  x-show="hover || focused"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full Width Secondary -->
+          <div class="space-y-4">
+            <h3 class="font-montserrat font-semibold text-h4-mobile">Full Width</h3>
+            <div x-data="buttonDemo">
+              <div x-data="secondaryButton({ size: 'md', fullWidth: true, label: 'Save Draft', tooltip: 'Save without submitting', onClick: handleSecondaryClick })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="focused = true"
+                  @blur="focused = false"
+                  @click="secondaryAction()"
+                  class="border-2 border-chrysocolla-green text-chrysocolla-green rounded-md transition-all duration-300 flex items-center justify-center space-x-2 px-md py-sm text-base min-h-[44px] w-full hover:scale-[1.02]"
+                  :class="{ 'bg-chrysocolla-green-50': hover || focused, 'opacity-75 cursor-wait': processing, 'border-chrysocolla-green-300': processing }"
+                  :disabled="processing"
+                  aria-label="Secondary action button"
+                >
+                  <svg x-show="processing" class="animate-pulse h-4 w-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                    <circle cx="10" cy="10" r="2"></circle>
+                  </svg>
+                  <span x-text="label"></span>
+                  <svg
+                    x-show="hover && !processing"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-1"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-5 w-5"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                </button>
+                <div
+                  x-show="(hover || focused) && !processing"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tertiary Buttons Section -->
+      <section aria-labelledby="tertiary-heading" class="bg-selenite-white-100 rounded-lg p-8">
+        <h2 id="tertiary-heading" class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6">
+          Tertiary Buttons
+        </h2>
+        <p class="font-montserrat text-grey-700 text-body mb-8">
+          Minimal text-only buttons for optional actions and skip functionality.
+        </p>
+
+        <div class="space-y-8">
+          <!-- Small Tertiary -->
+          <div class="space-y-4">
+            <h3 class="font-montserrat font-semibold text-h4-mobile">Small (sm)</h3>
+            <div class="flex flex-wrap gap-4" x-data="buttonDemo">
+              <div x-data="tertiaryButton({ size: 'sm', label: 'Skip', tooltip: 'Skip this step', onClick: handleTertiaryClick })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="focused = true"
+                  @blur="focused = false"
+                  @click="tertiaryAction()"
+                  class="text-chrysocolla-green underline underline-offset-2 transition-all duration-300 flex items-center justify-center space-x-2 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-400 focus:ring-opacity-50 rounded-sm px-sm py-xs text-small min-h-[44px] min-w-[44px]"
+                  :class="{ 'text-chrysocolla-green-600': hover || focused, 'opacity-75': confirming, 'transform translate-x-0.5': hover }"
+                  :disabled="confirming"
+                  aria-label="Optional action button"
+                >
+                  <!-- Left-side skip arrow -->
+                  <svg 
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-[-0.25rem]"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-4 w-4" 
+                    viewBox="0 0 20 20" 
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                  <span x-show="confirming" class="text-xs opacity-75 mr-1">Confirm?</span>
+                  <span x-text="confirming ? confirmLabel : label"></span>
+                </button>
+                <div
+                  x-show="(hover || focused) && !confirming"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Medium Tertiary (Default) -->
+          <div class="space-y-4">
+            <h3 class="font-montserrat font-semibold text-h4-mobile">Medium (md) - Default</h3>
+            <div class="flex flex-wrap gap-4" x-data="buttonDemo">
+              <div x-data="tertiaryButton({ size: 'md', label: 'Learn More', tooltip: 'Optional action available', onClick: handleTertiaryClick })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="focused = true"
+                  @blur="focused = false"
+                  @click="tertiaryAction()"
+                  class="text-chrysocolla-green underline underline-offset-2 transition-all duration-300 flex items-center justify-center space-x-2 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-400 focus:ring-opacity-50 rounded-sm px-md py-sm text-base min-h-[44px]"
+                  :class="{ 'text-chrysocolla-green-600': hover || focused, 'opacity-75': confirming, 'transform translate-x-0.5': hover }"
+                  :disabled="confirming"
+                  aria-label="Optional action button"
+                >
+                  <svg 
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-[-0.25rem]"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-5 w-5" 
+                    viewBox="0 0 20 20" 
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                  <span x-show="confirming" class="text-xs opacity-75 mr-1">Confirm?</span>
+                  <span x-text="confirming ? confirmLabel : label"></span>
+                </button>
+                <div
+                  x-show="(hover || focused) && !confirming"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Large Tertiary -->
+          <div class="space-y-4">
+            <h3 class="font-montserrat font-semibold text-h4-mobile">Large (lg)</h3>
+            <div class="flex flex-wrap gap-4" x-data="buttonDemo">
+              <div x-data="tertiaryButton({ size: 'lg', label: 'Skip This Section', tooltip: 'Continue without completing', onClick: handleTertiaryClick })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="focused = true"
+                  @blur="focused = false"
+                  @click="tertiaryAction()"
+                  class="text-chrysocolla-green underline underline-offset-2 transition-all duration-300 flex items-center justify-center space-x-2 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-400 focus:ring-opacity-50 rounded-sm px-lg py-md text-h4-mobile md:text-h4-tablet lg:text-h4-desktop min-h-[52px]"
+                  :class="{ 'text-chrysocolla-green-600': hover || focused, 'opacity-75': confirming, 'transform translate-x-0.5': hover }"
+                  :disabled="confirming"
+                  aria-label="Optional action button"
+                >
+                  <svg 
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-[-0.25rem]"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-6 w-6" 
+                    viewBox="0 0 20 20" 
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                  <span x-show="confirming" class="text-xs opacity-75 mr-1">Confirm?</span>
+                  <span x-text="confirming ? confirmLabel : label"></span>
+                </button>
+                <div
+                  x-show="(hover || focused) && !confirming"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Extra Large Tertiary -->
+          <div class="space-y-4">
+            <h3 class="font-montserrat font-semibold text-h4-mobile">Extra Large (xl)</h3>
+            <div class="flex flex-wrap gap-4" x-data="buttonDemo">
+              <div x-data="tertiaryButton({ size: 'xl', label: 'Maybe Later', tooltip: 'Return to this later', onClick: handleTertiaryClick })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="focused = true"
+                  @blur="focused = false"
+                  @click="tertiaryAction()"
+                  class="text-chrysocolla-green underline underline-offset-2 transition-all duration-300 flex items-center justify-center space-x-2 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-400 focus:ring-opacity-50 rounded-sm px-xl py-lg text-h3-mobile md:text-h3-tablet lg:text-h3-desktop min-h-[60px]"
+                  :class="{ 'text-chrysocolla-green-600': hover || focused, 'opacity-75': confirming, 'transform translate-x-0.5': hover }"
+                  :disabled="confirming"
+                  aria-label="Optional action button"
+                >
+                  <svg 
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-[-0.25rem]"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-7 w-7" 
+                    viewBox="0 0 20 20" 
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                  <span x-show="confirming" class="text-xs opacity-75 mr-1">Confirm?</span>
+                  <span x-text="confirming ? confirmLabel : label"></span>
+                </button>
+                <div
+                  x-show="(hover || focused) && !confirming"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full Width Tertiary -->
+          <div class="space-y-4">
+            <h3 class="font-montserrat font-semibold text-h4-mobile">Full Width</h3>
+            <div x-data="buttonDemo">
+              <div x-data="tertiaryButton({ size: 'md', fullWidth: true, label: 'Skip Tutorial', tooltip: 'Continue without tutorial', onClick: handleTertiaryClick })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="focused = true"
+                  @blur="focused = false"
+                  @click="tertiaryAction()"
+                  class="text-chrysocolla-green underline underline-offset-2 transition-all duration-300 flex items-center justify-center space-x-2 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-400 focus:ring-opacity-50 rounded-sm px-md py-sm text-base min-h-[44px] w-full"
+                  :class="{ 'text-chrysocolla-green-600': hover || focused, 'opacity-75': confirming, 'transform translate-x-0.5': hover }"
+                  :disabled="confirming"
+                  aria-label="Optional action button"
+                >
+                  <svg 
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-[-0.25rem]"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-5 w-5" 
+                    viewBox="0 0 20 20" 
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                  <span x-show="confirming" class="text-xs opacity-75 mr-1">Confirm?</span>
+                  <span x-text="confirming ? confirmLabel : label"></span>
+                </button>
+                <div
+                  x-show="(hover || focused) && !confirming"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tertiary with Confirmation -->
+          <div class="space-y-4">
+            <h3 class="font-montserrat font-semibold text-h4-mobile">With Confirmation</h3>
+            <div class="flex flex-wrap gap-4" x-data="buttonDemo">
+              <div x-data="tertiaryButton({ size: 'md', label: 'Clear All', confirmLabel: 'Click to confirm', tooltip: 'Remove all data', requiresConfirmation: true, onClick: handleTertiaryClick })" class="relative">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="focused = true"
+                  @blur="focused = false"
+                  @click="tertiaryAction()"
+                  class="text-chrysocolla-green underline underline-offset-2 transition-all duration-300 flex items-center justify-center space-x-2 focus:outline-none focus:ring-2 focus:ring-chrysocolla-green-400 focus:ring-opacity-50 rounded-sm px-md py-sm text-base min-h-[44px]"
+                  :class="{ 'text-chrysocolla-green-600': hover || focused, 'opacity-75': confirming, 'transform translate-x-0.5': hover }"
+                  :disabled="confirming"
+                  aria-label="Optional action button"
+                >
+                  <svg 
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-[-0.25rem]"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-5 w-5" 
+                    viewBox="0 0 20 20" 
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                  <span x-show="confirming" class="text-xs opacity-75 mr-1">Confirm?</span>
+                  <span x-text="confirming ? confirmLabel : label"></span>
+                </button>
+                <div
+                  x-show="(hover || focused) && !confirming"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                >
+                  <span x-text="tooltip"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Emergency Exit Button Variations -->
+      <section aria-labelledby="emergency-heading" class="bg-selenite-white-100 rounded-lg p-8">
+        <h2 id="emergency-heading" class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6">
+          Emergency Exit Button Variations
+        </h2>
+        <p class="font-montserrat text-grey-700 text-body mb-8">
+          Different sizes and positions of the emergency exit button.
+        </p>
+
+        <div class="space-y-8">
+          <!-- Small Emergency Exit -->
+          <div class="space-y-4">
+            <h3 class="font-montserrat font-semibold text-h4-mobile">Small (sm)</h3>
+            <div x-data="emergencyExit({ size: 'sm', exitUrl: 'https://www.google.com' })">
+              <div x-data="{ hover: false }" class="relative inline-block">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="hover = true"
+                  @blur="hover = false"
+                  @click="exit()"
+                  class="bg-rhodochrosite-rose hover:bg-rhodochrosite-rose-600 text-selenite-white-50 transition-all duration-300 flex items-center space-x-2 rounded-md shadow-soft px-sm py-xs text-small"
+                  aria-label="Emergency exit - Click to leave immediately"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-4 w-4"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  <span class="hidden sm:inline">Exit</span>
+                  <svg
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-1"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-4 w-4"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                </button>
+                <div
+                  x-show="hover"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap"
+                >
+                  Click to exit immediately
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Large Emergency Exit -->
+          <div class="space-y-4">
+            <h3 class="font-montserrat font-semibold text-h4-mobile">Large (lg)</h3>
+            <div x-data="emergencyExit({ size: 'lg', exitUrl: 'https://www.google.com' })">
+              <div x-data="{ hover: false }" class="relative inline-block">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="hover = true"
+                  @blur="hover = false"
+                  @click="exit()"
+                  class="bg-rhodochrosite-rose hover:bg-rhodochrosite-rose-600 text-selenite-white-50 transition-all duration-300 flex items-center space-x-2 rounded-md shadow-soft px-lg py-md text-h4-mobile md:text-h4-tablet lg:text-h4-desktop"
+                  aria-label="Emergency exit - Click to leave immediately"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-6 w-6"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  <span>Emergency Exit</span>
+                  <svg
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-1"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-6 w-6"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                </button>
+                <div
+                  x-show="hover"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap"
+                >
+                  Click to exit immediately
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Extra Large Emergency Exit -->
+          <div class="space-y-4">
+            <h3 class="font-montserrat font-semibold text-h4-mobile">Extra Large (xl)</h3>
+            <div x-data="emergencyExit({ size: 'xl', exitUrl: 'https://www.google.com' })">
+              <div x-data="{ hover: false }" class="relative inline-block">
+                <button
+                  @mouseenter="hover = true"
+                  @mouseleave="hover = false"
+                  @focus="hover = true"
+                  @blur="hover = false"
+                  @click="exit()"
+                  class="bg-rhodochrosite-rose hover:bg-rhodochrosite-rose-600 text-selenite-white-50 transition-all duration-300 flex items-center space-x-2 rounded-md shadow-soft px-xl py-lg text-h3-mobile md:text-h3-tablet lg:text-h3-desktop"
+                  aria-label="Emergency exit - Click to leave immediately"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-7 w-7"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  <span>Emergency Exit</span>
+                  <svg
+                    x-show="hover"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 transform translate-x-1"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    class="h-7 w-7"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                </button>
+                <div
+                  x-show="hover"
+                  x-transition:enter="transition ease-out duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-y-2"
+                  x-transition:enter-end="opacity-100 transform translate-y-0"
+                  class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap"
+                >
+                  Click to exit immediately
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-16 text-center text-grey-600 text-body">
+      <p class="mb-4">
+        This is a test page demonstrating all button types with their interactive features.
+      </p>
+      <p>
+        View the button documentation at 
+        <a href="/src/components/atoms/buttons.html" class="text-azurite-blue-600 underline">
+          Button System Documentation
+        </a>
+      </p>
+    </footer>
+  </body>
+</html>

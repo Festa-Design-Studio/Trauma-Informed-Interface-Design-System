@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dr. G's Lab - Trauma-Informed Design Certification</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/output.css" />
+    <meta
+      name="description"
+      content="Dr. G's Lab offers trauma-informed design certification courses for UX professionals seeking to create safer, more inclusive digital experiences."
+    />
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen">
+    <!-- Emergency Safe Space Button -->
+    <div class="safe-space-button fixed bottom-4 right-4 z-50">
+      <button
+        id="emergencySafeSpace"
+        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-lg sm:text-base"
+        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+      >
+        Exit to Safe Space ✕
+      </button>
+    </div>
+
+    <!-- Header Navigation (from header-navigation.html - Default Header Navigation - Public View) -->
+    <header class="header-navigation" role="banner">
+      <!-- Skip to content link for accessibility -->
+      <a
+        href="#main-content"
+        class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-chrysocolla-green text-selenite-white-50 px-4 py-2 rounded-md"
+      >
+        Skip to main content
+      </a>
+
+      <div class="bg-selenite-white-50 border-b border-grey-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-16 lg:h-20">
+            <!-- Logo and Brand -->
+            <div class="flex items-center">
+              <a href="/" class="flex items-center space-x-3 group">
+                <img
+                  src="/src/assets/dgl-logomark.svg"
+                  alt=""
+                  class="h-8 w-8 lg:h-10 lg:w-10"
+                />
+                <span
+                  class="font-playfair font-bold text-h4-mobile lg:text-h4-desktop text-azurite-blue-900 group-hover:text-azurite-blue-700 transition-colors duration-300"
+                >
+                  Dr. G's Lab
+                </span>
+              </a>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav
+              class="hidden lg:flex items-center space-x-8"
+              aria-label="Main navigation"
+            >
+              <a
+                href="/courses"
+                class="font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 border-b-2 border-transparent hover:border-chrysocolla-green-900 pb-1 transition-all duration-300"
+              >
+                Courses
+              </a>
+              <a
+                href="/about"
+                class="font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 border-b-2 border-transparent hover:border-chrysocolla-green-900 pb-1 transition-all duration-300"
+              >
+                About
+              </a>
+              <a
+                href="/resources"
+                class="font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 border-b-2 border-transparent hover:border-chrysocolla-green-900 pb-1 transition-all duration-300"
+              >
+                Resources
+              </a>
+              <a
+                href="/support"
+                class="font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 border-b-2 border-transparent hover:border-chrysocolla-green-900 pb-1 transition-all duration-300"
+              >
+                Support
+              </a>
+            </nav>
+
+            <!-- Desktop Actions -->
+            <div class="hidden lg:flex items-center space-x-4">
+              <a
+                href="/signin"
+                class="font-montserrat font-medium text-body text-azurite-blue-700 hover:text-azurite-blue-900 transition-colors duration-300"
+              >
+                Sign In
+              </a>
+              <a
+                href="/enroll"
+                class="bg-chrysocolla-green text-selenite-white-50 font-medium py-2 px-4 sm:py-1.5 sm:px-3 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 text-sm"
+              >
+                Start Learning
+              </a>
+            </div>
+
+            <!-- Mobile/Tablet Menu Button -->
+            <button
+              type="button"
+              class="lg:hidden inline-flex items-center justify-center p-2 rounded-md text-grey-700 hover:text-grey-900 hover:bg-grey-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-azurite-blue-300 transition-all duration-300"
+              aria-expanded="false"
+              aria-controls="mobile-menu"
+              id="mobile-menu-button"
+            >
+              <span class="sr-only">Open main menu</span>
+              <!-- Hamburger icon -->
+              <svg
+                class="h-6 w-6 menu-open-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+              <!-- Close icon -->
+              <svg
+                class="h-6 w-6 menu-close-icon hidden"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile/Tablet Navigation Panel -->
+        <div class="lg:hidden hidden" id="mobile-menu">
+          <div
+            class="bg-selenite-white-50 border-t border-grey-200 px-4 pt-4 pb-6 space-y-1"
+          >
+            <nav class="space-y-1" aria-label="Mobile navigation">
+              <a
+                href="/courses"
+                class="block font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+              >
+                Courses
+              </a>
+              <a
+                href="/about"
+                class="block font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+              >
+                About
+              </a>
+              <a
+                href="/resources"
+                class="block font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+              >
+                Resources
+              </a>
+              <a
+                href="/support"
+                class="block font-montserrat font-medium text-body text-grey-800 hover:text-chrysocolla-green-900 hover:bg-selenite-white-100 px-3 py-2 rounded-md transition-all duration-300"
+              >
+                Support
+              </a>
+            </nav>
+
+            <div class="pt-4 pb-2 border-t border-grey-200">
+              <div class="flex flex-col space-y-3">
+                <a
+                  href="/signin"
+                  class="font-montserrat font-medium text-body text-azurite-blue-700 hover:text-azurite-blue-900 px-3 py-2 transition-colors duration-300"
+                >
+                  Sign In
+                </a>
+                <a
+                  href="/enroll"
+                  class="bg-chrysocolla-green text-selenite-white-50 font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 text-center"
+                >
+                  Start Learning
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section
+        class="bg-gradient-to-tr from-chrysocolla-green-50 via-selenite-white-50 to-azurite-blue-50 py-16 md:py-24"
+      >
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center"
+          >
+            <div class="space-y-6 md:space-y-8">
+              <h1
+                class="font-playfair font-bold text-h1-mobile md:text-h1-tablet lg:text-h1-desktop text-azurite-blue-900 leading-tight"
+              >
+                Create Safer Digital Experiences with Trauma-Informed Design
+              </h1>
+              <p
+                class="font-montserrat text-body text-grey-800 leading-relaxed max-w-xl"
+              >
+                Join our certification program designed for UX professionals
+                seeking to enhance their practice through a trauma-informed
+                lens, creating more inclusive, empathetic, and ethical digital
+                experiences.
+              </p>
+              <div
+                class="flex flex-col space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4 pt-4"
+              >
+                <!-- Primary Button - Full width on mobile for accessibility -->
+                <button
+                  class="w-full sm:w-auto bg-chrysocolla-green text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-lg sm:text-base"
+                >
+                  Explore Courses
+                </button>
+                <!-- Secondary Button - Full width on mobile for accessibility -->
+                <button
+                  class="w-full sm:w-auto border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-3 px-6 sm:py-2.5 sm:px-5 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-lg sm:text-base"
+                >
+                  Learn More
+                </button>
+              </div>
+            </div>
+            <div class="relative hidden lg:block">
+              <div
+                class="aspect-w-4 aspect-h-3 bg-selenite-white-100 rounded-lg shadow-soft overflow-hidden hero-image"
+              >
+                <img
+                  src="/src/assets/hero-image.jpg"
+                  alt="Students learning trauma-informed design principles"
+                  class="object-cover w-full h-full"
+                />
+              </div>
+              <div
+                class="absolute -bottom-4 -left-4 bg-selenite-white-50 p-4 rounded-lg shadow-soft border border-grey-200 max-w-xs"
+              >
+                <div class="flex items-center space-x-3">
+                  <div class="h-2 w-2 bg-chrysocolla-green rounded-full"></div>
+                  <p
+                    class="font-montserrat text-small font-medium text-grey-800"
+                  >
+                    Self-paced, accessible learning for all experience levels
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Course Section -->
+      <section class="py-16 md:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl mx-auto text-center mb-12 md:mb-16">
+            <h2
+              class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-chrysocolla-green mb-4"
+            >
+              Our Certification Courses
+            </h2>
+            <p class="font-montserrat text-body text-grey-800 leading-relaxed">
+              Begin your journey with our core curriculum and advance to
+              specialized tracks that align with your professional goals.
+            </p>
+          </div>
+
+          <!-- Core Courses Grid -->
+          <div class="mb-12">
+            <div
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-4"
+            >
+              <!-- Core Course Card 1 -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft p-lg hover:shadow transition-all duration-300 group"
+              >
+                <!-- Safe hover indicator - Atom -->
+                <div
+                  class="w-full h-1 bg-azurite-blue-100 rounded-t-md group-hover:bg-azurite-blue-300 transition-all duration-300"
+                ></div>
+
+                <!-- Course level indicator - Atom (badge) -->
+                <div class="mb-sm">
+                  <span
+                    class="bg-azurite-blue-50 text-azurite-blue-600 px-sm py-xs rounded-md text-caption"
+                  >
+                    Core Course
+                  </span>
+                </div>
+
+                <!-- Course title - Atom (heading) -->
+                <h3
+                  class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"
+                >
+                  Introduction to Trauma-Informed Design
+                </h3>
+
+                <!-- Course description - Atom (body text) -->
+                <p
+                  class="font-montserrat text-grey-800 text-body mb-lg line-clamp-3"
+                >
+                  This foundational course introduces trauma-informed design
+                  principles and their importance in creating safe, inclusive,
+                  and empowering user experiences.
+                </p>
+
+                <!-- Course modules preview - Molecule (list group) -->
+                <div class="mb-lg">
+                  <p
+                    class="font-montserrat font-medium text-grey-700 text-small mb-xs"
+                  >
+                    Course Modules:
+                  </p>
+                  <ul class="space-y-xs">
+                    <li
+                      class="font-montserrat text-small text-grey-600 flex items-start"
+                    >
+                      <span class="text-chrysocolla-green mr-xs mt-0.5">•</span>
+                      <span>Why Trauma-Informed Design Matters</span>
+                    </li>
+                    <li
+                      class="font-montserrat text-small text-grey-600 flex items-start"
+                    >
+                      <span class="text-chrysocolla-green mr-xs mt-0.5">•</span>
+                      <span>Principles of Trauma-Informed Care in Design</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Action button - Molecule (card footer with button) -->
+                <div class="mt-lg pt-md border-t border-grey-200">
+                  <a
+                    href="/courses/intro-trauma-informed-design"
+                    class="inline-block bg-chrysocolla-green text-selenite-white-50 px-md py-sm rounded-md hover:bg-chrysocolla-green-600 transition-all duration-300 text-center w-full"
+                  >
+                    Explore Course
+                  </a>
+                </div>
+              </div>
+
+              <!-- Core Course Card 2 -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft p-lg hover:shadow transition-all duration-300 group"
+              >
+                <div
+                  class="w-full h-1 bg-azurite-blue-100 rounded-t-md group-hover:bg-azurite-blue-300 transition-all duration-300"
+                ></div>
+                <div class="mb-sm">
+                  <span
+                    class="bg-azurite-blue-50 text-azurite-blue-600 px-sm py-xs rounded-md text-caption"
+                  >
+                    Core Course
+                  </span>
+                </div>
+                <h3
+                  class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"
+                >
+                  Understanding Trauma and Its Effects
+                </h3>
+                <p
+                  class="font-montserrat text-grey-800 text-body mb-lg line-clamp-3"
+                >
+                  Explore the science of trauma, how it affects the brain and
+                  behavior, and why understanding these effects is essential for
+                  trauma-informed research and design.
+                </p>
+                <div class="mb-lg">
+                  <p
+                    class="font-montserrat font-medium text-grey-700 text-small mb-xs"
+                  >
+                    Course Modules:
+                  </p>
+                  <ul class="space-y-xs">
+                    <li
+                      class="font-montserrat text-small text-grey-600 flex items-start"
+                    >
+                      <span class="text-chrysocolla-green mr-xs mt-0.5">•</span>
+                      <span>What is Trauma?</span>
+                    </li>
+                    <li
+                      class="font-montserrat text-small text-grey-600 flex items-start"
+                    >
+                      <span class="text-chrysocolla-green mr-xs mt-0.5">•</span>
+                      <span>The Neuroscience of Trauma</span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="mt-lg pt-md border-t border-grey-200">
+                  <a
+                    href="/courses/understanding-trauma"
+                    class="inline-block bg-chrysocolla-green text-selenite-white-50 px-md py-sm rounded-md hover:bg-chrysocolla-green-600 transition-all duration-300 text-center w-full"
+                  >
+                    Explore Course
+                  </a>
+                </div>
+              </div>
+
+              <!-- Core Course Card 3 -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft p-lg hover:shadow transition-all duration-300 group"
+              >
+                <div
+                  class="w-full h-1 bg-azurite-blue-100 rounded-t-md group-hover:bg-azurite-blue-300 transition-all duration-300"
+                ></div>
+                <div class="mb-sm">
+                  <span
+                    class="bg-azurite-blue-50 text-azurite-blue-600 px-sm py-xs rounded-md text-caption"
+                  >
+                    Core Course
+                  </span>
+                </div>
+                <h3
+                  class="font-playfair font-bold text-azurite-blue-900 text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"
+                >
+                  Research Methods in Trauma-Informed Design
+                </h3>
+                <p
+                  class="font-montserrat text-grey-800 text-body mb-lg line-clamp-3"
+                >
+                  Learn ethical, compassionate research methodologies for
+                  conducting user research with trauma-affected populations.
+                </p>
+                <div class="mb-lg">
+                  <p
+                    class="font-montserrat font-medium text-grey-700 text-small mb-xs"
+                  >
+                    Course Modules:
+                  </p>
+                  <ul class="space-y-xs">
+                    <li
+                      class="font-montserrat text-small text-grey-600 flex items-start"
+                    >
+                      <span class="text-chrysocolla-green mr-xs mt-0.5">•</span>
+                      <span
+                        >Ethical Foundations of Trauma-Informed Research</span
+                      >
+                    </li>
+                    <li
+                      class="font-montserrat text-small text-grey-600 flex items-start"
+                    >
+                      <span class="text-chrysocolla-green mr-xs mt-0.5">•</span>
+                      <span>Recruitment & Informed Consent</span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="mt-lg pt-md border-t border-grey-200">
+                  <a
+                    href="/courses/research-methods"
+                    class="inline-block bg-chrysocolla-green text-selenite-white-50 px-md py-sm rounded-md hover:bg-chrysocolla-green-600 transition-all duration-300 text-center w-full"
+                  >
+                    Explore Course
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Course CTA -->
+          <div class="mt-xl text-center">
+            <a
+              href="/courses"
+              class="inline-block border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-3 px-6 sm:py-2.5 sm:px-5 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-base sm:text-sm"
+            >
+              View All Courses
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blog Section -->
+      <section
+        class="py-2xl md:py-[96px] bg-gradient-to-r from-selenite-white-50 to-selenite-white-100"
+      >
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl mx-auto text-center mb-xl">
+            <h2
+              class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-chrysocolla-green mb-lg"
+            >
+              Latest Insights
+            </h2>
+            <p class="font-montserrat text-body text-grey-800 leading-relaxed">
+              Explore articles, case studies, and resources on trauma-informed
+              design practices.
+            </p>
+          </div>
+
+          <!-- Blog Cards Grid -->
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-4"
+          >
+            <!-- Blog Card 1 -->
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow transition-all duration-300 group"
+            >
+              <!-- Blog image with gentle transition - Molecule -->
+              <div
+                class="relative aspect-ratio-16/9 overflow-hidden blog-image"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"
+                  alt="Calm forest lake with mist, symbolizing safe digital spaces"
+                  class="w-full h-full object-cover transform group-hover:scale-105 transition-all duration-300"
+                />
+              </div>
+
+              <!-- Blog content - Collection of molecules -->
+              <div class="p-lg">
+                <!-- Blog category - Atom -->
+                <div class="mb-sm">
+                  <span
+                    class="bg-azurite-blue-50 text-azurite-blue-600 px-sm py-xs rounded-md text-caption"
+                  >
+                    Research & Insights
+                  </span>
+                </div>
+
+                <!-- Blog title - Atom -->
+                <h4
+                  class="font-playfair font-bold text-azurite-blue-900 text-h4-mobile md:text-h4-tablet lg:text-h4-desktop mb-sm"
+                >
+                  Building Trust Through Transparent Design
+                </h4>
+
+                <!-- Blog excerpt - Atom -->
+                <p
+                  class="font-montserrat text-grey-800 text-body mb-md line-clamp-3"
+                >
+                  Explore how transparency in design processes can help create
+                  more trustworthy digital experiences for trauma-affected
+                  users.
+                </p>
+
+                <!-- Blog metadata - Molecule -->
+                <div
+                  class="flex items-center justify-between mt-md pt-md border-t border-grey-200"
+                >
+                  <div class="flex items-center">
+                    <img
+                      src="/src/assets/author-avatar-1.jpg"
+                      alt="Dr. Sarah Johnson"
+                      class="h-8 w-8 rounded-full object-cover author-avatar"
+                    />
+                    <span
+                      class="font-montserrat text-small text-grey-600 ml-sm"
+                    >
+                      Dr. Sarah Johnson
+                    </span>
+                  </div>
+                  <span class="font-montserrat text-caption text-grey-500">
+                    June 4, 2025
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Blog Card 2 -->
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow transition-all duration-300 group"
+            >
+              <div
+                class="relative aspect-ratio-16/9 overflow-hidden blog-image"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=800&q=80"
+                  alt="Two people holding hands, representing support and empathy"
+                  class="w-full h-full object-cover"
+                />
+                <!-- Content warning overlay for sensitive topics - Atom -->
+                <div
+                  class="absolute bottom-0 left-0 right-0 bg-rhodochrosite-rose-50 bg-opacity-90 px-sm py-xs"
+                >
+                  <p
+                    class="font-montserrat text-caption text-rhodochrosite-rose"
+                  >
+                    Contains discussion of trauma responses
+                  </p>
+                </div>
+              </div>
+              <div class="p-lg">
+                <div class="mb-sm">
+                  <span
+                    class="bg-azurite-blue-50 text-azurite-blue-600 px-sm py-xs rounded-md text-caption"
+                  >
+                    Case Study
+                  </span>
+                </div>
+                <h4
+                  class="font-playfair font-bold text-azurite-blue-900 text-h4-mobile md:text-h4-tablet lg:text-h4-desktop mb-sm"
+                >
+                  Redesigning Mental Health Support Apps
+                </h4>
+                <p
+                  class="font-montserrat text-grey-800 text-body mb-md line-clamp-3"
+                >
+                  How we applied trauma-informed design principles to create a
+                  more supportive and empowering mental health application.
+                </p>
+                <div
+                  class="flex items-center justify-between mt-md pt-md border-t border-grey-200"
+                >
+                  <div class="flex items-center">
+                    <img
+                      src="/src/assets/author-avatar-2.jpg"
+                      alt="Miguel Hernandez"
+                      class="h-8 w-8 rounded-full object-cover author-avatar"
+                    />
+                    <span
+                      class="font-montserrat text-small text-grey-600 ml-sm"
+                    >
+                      Miguel Hernandez
+                    </span>
+                  </div>
+                  <span class="font-montserrat text-caption text-grey-500">
+                    May 28, 2025
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Blog Card 3 -->
+            <div
+              class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft overflow-hidden hover:shadow transition-all duration-300 group"
+            >
+              <div
+                class="relative aspect-ratio-16/9 overflow-hidden blog-image"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=800&q=80"
+                  alt="Inclusive group of people collaborating, symbolizing community"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-lg">
+                <div class="mb-sm">
+                  <span
+                    class="bg-azurite-blue-50 text-azurite-blue-600 px-sm py-xs rounded-md text-caption"
+                  >
+                    Practical Guide
+                  </span>
+                </div>
+                <h4
+                  class="font-playfair font-bold text-azurite-blue-900 text-h4-mobile md:text-h4-tablet lg:text-h4-desktop mb-sm"
+                >
+                  Inclusive Design Patterns for All Users
+                </h4>
+                <p
+                  class="font-montserrat text-grey-800 text-body mb-md line-clamp-3"
+                >
+                  Practical design patterns that support inclusivity while
+                  maintaining emotional safety for diverse user populations.
+                </p>
+                <div
+                  class="flex items-center justify-between mt-md pt-md border-t border-grey-200"
+                >
+                  <div class="flex items-center">
+                    <img
+                      src="/src/assets/author-avatar-3.jpg"
+                      alt="Aisha Williams"
+                      class="h-8 w-8 rounded-full object-cover author-avatar"
+                    />
+                    <span
+                      class="font-montserrat text-small text-grey-600 ml-sm"
+                    >
+                      Aisha Williams
+                    </span>
+                  </div>
+                  <span class="font-montserrat text-caption text-grey-500">
+                    May 15, 2025
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Blog CTA -->
+          <div class="mt-xl text-center">
+            <a
+              href="/blog"
+              class="inline-block border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-3 px-6 sm:py-2.5 sm:px-5 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-base sm:text-sm"
+            >
+              View All Articles
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (from footer-navigation.html - Public User Footer - Logged Out) -->
+    <footer
+      class="bg-gradient-to-b from-selenite-white-100 to-selenite-white-200 border-t border-grey-200"
+      role="contentinfo"
+      aria-label="Site footer"
+    >
+      <div class="max-w-6xl mx-auto px-4 md:px-8">
+        <div class="py-12">
+          <!-- Main Footer Content -->
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12"
+          >
+            <!-- Learning & Courses -->
+            <nav aria-labelledby="footer-learning-heading">
+              <h3
+                id="footer-learning-heading"
+                class="font-playfair font-bold text-lg text-azurite-blue-900 mb-4"
+              >
+                Learning & Courses
+              </h3>
+              <ul class="space-y-3" role="list">
+                <li>
+                  <a
+                    href="/courses"
+                    class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                  >
+                    Browse All Courses
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/courses/core"
+                    class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                  >
+                    Core Group Courses
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/courses/specializations"
+                    class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                  >
+                    Specialization Tracks
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/certification"
+                    class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                  >
+                    Certification Program
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/sample-lessons"
+                    class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                  >
+                    Free Sample Lessons
+                  </a>
+                </li>
+              </ul>
+            </nav>
+
+            <!-- About & Support -->
+            <nav aria-labelledby="footer-about-heading">
+              <h3
+                id="footer-about-heading"
+                class="font-playfair font-bold text-lg text-azurite-blue-900 mb-4"
+              >
+                About & Support
+              </h3>
+              <ul class="space-y-3" role="list">
+                <li>
+                  <a
+                    href="/about"
+                    class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                  >
+                    About Dr. G's Lab
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/trauma-informed-design"
+                    class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                  >
+                    What is Trauma-Informed Design?
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/faq"
+                    class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                  >
+                    Frequently Asked Questions
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/support"
+                    class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                  >
+                    Get Help & Support
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/accessibility"
+                    class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                  >
+                    Accessibility Statement
+                  </a>
+                </li>
+              </ul>
+            </nav>
+
+            <!-- Resources & Community -->
+            <nav aria-labelledby="footer-resources-heading">
+              <h3
+                id="footer-resources-heading"
+                class="font-playfair font-bold text-lg text-azurite-blue-900 mb-4"
+              >
+                Resources & Community
+              </h3>
+              <ul class="space-y-3" role="list">
+                <li>
+                  <a
+                    href="/blog"
+                    class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                  >
+                    Blog & Insights
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/toolkits"
+                    class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                  >
+                    Free Toolkits
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/case-studies"
+                    class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                  >
+                    Case Studies
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/community"
+                    class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                  >
+                    Community Forum
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/newsletter"
+                    class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                  >
+                    Newsletter Signup
+                  </a>
+                </li>
+              </ul>
+            </nav>
+
+            <!-- Contact & Legal -->
+            <nav aria-labelledby="footer-contact-heading">
+              <h3
+                id="footer-contact-heading"
+                class="font-playfair font-bold text-lg text-azurite-blue-900 mb-4"
+              >
+                Contact & Legal
+              </h3>
+              <ul class="space-y-3" role="list">
+                <li>
+                  <a
+                    href="/contact"
+                    class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                  >
+                    Contact Us
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/privacy"
+                    class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                  >
+                    Privacy Policy
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/terms"
+                    class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                  >
+                    Terms of Service
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/data-protection"
+                    class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                  >
+                    Data Protection
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/compliance"
+                    class="font-montserrat text-sm text-grey-700 hover:text-azurite-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:rounded transition-all duration-300"
+                  >
+                    Compliance & Ethics
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+
+          <!-- Bottom Section -->
+          <div class="mt-12 pt-8 border-t border-grey-300">
+            <div
+              class="flex flex-col lg:flex-row items-start lg:items-center justify-between space-y-6 lg:space-y-0"
+            >
+              <!-- Logo and Brand Statement -->
+              <div class="flex flex-col space-y-4 lg:max-w-md">
+                <div class="flex items-center space-x-3">
+                  <img
+                    src="/src/assets/dgl-logomark.svg"
+                    alt="Dr. G's Lab Logomark"
+                    class="h-8 w-auto"
+                  />
+                  <span
+                    class="font-playfair font-bold text-lg text-azurite-blue-900"
+                  >
+                    Dr. G's Lab
+                  </span>
+                </div>
+                <p
+                  class="font-montserrat text-sm text-grey-600 leading-relaxed"
+                >
+                  Trauma-informed interfaces is a project of Dr. G's Lab in
+                  collaboration with Festa Design Studio. Creating safe,
+                  accessible, and empowering digital experiences.
+                </p>
+              </div>
+
+              <!-- Social Media and External Links -->
+              <div class="flex flex-col space-y-4 social-media-links">
+                <h4 class="font-montserrat font-medium text-sm text-grey-800">
+                  Connect With Us
+                </h4>
+                <div class="flex space-x-4">
+                  <a
+                    href="https://linkedin.com/company/dr-gs-lab"
+                    class="bg-azurite-blue-100 hover:bg-azurite-blue-200 p-2 rounded-md transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300"
+                    aria-label="Follow us on LinkedIn"
+                  >
+                    <svg
+                      class="h-5 w-5 text-azurite-blue-700"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                      />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://twitter.com/drgslab"
+                    class="bg-azurite-blue-100 hover:bg-azurite-blue-200 p-2 rounded-md transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-azurite-blue-300"
+                    aria-label="Follow us on Twitter"
+                  >
+                    <svg
+                      class="h-5 w-5 text-azurite-blue-700"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Copyright and Final Information -->
+            <div
+              class="mt-8 pt-6 border-t border-grey-200 flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+            >
+              <p class="font-montserrat text-sm text-grey-600">
+                © 2025 Dr. G's Lab. All rights reserved.
+              </p>
+              <p class="font-montserrat text-sm text-grey-600">
+                Built with trauma-informed design principles
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Emergency Safe Space JavaScript -->
+    <script>
+      // Emergency Safe Space Implementation
+      class EmergencySafeSpace {
+        constructor() {
+          this.isActive = localStorage.getItem("safeSpaceActive") === "true";
+          this.init();
+        }
+
+        init() {
+          this.bindEvents();
+          if (this.isActive) {
+            this.activateSafeSpace();
+            this.updateButtonState();
+          }
+        }
+
+        bindEvents() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+
+          emergencyButton.addEventListener("click", () => {
+            if (this.isActive) {
+              this.deactivateSafeSpace();
+            } else {
+              this.activateSafeSpace();
+            }
+          });
+
+          // Emergency activation shortcut (Ctrl/Cmd + Shift + S)
+          document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "S") {
+              e.preventDefault();
+              this.activateSafeSpace();
+            }
+          });
+        }
+
+        activateSafeSpace() {
+          this.isActive = true;
+          localStorage.setItem("safeSpaceActive", "true");
+          document.body.classList.add("safe-space-active");
+          this.updateButtonState();
+
+          // Simplified interface changes
+          this.simplifyInterface();
+
+          // Show gentle notification
+          this.showNotification("Safe Space activated. Interface simplified.");
+        }
+
+        deactivateSafeSpace() {
+          this.isActive = false;
+          localStorage.removeItem("safeSpaceActive");
+          document.body.classList.remove("safe-space-active");
+          this.updateButtonState();
+
+          // Restore normal interface
+          this.restoreInterface();
+
+          // Show gentle notification
+          this.showNotification(
+            "Safe Space deactivated. Normal view restored."
+          );
+        }
+
+        updateButtonState() {
+          const button = document.getElementById("emergencySafeSpace");
+          if (this.isActive) {
+            button.classList.add("safe-space-active");
+            button.innerHTML = "Return to Normal View ↩";
+          } else {
+            button.classList.remove("safe-space-active");
+            button.innerHTML = "Exit to Safe Space ✕";
+          }
+        }
+
+        simplifyInterface() {
+          // Hide potentially overwhelming elements
+          const elementsToHide = [
+            ".hero-image",
+            ".blog-image",
+            ".author-avatar",
+            ".decorative-element",
+            ".social-media-links",
+          ];
+
+          elementsToHide.forEach((selector) => {
+            document.querySelectorAll(selector).forEach((el) => {
+              el.style.display = "none";
+            });
+          });
+
+          // Reduce visual complexity
+          document
+            .querySelectorAll(".shadow-gentle, .shadow-soft, .shadow-medium")
+            .forEach((el) => {
+              el.classList.remove(
+                "shadow-gentle",
+                "shadow-soft",
+                "shadow-medium"
+              );
+            });
+
+          // Simplify colors to more muted tones
+          document.querySelectorAll("[class*='bg-gradient']").forEach((el) => {
+            el.className = el.className.replace(
+              /bg-gradient-[^\s]+/g,
+              "bg-selenite-white-50"
+            );
+          });
+        }
+
+        restoreInterface() {
+          // Restore hidden elements
+          const elementsToShow = [
+            ".hero-image",
+            ".blog-image",
+            ".author-avatar",
+            ".decorative-element",
+            ".social-media-links",
+          ];
+
+          elementsToShow.forEach((selector) => {
+            document.querySelectorAll(selector).forEach((el) => {
+              el.style.display = "";
+            });
+          });
+
+          // Reload page to restore all original styles
+          window.location.reload();
+        }
+
+        showNotification(message) {
+          const notification = document.createElement("div");
+          notification.className =
+            "fixed top-4 left-1/2 transform -translate-x-1/2 bg-selenite-white-50 border border-grey-200 rounded-lg px-6 py-4 shadow-gentle z-50 transition-all duration-300";
+          notification.innerHTML = `
+            <p class="font-montserrat text-sm text-grey-800">${message}</p>
+          `;
+
+          document.body.appendChild(notification);
+
+          // Auto-remove after 3 seconds
+          setTimeout(() => {
+            notification.style.opacity = "0";
+            setTimeout(() => notification.remove(), 300);
+          }, 3000);
+        }
+      }
+
+      // Initialize Emergency Safe Space
+      const safeSpace = new EmergencySafeSpace();
+
+      // Mobile menu toggle
+      document.addEventListener("DOMContentLoaded", function () {
+        const mobileMenuButton = document.getElementById("mobile-menu-button");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const menuOpenIcon = document.querySelector(".menu-open-icon");
+        const menuCloseIcon = document.querySelector(".menu-close-icon");
+
+        mobileMenuButton.addEventListener("click", function () {
+          const isExpanded =
+            mobileMenuButton.getAttribute("aria-expanded") === "true";
+
+          mobileMenuButton.setAttribute("aria-expanded", !isExpanded);
+          mobileMenu.classList.toggle("hidden");
+          menuOpenIcon.classList.toggle("hidden");
+          menuCloseIcon.classList.toggle("hidden");
+        });
+      });
+    </script>
+  </body>
+</html>

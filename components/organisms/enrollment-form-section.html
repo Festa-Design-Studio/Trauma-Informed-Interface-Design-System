@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Enrollment Form - Multi-Step - Organism Components</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;900&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Safe Space Button -->
+    <div class="safe-space-button fixed bottom-4 right-4 z-50">
+      <button
+        id="emergencySafeSpace"
+        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-lg sm:text-base"
+        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+      >
+        Exit to Safe Space ✕
+      </button>
+    </div>
+
+    <!-- Header Structure -->
+    <header class="max-w-6xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/index.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Main
+          </a>
+        </nav>
+      </div>
+
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Enrollment Form - Multi-Step
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          Guide users through calm, step-by-step registration with optional
+          steps, real-time feedback, and the ability to save progress.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md shadow-soft p-2"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="/src/components/atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+            >Interface Design Structure</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a
+            href="/src/components/organisms/narrative-sections.html"
+            class="hover:underline text-azurite-blue-600"
+            >Narrative Sections</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Enrollment Form</li>
+      </ol>
+    </nav>
+
+    <!-- Main content -->
+    <main class="max-w-4xl mx-auto space-y-16">
+      <!-- Component System Overview -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          id="overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Multi-Step Enrollment Form Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            The Multi-Step Enrollment Form breaks registration into manageable
+            chunks, reducing cognitive load and anxiety. Users can skip
+            non-required steps, save progress, and navigate at their own pace
+            with clear visual indicators and supportive feedback throughout the
+            process.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-6"
+            >
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+              >
+                User Control
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Skip optional steps and save progress to continue later
+              </p>
+            </div>
+            <div
+              class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-6"
+            >
+              <h3
+                class="font-montserrat font-medium text-chrysocolla-green-800 mb-3"
+              >
+                Gentle Feedback
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Real-time validation without harsh error messages
+              </p>
+            </div>
+            <div
+              class="bg-sunstone-orange-50 border border-sunstone-orange-200 rounded-md p-6"
+            >
+              <h3
+                class="font-montserrat font-medium text-sunstone-orange-800 mb-3"
+              >
+                Calm Transitions
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Smooth animations between steps with clear progress indicators
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Multi-Step Form Implementation -->
+      <section aria-labelledby="form-heading">
+        <h2
+          id="form-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Complete Multi-Step Enrollment Form
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <div x-data="enrollmentForm()" x-init="loadSavedProgress()">
+            <!-- Progress Indicator -->
+            <div class="mb-8 space-y-8">
+              <div class="flex items-center justify-between mb-8">
+                <h3 class="font-montserrat font-medium text-grey-800">
+                  Step <span x-text="currentStep"></span> of 5
+                </h3>
+                <button
+                  @click="saveProgress()"
+                  class="text-azurite-blue bg-transparent font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-sm underline underline-offset-2"
+                >
+                  Save and Continue Later
+                </button>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="relative">
+                <div class="flex items-center justify-between mb-2">
+                  <template x-for="(step, index) in steps" :key="index">
+                    <div class="flex-1 relative">
+                      <div
+                        class="h-2 mx-1 rounded-full transition-all duration-300"
+                        :class="{
+                          'bg-chrysocolla-green': index + 1 < currentStep,
+                          'bg-azurite-blue': index + 1 === currentStep,
+                          'bg-grey-200': index + 1 > currentStep
+                        }"
+                      ></div>
+                      <div
+                        class="absolute -top-6 left-1/2 transform -translate-x-1/2 text-xs font-montserrat whitespace-nowrap"
+                        :class="{
+                          'text-chrysocolla-green font-medium': index + 1 < currentStep,
+                          'text-azurite-blue font-medium': index + 1 === currentStep,
+                          'text-grey-500': index + 1 > currentStep
+                        }"
+                        x-text="step.name"
+                      ></div>
+                    </div>
+                  </template>
+                </div>
+              </div>
+
+              <!-- Optional Step Indicator -->
+              <div x-show="steps[currentStep - 1].optional" class="mt-4">
+                <p
+                  class="text-small font-montserrat text-grey-600 flex items-center"
+                >
+                  <svg
+                    class="w-4 h-4 mr-2 text-azurite-blue"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  This step is optional - you can skip it if you prefer
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 1: Personal Information -->
+            <div x-show="currentStep === 1" x-transition>
+              <div class="space-y-6">
+                <h3
+                  class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+                >
+                  Personal Information
+                </h3>
+                <p class="font-montserrat text-body text-grey-700">
+                  Let's start with some basic information. We'll use this to
+                  create your account and personalize your learning experience.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label
+                      for="firstName"
+                      class="block font-montserrat font-medium text-grey-800 mb-2"
+                    >
+                      First Name <span class="text-rhodochrosite-rose">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="firstName"
+                      x-model="formData.firstName"
+                      @input="validateField('firstName')"
+                      class="w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:border-azurite-blue font-montserrat"
+                      :class="errors.firstName ? 'border-rhodochrosite-rose' : 'border-grey-300'"
+                      required
+                    />
+                    <p
+                      x-show="errors.firstName"
+                      x-text="errors.firstName"
+                      class="mt-1 text-small text-rhodochrosite-rose font-montserrat"
+                    ></p>
+                  </div>
+
+                  <div>
+                    <label
+                      for="lastName"
+                      class="block font-montserrat font-medium text-grey-800 mb-2"
+                    >
+                      Last Name <span class="text-rhodochrosite-rose">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="lastName"
+                      x-model="formData.lastName"
+                      @input="validateField('lastName')"
+                      class="w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:border-azurite-blue font-montserrat"
+                      :class="errors.lastName ? 'border-rhodochrosite-rose' : 'border-grey-300'"
+                      required
+                    />
+                    <p
+                      x-show="errors.lastName"
+                      x-text="errors.lastName"
+                      class="mt-1 text-small text-rhodochrosite-rose font-montserrat"
+                    ></p>
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    for="email"
+                    class="block font-montserrat font-medium text-grey-800 mb-2"
+                  >
+                    Email Address <span class="text-rhodochrosite-rose">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    x-model="formData.email"
+                    @input="validateField('email')"
+                    class="w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:border-azurite-blue font-montserrat"
+                    :class="errors.email ? 'border-rhodochrosite-rose' : 'border-grey-300'"
+                    required
+                  />
+                  <p
+                    x-show="errors.email"
+                    x-text="errors.email"
+                    class="mt-1 text-small text-rhodochrosite-rose font-montserrat"
+                  ></p>
+                  <p class="mt-1 text-small text-grey-600 font-montserrat">
+                    We'll use this to send you course materials and important
+                    updates
+                  </p>
+                </div>
+
+                <div>
+                  <label
+                    for="phone"
+                    class="block font-montserrat font-medium text-grey-800 mb-2"
+                  >
+                    Phone Number
+                    <span class="text-small text-grey-600">(Optional)</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    x-model="formData.phone"
+                    class="w-full px-4 py-3 border border-grey-300 rounded-md focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:border-azurite-blue font-montserrat"
+                  />
+                  <p class="mt-1 text-small text-grey-600 font-montserrat">
+                    Only used for urgent course updates if email isn't available
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Course Selection -->
+            <div x-show="currentStep === 2" x-transition>
+              <div class="space-y-6">
+                <h3
+                  class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+                >
+                  Course Selection
+                </h3>
+                <p class="font-montserrat text-body text-grey-700">
+                  Choose the course format that works best for your schedule and
+                  learning style.
+                </p>
+
+                <fieldset>
+                  <legend class="sr-only">Select your course format</legend>
+                  <div class="space-y-4">
+                    <label
+                      class="flex items-start p-6 border-2 rounded-lg cursor-pointer transition-all"
+                      :class="formData.courseType === 'self-paced' ? 'border-azurite-blue bg-azurite-blue-50' : 'border-grey-200 hover:border-grey-300'"
+                    >
+                      <input
+                        type="radio"
+                        name="courseType"
+                        value="self-paced"
+                        x-model="formData.courseType"
+                        class="sr-only"
+                      />
+                      <div class="flex items-start space-x-4 w-full">
+                        <div
+                          class="w-5 h-5 rounded-full border-2 flex items-center justify-center mt-0.5"
+                          :class="formData.courseType === 'self-paced' ? 'border-azurite-blue bg-azurite-blue' : 'border-grey-400'"
+                        >
+                          <div
+                            class="w-2 h-2 rounded-full bg-selenite-white-50"
+                            x-show="formData.courseType === 'self-paced'"
+                          ></div>
+                        </div>
+                        <div class="flex-1">
+                          <h4
+                            class="font-montserrat font-medium text-grey-800 mb-1"
+                          >
+                            Self-Paced Learning
+                          </h4>
+                          <p
+                            class="font-montserrat text-body text-grey-700 mb-2"
+                          >
+                            Learn at your own pace with lifetime access to
+                            course materials. Perfect for busy schedules or
+                            those who prefer independent study.
+                          </p>
+                          <ul
+                            class="text-small text-grey-600 font-montserrat space-y-1"
+                          >
+                            <li>• Start anytime</li>
+                            <li>• No deadlines</li>
+                            <li>• Community forum access</li>
+                          </ul>
+                        </div>
+                        <span class="font-montserrat font-medium text-grey-800"
+                          >$599</span
+                        >
+                      </div>
+                    </label>
+
+                    <label
+                      class="flex items-start p-6 border-2 rounded-lg cursor-pointer transition-all"
+                      :class="formData.courseType === 'cohort' ? 'border-azurite-blue bg-azurite-blue-50' : 'border-grey-200 hover:border-grey-300'"
+                    >
+                      <input
+                        type="radio"
+                        name="courseType"
+                        value="cohort"
+                        x-model="formData.courseType"
+                        class="sr-only"
+                      />
+                      <div class="flex items-start space-x-4 w-full">
+                        <div
+                          class="w-5 h-5 rounded-full border-2 flex items-center justify-center mt-0.5"
+                          :class="formData.courseType === 'cohort' ? 'border-azurite-blue bg-azurite-blue' : 'border-grey-400'"
+                        >
+                          <div
+                            class="w-2 h-2 rounded-full bg-selenite-white-50"
+                            x-show="formData.courseType === 'cohort'"
+                          ></div>
+                        </div>
+                        <div class="flex-1">
+                          <h4
+                            class="font-montserrat font-medium text-grey-800 mb-1"
+                          >
+                            Cohort-Based Learning
+                          </h4>
+                          <p
+                            class="font-montserrat text-body text-grey-700 mb-2"
+                          >
+                            Join a supportive community of learners with weekly
+                            live sessions and group activities. Includes direct
+                            instructor support.
+                          </p>
+                          <ul
+                            class="text-small text-grey-600 font-montserrat space-y-1"
+                          >
+                            <li>• Next cohort: February 1, 2025</li>
+                            <li>• 12-week program</li>
+                            <li>• Live weekly sessions</li>
+                          </ul>
+                        </div>
+                        <span class="font-montserrat font-medium text-grey-800"
+                          >$799</span
+                        >
+                      </div>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <!-- Start Date Selection (for cohort) -->
+                <div
+                  x-show="formData.courseType === 'cohort'"
+                  x-transition
+                  class="mt-6"
+                >
+                  <label
+                    for="startDate"
+                    class="block font-montserrat font-medium text-grey-800 mb-2"
+                  >
+                    Preferred Start Date
+                  </label>
+                  <select
+                    id="startDate"
+                    x-model="formData.startDate"
+                    class="w-full px-4 py-3 border border-grey-300 rounded-md focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:border-azurite-blue font-montserrat"
+                  >
+                    <option value="">Select a cohort start date</option>
+                    <option value="2025-02-01">
+                      February 1, 2025 (8 spots left)
+                    </option>
+                    <option value="2025-03-15">
+                      March 15, 2025 (12 spots left)
+                    </option>
+                    <option value="2025-05-01">
+                      May 1, 2025 (Full availability)
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Experience Level (Optional) -->
+            <div x-show="currentStep === 3" x-transition>
+              <div class="space-y-6">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <h3
+                      class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+                    >
+                      Your Experience Level
+                    </h3>
+                    <p class="font-montserrat text-body text-grey-700 mt-2">
+                      This helps us tailor the course content to your needs.
+                      Don't worry - all levels are welcome!
+                    </p>
+                  </div>
+                  <button
+                    @click="skipStep()"
+                    class="text-azurite-blue bg-transparent font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-sm underline underline-offset-2"
+                  >
+                    Skip this step
+                  </button>
+                </div>
+
+                <div class="space-y-4">
+                  <div>
+                    <label
+                      for="role"
+                      class="block font-montserrat font-medium text-grey-800 mb-2"
+                    >
+                      Your Current Role
+                    </label>
+                    <select
+                      id="role"
+                      x-model="formData.role"
+                      class="w-full px-4 py-3 border border-grey-300 rounded-md focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:border-azurite-blue font-montserrat"
+                    >
+                      <option value="">Select your role</option>
+                      <option value="designer">Designer</option>
+                      <option value="researcher">Researcher</option>
+                      <option value="developer">Developer</option>
+                      <option value="pm">Product Manager</option>
+                      <option value="student">Student</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      class="block font-montserrat font-medium text-grey-800 mb-3"
+                    >
+                      Experience with Trauma-Informed Design
+                    </label>
+                    <div class="space-y-3">
+                      <label class="flex items-center space-x-3 cursor-pointer">
+                        <input
+                          type="radio"
+                          name="experience"
+                          value="none"
+                          x-model="formData.experience"
+                          class="w-4 h-4 text-azurite-blue border-grey-300 focus:ring-azurite-blue-200"
+                        />
+                        <span class="font-montserrat text-grey-800"
+                          >I'm completely new to this</span
+                        >
+                      </label>
+                      <label class="flex items-center space-x-3 cursor-pointer">
+                        <input
+                          type="radio"
+                          name="experience"
+                          value="some"
+                          x-model="formData.experience"
+                          class="w-4 h-4 text-azurite-blue border-grey-300 focus:ring-azurite-blue-200"
+                        />
+                        <span class="font-montserrat text-grey-800"
+                          >I have some basic knowledge</span
+                        >
+                      </label>
+                      <label class="flex items-center space-x-3 cursor-pointer">
+                        <input
+                          type="radio"
+                          name="experience"
+                          value="intermediate"
+                          x-model="formData.experience"
+                          class="w-4 h-4 text-azurite-blue border-grey-300 focus:ring-azurite-blue-200"
+                        />
+                        <span class="font-montserrat text-grey-800"
+                          >I've applied some concepts before</span
+                        >
+                      </label>
+                      <label class="flex items-center space-x-3 cursor-pointer">
+                        <input
+                          type="radio"
+                          name="experience"
+                          value="advanced"
+                          x-model="formData.experience"
+                          class="w-4 h-4 text-azurite-blue border-grey-300 focus:ring-azurite-blue-200"
+                        />
+                        <span class="font-montserrat text-grey-800"
+                          >I'm looking to deepen my expertise</span
+                        >
+                      </label>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      for="goals"
+                      class="block font-montserrat font-medium text-grey-800 mb-2"
+                    >
+                      What do you hope to achieve?
+                      <span class="text-small text-grey-600">(Optional)</span>
+                    </label>
+                    <textarea
+                      id="goals"
+                      x-model="formData.goals"
+                      rows="4"
+                      class="w-full px-4 py-3 border border-grey-300 rounded-md focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:border-azurite-blue font-montserrat"
+                      placeholder="Share your learning goals or what brought you to this course..."
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4: Payment Information -->
+            <div x-show="currentStep === 4" x-transition>
+              <div class="space-y-6">
+                <h3
+                  class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+                >
+                  Payment Information
+                </h3>
+                <p class="font-montserrat text-body text-grey-700">
+                  Your payment information is secure and encrypted. We never
+                  store your card details.
+                </p>
+
+                <!-- Payment Summary -->
+                <div class="bg-grey-50 rounded-lg p-6">
+                  <h4 class="font-montserrat font-medium text-grey-800 mb-3">
+                    Order Summary
+                  </h4>
+                  <div class="space-y-2">
+                    <div class="flex justify-between font-montserrat text-body">
+                      <span class="text-grey-700">
+                        <span
+                          x-text="formData.courseType === 'self-paced' ? 'Self-Paced Course' : 'Cohort-Based Course'"
+                        ></span>
+                      </span>
+                      <span
+                        class="font-medium text-grey-800"
+                        x-text="formData.courseType === 'self-paced' ? '$599' : '$799'"
+                      ></span>
+                    </div>
+                    <div class="pt-2 border-t border-grey-200">
+                      <div class="flex justify-between font-montserrat">
+                        <span class="font-medium text-grey-800">Total</span>
+                        <span
+                          class="font-bold text-h4-mobile text-azurite-blue-900"
+                          x-text="formData.courseType === 'self-paced' ? '$599' : '$799'"
+                        ></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Payment Method -->
+                <fieldset>
+                  <legend
+                    class="font-montserrat font-medium text-grey-800 mb-3"
+                  >
+                    Payment Method
+                  </legend>
+                  <div class="space-y-3">
+                    <label
+                      class="flex items-center p-4 border-2 rounded-lg cursor-pointer transition-all"
+                      :class="formData.paymentMethod === 'card' ? 'border-azurite-blue bg-azurite-blue-50' : 'border-grey-200 hover:border-grey-300'"
+                    >
+                      <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="card"
+                        x-model="formData.paymentMethod"
+                        class="sr-only"
+                      />
+                      <div class="flex items-center space-x-3">
+                        <div
+                          class="w-5 h-5 rounded-full border-2 flex items-center justify-center"
+                          :class="formData.paymentMethod === 'card' ? 'border-azurite-blue bg-azurite-blue' : 'border-grey-400'"
+                        >
+                          <div
+                            class="w-2 h-2 rounded-full bg-selenite-white-50"
+                            x-show="formData.paymentMethod === 'card'"
+                          ></div>
+                        </div>
+                        <span class="font-montserrat text-grey-800"
+                          >Credit or Debit Card</span
+                        >
+                      </div>
+                    </label>
+
+                    <label
+                      class="flex items-center p-4 border-2 rounded-lg cursor-pointer transition-all"
+                      :class="formData.paymentMethod === 'paypal' ? 'border-azurite-blue bg-azurite-blue-50' : 'border-grey-200 hover:border-grey-300'"
+                    >
+                      <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="paypal"
+                        x-model="formData.paymentMethod"
+                        class="sr-only"
+                      />
+                      <div class="flex items-center space-x-3">
+                        <div
+                          class="w-5 h-5 rounded-full border-2 flex items-center justify-center"
+                          :class="formData.paymentMethod === 'paypal' ? 'border-azurite-blue bg-azurite-blue' : 'border-grey-400'"
+                        >
+                          <div
+                            class="w-2 h-2 rounded-full bg-selenite-white-50"
+                            x-show="formData.paymentMethod === 'paypal'"
+                          ></div>
+                        </div>
+                        <span class="font-montserrat text-grey-800"
+                          >PayPal</span
+                        >
+                      </div>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <!-- Card Details (shown when card is selected) -->
+                <div x-show="formData.paymentMethod === 'card'" x-transition>
+                  <div class="space-y-4">
+                    <div>
+                      <label
+                        for="cardNumber"
+                        class="block font-montserrat font-medium text-grey-800 mb-2"
+                      >
+                        Card Number
+                      </label>
+                      <input
+                        type="text"
+                        id="cardNumber"
+                        x-model="formData.cardNumber"
+                        placeholder="1234 5678 9012 3456"
+                        class="w-full px-4 py-3 border border-grey-300 rounded-md focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:border-azurite-blue font-montserrat"
+                      />
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                      <div>
+                        <label
+                          for="expiry"
+                          class="block font-montserrat font-medium text-grey-800 mb-2"
+                        >
+                          Expiry Date
+                        </label>
+                        <input
+                          type="text"
+                          id="expiry"
+                          x-model="formData.expiry"
+                          placeholder="MM/YY"
+                          class="w-full px-4 py-3 border border-grey-300 rounded-md focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:border-azurite-blue font-montserrat"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          for="cvv"
+                          class="block font-montserrat font-medium text-grey-800 mb-2"
+                        >
+                          CVV
+                        </label>
+                        <input
+                          type="text"
+                          id="cvv"
+                          x-model="formData.cvv"
+                          placeholder="123"
+                          class="w-full px-4 py-3 border border-grey-300 rounded-md focus:outline-none focus:ring-2 focus:ring-azurite-blue-200 focus:border-azurite-blue font-montserrat"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Scholarship Option -->
+                <div class="bg-azurite-blue-50 rounded-lg p-4">
+                  <p class="font-montserrat text-body text-azurite-blue-800">
+                    <span class="font-medium">Need financial assistance?</span>
+                    <a
+                      href="#"
+                      class="underline hover:text-azurite-blue-900 ml-1"
+                      >Apply for our scholarship program</a
+                    >
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 5: Review & Complete -->
+            <div x-show="currentStep === 5" x-transition>
+              <div class="space-y-6">
+                <h3
+                  class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+                >
+                  Review Your Registration
+                </h3>
+                <p class="font-montserrat text-body text-grey-700">
+                  Please review your information before completing your
+                  registration. You can go back to any step to make changes.
+                </p>
+
+                <!-- Review Sections -->
+                <div class="space-y-6">
+                  <!-- Personal Info Review -->
+                  <div class="bg-grey-50 rounded-lg p-6">
+                    <div class="flex items-center justify-between mb-4">
+                      <h4 class="font-montserrat font-medium text-grey-800">
+                        Personal Information
+                      </h4>
+                      <button
+                        @click="currentStep = 1"
+                        class="text-azurite-blue text-sm font-montserrat hover:underline"
+                      >
+                        Edit
+                      </button>
+                    </div>
+                    <dl class="space-y-2 text-body font-montserrat">
+                      <div class="flex">
+                        <dt class="text-grey-600 w-32">Name:</dt>
+                        <dd
+                          class="text-grey-800"
+                          x-text="`${formData.firstName} ${formData.lastName}`"
+                        ></dd>
+                      </div>
+                      <div class="flex">
+                        <dt class="text-grey-600 w-32">Email:</dt>
+                        <dd class="text-grey-800" x-text="formData.email"></dd>
+                      </div>
+                      <div class="flex" x-show="formData.phone">
+                        <dt class="text-grey-600 w-32">Phone:</dt>
+                        <dd class="text-grey-800" x-text="formData.phone"></dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <!-- Course Selection Review -->
+                  <div class="bg-grey-50 rounded-lg p-6">
+                    <div class="flex items-center justify-between mb-4">
+                      <h4 class="font-montserrat font-medium text-grey-800">
+                        Course Selection
+                      </h4>
+                      <button
+                        @click="currentStep = 2"
+                        class="text-azurite-blue text-sm font-montserrat hover:underline"
+                      >
+                        Edit
+                      </button>
+                    </div>
+                    <dl class="space-y-2 text-body font-montserrat">
+                      <div class="flex">
+                        <dt class="text-grey-600 w-32">Course Type:</dt>
+                        <dd
+                          class="text-grey-800"
+                          x-text="formData.courseType === 'self-paced' ? 'Self-Paced Learning' : 'Cohort-Based Learning'"
+                        ></dd>
+                      </div>
+                      <div
+                        class="flex"
+                        x-show="formData.courseType === 'cohort' && formData.startDate"
+                      >
+                        <dt class="text-grey-600 w-32">Start Date:</dt>
+                        <dd
+                          class="text-grey-800"
+                          x-text="formData.startDate"
+                        ></dd>
+                      </div>
+                      <div class="flex">
+                        <dt class="text-grey-600 w-32">Price:</dt>
+                        <dd
+                          class="text-grey-800 font-medium"
+                          x-text="formData.courseType === 'self-paced' ? '$599' : '$799'"
+                        ></dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <!-- Terms Agreement -->
+                  <div class="space-y-4">
+                    <label class="flex items-start space-x-3 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        x-model="formData.agreeToTerms"
+                        class="mt-1 w-4 h-4 text-azurite-blue border-grey-300 rounded focus:ring-azurite-blue-200"
+                      />
+                      <span class="font-montserrat text-body text-grey-800">
+                        I agree to the
+                        <a href="#" class="text-azurite-blue underline"
+                          >terms of service</a
+                        >
+                        and
+                        <a href="#" class="text-azurite-blue underline"
+                          >privacy policy</a
+                        >
+                      </span>
+                    </label>
+
+                    <label class="flex items-start space-x-3 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        x-model="formData.subscribeToUpdates"
+                        class="mt-1 w-4 h-4 text-azurite-blue border-grey-300 rounded focus:ring-azurite-blue-200"
+                      />
+                      <span class="font-montserrat text-body text-grey-800">
+                        Send me helpful resources and course updates (you can
+                        unsubscribe anytime)
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex items-center justify-between mt-8">
+              <button
+                @click="previousStep()"
+                x-show="currentStep > 1"
+                class="text-azurite-blue bg-transparent font-medium py-3 px-6 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base underline underline-offset-2"
+              >
+                ← Previous Step
+              </button>
+
+              <button
+                @click="nextStep()"
+                x-show="currentStep < 5"
+                class="ml-auto bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base"
+                :disabled="!canProceed()"
+                :class="{ 'opacity-50 cursor-not-allowed': !canProceed() }"
+              >
+                Continue →
+              </button>
+
+              <button
+                @click="submitForm()"
+                x-show="currentStep === 5"
+                class="ml-auto bg-chrysocolla-green text-selenite-white-50 font-medium py-4 px-8 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-lg"
+                :disabled="!formData.agreeToTerms"
+                :class="{ 'opacity-50 cursor-not-allowed': !formData.agreeToTerms }"
+              >
+                Complete Registration
+              </button>
+            </div>
+
+            <!-- Helper Text -->
+            <div class="mt-6 text-center">
+              <p class="text-small font-montserrat text-grey-600">
+                <span x-show="currentStep < 5"
+                  >Your progress is automatically saved</span
+                >
+                <span x-show="currentStep === 5"
+                  >By completing registration, you'll gain immediate access to
+                  your course</span
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Implementation Code -->
+      <section aria-labelledby="code-heading">
+        <h2
+          id="code-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Alpine.js Implementation
+        </h2>
+        <div class="bg-grey-50 rounded p-4">
+          <details>
+            <summary
+              class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+            >
+              View Alpine.js Controller Code
+            </summary>
+            <pre
+              class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+            ><code>function enrollmentForm() {
+  return {
+    currentStep: 1,
+    steps: [
+      { name: 'Personal Info', optional: false },
+      { name: 'Course Selection', optional: false },
+      { name: 'Experience', optional: true },
+      { name: 'Payment', optional: false },
+      { name: 'Review', optional: false }
+    ],
+    formData: {
+      firstName: '',
+      lastName: '',
+      email: '',
+      phone: '',
+      courseType: '',
+      startDate: '',
+      role: '',
+      experience: '',
+      goals: '',
+      paymentMethod: 'card',
+      cardNumber: '',
+      expiry: '',
+      cvv: '',
+      agreeToTerms: false,
+      subscribeToUpdates: true
+    },
+    errors: {},
+    
+    validateField(field) {
+      switch(field) {
+        case 'firstName':
+          this.errors.firstName = this.formData.firstName.trim() === '' ? 'First name is required' : '';
+          break;
+        case 'lastName':
+          this.errors.lastName = this.formData.lastName.trim() === '' ? 'Last name is required' : '';
+          break;
+        case 'email':
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          this.errors.email = !emailRegex.test(this.formData.email) ? 'Please enter a valid email' : '';
+          break;
+      }
+    },
+    
+    canProceed() {
+      switch(this.currentStep) {
+        case 1:
+          return this.formData.firstName && this.formData.lastName && this.formData.email && !this.errors.email;
+        case 2:
+          return this.formData.courseType !== '';
+        case 3:
+          return true; // Optional step
+        case 4:
+          return this.formData.paymentMethod !== '';
+        case 5:
+          return this.formData.agreeToTerms;
+        default:
+          return true;
+      }
+    },
+    
+    nextStep() {
+      if (this.canProceed() && this.currentStep < 5) {
+        this.currentStep++;
+        this.saveProgress();
+      }
+    },
+    
+    previousStep() {
+      if (this.currentStep > 1) {
+        this.currentStep--;
+      }
+    },
+    
+    skipStep() {
+      if (this.steps[this.currentStep - 1].optional) {
+        this.nextStep();
+      }
+    },
+    
+    saveProgress() {
+      localStorage.setItem('enrollmentProgress', JSON.stringify({
+        step: this.currentStep,
+        data: this.formData
+      }));
+    },
+    
+    loadSavedProgress() {
+      const saved = localStorage.getItem('enrollmentProgress');
+      if (saved) {
+        const progress = JSON.parse(saved);
+        this.currentStep = progress.step;
+        this.formData = { ...this.formData, ...progress.data };
+      }
+    },
+    
+    submitForm() {
+      if (this.formData.agreeToTerms) {
+        // Handle form submission
+        console.log('Form submitted:', this.formData);
+        localStorage.removeItem('enrollmentProgress');
+      }
+    }
+  }
+}</code></pre>
+          </details>
+        </div>
+      </section>
+
+      <!-- Trauma-Informed Guidelines -->
+      <section aria-labelledby="guidelines-heading">
+        <h2
+          id="guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Trauma-Informed Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-6">
+              <div
+                class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+                >
+                  User Agency
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Allow skipping optional steps</li>
+                  <li>• Save progress automatically</li>
+                  <li>• Clear navigation in both directions</li>
+                  <li>• No time limits or session timeouts</li>
+                </ul>
+              </div>
+              <div
+                class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-chrysocolla-green-800 mb-3"
+                >
+                  Gentle Validation
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Real-time supportive feedback</li>
+                  <li>• Helpful error messages</li>
+                  <li>• No harsh red errors</li>
+                  <li>• Success indicators when correct</li>
+                </ul>
+              </div>
+            </div>
+            <div class="space-y-6">
+              <div
+                class="bg-sunstone-orange-50 border border-sunstone-orange-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-sunstone-orange-800 mb-3"
+                >
+                  Progress Clarity
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Visual progress indicators</li>
+                  <li>• Step names clearly shown</li>
+                  <li>• Optional steps marked</li>
+                  <li>• Review before submission</li>
+                </ul>
+              </div>
+              <div
+                class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-rhodochrosite-rose-700 mb-3"
+                >
+                  Emotional Safety
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Calm transitions between steps</li>
+                  <li>• Supportive helper text</li>
+                  <li>• No judgment language</li>
+                  <li>• Privacy clearly respected</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-24 border-t border-grey-200 pt-12 max-w-4xl mx-auto">
+      <div class="flex items-center justify-between flex-col md:flex-row gap-4">
+        <p class="font-montserrat text-sm text-grey-600">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab logomark"
+          class="h-12 w-auto"
+        />
+      </div>
+    </footer>
+
+    <script>
+      function enrollmentForm() {
+        return {
+          currentStep: 1,
+          steps: [
+            { name: "Personal Info", optional: false },
+            { name: "Course Selection", optional: false },
+            { name: "Experience", optional: true },
+            { name: "Payment", optional: false },
+            { name: "Review", optional: false },
+          ],
+          formData: {
+            firstName: "",
+            lastName: "",
+            email: "",
+            phone: "",
+            courseType: "",
+            startDate: "",
+            role: "",
+            experience: "",
+            goals: "",
+            paymentMethod: "card",
+            cardNumber: "",
+            expiry: "",
+            cvv: "",
+            agreeToTerms: false,
+            subscribeToUpdates: true,
+          },
+          errors: {},
+
+          validateField(field) {
+            switch (field) {
+              case "firstName":
+                this.errors.firstName =
+                  this.formData.firstName.trim() === ""
+                    ? "First name is required"
+                    : "";
+                break;
+              case "lastName":
+                this.errors.lastName =
+                  this.formData.lastName.trim() === ""
+                    ? "Last name is required"
+                    : "";
+                break;
+              case "email":
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                this.errors.email = !emailRegex.test(this.formData.email)
+                  ? "Please enter a valid email"
+                  : "";
+                break;
+            }
+          },
+
+          canProceed() {
+            switch (this.currentStep) {
+              case 1:
+                return (
+                  this.formData.firstName &&
+                  this.formData.lastName &&
+                  this.formData.email &&
+                  !this.errors.email
+                );
+              case 2:
+                return this.formData.courseType !== "";
+              case 3:
+                return true; // Optional step
+              case 4:
+                return this.formData.paymentMethod !== "";
+              case 5:
+                return this.formData.agreeToTerms;
+              default:
+                return true;
+            }
+          },
+
+          nextStep() {
+            if (this.canProceed() && this.currentStep < 5) {
+              this.currentStep++;
+              this.saveProgress();
+            }
+          },
+
+          previousStep() {
+            if (this.currentStep > 1) {
+              this.currentStep--;
+            }
+          },
+
+          skipStep() {
+            if (this.steps[this.currentStep - 1].optional) {
+              this.nextStep();
+            }
+          },
+
+          saveProgress() {
+            // Note: localStorage is not supported in Claude artifacts
+            // This is for demonstration purposes only
+            console.log("Progress saved:", {
+              step: this.currentStep,
+              data: this.formData,
+            });
+          },
+
+          loadSavedProgress() {
+            // Note: localStorage is not supported in Claude artifacts
+            // This is for demonstration purposes only
+            console.log("Loading saved progress...");
+          },
+
+          submitForm() {
+            if (this.formData.agreeToTerms) {
+              console.log("Form submitted:", this.formData);
+              alert("Registration complete! (This is a demo)");
+            }
+          },
+        };
+      }
+    </script>
+  </body>
+</html>

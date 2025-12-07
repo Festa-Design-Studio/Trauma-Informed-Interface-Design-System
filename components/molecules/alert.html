@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Alert System - Trauma-Informed Molecules</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Alpine.js for interactivity -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="/src/js/button-components.js"></script>
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Exit Button (Fixed Position) -->
+    <div class="fixed bottom-4 right-4 z-50" x-data="emergencyExit({ exitUrl: 'https://www.google.com' })">
+      <div x-data="{ hover: false }" class="relative">
+        <button
+          @mouseenter="hover = true"
+          @mouseleave="hover = false"
+          @focus="hover = true"
+          @blur="hover = false"
+          @click="exit()"
+          class="bg-rhodochrosite-rose-600 hover:bg-rhodochrosite-rose-700 text-selenite-white-50 transition-all duration-300 flex items-center space-x-2 rounded-md shadow-soft px-md py-sm focus:ring-2 focus:ring-rhodochrosite-rose-300 focus:outline-none"
+          aria-label="Emergency exit - Click to leave immediately"
+        >
+          <!-- Static X icon (always visible) -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+              clip-rule="evenodd"
+            />
+          </svg>
+          <span>Emergency Exit</span>
+          <!-- Right-side arrow that slides in on hover -->
+          <svg
+            x-show="hover"
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0 transform translate-x-1"
+            x-transition:enter-end="opacity-100 transform translate-x-0"
+            class="h-5 w-5"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+          >
+            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+        <!-- Tooltip -->
+        <div
+          x-show="hover"
+          x-transition:enter="transition ease-out duration-300"
+          x-transition:enter-start="opacity-0 transform -translate-y-2"
+          x-transition:enter-end="opacity-100 transform translate-y-0"
+          class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap"
+        >
+          Click to exit immediately
+        </div>
+      </div>
+    </div>
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a
+          href="/src/components/atomic-structure.html"
+          class="flex items-center space-x-2"
+        >
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/components/atomic-structure.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Atomic Structure
+          </a>
+        </nav>
+      </div>
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Alert System
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4">
+          Trauma-informed alert components that prioritize emotional safety,
+          clear communication, and user empowerment through gentle messaging and
+          meaningful choice.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md px-md py-sm shadow-sm"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="/src/components/atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+            >Interface Design Structure</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a
+            href="/src/components/building-blocks.html"
+            class="hover:underline text-azurite-blue-600"
+            >Building Blocks</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Alert System</li>
+      </ol>
+    </nav>
+
+    <main class="max-w-4xl mx-auto space-y-16">
+      <!-- Alert System Principles -->
+      <section aria-labelledby="principles-heading">
+        <h2
+          id="principles-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Principles
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-6">
+              <div class="flex items-start space-x-3">
+                <div
+                  class="h-3 w-3 bg-chrysocolla-green rounded-full mt-2 flex-shrink-0"
+                ></div>
+                <p class="font-montserrat text-grey-800 text-sm">
+                  <span class="font-medium">Gentle Communication:</span> Use
+                  supportive, non-judgmental language that validates user
+                  experience
+                </p>
+              </div>
+              <div class="flex items-start space-x-3">
+                <div
+                  class="h-3 w-3 bg-azurite-blue rounded-full mt-2 flex-shrink-0"
+                ></div>
+                <p class="font-montserrat text-grey-800 text-sm">
+                  <span class="font-medium">User Control:</span> Always provide
+                  clear options and escape routes
+                </p>
+              </div>
+              <div class="flex items-start space-x-3">
+                <div
+                  class="h-3 w-3 bg-rhodochrosite-rose rounded-full mt-2 flex-shrink-0"
+                ></div>
+                <p class="font-montserrat text-grey-800 text-sm">
+                  <span class="font-medium">Emotional Safety:</span> Avoid
+                  triggering colors and threatening language
+                </p>
+              </div>
+            </div>
+            <div class="space-y-6">
+              <div class="flex items-start space-x-3">
+                <div
+                  class="h-3 w-3 bg-sunstone-orange rounded-full mt-2 flex-shrink-0"
+                ></div>
+                <p class="font-montserrat text-grey-800 text-sm">
+                  <span class="font-medium">Clear Information:</span>
+                  Transparent about content and expectations
+                </p>
+              </div>
+              <div class="flex items-start space-x-3">
+                <div
+                  class="h-3 w-3 bg-grey-600 rounded-full mt-2 flex-shrink-0"
+                ></div>
+                <p class="font-montserrat text-grey-800 text-sm">
+                  <span class="font-medium">Predictable Behavior:</span>
+                  Consistent patterns that build trust
+                </p>
+              </div>
+              <div class="flex items-start space-x-3">
+                <div
+                  class="h-3 w-3 bg-selenite-white-200 border border-grey-300 rounded-full mt-2 flex-shrink-0"
+                ></div>
+                <p class="font-montserrat text-grey-800 text-sm">
+                  <span class="font-medium">Adequate Spacing:</span> Visual
+                  breathing room to prevent overwhelm
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Content Warning Alerts -->
+      <section aria-labelledby="content-warning-heading">
+        <h2
+          id="content-warning-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          1. Content Warning Alerts
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Content warnings provide users with advance notice about potentially
+            challenging material, offering multiple pathways to engage or
+            disengage safely.
+          </p>
+
+          <!-- Standard Content Warning -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Standard Content Warning
+            </h3>
+            <div
+              class="bg-rhodochrosite-rose-50 border-l-4 border-rhodochrosite-rose p-6 rounded-r-lg mb-4"
+            >
+              <div class="flex items-start space-x-3 mb-4">
+                <div class="flex-shrink-0 w-5 h-5 mt-0.5">
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    class="text-rhodochrosite-rose-600"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <h4
+                    class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-2"
+                  >
+                    Content Notice
+                  </h4>
+                  <p
+                    class="font-montserrat text-small text-rhodochrosite-rose-700 mb-4 leading-relaxed"
+                  >
+                    This lesson contains discussion of trauma responses and
+                    difficult emotions. The content is presented in a supportive
+                    educational context. You have complete control over your
+                    engagement.
+                  </p>
+                  <div class="flex flex-wrap gap-3">
+                    <button
+                      class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-base sm:text-sm"
+                    >
+                      View Summary First
+                    </button>
+                    <button
+                      class="border-2 border-rhodochrosite-rose text-rhodochrosite-rose bg-transparent font-medium py-2.5 px-5 sm:py-1.5 sm:px-3.5 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-50 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-100 shadow-gentle text-base sm:text-sm"
+                    >
+                      Continue to Content
+                    </button>
+                    <button
+                      class="text-rhodochrosite-rose bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-50 hover:text-rhodochrosite-rose-700 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-100 text-base sm:text-sm underline underline-offset-2"
+                    >
+                      Skip This Section
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Code Example -->
+            <div
+              class="bg-grey-900 text-grey-100 p-4 rounded-lg text-sm overflow-x-auto"
+            >
+              <pre><code>&lt;div class="bg-rhodochrosite-rose-50 border-l-4 border-rhodochrosite-rose p-6 rounded-r-lg"&gt;
+  &lt;div class="flex items-start space-x-3"&gt;
+    &lt;!-- Warning Icon --&gt;
+    &lt;div class="flex-shrink-0 w-5 h-5 mt-0.5"&gt;
+      &lt;svg class="text-rhodochrosite-rose-600"&gt;...&lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;div class="flex-1"&gt;
+      &lt;h4 class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-2"&gt;
+        Content Notice
+      &lt;/h4&gt;
+      &lt;p class="font-montserrat text-small text-rhodochrosite-rose-700 mb-4"&gt;
+        Content description with supportive context...
+      &lt;/p&gt;
+      &lt;div class="flex flex-wrap gap-3"&gt;
+        &lt;button class="bg-rhodochrosite-rose text-selenite-white-50..."&gt;
+          View Summary First
+        &lt;/button&gt;
+        &lt;button class="border-2 border-rhodochrosite-rose..."&gt;
+          Continue to Content
+        &lt;/button&gt;
+        &lt;button class="text-rhodochrosite-rose underline..."&gt;
+          Skip This Section
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+
+          <!-- Detailed Content Warning -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Detailed Content Warning
+            </h3>
+            <div
+              class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 p-6 rounded-lg mb-4"
+            >
+              <h4
+                class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-3"
+              >
+                Detailed Content Information
+              </h4>
+              <div class="space-y-3 mb-4">
+                <p
+                  class="font-montserrat text-small text-rhodochrosite-rose-700"
+                >
+                  <span class="font-medium">Topic:</span> Understanding
+                  Emotional Triggers in Design
+                </p>
+                <p
+                  class="font-montserrat text-small text-rhodochrosite-rose-700"
+                >
+                  <span class="font-medium">Contains:</span> Discussion of
+                  anxiety responses, stress reactions, and examples of
+                  triggering design patterns
+                </p>
+                <p
+                  class="font-montserrat text-small text-rhodochrosite-rose-700"
+                >
+                  <span class="font-medium">Duration:</span> Approximately 12
+                  minutes
+                </p>
+                <p
+                  class="font-montserrat text-small text-rhodochrosite-rose-700"
+                >
+                  <span class="font-medium">Alternative:</span> Text summary and
+                  audio-only version available
+                </p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <button
+                  class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-base sm:text-sm w-full"
+                >
+                  I'm Ready to Continue
+                </button>
+                <button
+                  class="border-2 border-rhodochrosite-rose text-rhodochrosite-rose bg-transparent font-medium py-2.5 px-5 sm:py-1.5 sm:px-3.5 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-50 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-100 shadow-gentle text-base sm:text-sm w-full"
+                >
+                  View Text Summary
+                </button>
+                <button
+                  class="text-rhodochrosite-rose bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-50 hover:text-rhodochrosite-rose-700 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-100 text-base sm:text-sm underline underline-offset-2 w-full"
+                >
+                  Skip to Next Module
+                </button>
+                <button
+                  class="text-grey-600 bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-grey-50 hover:text-grey-800 focus:outline-none focus:ring-4 focus:ring-grey-200 active:bg-grey-100 text-base sm:text-sm underline underline-offset-2 w-full"
+                >
+                  Take a Break First
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Minimal Content Warning -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Minimal Content Warning
+            </h3>
+            <div
+              class="bg-rhodochrosite-rose-50 border-l-4 border-rhodochrosite-rose p-4 rounded-r-lg mb-4"
+            >
+              <p
+                class="font-montserrat text-small text-rhodochrosite-rose-700 mb-3"
+              >
+                <span class="font-medium text-rhodochrosite-rose-800"
+                  >Heads up:</span
+                >
+                This section discusses challenging workplace scenarios.
+                <button
+                  class="text-rhodochrosite-rose bg-transparent font-medium py-1 px-2 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-50 hover:text-rhodochrosite-rose-700 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-100 text-small underline underline-offset-2"
+                >
+                  Skip ahead
+                </button>
+                if needed.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Supportive Message Alerts -->
+      <section aria-labelledby="supportive-heading">
+        <h2
+          id="supportive-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          2. Supportive Message Alerts
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Supportive messages provide encouragement, validation, and helpful
+            guidance without creating pressure or judgment.
+          </p>
+
+          <!-- Encouragement Message -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Encouragement Message
+            </h3>
+            <div
+              class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 p-6 rounded-lg mb-4"
+            >
+              <div class="flex items-start space-x-3">
+                <div class="flex-shrink-0 w-5 h-5 mt-1">
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    class="text-chrysocolla-green-600"
+                  >
+                    <path
+                      d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"
+                    />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <h4
+                    class="font-montserrat font-medium text-chrysocolla-green-800 mb-2"
+                  >
+                    Great Progress!
+                  </h4>
+                  <p
+                    class="font-montserrat text-small text-chrysocolla-green-700 mb-3 leading-relaxed"
+                  >
+                    You've completed 3 modules this week. Learning at your own
+                    pace is exactly right—every step forward matters, no matter
+                    how small.
+                  </p>
+                  <button
+                    class="text-chrysocolla-green bg-transparent font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 hover:text-chrysocolla-green-700 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 text-sm underline underline-offset-2"
+                  >
+                    View your progress →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Break Reminder -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Break Reminder
+            </h3>
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 p-6 rounded-lg mb-4"
+            >
+              <div class="flex items-start space-x-3">
+                <div class="flex-shrink-0 w-5 h-5 mt-1">
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    class="text-azurite-blue-600"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <h4
+                    class="font-montserrat font-medium text-azurite-blue-800 mb-2"
+                  >
+                    Time for a Break?
+                  </h4>
+                  <p
+                    class="font-montserrat text-small text-azurite-blue-700 mb-4 leading-relaxed"
+                  >
+                    You've been learning for 45 minutes. Taking breaks helps
+                    process information and prevents overwhelm. Your progress is
+                    automatically saved.
+                  </p>
+                  <div class="flex flex-wrap gap-3">
+                    <button
+                      class="bg-azurite-blue text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-700 shadow-gentle text-base sm:text-sm"
+                    >
+                      Take a 5-Minute Break
+                    </button>
+                    <button
+                      class="border-2 border-azurite-blue text-azurite-blue bg-transparent font-medium py-2.5 px-5 sm:py-1.5 sm:px-3.5 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 shadow-gentle text-base sm:text-sm"
+                    >
+                      Continue Learning
+                    </button>
+                    <button
+                      class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+                    >
+                      Grounding Exercise
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Validation Message -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Validation Message
+            </h3>
+            <div
+              class="bg-selenite-white-200 border border-grey-300 p-6 rounded-lg mb-4"
+            >
+              <div class="flex items-start space-x-3">
+                <div class="flex-shrink-0 w-5 h-5 mt-1">
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    class="text-grey-600"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <h4 class="font-montserrat font-medium text-grey-800 mb-2">
+                    Your Experience Matters
+                  </h4>
+                  <p
+                    class="font-montserrat text-small text-grey-700 leading-relaxed"
+                  >
+                    Finding this content challenging? That's completely normal
+                    and valid. Trauma-informed learning acknowledges that
+                    everyone brings different experiences and reactions to this
+                    material.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- System Status Alerts -->
+      <section aria-labelledby="system-status-heading">
+        <h2
+          id="system-status-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          3. System Status Alerts
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            System alerts provide clear, non-threatening feedback about
+            technical states and user actions.
+          </p>
+
+          <!-- Success Alert -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Success Alert
+            </h3>
+            <div
+              class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 p-4 rounded-lg mb-4"
+            >
+              <div class="flex items-center space-x-3">
+                <div class="flex-shrink-0 w-5 h-5">
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    class="text-chrysocolla-green-600"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <p
+                  class="font-montserrat text-small text-chrysocolla-green-800 font-medium"
+                >
+                  Progress saved successfully. You can safely close your browser
+                  or take a break.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Information Alert -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Information Alert
+            </h3>
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 p-4 rounded-lg mb-4"
+            >
+              <div class="flex items-start space-x-3">
+                <div class="flex-shrink-0 w-5 h-5 mt-0.5">
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    class="text-azurite-blue-600"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <p
+                    class="font-montserrat text-small text-azurite-blue-800 mb-2 font-medium"
+                  >
+                    New content available in your library
+                  </p>
+                  <p class="font-montserrat text-small text-azurite-blue-700">
+                    Three new resources have been added to support your learning
+                    journey. You can explore them anytime from your dashboard.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gentle Warning Alert -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Gentle Warning Alert
+            </h3>
+            <div
+              class="bg-sunstone-orange-50 border border-sunstone-orange-200 p-4 rounded-lg mb-4"
+            >
+              <div class="flex items-start space-x-3">
+                <div class="flex-shrink-0 w-5 h-5 mt-0.5">
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    class="text-sunstone-orange-600"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <p
+                    class="font-montserrat text-small text-sunstone-orange-800 mb-2 font-medium"
+                  >
+                    Internet connection seems unstable
+                  </p>
+                  <p
+                    class="font-montserrat text-small text-sunstone-orange-700 mb-3"
+                  >
+                    Your progress is being saved locally. When connection
+                    returns, everything will sync automatically. No need to
+                    worry about losing your work.
+                  </p>
+                  <button
+                    class="text-sunstone-orange-700 bg-transparent font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-sunstone-orange-50 hover:text-sunstone-orange-800 focus:outline-none focus:ring-4 focus:ring-sunstone-orange-200 active:bg-sunstone-orange-100 text-sm underline underline-offset-2"
+                  >
+                    Check connection status
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Specialized Trauma-Informed Alerts -->
+      <section aria-labelledby="specialized-heading">
+        <h2
+          id="specialized-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          4. Specialized Trauma-Informed Alerts
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Specialized alerts for unique trauma-informed scenarios that require
+            extra sensitivity and user support.
+          </p>
+
+          <!-- Emotional Check-in Alert -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Emotional Check-in Alert
+            </h3>
+            <div
+              class="bg-gradient-to-r from-chrysocolla-green-50 to-azurite-blue-50 border border-chrysocolla-green-200 p-6 rounded-lg mb-4"
+            >
+              <div class="text-center space-y-4">
+                <h4
+                  class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+                >
+                  How are you feeling right now?
+                </h4>
+                <p class="font-montserrat text-small text-grey-700 mb-4">
+                  Taking a moment to check in with yourself can help guide your
+                  learning experience.
+                </p>
+                <div class="flex flex-wrap justify-center gap-3 mb-4">
+                  <button
+                    class="bg-chrysocolla-green-100 text-chrysocolla-green-800 font-medium py-2.5 px-5 rounded-full transition-all duration-300 hover:bg-chrysocolla-green-200 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-300 shadow-gentle text-sm"
+                  >
+                    😌 Calm
+                  </button>
+                  <button
+                    class="bg-azurite-blue-100 text-azurite-blue-800 font-medium py-2.5 px-5 rounded-full transition-all duration-300 hover:bg-azurite-blue-200 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-300 shadow-gentle text-sm"
+                  >
+                    🤔 Curious
+                  </button>
+                  <button
+                    class="bg-sunstone-orange-100 text-sunstone-orange-800 font-medium py-2.5 px-5 rounded-full transition-all duration-300 hover:bg-sunstone-orange-200 focus:outline-none focus:ring-4 focus:ring-sunstone-orange-200 active:bg-sunstone-orange-300 shadow-gentle text-sm"
+                  >
+                    😰 Anxious
+                  </button>
+                  <button
+                    class="bg-rhodochrosite-rose-100 text-rhodochrosite-rose-800 font-medium py-2.5 px-5 rounded-full transition-all duration-300 hover:bg-rhodochrosite-rose-200 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-300 shadow-gentle text-sm"
+                  >
+                    😔 Overwhelmed
+                  </button>
+                </div>
+                <button
+                  class="text-grey-600 bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-grey-50 hover:text-grey-800 focus:outline-none focus:ring-4 focus:ring-grey-200 active:bg-grey-100 text-base sm:text-sm underline underline-offset-2"
+                >
+                  Skip check-in
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grounding Exercise Prompt -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Grounding Exercise Prompt
+            </h3>
+            <div
+              class="bg-gradient-to-r from-selenite-white-50 to-selenite-white-100 border border-grey-300 p-6 rounded-lg mb-4"
+            >
+              <div class="flex items-start space-x-4">
+                <div
+                  class="flex-shrink-0 w-8 h-8 bg-chrysocolla-green-100 rounded-full flex items-center justify-center"
+                >
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    class="w-4 h-4 text-chrysocolla-green-600"
+                  >
+                    <path
+                      d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"
+                    />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <h4 class="font-montserrat font-medium text-grey-800 mb-2">
+                    Take a Moment to Ground Yourself
+                  </h4>
+                  <p
+                    class="font-montserrat text-small text-grey-700 mb-4 leading-relaxed"
+                  >
+                    If you're feeling activated or overwhelmed, a brief
+                    grounding exercise can help you feel more centered and
+                    present. This is completely optional.
+                  </p>
+                  <div class="space-y-3">
+                    <button
+                      class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm w-full md:w-auto"
+                    >
+                      Start 5-4-3-2-1 Exercise
+                    </button>
+                    <div class="flex flex-wrap gap-2">
+                      <button
+                        class="text-chrysocolla-green bg-transparent font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 hover:text-chrysocolla-green-700 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 text-sm underline underline-offset-2"
+                      >
+                        Breathing exercise
+                      </button>
+                      <button
+                        class="text-chrysocolla-green bg-transparent font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 hover:text-chrysocolla-green-700 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 text-sm underline underline-offset-2"
+                      >
+                        Progressive relaxation
+                      </button>
+                      <button
+                        class="text-grey-600 bg-transparent font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-grey-50 hover:text-grey-800 focus:outline-none focus:ring-4 focus:ring-grey-200 active:bg-grey-100 text-sm underline underline-offset-2"
+                      >
+                        Continue as I am
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resource Offering Alert -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Resource Offering Alert
+            </h3>
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 p-6 rounded-lg mb-4"
+            >
+              <div class="flex items-start space-x-3">
+                <div class="flex-shrink-0 w-6 h-6 mt-0.5">
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    class="text-azurite-blue-600"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <h4
+                    class="font-montserrat font-medium text-azurite-blue-800 mb-2"
+                  >
+                    Additional Support Available
+                  </h4>
+                  <p
+                    class="font-montserrat text-small text-azurite-blue-700 mb-4 leading-relaxed"
+                  >
+                    This content explores complex topics. If you'd like
+                    additional support or resources, we have crisis hotlines,
+                    grounding techniques, and supplementary materials available
+                    anytime.
+                  </p>
+                  <div class="space-y-2">
+                    <div class="flex flex-wrap gap-3">
+                      <button
+                        class="text-azurite-blue bg-transparent font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-sm underline underline-offset-2"
+                      >
+                        View support resources
+                      </button>
+                      <button
+                        class="text-azurite-blue bg-transparent font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-sm underline underline-offset-2"
+                      >
+                        Crisis support numbers
+                      </button>
+                    </div>
+                    <button
+                      class="text-grey-600 bg-transparent font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-grey-50 hover:text-grey-800 focus:outline-none focus:ring-4 focus:ring-grey-200 active:bg-grey-100 text-sm"
+                    >
+                      I'm okay to continue
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Grounding Exercises -->
+      <section aria-labelledby="grounding-exercises-heading">
+        <h2
+          id="grounding-exercises-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          5. Interactive Grounding Exercises
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Interactive grounding exercises help users feel more centered and present when experiencing stress, anxiety, or overwhelm. These components provide gentle, guided techniques to support emotional regulation.
+          </p>
+
+          <!-- 5-4-3-2-1 Grounding Exercise -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              5-4-3-2-1 Sensory Grounding Exercise
+            </h3>
+            <div
+              class="bg-gradient-to-br from-chrysocolla-green-50 to-azurite-blue-50 border border-chrysocolla-green-200 p-6 rounded-lg mb-4"
+            >
+              <div class="text-center space-y-4">
+                <div class="flex justify-center">
+                  <div class="w-16 h-16 bg-gradient-to-br from-chrysocolla-green-400 to-azurite-blue-400 rounded-full flex items-center justify-center">
+                    <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                    </svg>
+                  </div>
+                </div>
+                <h4 class="font-playfair font-bold text-lg text-chrysocolla-green-800">
+                  Take a Moment to Ground Yourself
+                </h4>
+                <p class="font-montserrat text-sm text-grey-700 max-w-md mx-auto">
+                  This exercise uses your five senses to help you feel more present and centered. Go at your own pace, and remember that you can stop anytime.
+                </p>
+                
+                <!-- Exercise Steps -->
+                <div class="bg-white/70 rounded-lg p-6 text-left space-y-4">
+                  <div class="space-y-3">
+                    <div class="flex items-start space-x-3">
+                      <div class="w-8 h-8 bg-chrysocolla-green rounded-full flex items-center justify-center flex-shrink-0">
+                        <span class="text-white font-bold text-sm">5</span>
+                      </div>
+                      <div>
+                        <p class="font-montserrat font-medium text-grey-800 text-sm">Name 5 things you can see</p>
+                        <p class="font-montserrat text-xs text-grey-600">Look around and quietly name five things you notice</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                      <div class="w-8 h-8 bg-azurite-blue rounded-full flex items-center justify-center flex-shrink-0">
+                        <span class="text-white font-bold text-sm">4</span>
+                      </div>
+                      <div>
+                        <p class="font-montserrat font-medium text-grey-800 text-sm">Notice 4 things you can touch</p>
+                        <p class="font-montserrat text-xs text-grey-600">Feel the texture of your clothes, chair, or nearby objects</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                      <div class="w-8 h-8 bg-rhodochrosite-rose rounded-full flex items-center justify-center flex-shrink-0">
+                        <span class="text-white font-bold text-sm">3</span>
+                      </div>
+                      <div>
+                        <p class="font-montserrat font-medium text-grey-800 text-sm">Listen for 3 sounds</p>
+                        <p class="font-montserrat text-xs text-grey-600">What can you hear right now? Near and far sounds</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                      <div class="w-8 h-8 bg-sunstone-orange rounded-full flex items-center justify-center flex-shrink-0">
+                        <span class="text-white font-bold text-sm">2</span>
+                      </div>
+                      <div>
+                        <p class="font-montserrat font-medium text-grey-800 text-sm">Identify 2 scents</p>
+                        <p class="font-montserrat text-xs text-grey-600">Take a gentle breath and notice any smells around you</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                      <div class="w-8 h-8 bg-grey-600 rounded-full flex items-center justify-center flex-shrink-0">
+                        <span class="text-white font-bold text-sm">1</span>
+                      </div>
+                      <div>
+                        <p class="font-montserrat font-medium text-grey-800 text-sm">Focus on 1 taste</p>
+                        <p class="font-montserrat text-xs text-grey-600">Notice any taste in your mouth, or take a sip of water</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                  <button class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm">
+                    I'm Ready to Continue
+                  </button>
+                  <button class="border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-2.5 px-5 sm:py-1.5 sm:px-3.5 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-base sm:text-sm">
+                    Try Another Exercise
+                  </button>
+                  <button class="text-grey-600 bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-grey-50 hover:text-grey-800 focus:outline-none focus:ring-4 focus:ring-grey-200 active:bg-grey-100 text-base sm:text-sm underline underline-offset-2">
+                    Skip for Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Breathing Exercise -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Guided Breathing Exercise
+            </h3>
+            <div
+              class="bg-gradient-to-r from-azurite-blue-50 to-selenite-white-100 border border-azurite-blue-200 p-6 rounded-lg mb-4"
+            >
+              <div class="text-center space-y-4">
+                <div class="flex justify-center">
+                  <div class="w-16 h-16 bg-gradient-to-br from-azurite-blue-400 to-chrysocolla-green-400 rounded-full flex items-center justify-center">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7.05 3.05l13.9 13.9M7.05 16.95l13.9-13.9M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                  </div>
+                </div>
+                <h4 class="font-playfair font-bold text-lg text-azurite-blue-800">
+                  4-7-8 Breathing Technique
+                </h4>
+                <p class="font-montserrat text-sm text-grey-700 max-w-md mx-auto">
+                  This calming breathing pattern can help reduce anxiety and promote relaxation. You can do this with your eyes open or closed, whatever feels comfortable.
+                </p>
+                
+                <!-- Breathing Instructions -->
+                <div class="bg-white/70 rounded-lg p-6 text-left space-y-4">
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="text-center space-y-2">
+                      <div class="w-12 h-12 bg-azurite-blue-100 rounded-full flex items-center justify-center mx-auto">
+                        <span class="font-bold text-azurite-blue-800">4</span>
+                      </div>
+                      <p class="font-montserrat font-medium text-sm text-azurite-blue-800">Inhale</p>
+                      <p class="font-montserrat text-xs text-grey-600">Breathe in slowly through your nose for 4 counts</p>
+                    </div>
+                    <div class="text-center space-y-2">
+                      <div class="w-12 h-12 bg-chrysocolla-green-100 rounded-full flex items-center justify-center mx-auto">
+                        <span class="font-bold text-chrysocolla-green-800">7</span>
+                      </div>
+                      <p class="font-montserrat font-medium text-sm text-chrysocolla-green-800">Hold</p>
+                      <p class="font-montserrat text-xs text-grey-600">Hold your breath gently for 7 counts</p>
+                    </div>
+                    <div class="text-center space-y-2">
+                      <div class="w-12 h-12 bg-sunstone-orange-100 rounded-full flex items-center justify-center mx-auto">
+                        <span class="font-bold text-sunstone-orange-800">8</span>
+                      </div>
+                      <p class="font-montserrat font-medium text-sm text-sunstone-orange-800">Exhale</p>
+                      <p class="font-montserrat text-xs text-grey-600">Breathe out slowly through your mouth for 8 counts</p>
+                    </div>
+                  </div>
+                  
+                  <div class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-3">
+                    <p class="font-montserrat text-xs text-azurite-blue-800 text-center">
+                      <strong>Gentle reminder:</strong> If holding your breath feels uncomfortable, just breathe naturally. The most important thing is that you feel safe and relaxed.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                  <button class="bg-azurite-blue text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-700 shadow-gentle text-base sm:text-sm">
+                    Start Guided Breathing
+                  </button>
+                  <button class="border-2 border-azurite-blue text-azurite-blue bg-transparent font-medium py-2.5 px-5 sm:py-1.5 sm:px-3.5 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 shadow-gentle text-base sm:text-sm">
+                    Practice on My Own
+                  </button>
+                  <button class="text-grey-600 bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-grey-50 hover:text-grey-800 focus:outline-none focus:ring-4 focus:ring-grey-200 active:bg-grey-100 text-base sm:text-sm underline underline-offset-2">
+                    Continue Learning
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progressive Muscle Relaxation -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Quick Progressive Muscle Relaxation
+            </h3>
+            <div
+              class="bg-gradient-to-r from-selenite-white-50 to-chrysocolla-green-50 border border-chrysocolla-green-200 p-6 rounded-lg mb-4"
+            >
+              <div class="space-y-4">
+                <div class="flex items-start space-x-4">
+                  <div class="flex-shrink-0 w-12 h-12 bg-chrysocolla-green-100 rounded-full flex items-center justify-center">
+                    <svg class="w-6 h-6 text-chrysocolla-green-600" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                  </div>
+                  <div class="flex-1">
+                    <h4 class="font-playfair font-bold text-lg text-chrysocolla-green-800 mb-2">
+                      Release Physical Tension
+                    </h4>
+                    <p class="font-montserrat text-sm text-grey-700 mb-4 leading-relaxed">
+                      This quick exercise helps release physical tension that can build up during stressful moments. You can do this sitting or standing, wherever you are comfortable.
+                    </p>
+                    
+                    <!-- PMR Steps -->
+                    <div class="bg-white/70 rounded-lg p-4 space-y-3">
+                      <div class="space-y-3">
+                        <div class="flex items-center space-x-3">
+                          <div class="w-6 h-6 bg-chrysocolla-green-200 rounded-full flex items-center justify-center flex-shrink-0">
+                            <span class="text-chrysocolla-green-800 font-bold text-xs">1</span>
+                          </div>
+                          <p class="font-montserrat text-sm text-grey-800">
+                            <strong>Shoulders:</strong> Gently lift your shoulders to your ears, hold for 3 seconds, then release
+                          </p>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                          <div class="w-6 h-6 bg-azurite-blue-200 rounded-full flex items-center justify-center flex-shrink-0">
+                            <span class="text-azurite-blue-800 font-bold text-xs">2</span>
+                          </div>
+                          <p class="font-montserrat text-sm text-grey-800">
+                            <strong>Hands:</strong> Make gentle fists, hold briefly, then open your hands wide
+                          </p>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                          <div class="w-6 h-6 bg-sunstone-orange-200 rounded-full flex items-center justify-center flex-shrink-0">
+                            <span class="text-sunstone-orange-800 font-bold text-xs">3</span>
+                          </div>
+                          <p class="font-montserrat text-sm text-grey-800">
+                            <strong>Face:</strong> Gently scrunch your facial muscles, then completely relax
+                          </p>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                          <div class="w-6 h-6 bg-rhodochrosite-rose-200 rounded-full flex items-center justify-center flex-shrink-0">
+                            <span class="text-rhodochrosite-rose-800 font-bold text-xs">4</span>
+                          </div>
+                          <p class="font-montserrat text-sm text-grey-800">
+                            <strong>Whole body:</strong> Take a deep breath and notice areas that feel more relaxed
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 mt-4">
+                      <button class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm">
+                        Start Exercise
+                      </button>
+                      <button class="text-chrysocolla-green bg-transparent font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 hover:text-chrysocolla-green-700 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 text-sm underline underline-offset-2">
+                        Try different exercise
+                      </button>
+                      <button class="text-grey-600 bg-transparent font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-grey-50 hover:text-grey-800 focus:outline-none focus:ring-4 focus:ring-grey-200 active:bg-grey-100 text-sm underline underline-offset-2">
+                        I'm feeling better
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mindful Moment Exercise -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Mindful Moment Exercise
+            </h3>
+            <div
+              class="bg-gradient-to-br from-selenite-white-100 to-azurite-blue-50 border border-grey-300 p-6 rounded-lg mb-4"
+            >
+              <div class="text-center space-y-4">
+                <div class="flex justify-center">
+                  <div class="w-16 h-16 bg-gradient-to-br from-grey-400 to-azurite-blue-400 rounded-full flex items-center justify-center">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                  </div>
+                </div>
+                <h4 class="font-playfair font-bold text-lg text-azurite-blue-800">
+                  Simple Mindful Awareness
+                </h4>
+                <p class="font-montserrat text-sm text-grey-700 max-w-md mx-auto">
+                  A gentle way to reconnect with the present moment without judgment. This exercise helps create space between you and overwhelming thoughts or feelings.
+                </p>
+                
+                <div class="bg-white/70 rounded-lg p-6 text-left space-y-4">
+                  <div class="text-center mb-4">
+                    <p class="font-montserrat text-sm text-grey-800 italic">
+                      "Right now, in this moment, I am safe."
+                    </p>
+                  </div>
+                  
+                  <div class="space-y-3">
+                    <div class="flex items-start space-x-3">
+                      <div class="w-2 h-2 bg-azurite-blue rounded-full mt-2 flex-shrink-0"></div>
+                      <p class="font-montserrat text-sm text-grey-800">
+                        Notice your breath without changing it - just observe the natural rhythm
+                      </p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                      <div class="w-2 h-2 bg-chrysocolla-green rounded-full mt-2 flex-shrink-0"></div>
+                      <p class="font-montserrat text-sm text-grey-800">
+                        Feel your body supported by whatever you're sitting or standing on
+                      </p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                      <div class="w-2 h-2 bg-sunstone-orange rounded-full mt-2 flex-shrink-0"></div>
+                      <p class="font-montserrat text-sm text-grey-800">
+                        Acknowledge any thoughts or feelings without judging them as good or bad
+                      </p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                      <div class="w-2 h-2 bg-rhodochrosite-rose rounded-full mt-2 flex-shrink-0"></div>
+                      <p class="font-montserrat text-sm text-grey-800">
+                        Remind yourself: "This feeling will pass, and I have the strength to handle it"
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                  <button class="bg-azurite-blue text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-700 shadow-gentle text-base sm:text-sm">
+                    Take Another Moment
+                  </button>
+                  <button class="border-2 border-azurite-blue text-azurite-blue bg-transparent font-medium py-2.5 px-5 sm:py-1.5 sm:px-3.5 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 shadow-gentle text-base sm:text-sm">
+                    I'm Ready to Continue
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Emergency Support Resources -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              When Grounding Exercises Aren't Enough
+            </h3>
+            <div
+              class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 p-6 rounded-lg mb-4"
+            >
+              <div class="flex items-start space-x-4">
+                <div class="flex-shrink-0 w-8 h-8 bg-rhodochrosite-rose rounded-full flex items-center justify-center">
+                  <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path>
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <h4 class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-2">
+                    It's Okay to Need More Support
+                  </h4>
+                  <p class="font-montserrat text-sm text-rhodochrosite-rose-700 mb-4 leading-relaxed">
+                    Sometimes grounding exercises might not be enough, and that's completely normal. If you're experiencing intense distress, please know that professional support is available 24/7.
+                  </p>
+                  <div class="space-y-3">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      <button class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-base sm:text-sm w-full">
+                        Crisis Support Resources
+                      </button>
+                      <button class="border-2 border-rhodochrosite-rose text-rhodochrosite-rose bg-transparent font-medium py-2.5 px-5 sm:py-1.5 sm:px-3.5 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-50 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-100 shadow-gentle text-base sm:text-sm w-full">
+                        Contact Local Support
+                      </button>
+                    </div>
+                    <div class="flex justify-center">
+                      <button class="text-grey-600 bg-transparent font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-grey-50 hover:text-grey-800 focus:outline-none focus:ring-4 focus:ring-grey-200 active:bg-grey-100 text-sm underline underline-offset-2">
+                        I'm managing okay for now
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Implementation Guidelines -->
+      <section aria-labelledby="implementation-heading">
+        <h2
+          id="implementation-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- Color Usage Guidelines -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Alert Color Usage
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-4">
+                <div class="flex items-center space-x-3">
+                  <div class="w-6 h-6 bg-rhodochrosite-rose-200 rounded"></div>
+                  <div>
+                    <p class="font-montserrat font-medium text-sm">
+                      Rhodochrosite Rose
+                    </p>
+                    <p class="font-montserrat text-xs text-grey-600">
+                      Content warnings, gentle alerts
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center space-x-3">
+                  <div class="w-6 h-6 bg-chrysocolla-green-200 rounded"></div>
+                  <div>
+                    <p class="font-montserrat font-medium text-sm">
+                      Chrysocolla Green
+                    </p>
+                    <p class="font-montserrat text-xs text-grey-600">
+                      Success, encouragement, support
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="space-y-4">
+                <div class="flex items-center space-x-3">
+                  <div class="w-6 h-6 bg-azurite-blue-200 rounded"></div>
+                  <div>
+                    <p class="font-montserrat font-medium text-sm">
+                      Azurite Blue
+                    </p>
+                    <p class="font-montserrat text-xs text-grey-600">
+                      Information, system status
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center space-x-3">
+                  <div class="w-6 h-6 bg-sunstone-orange-200 rounded"></div>
+                  <div>
+                    <p class="font-montserrat font-medium text-sm">
+                      Sunstone Orange
+                    </p>
+                    <p class="font-montserrat text-xs text-grey-600">
+                      Gentle warnings, technical notices
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Language Guidelines -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Trauma-Informed Language Guidelines
+            </h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div
+                class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-chrysocolla-green-800 mb-4"
+                >
+                  ✓ Use This Language
+                </h4>
+                <ul class="space-y-3 text-sm">
+                  <li class="font-montserrat text-chrysocolla-green-700">
+                    • "You have complete control over your experience"
+                  </li>
+                  <li class="font-montserrat text-chrysocolla-green-700">
+                    • "Take your time" instead of "Be quick"
+                  </li>
+                  <li class="font-montserrat text-chrysocolla-green-700">
+                    • "This is optional" or "Your choice"
+                  </li>
+                  <li class="font-montserrat text-chrysocolla-green-700">
+                    • "Learning at your own pace is exactly right"
+                  </li>
+                  <li class="font-montserrat text-chrysocolla-green-700">
+                    • "You can skip this section"
+                  </li>
+                  <li class="font-montserrat text-chrysocolla-green-700">
+                    • "Your reaction is completely normal"
+                  </li>
+                </ul>
+              </div>
+              <div
+                class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-lg p-6"
+              >
+                <h4
+                  class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-4"
+                >
+                  ✗ Avoid This Language
+                </h4>
+                <ul class="space-y-3 text-sm">
+                  <li class="font-montserrat text-rhodochrosite-rose-700">
+                    • "You must..." or "You should..."
+                  </li>
+                  <li class="font-montserrat text-rhodochrosite-rose-700">
+                    • "Time is running out" or "Deadline approaching"
+                  </li>
+                  <li class="font-montserrat text-rhodochrosite-rose-700">
+                    • "Failed" or "Wrong" (use "Try again" instead)
+                  </li>
+                  <li class="font-montserrat text-rhodochrosite-rose-700">
+                    • "You're behind" or "Catch up"
+                  </li>
+                  <li class="font-montserrat text-rhodochrosite-rose-700">
+                    • "Don't be..." (negative commands)
+                  </li>
+                  <li class="font-montserrat text-rhodochrosite-rose-700">
+                    • "You need to get over it"
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessibility Requirements -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Accessibility Requirements
+            </h3>
+            <div class="bg-grey-50 border border-grey-200 rounded-lg p-6">
+              <ul class="space-y-3 text-sm">
+                <li class="font-montserrat text-grey-800 flex items-start">
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                  <span
+                    >Include appropriate ARIA labels and roles for screen
+                    readers</span
+                  >
+                </li>
+                <li class="font-montserrat text-grey-800 flex items-start">
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                  <span>Ensure 4.5:1 minimum contrast ratio for all text</span>
+                </li>
+                <li class="font-montserrat text-grey-800 flex items-start">
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                  <span
+                    >Provide keyboard navigation for all interactive
+                    elements</span
+                  >
+                </li>
+                <li class="font-montserrat text-grey-800 flex items-start">
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                  <span
+                    >Include focus indicators that meet WCAG guidelines</span
+                  >
+                </li>
+                <li class="font-montserrat text-grey-800 flex items-start">
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">✓</span>
+                  <span
+                    >Test with screen readers and keyboard-only navigation</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Usage Testing -->
+          <div>
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-4"
+            >
+              Trauma-Informed Testing Checklist
+            </h3>
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-lg p-6"
+            >
+              <ul class="space-y-3 text-sm">
+                <li
+                  class="font-montserrat text-azurite-blue-800 flex items-start"
+                >
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">□</span>
+                  <span
+                    >Does the alert provide clear, multiple options for user
+                    response?</span
+                  >
+                </li>
+                <li
+                  class="font-montserrat text-azurite-blue-800 flex items-start"
+                >
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">□</span>
+                  <span>Is the language supportive and non-judgmental?</span>
+                </li>
+                <li
+                  class="font-montserrat text-azurite-blue-800 flex items-start"
+                >
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">□</span>
+                  <span>Can users easily dismiss or skip the alert?</span>
+                </li>
+                <li
+                  class="font-montserrat text-azurite-blue-800 flex items-start"
+                >
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">□</span>
+                  <span>Does it avoid creating anxiety or time pressure?</span>
+                </li>
+                <li
+                  class="font-montserrat text-azurite-blue-800 flex items-start"
+                >
+                  <span class="text-chrysocolla-green mr-2 mt-0.5">□</span>
+                  <span
+                    >Has it been tested with trauma survivors for
+                    feedback?</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Structure -->
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab Logomark"
+          class="h-6"
+        />
+      </div>
+    </footer>
+  </body>
+</html>

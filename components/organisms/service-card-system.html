@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Service Card Components - Trauma-Informed Interface</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Safe Space Button -->
+    <div class="safe-space-button fixed bottom-6 right-6 z-50">
+      <button
+        id="emergencySafeSpace"
+        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-lg sm:text-base"
+        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+      >
+        Exit to Safe Space ✕
+      </button>
+    </div>
+
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/components/organisms/"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Organisms
+          </a>
+        </nav>
+      </div>
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Service Card Components
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          Comprehensive service card system for showcasing trauma-informed
+          consulting, training, and support services with clear expectations and
+          transparent communication.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md shadow-soft p-2"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="/src/components/atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+            >Atomic Structure</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a
+            href="/src/components/organisms/"
+            class="hover:underline text-azurite-blue-600"
+            >Organisms</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Service Cards</li>
+      </ol>
+    </nav>
+
+    <!-- Main content -->
+    <main class="max-w-4xl mx-auto space-y-16">
+      <!-- Service Card System Overview -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          id="overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Service Card System Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            Service cards present trauma-informed consulting, training, and
+            support offerings with clear expectations, transparent pricing, and
+            supportive language that respects user autonomy and choice.
+          </p>
+
+          <!-- Key Features Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div
+              class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-4"
+            >
+              <h3
+                class="font-montserrat font-medium text-chrysocolla-green-800 mb-2"
+              >
+                Clear Expectations
+              </h3>
+              <p class="font-montserrat text-sm text-chrysocolla-green-700">
+                Detailed service descriptions with included features to
+                eliminate uncertainty
+              </p>
+            </div>
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-4"
+            >
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-800 mb-2"
+              >
+                Transparent Pricing
+              </h3>
+              <p class="font-montserrat text-sm text-azurite-blue-700">
+                Open pricing information and clear value propositions
+              </p>
+            </div>
+            <div
+              class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-md p-4"
+            >
+              <h3
+                class="font-montserrat font-medium text-rhodochrosite-rose-800 mb-2"
+              >
+                Supportive Language
+              </h3>
+              <p class="font-montserrat text-sm text-rhodochrosite-rose-700">
+                Invitational CTAs and non-pressuring communication
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Standard Service Cards -->
+      <section aria-labelledby="standard-cards-heading">
+        <h2
+          id="standard-cards-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Standard Service Cards
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Standard service cards for individual consulting and training
+            offerings. Features clear service descriptions, transparent
+            inclusions, and gentle call-to-action elements.
+          </p>
+
+          <!-- Basic Service Card -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Basic Service Card
+            </h3>
+            <div class="max-w-md">
+              <div
+                class="bg-gradient-to-r from-selenite-white-50 to-selenite-white-100 border border-grey-200 rounded-lg shadow-soft p-lg hover:shadow transition-all duration-300"
+              >
+                <!-- Service icon - Molecule -->
+                <div
+                  class="bg-chrysocolla-green-50 h-16 w-16 rounded-full flex items-center justify-center mb-md"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-8 w-8 text-chrysocolla-green"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                    />
+                  </svg>
+                </div>
+
+                <!-- Service title - Atom -->
+                <h4
+                  class="font-playfair font-bold text-chrysocolla-green text-h3-mobile md:text-h3-tablet lg:text-h3-desktop mb-sm"
+                >
+                  Trauma-Informed UX Audit
+                </h4>
+
+                <!-- Service description - Atom -->
+                <p class="font-montserrat text-grey-800 text-body mb-md">
+                  A comprehensive evaluation of your digital product through a
+                  trauma-informed lens, identifying potential triggers and
+                  opportunities to enhance safety and user control.
+                </p>
+
+                <!-- Service features - Molecule (list group) -->
+                <ul class="space-y-xs mb-lg">
+                  <li
+                    class="font-montserrat text-small text-grey-700 flex items-start"
+                  >
+                    <span class="text-chrysocolla-green mr-xs mt-0.5">✓</span>
+                    <span>Expert evaluation by certified professionals</span>
+                  </li>
+                  <li
+                    class="font-montserrat text-small text-grey-700 flex items-start"
+                  >
+                    <span class="text-chrysocolla-green mr-xs mt-0.5">✓</span>
+                    <span>Detailed report with actionable recommendations</span>
+                  </li>
+                  <li
+                    class="font-montserrat text-small text-grey-700 flex items-start"
+                  >
+                    <span class="text-chrysocolla-green mr-xs mt-0.5">✓</span>
+                    <span>Prioritized improvement roadmap</span>
+                  </li>
+                </ul>
+
+                <!-- Service CTA - Atom -->
+                <a
+                  href="#"
+                  class="inline-block border-2 border-chrysocolla-green text-chrysocolla-green px-md py-sm rounded-md hover:bg-chrysocolla-green-50 transition-all duration-300 text-center w-full"
+                >
+                  Learn More
+                </a>
+              </div>
+            </div>
+
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Basic Service Card --&gt;
+&lt;div class="bg-gradient-to-r from-selenite-white-50 to-selenite-white-100 border border-grey-200 rounded-lg shadow-soft p-lg hover:shadow transition-all duration-300"&gt;
+  &lt;div class="bg-chrysocolla-green-50 h-16 w-16 rounded-full flex items-center justify-center mb-md"&gt;
+    &lt;svg class="h-8 w-8 text-chrysocolla-green"&gt;...&lt;/svg&gt;
+  &lt;/div&gt;
+  &lt;h4 class="font-playfair font-bold text-chrysocolla-green text-h3-mobile mb-sm"&gt;Service Title&lt;/h4&gt;
+  &lt;p class="font-montserrat text-grey-800 text-body mb-md"&gt;Service description...&lt;/p&gt;
+  &lt;ul class="space-y-xs mb-lg"&gt;
+    &lt;li class="font-montserrat text-small text-grey-700 flex items-start"&gt;
+      &lt;span class="text-chrysocolla-green mr-xs mt-0.5"&gt;✓&lt;/span&gt;
+      &lt;span&gt;Feature included&lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;a href="#" class="inline-block border-2 border-chrysocolla-green text-chrysocolla-green px-md py-sm rounded-md hover:bg-chrysocolla-green-50 transition-all duration-300 text-center w-full"&gt;Learn More&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Service Card with Pricing -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Service Card with Pricing
+            </h3>
+            <div class="max-w-md">
+              <div
+                class="bg-gradient-to-r from-selenite-white-50 to-selenite-white-100 border border-grey-200 rounded-lg shadow-soft p-lg hover:shadow transition-all duration-300"
+              >
+                <!-- Service icon -->
+                <div
+                  class="bg-azurite-blue-50 h-16 w-16 rounded-full flex items-center justify-center mb-md"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-8 w-8 text-azurite-blue"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                    />
+                  </svg>
+                </div>
+
+                <!-- Pricing badge -->
+                <div class="flex justify-between items-start mb-sm">
+                  <h4
+                    class="font-playfair font-bold text-azurite-blue text-h3-mobile md:text-h3-tablet lg:text-h3-desktop"
+                  >
+                    Training Workshop
+                  </h4>
+                  <span
+                    class="bg-sunstone-orange-50 text-sunstone-orange px-sm py-xs rounded-md text-caption font-medium"
+                  >
+                    $2,500
+                  </span>
+                </div>
+
+                <p class="font-montserrat text-grey-800 text-body mb-md">
+                  Interactive workshop for your team on trauma-informed design
+                  principles, including hands-on exercises and practical
+                  implementation strategies.
+                </p>
+
+                <!-- Duration and format info -->
+                <div class="bg-selenite-white-200 rounded-md p-sm mb-md">
+                  <div class="flex justify-between text-sm">
+                    <span class="font-montserrat font-medium text-grey-700"
+                      >Duration:</span
+                    >
+                    <span class="font-montserrat text-grey-600"
+                      >2 full days</span
+                    >
+                  </div>
+                  <div class="flex justify-between text-sm">
+                    <span class="font-montserrat font-medium text-grey-700"
+                      >Format:</span
+                    >
+                    <span class="font-montserrat text-grey-600"
+                      >In-person or virtual</span
+                    >
+                  </div>
+                  <div class="flex justify-between text-sm">
+                    <span class="font-montserrat font-medium text-grey-700"
+                      >Team size:</span
+                    >
+                    <span class="font-montserrat text-grey-600"
+                      >Up to 15 people</span
+                    >
+                  </div>
+                </div>
+
+                <ul class="space-y-xs mb-lg">
+                  <li
+                    class="font-montserrat text-small text-grey-700 flex items-start"
+                  >
+                    <span class="text-azurite-blue mr-xs mt-0.5">✓</span>
+                    <span>Comprehensive curriculum materials</span>
+                  </li>
+                  <li
+                    class="font-montserrat text-small text-grey-700 flex items-start"
+                  >
+                    <span class="text-azurite-blue mr-xs mt-0.5">✓</span>
+                    <span>Practical exercises and templates</span>
+                  </li>
+                  <li
+                    class="font-montserrat text-small text-grey-700 flex items-start"
+                  >
+                    <span class="text-azurite-blue mr-xs mt-0.5">✓</span>
+                    <span>30-day follow-up support</span>
+                  </li>
+                  <li
+                    class="font-montserrat text-small text-grey-700 flex items-start"
+                  >
+                    <span class="text-azurite-blue mr-xs mt-0.5">✓</span>
+                    <span>Digital resource library access</span>
+                  </li>
+                </ul>
+
+                <a
+                  href="#"
+                  class="inline-block bg-azurite-blue text-selenite-white-50 px-md py-sm rounded-md hover:bg-azurite-blue-600 transition-all duration-300 text-center w-full"
+                >
+                  Schedule Consultation
+                </a>
+              </div>
+            </div>
+
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Service Card with Pricing --&gt;
+&lt;div class="bg-gradient-to-r from-selenite-white-50 to-selenite-white-100 border border-grey-200 rounded-lg shadow-soft p-lg hover:shadow transition-all duration-300"&gt;
+  &lt;div class="bg-azurite-blue-50 h-16 w-16 rounded-full flex items-center justify-center mb-md"&gt;
+    &lt;svg class="h-8 w-8 text-azurite-blue"&gt;...&lt;/svg&gt;
+  &lt;/div&gt;
+  &lt;div class="flex justify-between items-start mb-sm"&gt;
+    &lt;h4 class="font-playfair font-bold text-azurite-blue text-h3-mobile"&gt;Service Title&lt;/h4&gt;
+    &lt;span class="bg-sunstone-orange-50 text-sunstone-orange px-sm py-xs rounded-md text-caption font-medium"&gt;$2,500&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;p class="font-montserrat text-grey-800 text-body mb-md"&gt;Service description...&lt;/p&gt;
+  &lt;div class="bg-selenite-white-200 rounded-md p-sm mb-md"&gt;
+    &lt;!-- Service details --&gt;
+  &lt;/div&gt;
+  &lt;ul class="space-y-xs mb-lg"&gt;...&lt;/ul&gt;
+  &lt;a href="#" class="inline-block bg-azurite-blue text-selenite-white-50 px-md py-sm rounded-md hover:bg-azurite-blue-600 transition-all duration-300 text-center w-full"&gt;Schedule Consultation&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Premium Service Cards -->
+      <section aria-labelledby="premium-cards-heading">
+        <h2
+          id="premium-cards-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Premium Service Cards
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Enhanced service cards for premium offerings with featured
+            positioning, comprehensive details, and multiple engagement options.
+          </p>
+
+          <!-- Featured Service Card -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Featured Service Card
+            </h3>
+            <div class="max-w-lg">
+              <div
+                class="bg-gradient-to-br from-chrysocolla-green-50 via-selenite-white-50 to-azurite-blue-50 border-2 border-chrysocolla-green-200 rounded-lg shadow-md p-lg hover:shadow-lg transition-all duration-300 relative"
+              >
+                <!-- Featured badge -->
+                <div class="absolute -top-3 left-6">
+                  <span
+                    class="bg-chrysocolla-green text-selenite-white-50 px-md py-xs rounded-full text-caption font-medium shadow-sm"
+                  >
+                    Most Popular
+                  </span>
+                </div>
+
+                <!-- Service icon -->
+                <div
+                  class="bg-chrysocolla-green h-20 w-20 rounded-full flex items-center justify-center mb-lg mx-auto"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-10 w-10 text-selenite-white-50"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                    />
+                  </svg>
+                </div>
+
+                <div class="text-center mb-lg">
+                  <h4
+                    class="font-playfair font-bold text-chrysocolla-green text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-sm"
+                  >
+                    Complete Team Transformation
+                  </h4>
+                  <p class="font-montserrat text-grey-800 text-body mb-md">
+                    Comprehensive 6-month program to embed trauma-informed
+                    design practices throughout your organization's culture and
+                    processes.
+                  </p>
+                  <div class="flex justify-center items-center mb-md gap-sm">
+                    <span class="text-grey-600 text-small mr-sm"
+                      >Starting at</span
+                    >
+                    <span
+                      class="font-playfair font-bold text-chrysocolla-green text-h3-mobile"
+                      >$15,000</span
+                    >
+                  </div>
+                </div>
+
+                <!-- Program timeline -->
+                <div class="bg-selenite-white-100 rounded-lg p-md mb-lg">
+                  <h5
+                    class="font-montserrat font-medium text-grey-800 mb-sm text-center"
+                  >
+                    Program Timeline
+                  </h5>
+                  <div class="space-y-sm">
+                    <div class="flex justify-between text-sm">
+                      <span class="font-montserrat text-grey-700"
+                        >Month 1-2:</span
+                      >
+                      <span class="font-montserrat text-grey-600"
+                        >Assessment & Planning</span
+                      >
+                    </div>
+                    <div class="flex justify-between text-sm">
+                      <span class="font-montserrat text-grey-700"
+                        >Month 3-4:</span
+                      >
+                      <span class="font-montserrat text-grey-600"
+                        >Training & Implementation</span
+                      >
+                    </div>
+                    <div class="flex justify-between text-sm">
+                      <span class="font-montserrat text-grey-700"
+                        >Month 5-6:</span
+                      >
+                      <span class="font-montserrat text-grey-600"
+                        >Integration & Support</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <ul class="space-y-xs mb-lg">
+                  <li
+                    class="font-montserrat text-small text-grey-700 flex items-start"
+                  >
+                    <span class="text-chrysocolla-green mr-xs mt-0.5">✓</span>
+                    <span>Initial comprehensive organizational audit</span>
+                  </li>
+                  <li
+                    class="font-montserrat text-small text-grey-700 flex items-start"
+                  >
+                    <span class="text-chrysocolla-green mr-xs mt-0.5">✓</span>
+                    <span>Customized training program for all team levels</span>
+                  </li>
+                  <li
+                    class="font-montserrat text-small text-grey-700 flex items-start"
+                  >
+                    <span class="text-chrysocolla-green mr-xs mt-0.5">✓</span>
+                    <span>Ongoing mentorship and implementation support</span>
+                  </li>
+                  <li
+                    class="font-montserrat text-small text-grey-700 flex items-start"
+                  >
+                    <span class="text-chrysocolla-green mr-xs mt-0.5">✓</span>
+                    <span>Custom toolkit and resource development</span>
+                  </li>
+                  <li
+                    class="font-montserrat text-small text-grey-700 flex items-start"
+                  >
+                    <span class="text-chrysocolla-green mr-xs mt-0.5">✓</span>
+                    <span>Quarterly progress reviews and adjustments</span>
+                  </li>
+                  <li
+                    class="font-montserrat text-small text-grey-700 flex items-start"
+                  >
+                    <span class="text-chrysocolla-green mr-xs mt-0.5">✓</span>
+                    <span>12-month post-program support included</span>
+                  </li>
+                </ul>
+
+                <div class="space-y-md">
+                  <a
+                    href="#"
+                    class="inline-block bg-chrysocolla-green text-selenite-white-50 px-lg py-md rounded-md hover:bg-chrysocolla-green-600 transition-all duration-300 text-center w-full font-medium"
+                  >
+                    Schedule Discovery Call
+                  </a>
+                  <a
+                    href="#"
+                    class="inline-block border-2 border-chrysocolla-green text-chrysocolla-green px-lg py-md rounded-md hover:bg-chrysocolla-green-50 transition-all duration-300 text-center w-full"
+                  >
+                    Download Program Details
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Featured Service Card --&gt;
+&lt;div class="bg-gradient-to-br from-chrysocolla-green-50 via-selenite-white-50 to-azurite-blue-50 border-2 border-chrysocolla-green-200 rounded-lg shadow-md p-xl hover:shadow-lg transition-all duration-300 relative"&gt;
+  &lt;div class="absolute -top-3 left-6"&gt;
+    &lt;span class="bg-chrysocolla-green text-selenite-white-50 px-md py-xs rounded-full text-caption font-medium shadow-sm"&gt;Most Popular&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="bg-chrysocolla-green h-20 w-20 rounded-full flex items-center justify-center mb-lg mx-auto"&gt;
+    &lt;svg class="h-10 w-10 text-selenite-white-50"&gt;...&lt;/svg&gt;
+  &lt;/div&gt;
+  &lt;!-- Content sections --&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compact Service Cards -->
+      <section aria-labelledby="compact-cards-heading">
+        <h2
+          id="compact-cards-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Compact Service Cards
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <p class="font-montserrat text-grey-800 text-body">
+            Space-efficient service cards for grid layouts and overview pages.
+            Maintains essential information while conserving space.
+          </p>
+
+          <!-- Grid of Compact Cards -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Compact Card Grid Layout
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <!-- Compact Card 1 -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft p-md hover:shadow transition-all duration-300"
+              >
+                <div class="flex items-start space-x-sm mb-sm">
+                  <div
+                    class="bg-chrysocolla-green-50 h-12 w-12 rounded-full flex items-center justify-center flex-shrink-0"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-6 w-6 text-chrysocolla-green"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4
+                      class="font-playfair font-bold text-chrysocolla-green text-base mb-xs"
+                    >
+                      UX Review
+                    </h4>
+                    <p class="font-montserrat text-grey-600 text-caption">
+                      2-week timeline
+                    </p>
+                  </div>
+                </div>
+                <p class="font-montserrat text-grey-800 text-sm mb-md">
+                  Quick trauma-informed evaluation of existing interfaces with
+                  actionable recommendations.
+                </p>
+                <a
+                  href="#"
+                  class="inline-block text-chrysocolla-green hover:text-chrysocolla-green-600 transition-all duration-300 font-medium text-sm"
+                >
+                  Learn more →
+                </a>
+              </div>
+
+              <!-- Compact Card 2 -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft p-md hover:shadow transition-all duration-300"
+              >
+                <div class="flex items-start space-x-sm mb-sm">
+                  <div
+                    class="bg-azurite-blue-50 h-12 w-12 rounded-full flex items-center justify-center flex-shrink-0"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-6 w-6 text-azurite-blue"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4
+                      class="font-playfair font-bold text-azurite-blue text-base mb-xs"
+                    >
+                      Team Training
+                    </h4>
+                    <p class="font-montserrat text-grey-600 text-caption">
+                      1-2 day workshop
+                    </p>
+                  </div>
+                </div>
+                <p class="font-montserrat text-grey-800 text-sm mb-md">
+                  Hands-on workshop to build trauma-informed design skills
+                  across your team.
+                </p>
+                <a
+                  href="#"
+                  class="inline-block text-azurite-blue hover:text-azurite-blue-600 transition-all duration-300 font-medium text-sm"
+                >
+                  Learn more →
+                </a>
+              </div>
+
+              <!-- Compact Card 3 -->
+              <div
+                class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft p-md hover:shadow transition-all duration-300"
+              >
+                <div class="flex items-start space-x-sm mb-sm">
+                  <div
+                    class="bg-sunstone-orange-50 h-12 w-12 rounded-full flex items-center justify-center flex-shrink-0"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-6 w-6 text-sunstone-orange"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4
+                      class="font-playfair font-bold text-sunstone-orange text-base mb-xs"
+                    >
+                      Ongoing Support
+                    </h4>
+                    <p class="font-montserrat text-grey-600 text-caption">
+                      Monthly consultations
+                    </p>
+                  </div>
+                </div>
+                <p class="font-montserrat text-grey-800 text-sm mb-md">
+                  Regular check-ins and guidance to maintain trauma-informed
+                  practices.
+                </p>
+                <a
+                  href="#"
+                  class="inline-block text-sunstone-orange hover:text-sunstone-orange-600 transition-all duration-300 font-medium text-sm"
+                >
+                  Learn more →
+                </a>
+              </div>
+            </div>
+
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;!-- Compact Service Card --&gt;
+&lt;div class="bg-selenite-white-50 border border-grey-200 rounded-lg shadow-soft p-md hover:shadow transition-all duration-300"&gt;
+  &lt;div class="flex items-start space-x-sm mb-sm"&gt;
+    &lt;div class="bg-chrysocolla-green-50 h-12 w-12 rounded-full flex items-center justify-center flex-shrink-0"&gt;
+      &lt;svg class="h-6 w-6 text-chrysocolla-green"&gt;...&lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+      &lt;h4 class="font-playfair font-bold text-chrysocolla-green text-base mb-xs"&gt;Service Title&lt;/h4&gt;
+      &lt;p class="font-montserrat text-grey-600 text-caption"&gt;Timeline info&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="font-montserrat text-grey-800 text-sm mb-md"&gt;Brief description...&lt;/p&gt;
+  &lt;a href="#" class="inline-block text-chrysocolla-green hover:text-chrysocolla-green-600 transition-all duration-300 font-medium text-sm"&gt;Learn more →&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Implementation Guidelines -->
+      <section aria-labelledby="guidelines-heading">
+        <h2
+          id="guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <!-- Trauma-Informed Principles -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Trauma-Informed Design Decisions
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-4">
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-chrysocolla-green rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Clear expectations:</span>
+                    Detailed service descriptions eliminate uncertainty and
+                    build trust
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-azurite-blue rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Transparent pricing:</span> Open
+                    cost information respects user autonomy in decision-making
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-rhodochrosite-rose rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Supportive language:</span>
+                    Invitational CTAs avoid pressure and honor user choice
+                  </p>
+                </div>
+              </div>
+              <div class="space-y-4">
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-sunstone-orange rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Consistent structure:</span>
+                    Predictable card layouts reduce cognitive load
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-grey-600 rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium">Gentle visual design:</span> Soft
+                    gradients and rounded corners create emotional safety
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="h-3 w-3 bg-selenite-white-200 border border-grey-300 rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <p class="font-montserrat text-grey-800 text-sm">
+                    <span class="font-medium"
+                      >Multiple engagement options:</span
+                    >
+                    Provides control over level of commitment
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessibility Considerations -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Accessibility Implementation
+            </h3>
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-6"
+            >
+              <ul class="space-y-3">
+                <li class="flex items-center">
+                  <input
+                    type="checkbox"
+                    class="mr-3 text-chrysocolla-green"
+                    checked
+                    disabled
+                  />
+                  <span class="font-montserrat text-sm text-azurite-blue-800"
+                    >High contrast colors (minimum 4.5:1 ratio)</span
+                  >
+                </li>
+                <li class="flex items-center">
+                  <input
+                    type="checkbox"
+                    class="mr-3 text-chrysocolla-green"
+                    checked
+                    disabled
+                  />
+                  <span class="font-montserrat text-sm text-azurite-blue-800"
+                    >Semantic HTML structure with proper headings</span
+                  >
+                </li>
+                <li class="flex items-center">
+                  <input
+                    type="checkbox"
+                    class="mr-3 text-chrysocolla-green"
+                    checked
+                    disabled
+                  />
+                  <span class="font-montserrat text-sm text-azurite-blue-800"
+                    >Keyboard navigation support for all interactive
+                    elements</span
+                  >
+                </li>
+                <li class="flex items-center">
+                  <input
+                    type="checkbox"
+                    class="mr-3 text-chrysocolla-green"
+                    checked
+                    disabled
+                  />
+                  <span class="font-montserrat text-sm text-azurite-blue-800"
+                    >Screen reader compatible with descriptive alt text</span
+                  >
+                </li>
+                <li class="flex items-center">
+                  <input
+                    type="checkbox"
+                    class="mr-3 text-chrysocolla-green"
+                    checked
+                    disabled
+                  />
+                  <span class="font-montserrat text-sm text-azurite-blue-800"
+                    >Focus indicators with visible ring styles</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Usage Best Practices -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Usage Best Practices
+            </h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div>
+                <h4
+                  class="font-montserrat font-medium text-base text-chrysocolla-green-800 mb-4"
+                >
+                  Do Use
+                </h4>
+                <ul class="space-y-2 text-sm">
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green mr-2">•</span>
+                    <span class="font-montserrat text-chrysocolla-green-800"
+                      >Clear, descriptive service titles that set
+                      expectations</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green mr-2">•</span>
+                    <span class="font-montserrat text-chrysocolla-green-800"
+                      >Detailed feature lists to eliminate uncertainty</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green mr-2">•</span>
+                    <span class="font-montserrat text-chrysocolla-green-800"
+                      >Invitational language in call-to-action buttons</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green mr-2">•</span>
+                    <span class="font-montserrat text-chrysocolla-green-800"
+                      >Consistent spacing and visual hierarchy</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-chrysocolla-green mr-2">•</span>
+                    <span class="font-montserrat text-chrysocolla-green-800"
+                      >Multiple engagement options when appropriate</span
+                    >
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h4
+                  class="font-montserrat font-medium text-base text-rhodochrosite-rose-800 mb-4"
+                >
+                  Avoid
+                </h4>
+                <ul class="space-y-2 text-sm">
+                  <li class="flex items-start">
+                    <span class="text-rhodochrosite-rose mr-2">•</span>
+                    <span class="font-montserrat text-rhodochrosite-rose-800"
+                      >Aggressive sales language or high-pressure tactics</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-rhodochrosite-rose mr-2">•</span>
+                    <span class="font-montserrat text-rhodochrosite-rose-800"
+                      >Hidden pricing or unclear service inclusions</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-rhodochrosite-rose mr-2">•</span>
+                    <span class="font-montserrat text-rhodochrosite-rose-800"
+                      >Overwhelming visual complexity or competing
+                      elements</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-rhodochrosite-rose mr-2">•</span>
+                    <span class="font-montserrat text-rhodochrosite-rose-800"
+                      >Time-limited offers that create artificial urgency</span
+                    >
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-rhodochrosite-rose mr-2">•</span>
+                    <span class="font-montserrat text-rhodochrosite-rose-800"
+                      >Inconsistent card structures that break user
+                      expectations</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Implementation Code Example -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Complete Implementation Example
+            </h3>
+            <div
+              class="bg-grey-900 text-grey-100 p-6 rounded-lg text-sm overflow-x-auto"
+            >
+              <pre><code>&lt;!-- Complete Service Card System Implementation --&gt;
+
+&lt;!-- Service Cards Grid Container --&gt;
+&lt;div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg"&gt;
+  
+  &lt;!-- Standard Service Card --&gt;
+  &lt;article class="bg-gradient-to-r from-selenite-white-50 to-selenite-white-100 border border-grey-200 rounded-lg shadow-soft p-lg hover:shadow transition-all duration-300"&gt;
+    &lt;header&gt;
+      &lt;div class="bg-chrysocolla-green-50 h-16 w-16 rounded-full flex items-center justify-center mb-md"&gt;
+        &lt;svg class="h-8 w-8 text-chrysocolla-green" aria-hidden="true"&gt;...&lt;/svg&gt;
+      &lt;/div&gt;
+      &lt;h3 class="font-playfair font-bold text-chrysocolla-green text-h3-mobile mb-sm"&gt;
+        Service Title
+      &lt;/h3&gt;
+    &lt;/header&gt;
+    
+    &lt;p class="font-montserrat text-grey-800 text-body mb-md"&gt;
+      Clear service description that sets proper expectations...
+    &lt;/p&gt;
+    
+    &lt;ul class="space-y-xs mb-lg" aria-label="Service features"&gt;
+      &lt;li class="font-montserrat text-small text-grey-700 flex items-start"&gt;
+        &lt;span class="text-chrysocolla-green mr-xs mt-0.5" aria-hidden="true"&gt;✓&lt;/span&gt;
+        &lt;span&gt;Feature included in service&lt;/span&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+    
+    &lt;footer&gt;
+      &lt;a href="#" 
+         class="inline-block border-2 border-chrysocolla-green text-chrysocolla-green px-md py-sm rounded-md hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 transition-all duration-300 text-center w-full"
+         aria-describedby="service-description"&gt;
+        Learn More
+      &lt;/a&gt;
+    &lt;/footer&gt;
+  &lt;/article&gt;
+  
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Structure -->
+    <footer class="max-w-4xl mx-auto mt-16 pt-8 border-t border-grey-200">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+      >
+        <p class="font-montserrat text-grey-600 text-small">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab Logomark"
+          class="h-6"
+        />
+      </div>
+    </footer>
+
+    <!-- Emergency Safe Space JavaScript and CSS -->
+    <style>
+      /* Safe Mode Styles */
+      .safe-mode {
+        background-color: #fefcfa !important;
+      }
+
+      .safe-mode *,
+      .safe-mode *::before,
+      .safe-mode *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .safe-mode main {
+        max-width: 42rem !important;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .safe-mode h1 {
+        font-size: 1.75rem !important;
+        color: #284251 !important;
+        margin-bottom: 1.5rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode p {
+        font-size: 1.125rem !important;
+        color: #264c52 !important;
+        line-height: 1.8 !important;
+        margin-bottom: 2rem !important;
+        text-align: center !important;
+      }
+
+      .safe-mode .safe-space-button button {
+        background-color: #264c52 !important;
+        animation: none !important;
+      }
+
+      .safe-mode .safe-space-button button:hover {
+        background-color: #1e3d42 !important;
+      }
+    </style>
+
+    <script>
+      // Emergency Safe Space Implementation
+      class EmergencySafeSpace {
+        constructor() {
+          this.isActive = localStorage.getItem("safeSpaceActive") === "true";
+          this.init();
+        }
+
+        init() {
+          this.bindEvents();
+          if (this.isActive) {
+            this.activateSafeSpace();
+            this.updateButtonState();
+          }
+        }
+
+        bindEvents() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+
+          emergencyButton.addEventListener("click", () => {
+            if (this.isActive) {
+              this.deactivateSafeSpace();
+            } else {
+              this.activateSafeSpace();
+            }
+          });
+
+          // Emergency activation shortcut (Ctrl/Cmd + Shift + S)
+          document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "S") {
+              e.preventDefault();
+              this.activateSafeSpace();
+            }
+          });
+        }
+
+        activateSafeSpace() {
+          document.body.classList.add("safe-mode");
+          this.isActive = true;
+          localStorage.setItem("safeSpaceActive", "true");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Emergency Safe Space activated. Interface simplified immediately. You are in control."
+          );
+        }
+
+        deactivateSafeSpace() {
+          document.body.classList.remove("safe-mode");
+          this.isActive = false;
+          localStorage.setItem("safeSpaceActive", "false");
+          this.updateButtonState();
+          this.announceStateChange(
+            "Safe Space deactivated. Full interface restored."
+          );
+        }
+
+        updateButtonState() {
+          const emergencyButton = document.getElementById("emergencySafeSpace");
+          if (this.isActive) {
+            emergencyButton.textContent = "✓ Safe Space Active";
+          } else {
+            emergencyButton.textContent = "Exit to Safe Space ✕";
+          }
+        }
+
+        announceStateChange(message) {
+          const announcement = document.createElement("div");
+          announcement.setAttribute("aria-live", "assertive");
+          announcement.setAttribute("aria-atomic", "true");
+          announcement.className = "sr-only";
+          announcement.textContent = message;
+          document.body.appendChild(announcement);
+
+          setTimeout(() => {
+            if (document.body.contains(announcement)) {
+              document.body.removeChild(announcement);
+            }
+          }, 2000);
+        }
+      }
+
+      // Initialize Emergency Safe Space
+      document.addEventListener("DOMContentLoaded", () => {
+        new EmergencySafeSpace();
+      });
+    </script>
+  </body>
+</html>

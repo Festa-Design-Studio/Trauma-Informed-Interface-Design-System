@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Hero Section - Organism Components</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;900&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <script src="/src/js/button-components.js"></script>
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Safe Space Button -->
+    <div class="fixed bottom-4 right-4 z-50" x-data="emergencyExit({ exitUrl: 'https://www.google.com' })">
+      <button
+        @mouseenter="hover = true"
+        @mouseleave="hover = false"
+        @focus="hover = true"
+        @blur="hover = false"
+        @click="exit()"
+        class="bg-rhodochrosite-rose hover:bg-rhodochrosite-rose-600 text-selenite-white-50 font-medium px-md py-sm rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-soft flex items-center space-x-2 min-h-[44px]"
+        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+        </svg>
+        <span>Exit to Safe Space</span>
+        <svg
+          x-show="hover"
+          x-transition:enter="transition ease-out duration-300"
+          x-transition:enter-start="opacity-0 transform translate-x-1"
+          x-transition:enter-end="opacity-100 transform translate-x-0"
+          class="h-5 w-5"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+        >
+          <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+        </svg>
+      </button>
+      <div
+        x-show="hover"
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0 transform -translate-y-2"
+        x-transition:enter-end="opacity-100 transform translate-y-0"
+        class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap"
+      >
+        Click to exit immediately
+      </div>
+    </div>
+
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a href="/src/index.html" class="btn-tertiary"> ← Back to Main </a>
+        </nav>
+      </div>
+
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Hero Section
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          Welcome users with empathetic messaging, clear calls to action, and
+          emotionally safe visuals that create trust and encourage engagement.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md shadow-soft p-2"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="/src/components/atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+            >Interface Design Structure</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a
+            href="/src/components/organisms/narrative-sections.html"
+            class="hover:underline text-azurite-blue-600"
+            >Narrative Sections</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Hero Section</li>
+      </ol>
+    </nav>
+
+    <!-- Main content -->
+    <main class="max-w-6xl mx-auto space-y-16">
+      <!-- Component System Overview -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Overview
+        </h2>
+
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            The Hero Section serves as the primary anchor for homepage and
+            landing pages, creating an immediate sense of safety and welcome.
+            Built with trauma-informed principles, these components feature
+            empathetic language, spacious layouts, and gentle visual transitions
+            that respect user autonomy and emotional safety.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-6"
+            >
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+              >
+                Grounding Language
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Use empathetic, supportive messaging that creates emotional
+                safety from first interaction
+              </p>
+            </div>
+            <div
+              class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-6"
+            >
+              <h3
+                class="font-montserrat font-medium text-chrysocolla-green-800 mb-3"
+              >
+                No Autoplay Media
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                All video and animations require user consent to play,
+                preventing sudden triggers
+              </p>
+            </div>
+            <div
+              class="bg-sunstone-orange-50 border border-sunstone-orange-200 rounded-md p-6"
+            >
+              <h3
+                class="font-montserrat font-medium text-sunstone-orange-800 mb-3"
+              >
+                Breathable Space
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Generous whitespace and padding reduce cognitive load and create
+                visual calm
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hero Variations Section -->
+      <section aria-labelledby="variations-heading">
+        <h2
+          id="variations-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Hero Section Variations
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-12">
+          <!-- Centered Hero -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Centered Hero with Large Headline
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+            >
+              <section
+                class="relative py-24 px-8 md:py-32 lg:py-40 bg-gradient-to-br from-selenite-white-50 to-azurite-blue-50"
+              >
+                <div class="max-w-4xl mx-auto text-center">
+                  <h1
+                    class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-8"
+                  >
+                    Learn at Your Own Pace in a Safe Space
+                  </h1>
+                  <p
+                    class="font-montserrat text-grey-800 text-body mb-12 max-w-2xl mx-auto"
+                  >
+                    Our trauma-informed courses are designed with your emotional
+                    safety in mind. Take breaks when you need them, choose your
+                    learning format, and move at a pace that feels right for
+                    you.
+                  </p>
+                  <div
+                    class="flex flex-col sm:flex-row gap-6 justify-center items-center"
+                  >
+                    <div x-data="primaryButton({ label: 'Explore Courses', tooltip: 'Browse available courses' })" class="relative">
+                      <button
+                        @mouseenter="hover = true"
+                        @mouseleave="hover = false"
+                        @focus="hover = true"
+                        @blur="hover = false"
+                        @click="primaryAction()"
+                        class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 rounded-md shadow-soft transition-all duration-300 flex items-center justify-center space-x-2 px-md py-sm text-base min-h-[44px] min-w-[160px]"
+                        :class="{
+                          'opacity-75 cursor-wait': loading,
+                          'bg-chrysocolla-green-700': success,
+                          'bg-sunstone-orange': error
+                        }"
+                        :disabled="loading"
+                      >
+                        <svg x-show="loading" class="animate-spin h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24">
+                          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                          <path class="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 714 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <span x-text="getButtonLabel()"></span>
+                        <svg
+                          x-show="hover && !loading"
+                          x-transition:enter="transition ease-out duration-300"
+                          x-transition:enter-start="opacity-0 transform translate-x-1"
+                          x-transition:enter-end="opacity-100 transform translate-x-0"
+                          class="h-5 w-5"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                      </button>
+                      <div
+                        x-show="hover && !loading"
+                        x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 transform -translate-y-2"
+                        x-transition:enter-end="opacity-100 transform translate-y-0"
+                        class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                      >
+                        <span x-text="tooltip"></span>
+                      </div>
+                    </div>
+                    <div x-data="secondaryButton({ label: 'Learn More About Our Approach', tooltip: 'Learn about our trauma-informed approach' })" class="relative">
+                      <button
+                        @mouseenter="hover = true"
+                        @mouseleave="hover = false"
+                        @focus="hover = true"
+                        @blur="hover = false"
+                        @click="secondaryAction()"
+                        class="text-azurite-blue bg-transparent hover:bg-azurite-blue-50 hover:text-azurite-blue-700 font-medium px-md py-sm rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base underline underline-offset-2 min-h-[44px]"
+                        :class="{ 'opacity-75 cursor-wait': processing }"
+                        :disabled="processing"
+                      >
+                        <span x-text="label"></span>
+                      </button>
+                      <div
+                        x-show="hover && !processing"
+                        x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 transform -translate-y-2"
+                        x-transition:enter-end="opacity-100 transform translate-y-0"
+                        class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                      >
+                        <span x-text="tooltip"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;section class="relative py-24 px-8 md:py-32 lg:py-40 bg-gradient-to-br from-selenite-white-50 to-azurite-blue-50"&gt;
+  &lt;div class="max-w-4xl mx-auto text-center"&gt;
+    &lt;h1 class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-8"&gt;
+      Learn at Your Own Pace in a Safe Space
+    &lt;/h1&gt;
+    &lt;p class="font-montserrat text-grey-800 text-body mb-12 max-w-2xl mx-auto"&gt;
+      Our trauma-informed courses are designed with your emotional safety in mind. Take breaks when you need them, choose your learning format, and move at a pace that feels right for you.
+    &lt;/p&gt;
+    &lt;div class="flex flex-col sm:flex-row gap-6 justify-center items-center"&gt;
+      &lt;button class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm"&gt;
+        Explore Courses
+      &lt;/button&gt;
+      &lt;button class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"&gt;
+        Learn More About Our Approach
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Image-left / Content-right Hero -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Image-Left / Content-Right Hero
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+            >
+              <section
+                class="relative py-20 px-8 md:py-24 lg:py-32 bg-selenite-white-50"
+              >
+                <div class="max-w-6xl mx-auto">
+                  <div
+                    class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center"
+                  >
+                    <div class="relative">
+                      <img
+                        src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Peaceful learning environment"
+                        class="rounded-lg shadow-soft w-full h-auto"
+                      />
+                      <div
+                        class="absolute bottom-4 right-4 bg-selenite-white-50 bg-opacity-90 rounded px-3 py-2"
+                      >
+                        <p class="text-small font-montserrat text-grey-700">
+                          Image description available
+                        </p>
+                      </div>
+                    </div>
+                    <div class="space-y-8">
+                      <h1
+                        class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop"
+                      >
+                        Creating Healing-Centered Digital Spaces
+                      </h1>
+                      <p class="font-montserrat text-grey-800 text-body">
+                        Join our community of designers, researchers, and
+                        practitioners committed to building trauma-informed
+                        digital experiences. Learn evidence-based approaches
+                        that prioritize emotional safety and user empowerment.
+                      </p>
+                      <div class="space-y-6">
+                        <div x-data="primaryButton({ label: 'Start Your Journey', tooltip: 'Begin your learning path' })" class="relative">
+                          <button
+                            @mouseenter="hover = true"
+                            @mouseleave="hover = false"
+                            @focus="hover = true"
+                            @blur="hover = false"
+                            @click="primaryAction()"
+                            class="w-full sm:w-auto bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 rounded-md shadow-soft transition-all duration-300 flex items-center justify-center space-x-2 px-md py-sm text-base min-h-[44px] min-w-[160px]"
+                            :class="{
+                              'opacity-75 cursor-wait': loading,
+                              'bg-chrysocolla-green-700': success,
+                              'bg-sunstone-orange': error
+                            }"
+                            :disabled="loading"
+                          >
+                            <svg x-show="loading" class="animate-spin h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24">
+                              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                              <path class="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 714 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            <span x-text="getButtonLabel()"></span>
+                            <svg
+                              x-show="hover && !loading"
+                              x-transition:enter="transition ease-out duration-300"
+                              x-transition:enter-start="opacity-0 transform translate-x-1"
+                              x-transition:enter-end="opacity-100 transform translate-x-0"
+                              class="h-5 w-5"
+                              viewBox="0 0 20 20"
+                              fill="currentColor"
+                            >
+                              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                          </button>
+                          <div
+                            x-show="hover && !loading"
+                            x-transition:enter="transition ease-out duration-300"
+                            x-transition:enter-start="opacity-0 transform -translate-y-2"
+                            x-transition:enter-end="opacity-100 transform translate-y-0"
+                            class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                          >
+                            <span x-text="tooltip"></span>
+                          </div>
+                        </div>
+                        <div x-data="secondaryButton({ label: 'View Sample Course', tooltip: 'Preview our course content' })" class="relative">
+                          <button
+                            @mouseenter="hover = true"
+                            @mouseleave="hover = false"
+                            @focus="hover = true"
+                            @blur="hover = false"
+                            @click="secondaryAction()"
+                            class="w-full sm:w-auto border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent hover:bg-chrysocolla-green-50 font-medium px-md py-sm rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-base min-h-[44px]"
+                            :class="{ 'opacity-75 cursor-wait': processing }"
+                            :disabled="processing"
+                          >
+                            <span x-text="label"></span>
+                          </button>
+                          <div
+                            x-show="hover && !processing"
+                            x-transition:enter="transition ease-out duration-300"
+                            x-transition:enter-start="opacity-0 transform -translate-y-2"
+                            x-transition:enter-end="opacity-100 transform translate-y-0"
+                            class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                          >
+                            <span x-text="tooltip"></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;section class="relative py-20 px-8 md:py-24 lg:py-32 bg-selenite-white-50"&gt;
+  &lt;div class="max-w-6xl mx-auto"&gt;
+    &lt;div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center"&gt;
+      &lt;div class="relative"&gt;
+        &lt;img 
+          src="/path/to/image.jpg" 
+          alt="Peaceful learning environment"
+          class="rounded-lg shadow-soft w-full h-auto"
+        /&gt;
+        &lt;div class="absolute bottom-4 right-4 bg-selenite-white-50 bg-opacity-90 rounded px-3 py-2"&gt;
+          &lt;p class="text-small font-montserrat text-grey-700"&gt;Image description available&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="space-y-8"&gt;
+        &lt;h1 class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop"&gt;
+          Creating Healing-Centered Digital Spaces
+        &lt;/h1&gt;
+        &lt;p class="font-montserrat text-grey-800 text-body"&gt;
+          Join our community of designers, researchers, and practitioners committed to building trauma-informed digital experiences. Learn evidence-based approaches that prioritize emotional safety and user empowerment.
+        &lt;/p&gt;
+        &lt;div class="space-y-6"&gt;
+          &lt;button class="w-full sm:w-auto bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm"&gt;
+            Start Your Journey
+          &lt;/button&gt;
+          &lt;button class="w-full sm:w-auto border-2 border-chrysocolla-green text-chrysocolla-green bg-transparent font-medium py-2.5 px-5 sm:py-1.5 sm:px-3.5 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-50 focus:outline-none focus:ring-4 focus:ring-chrysocolla-green-200 active:bg-chrysocolla-green-100 shadow-gentle text-base sm:text-sm"&gt;
+            View Sample Course
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Quote-based Hero -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Quote-Based Hero with Calming Tone
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+            >
+              <section
+                class="relative py-24 px-8 md:py-32 lg:py-40 bg-gradient-to-b from-azurite-blue-50 to-selenite-white-50"
+              >
+                <div class="max-w-4xl mx-auto text-center">
+                  <blockquote class="mb-12">
+                    <p
+                      class="font-playfair text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-6"
+                    >
+                      "Healing happens when we create spaces that honor both
+                      strength and vulnerability."
+                    </p>
+                    <cite
+                      class="font-montserrat text-body text-grey-700 not-italic"
+                    >
+                      — Dr. G, Founder of Trauma-Informed Design Lab
+                    </cite>
+                  </blockquote>
+                  <p
+                    class="font-montserrat text-grey-800 text-body mb-12 max-w-2xl mx-auto"
+                  >
+                    Discover how trauma-informed principles can transform your
+                    design practice and create genuinely supportive digital
+                    experiences.
+                  </p>
+                  <div x-data="primaryButton({ label: 'Begin Your Learning Journey', tooltip: 'Start your trauma-informed design journey' })" class="relative">
+                    <button
+                      @mouseenter="hover = true"
+                      @mouseleave="hover = false"
+                      @focus="hover = true"
+                      @blur="hover = false"
+                      @click="primaryAction()"
+                      class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 rounded-md shadow-soft transition-all duration-300 flex items-center justify-center space-x-2 px-md py-sm text-base min-h-[44px] min-w-[160px]"
+                      :class="{
+                        'opacity-75 cursor-wait': loading,
+                        'bg-chrysocolla-green-700': success,
+                        'bg-sunstone-orange': error
+                      }"
+                      :disabled="loading"
+                    >
+                      <svg x-show="loading" class="animate-spin h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 714 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                      </svg>
+                      <span x-text="getButtonLabel()"></span>
+                      <svg
+                        x-show="hover && !loading"
+                        x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 transform translate-x-1"
+                        x-transition:enter-end="opacity-100 transform translate-x-0"
+                        class="h-5 w-5"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                      >
+                        <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                      </svg>
+                    </button>
+                    <div
+                      x-show="hover && !loading"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 transform -translate-y-2"
+                      x-transition:enter-end="opacity-100 transform translate-y-0"
+                      class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                    >
+                      <span x-text="tooltip"></span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;section class="relative py-20 px-8 bg-gradient-to-b from-azurite-blue-50 to-selenite-white-50"&gt;
+  &lt;div class="max-w-4xl mx-auto text-center"&gt;
+    &lt;blockquote class="mb-8"&gt;
+      &lt;p class="font-playfair text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900 mb-4"&gt;
+        "Healing happens when we create spaces that honor both strength and vulnerability."
+      &lt;/p&gt;
+      &lt;cite class="font-montserrat text-body text-grey-700 not-italic"&gt;
+        — Dr. G, Founder of Trauma-Informed Design Lab
+      &lt;/cite&gt;
+    &lt;/blockquote&gt;
+    &lt;p class="font-montserrat text-grey-800 text-body mb-8 max-w-2xl mx-auto"&gt;
+      Discover how trauma-informed principles can transform your design practice and create genuinely supportive digital experiences.
+    &lt;/p&gt;
+    &lt;button class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm"&gt;
+      Begin Your Learning Journey
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Thumbnail Hero with Manual Video Trigger -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Thumbnail Hero with Manual Video Trigger
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+            >
+              <section
+                class="relative py-20 px-8 md:py-24 lg:py-32 bg-selenite-white-50"
+                x-data="{ showVideo: false }"
+              >
+                <div class="max-w-6xl mx-auto">
+                  <div
+                    class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center"
+                  >
+                    <div class="space-y-8">
+                      <h1
+                        class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop"
+                      >
+                        Welcome to Your Learning Journey
+                      </h1>
+                      <p class="font-montserrat text-grey-800 text-body">
+                        Our introductory video shares more about our
+                        trauma-informed approach to learning. Watch when you're
+                        ready — there's no pressure to view it now.
+                      </p>
+                      <div class="space-y-6">
+                        <div x-data="primaryButton({ label: 'Browse Our Courses', tooltip: 'Explore our course catalog' })" class="relative">
+                          <button
+                            @mouseenter="hover = true"
+                            @mouseleave="hover = false"
+                            @focus="hover = true"
+                            @blur="hover = false"
+                            @click="primaryAction()"
+                            class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 rounded-md shadow-soft transition-all duration-300 flex items-center justify-center space-x-2 px-md py-sm text-base min-h-[44px] min-w-[160px]"
+                            :class="{
+                              'opacity-75 cursor-wait': loading,
+                              'bg-chrysocolla-green-700': success,
+                              'bg-sunstone-orange': error
+                            }"
+                            :disabled="loading"
+                          >
+                            <svg x-show="loading" class="animate-spin h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24">
+                              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                              <path class="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 714 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            <span x-text="getButtonLabel()"></span>
+                            <svg
+                              x-show="hover && !loading"
+                              x-transition:enter="transition ease-out duration-300"
+                              x-transition:enter-start="opacity-0 transform translate-x-1"
+                              x-transition:enter-end="opacity-100 transform translate-x-0"
+                              class="h-5 w-5"
+                              viewBox="0 0 20 20"
+                              fill="currentColor"
+                            >
+                              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                          </button>
+                          <div
+                            x-show="hover && !loading"
+                            x-transition:enter="transition ease-out duration-300"
+                            x-transition:enter-start="opacity-0 transform -translate-y-2"
+                            x-transition:enter-end="opacity-100 transform translate-y-0"
+                            class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                          >
+                            <span x-text="tooltip"></span>
+                          </div>
+                        </div>
+                        <p class="text-small text-grey-600 font-montserrat">
+                          Video available when you're ready to watch
+                        </p>
+                      </div>
+                    </div>
+                    <div class="relative">
+                      <div
+                        x-show="!showVideo"
+                        class="relative cursor-pointer group"
+                        @click="showVideo = true"
+                      >
+                        <img
+                          src="https://images.unsplash.com/photo-1586807480822-0e95ba6666ad?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                          alt="Video thumbnail - Introduction to trauma-informed design"
+                          class="rounded-lg shadow-soft w-full h-auto"
+                        />
+                        <div
+                          class="absolute inset-0 bg-grey-900 bg-opacity-30 rounded-lg flex items-center justify-center group-hover:bg-opacity-40 transition-all"
+                        >
+                          <div
+                            class="bg-selenite-white-50 rounded-full p-4 shadow-lg"
+                          >
+                            <svg
+                              class="w-8 h-8 text-azurite-blue"
+                              fill="currentColor"
+                              viewBox="0 0 20 20"
+                            >
+                              <path
+                                d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"
+                              />
+                            </svg>
+                          </div>
+                        </div>
+                        <p
+                          class="absolute bottom-4 left-4 bg-selenite-white-50 bg-opacity-90 rounded px-3 py-2 text-small font-montserrat text-grey-700"
+                        >
+                          Click to play video (2:30)
+                        </p>
+                      </div>
+                      <div x-show="showVideo" x-transition class="relative">
+                        <div
+                          class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden shadow-soft"
+                        >
+                          <iframe
+                            src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen
+                            class="w-full h-full"
+                          ></iframe>
+                        </div>
+                        <button
+                          @click="showVideo = false"
+                          class="absolute top-2 right-2 bg-grey-900 bg-opacity-75 text-selenite-white-50 rounded-full p-2 hover:bg-opacity-90 transition-all"
+                        >
+                          <svg
+                            class="w-6 h-6"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M6 18L18 6M6 6l12 12"
+                            />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;section class="relative py-16 px-8 bg-selenite-white-50" x-data="{ showVideo: false }"&gt;
+  &lt;div class="max-w-6xl mx-auto"&gt;
+    &lt;div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"&gt;
+      &lt;div class="space-y-6"&gt;
+        &lt;h1 class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop"&gt;
+          Welcome to Your Learning Journey
+        &lt;/h1&gt;
+        &lt;p class="font-montserrat text-grey-800 text-body"&gt;
+          Our introductory video shares more about our trauma-informed approach to learning. Watch when you're ready — there's no pressure to view it now.
+        &lt;/p&gt;
+        &lt;div class="space-y-4"&gt;
+          &lt;button class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm"&gt;
+            Browse Our Courses
+          &lt;/button&gt;
+          &lt;p class="text-small text-grey-600 font-montserrat"&gt;
+            Video available when you're ready to watch
+          &lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="relative"&gt;
+        &lt;div 
+          x-show="!showVideo"
+          class="relative cursor-pointer group"
+          @click="showVideo = true"
+        &gt;
+          &lt;img 
+            src="/path/to/video-thumbnail.jpg" 
+            alt="Video thumbnail - Introduction to trauma-informed design"
+            class="rounded-lg shadow-soft w-full h-auto"
+          /&gt;
+          &lt;div class="absolute inset-0 bg-grey-900 bg-opacity-30 rounded-lg flex items-center justify-center group-hover:bg-opacity-40 transition-all"&gt;
+            &lt;div class="bg-selenite-white-50 rounded-full p-4 shadow-lg"&gt;
+              &lt;svg class="w-8 h-8 text-azurite-blue" fill="currentColor" viewBox="0 0 20 20"&gt;
+                &lt;path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/&gt;
+              &lt;/svg&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;p class="absolute bottom-4 left-4 bg-selenite-white-50 bg-opacity-90 rounded px-3 py-2 text-small font-montserrat text-grey-700"&gt;
+            Click to play video (2:30)
+          &lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div 
+          x-show="showVideo"
+          x-transition
+          class="relative"
+        &gt;
+          &lt;div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden shadow-soft"&gt;
+            &lt;iframe 
+              src="https://www.youtube.com/embed/VIDEO_ID" 
+              frameborder="0" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen
+              class="w-full h-full"
+            &gt;&lt;/iframe&gt;
+          &lt;/div&gt;
+          &lt;button 
+            @click="showVideo = false"
+            class="absolute top-2 right-2 bg-grey-900 bg-opacity-75 text-selenite-white-50 rounded-full p-2 hover:bg-opacity-90 transition-all"
+          &gt;
+            &lt;svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;
+              &lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/&gt;
+            &lt;/svg&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Our Services Hero -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Our Services Hero with Service Grid
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+            >
+              <section
+                class="relative py-20 px-8 md:py-24 lg:py-32 bg-gradient-to-br from-chrysocolla-green-50 to-selenite-white-50"
+              >
+                <div class="max-w-6xl mx-auto">
+                  <div class="text-center mb-16">
+                    <h1
+                      class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-8"
+                    >
+                      Trauma-Informed Services That Support Your Journey
+                    </h1>
+                    <p
+                      class="font-montserrat text-grey-800 text-body mb-8 max-w-3xl mx-auto"
+                    >
+                      We offer compassionate, evidence-based services designed to honor your pace and choices. Each service prioritizes your emotional safety and empowerment.
+                    </p>
+                  </div>
+                  
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <div class="bg-selenite-white-100 rounded-lg p-6 text-center hover:shadow-medium transition-shadow duration-300">
+                      <div class="w-16 h-16 bg-chrysocolla-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-chrysocolla-green-700" fill="currentColor" viewBox="0 0 20 20">
+                          <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                      </div>
+                      <h3 class="font-playfair font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-3">
+                        Design Consultation
+                      </h3>
+                      <p class="font-montserrat text-small text-grey-700">
+                        Collaborative sessions to integrate trauma-informed principles into your digital products
+                      </p>
+                    </div>
+                    
+                    <div class="bg-selenite-white-100 rounded-lg p-6 text-center hover:shadow-medium transition-shadow duration-300">
+                      <div class="w-16 h-16 bg-azurite-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-azurite-blue-700" fill="currentColor" viewBox="0 0 20 20">
+                          <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                        </svg>
+                      </div>
+                      <h3 class="font-playfair font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-3">
+                        Team Training
+                      </h3>
+                      <p class="font-montserrat text-small text-grey-700">
+                        Workshops that build trauma-informed design capabilities within your organization
+                      </p>
+                    </div>
+                    
+                    <div class="bg-selenite-white-100 rounded-lg p-6 text-center hover:shadow-medium transition-shadow duration-300">
+                      <div class="w-16 h-16 bg-sunstone-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-sunstone-orange-700" fill="currentColor" viewBox="0 0 20 20">
+                          <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z M4 5a2 2 0 012-2v6a2 2 0 01-2 2H4V5z"/>
+                        </svg>
+                      </div>
+                      <h3 class="font-playfair font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-3">
+                        Research Support
+                      </h3>
+                      <p class="font-montserrat text-small text-grey-700">
+                        Ethical research practices that center participant wellbeing and informed consent
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div class="text-center flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <div x-data="primaryButton({ label: 'Explore Our Services', tooltip: 'View our service offerings' })" class="relative">
+                      <button
+                        @mouseenter="hover = true"
+                        @mouseleave="hover = false"
+                        @focus="hover = true"
+                        @blur="hover = false"
+                        @click="primaryAction()"
+                        class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 rounded-md shadow-soft transition-all duration-300 flex items-center justify-center space-x-2 px-md py-sm text-base min-h-[44px] min-w-[160px]"
+                        :class="{
+                          'opacity-75 cursor-wait': loading,
+                          'bg-chrysocolla-green-700': success,
+                          'bg-sunstone-orange': error
+                        }"
+                        :disabled="loading"
+                      >
+                        <svg x-show="loading" class="animate-spin h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24">
+                          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                          <path class="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 714 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <span x-text="getButtonLabel()"></span>
+                        <svg
+                          x-show="hover && !loading"
+                          x-transition:enter="transition ease-out duration-300"
+                          x-transition:enter-start="opacity-0 transform translate-x-1"
+                          x-transition:enter-end="opacity-100 transform translate-x-0"
+                          class="h-5 w-5"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                      </button>
+                      <div
+                        x-show="hover && !loading"
+                        x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 transform -translate-y-2"
+                        x-transition:enter-end="opacity-100 transform translate-y-0"
+                        class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                      >
+                        <span x-text="tooltip"></span>
+                      </div>
+                    </div>
+                    <div x-data="secondaryButton({ label: 'Schedule a Consultation', tooltip: 'Book a one-on-one consultation' })" class="relative">
+                      <button
+                        @mouseenter="hover = true"
+                        @mouseleave="hover = false"
+                        @focus="hover = true"
+                        @blur="hover = false"
+                        @click="secondaryAction()"
+                        class="text-azurite-blue bg-transparent hover:bg-azurite-blue-50 hover:text-azurite-blue-700 font-medium px-md py-sm rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base underline underline-offset-2 min-h-[44px]"
+                        :class="{ 'opacity-75 cursor-wait': processing }"
+                        :disabled="processing"
+                      >
+                        <span x-text="label"></span>
+                      </button>
+                      <div
+                        x-show="hover && !processing"
+                        x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 transform -translate-y-2"
+                        x-transition:enter-end="opacity-100 transform translate-y-0"
+                        class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                      >
+                        <span x-text="tooltip"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;section class="relative py-20 px-8 md:py-24 lg:py-32 bg-gradient-to-br from-chrysocolla-green-50 to-selenite-white-50"&gt;
+  &lt;div class="max-w-6xl mx-auto"&gt;
+    &lt;div class="text-center mb-16"&gt;
+      &lt;h1 class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-8"&gt;
+        Trauma-Informed Services That Support Your Journey
+      &lt;/h1&gt;
+      &lt;p class="font-montserrat text-grey-800 text-body mb-8 max-w-3xl mx-auto"&gt;
+        We offer compassionate, evidence-based services designed to honor your pace and choices. Each service prioritizes your emotional safety and empowerment.
+      &lt;/p&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12"&gt;
+      &lt;div class="bg-selenite-white-100 rounded-lg p-6 text-center hover:shadow-medium transition-shadow duration-300"&gt;
+        &lt;div class="w-16 h-16 bg-chrysocolla-green-100 rounded-full flex items-center justify-center mx-auto mb-4"&gt;
+          &lt;svg class="w-8 h-8 text-chrysocolla-green-700" fill="currentColor" viewBox="0 0 20 20"&gt;
+            &lt;path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/&gt;
+          &lt;/svg&gt;
+        &lt;/div&gt;
+        &lt;h3 class="font-playfair font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-3"&gt;
+          Design Consultation
+        &lt;/h3&gt;
+        &lt;p class="font-montserrat text-small text-grey-700"&gt;
+          Collaborative sessions to integrate trauma-informed principles into your digital products
+        &lt;/p&gt;
+      &lt;/div&gt;
+      
+      &lt;div class="bg-selenite-white-100 rounded-lg p-6 text-center hover:shadow-medium transition-shadow duration-300"&gt;
+        &lt;div class="w-16 h-16 bg-azurite-blue-100 rounded-full flex items-center justify-center mx-auto mb-4"&gt;
+          &lt;svg class="w-8 h-8 text-azurite-blue-700" fill="currentColor" viewBox="0 0 20 20"&gt;
+            &lt;path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/&gt;
+          &lt;/svg&gt;
+        &lt;/div&gt;
+        &lt;h3 class="font-playfair font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-3"&gt;
+          Team Training
+        &lt;/h3&gt;
+        &lt;p class="font-montserrat text-small text-grey-700"&gt;
+          Workshops that build trauma-informed design capabilities within your organization
+        &lt;/p&gt;
+      &lt;/div&gt;
+      
+      &lt;div class="bg-selenite-white-100 rounded-lg p-6 text-center hover:shadow-medium transition-shadow duration-300"&gt;
+        &lt;div class="w-16 h-16 bg-sunstone-orange-100 rounded-full flex items-center justify-center mx-auto mb-4"&gt;
+          &lt;svg class="w-8 h-8 text-sunstone-orange-700" fill="currentColor" viewBox="0 0 20 20"&gt;
+            &lt;path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z M4 5a2 2 0 012-2v6a2 2 0 01-2 2H4V5z"/&gt;
+          &lt;/svg&gt;
+        &lt;/div&gt;
+        &lt;h3 class="font-playfair font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-3"&gt;
+          Research Support
+        &lt;/h3&gt;
+        &lt;p class="font-montserrat text-small text-grey-700"&gt;
+          Ethical research practices that center participant wellbeing and informed consent
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="text-center"&gt;
+      &lt;button class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm mr-4"&gt;
+        Explore Our Services
+      &lt;/button&gt;
+      &lt;button class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"&gt;
+        Schedule a Consultation
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Resources and Blog Hero -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Resources and Blog Hero with Search
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+            >
+              <section
+                class="relative py-20 px-8 md:py-24 lg:py-32 bg-gradient-to-br from-azurite-blue-50 to-selenite-white-50"
+              >
+                <div class="max-w-4xl mx-auto text-center">
+                  <h1
+                    class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-8"
+                  >
+                    Knowledge That Empowers and Heals
+                  </h1>
+                  <p
+                    class="font-montserrat text-grey-800 text-body mb-12 max-w-2xl mx-auto"
+                  >
+                    Explore our collection of research-backed articles, practical guides, and supportive resources. Learn at your own pace with content designed to honor your journey.
+                  </p>
+                  
+                  <!-- Search Bar -->
+                  <div class="relative max-w-xl mx-auto mb-12">
+                    <input
+                      type="search"
+                      placeholder="Search resources by topic, keyword, or theme..."
+                      class="w-full border border-grey-300 bg-selenite-white-50 rounded-md px-6 py-4 font-montserrat text-body text-grey-800 focus:border-azurite-blue-300 focus:ring-2 focus:ring-azurite-blue-100 focus:outline-none transition-all duration-300 hover:border-grey-400"
+                      aria-label="Search resources"
+                    />
+                    <button class="absolute right-3 top-1/2 transform -translate-y-1/2 p-2 text-grey-500 hover:text-azurite-blue-700 transition-colors">
+                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/>
+                      </svg>
+                    </button>
+                  </div>
+                  
+                  <!-- Quick Access Categories -->
+                  <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <span class="bg-chrysocolla-green-100 text-chrysocolla-green-800 px-4 py-2 rounded-full text-small font-medium hover:bg-chrysocolla-green-200 transition-colors cursor-pointer">
+                      Design Principles
+                    </span>
+                    <span class="bg-sunstone-orange-100 text-sunstone-orange-800 px-4 py-2 rounded-full text-small font-medium hover:bg-sunstone-orange-200 transition-colors cursor-pointer">
+                      Research Methods
+                    </span>
+                    <span class="bg-azurite-blue-100 text-azurite-blue-800 px-4 py-2 rounded-full text-small font-medium hover:bg-azurite-blue-200 transition-colors cursor-pointer">
+                      Case Studies
+                    </span>
+                    <span class="bg-rhodochrosite-rose-100 text-rhodochrosite-rose-800 px-4 py-2 rounded-full text-small font-medium hover:bg-rhodochrosite-rose-200 transition-colors cursor-pointer">
+                      Healing Tools
+                    </span>
+                  </div>
+                  
+                  <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <div x-data="primaryButton({ label: 'Browse All Resources', tooltip: 'View our complete resource library' })" class="relative">
+                      <button
+                        @mouseenter="hover = true"
+                        @mouseleave="hover = false"
+                        @focus="hover = true"
+                        @blur="hover = false"
+                        @click="primaryAction()"
+                        class="bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 rounded-md shadow-soft transition-all duration-300 flex items-center justify-center space-x-2 px-md py-sm text-base min-h-[44px] min-w-[160px]"
+                        :class="{
+                          'opacity-75 cursor-wait': loading,
+                          'bg-chrysocolla-green-700': success,
+                          'bg-sunstone-orange': error
+                        }"
+                        :disabled="loading"
+                      >
+                        <svg x-show="loading" class="animate-spin h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24">
+                          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                          <path class="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 714 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <span x-text="getButtonLabel()"></span>
+                        <svg
+                          x-show="hover && !loading"
+                          x-transition:enter="transition ease-out duration-300"
+                          x-transition:enter-start="opacity-0 transform translate-x-1"
+                          x-transition:enter-end="opacity-100 transform translate-x-0"
+                          class="h-5 w-5"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                      </button>
+                      <div
+                        x-show="hover && !loading"
+                        x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 transform -translate-y-2"
+                        x-transition:enter-end="opacity-100 transform translate-y-0"
+                        class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                      >
+                        <span x-text="tooltip"></span>
+                      </div>
+                    </div>
+                    <div x-data="secondaryButton({ label: 'Subscribe to Updates', tooltip: 'Get notified about new resources' })" class="relative">
+                      <button
+                        @mouseenter="hover = true"
+                        @mouseleave="hover = false"
+                        @focus="hover = true"
+                        @blur="hover = false"
+                        @click="secondaryAction()"
+                        class="text-azurite-blue bg-transparent hover:bg-azurite-blue-50 hover:text-azurite-blue-700 font-medium px-md py-sm rounded-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base underline underline-offset-2 min-h-[44px]"
+                        :class="{ 'opacity-75 cursor-wait': processing }"
+                        :disabled="processing"
+                      >
+                        <span x-text="label"></span>
+                      </button>
+                      <div
+                        x-show="hover && !processing"
+                        x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 transform -translate-y-2"
+                        x-transition:enter-end="opacity-100 transform translate-y-0"
+                        class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                      >
+                        <span x-text="tooltip"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;section class="relative py-20 px-8 md:py-24 lg:py-32 bg-gradient-to-br from-azurite-blue-50 to-selenite-white-50"&gt;
+  &lt;div class="max-w-4xl mx-auto text-center"&gt;
+    &lt;h1 class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-8"&gt;
+      Knowledge That Empowers and Heals
+    &lt;/h1&gt;
+    &lt;p class="font-montserrat text-grey-800 text-body mb-12 max-w-2xl mx-auto"&gt;
+      Explore our collection of research-backed articles, practical guides, and supportive resources. Learn at your own pace with content designed to honor your journey.
+    &lt;/p&gt;
+    
+    &lt;!-- Search Bar --&gt;
+    &lt;div class="relative max-w-xl mx-auto mb-12"&gt;
+      &lt;input
+        type="search"
+        placeholder="Search resources by topic, keyword, or theme..."
+        class="w-full border border-grey-300 bg-selenite-white-50 rounded-md px-6 py-4 font-montserrat text-body text-grey-800 focus:border-azurite-blue-300 focus:ring-2 focus:ring-azurite-blue-100 focus:outline-none transition-all duration-300 hover:border-grey-400"
+        aria-label="Search resources"
+      /&gt;
+      &lt;button class="absolute right-3 top-1/2 transform -translate-y-1/2 p-2 text-grey-500 hover:text-azurite-blue-700 transition-colors"&gt;
+        &lt;svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"&gt;
+          &lt;path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/&gt;
+        &lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+    
+    &lt;!-- Quick Access Categories --&gt;
+    &lt;div class="flex flex-wrap justify-center gap-4 mb-12"&gt;
+      &lt;span class="bg-chrysocolla-green-100 text-chrysocolla-green-800 px-4 py-2 rounded-full text-small font-medium hover:bg-chrysocolla-green-200 transition-colors cursor-pointer"&gt;
+        Design Principles
+      &lt;/span&gt;
+      &lt;span class="bg-sunstone-orange-100 text-sunstone-orange-800 px-4 py-2 rounded-full text-small font-medium hover:bg-sunstone-orange-200 transition-colors cursor-pointer"&gt;
+        Research Methods
+      &lt;/span&gt;
+      &lt;span class="bg-azurite-blue-100 text-azurite-blue-800 px-4 py-2 rounded-full text-small font-medium hover:bg-azurite-blue-200 transition-colors cursor-pointer"&gt;
+        Case Studies
+      &lt;/span&gt;
+      &lt;span class="bg-rhodochrosite-rose-100 text-rhodochrosite-rose-800 px-4 py-2 rounded-full text-small font-medium hover:bg-rhodochrosite-rose-200 transition-colors cursor-pointer"&gt;
+        Healing Tools
+      &lt;/span&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="flex flex-col sm:flex-row gap-6 justify-center items-center"&gt;
+      &lt;button class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm"&gt;
+        Browse All Resources
+      &lt;/button&gt;
+      &lt;button class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"&gt;
+        Subscribe to Updates
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Case Study Hero -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Case Study Hero with Impact Metrics
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+            >
+              <section
+                class="relative py-20 px-8 md:py-24 lg:py-32 bg-gradient-to-br from-sunstone-orange-50 to-selenite-white-50"
+              >
+                <div class="max-w-6xl mx-auto">
+                  <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                    <div class="space-y-8">
+                      <div>
+                        <span class="bg-sunstone-orange-100 text-sunstone-orange-800 px-3 py-1 rounded-full text-small font-medium mb-4 inline-block">
+                          Case Study
+                        </span>
+                        <h1
+                          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-6"
+                        >
+                          Redesigning Mental Health Support Platform
+                        </h1>
+                        <p class="font-montserrat text-grey-800 text-body mb-8">
+                          How we partnered with a mental health organization to create a trauma-informed digital platform that increased user engagement by 78% while reducing dropoff rates.
+                        </p>
+                      </div>
+                      
+                      <!-- Impact Metrics -->
+                      <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                          <div class="text-h2-mobile md:text-h2-tablet font-playfair font-bold text-chrysocolla-green-700 mb-2">78%</div>
+                          <p class="font-montserrat text-small text-grey-700">Increase in User Engagement</p>
+                        </div>
+                        <div class="text-center">
+                          <div class="text-h2-mobile md:text-h2-tablet font-playfair font-bold text-azurite-blue-700 mb-2">45%</div>
+                          <p class="font-montserrat text-small text-grey-700">Reduction in Session Dropoff</p>
+                        </div>
+                        <div class="text-center">
+                          <div class="text-h2-mobile md:text-h2-tablet font-playfair font-bold text-sunstone-orange-700 mb-2">92%</div>
+                          <p class="font-montserrat text-small text-grey-700">User Safety Rating</p>
+                        </div>
+                        <div class="text-center">
+                          <div class="text-h2-mobile md:text-h2-tablet font-playfair font-bold text-rhodochrosite-rose-700 mb-2">6mo</div>
+                          <p class="font-montserrat text-small text-grey-700">Project Timeline</p>
+                        </div>
+                      </div>
+                      
+                      <div class="space-y-6">
+                        <div x-data="primaryButton({ label: 'Read Full Case Study', tooltip: 'View complete case study with methodology' })" class="relative">
+                          <button
+                            @mouseenter="hover = true"
+                            @mouseleave="hover = false"
+                            @focus="hover = true"
+                            @blur="hover = false"
+                            @click="primaryAction()"
+                            class="w-full sm:w-auto bg-chrysocolla-green hover:bg-chrysocolla-green-600 text-selenite-white-50 rounded-md shadow-soft transition-all duration-300 flex items-center justify-center space-x-2 px-md py-sm text-base min-h-[44px] min-w-[160px]"
+                            :class="{
+                              'opacity-75 cursor-wait': loading,
+                              'bg-chrysocolla-green-700': success,
+                              'bg-sunstone-orange': error
+                            }"
+                            :disabled="loading"
+                          >
+                            <svg x-show="loading" class="animate-spin h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24">
+                              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                              <path class="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 714 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            <span x-text="getButtonLabel()"></span>
+                            <svg
+                              x-show="hover && !loading"
+                              x-transition:enter="transition ease-out duration-300"
+                              x-transition:enter-start="opacity-0 transform translate-x-1"
+                              x-transition:enter-end="opacity-100 transform translate-x-0"
+                              class="h-5 w-5"
+                              viewBox="0 0 20 20"
+                              fill="currentColor"
+                            >
+                              <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                          </button>
+                          <div
+                            x-show="hover && !loading"
+                            x-transition:enter="transition ease-out duration-300"
+                            x-transition:enter-start="opacity-0 transform -translate-y-2"
+                            x-transition:enter-end="opacity-100 transform translate-y-0"
+                            class="absolute bottom-full left-1/2 transform -translate-x-1/2 -translate-y-2 bg-selenite-white-50 text-grey-800 text-caption px-sm py-xs rounded-md shadow-soft mb-2 whitespace-nowrap z-10"
+                          >
+                            <span x-text="tooltip"></span>
+                          </div>
+                        </div>
+                        <p class="font-montserrat text-small text-grey-600">
+                          10 minute read • Includes methodology and outcomes
+                        </p>
+                      </div>
+                    </div>
+                    
+                    <div class="relative">
+                      <img
+                        src="https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Dashboard showing trauma-informed interface design with calming colors and intuitive navigation"
+                        class="rounded-lg shadow-soft w-full h-auto"
+                      />
+                      <div
+                        class="absolute bottom-4 right-4 bg-selenite-white-50 bg-opacity-90 rounded px-3 py-2"
+                      >
+                        <p class="text-small font-montserrat text-grey-700">
+                          Trauma-informed dashboard design
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;section class="relative py-20 px-8 md:py-24 lg:py-32 bg-gradient-to-br from-sunstone-orange-50 to-selenite-white-50"&gt;
+  &lt;div class="max-w-6xl mx-auto"&gt;
+    &lt;div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start"&gt;
+      &lt;div class="space-y-8"&gt;
+        &lt;div&gt;
+          &lt;span class="bg-sunstone-orange-100 text-sunstone-orange-800 px-3 py-1 rounded-full text-small font-medium mb-4 inline-block"&gt;
+            Case Study
+          &lt;/span&gt;
+          &lt;h1 class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-6"&gt;
+            Redesigning Mental Health Support Platform
+          &lt;/h1&gt;
+          &lt;p class="font-montserrat text-grey-800 text-body mb-8"&gt;
+            How we partnered with a mental health organization to create a trauma-informed digital platform that increased user engagement by 78% while reducing dropoff rates.
+          &lt;/p&gt;
+        &lt;/div&gt;
+        
+        &lt;!-- Impact Metrics --&gt;
+        &lt;div class="grid grid-cols-2 gap-6"&gt;
+          &lt;div class="text-center"&gt;
+            &lt;div class="text-h2-mobile md:text-h2-tablet font-playfair font-bold text-chrysocolla-green-700 mb-2"&gt;78%&lt;/div&gt;
+            &lt;p class="font-montserrat text-small text-grey-700"&gt;Increase in User Engagement&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class="text-center"&gt;
+            &lt;div class="text-h2-mobile md:text-h2-tablet font-playfair font-bold text-azurite-blue-700 mb-2"&gt;45%&lt;/div&gt;
+            &lt;p class="font-montserrat text-small text-grey-700"&gt;Reduction in Session Dropoff&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class="text-center"&gt;
+            &lt;div class="text-h2-mobile md:text-h2-tablet font-playfair font-bold text-sunstone-orange-700 mb-2"&gt;92%&lt;/div&gt;
+            &lt;p class="font-montserrat text-small text-grey-700"&gt;User Safety Rating&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class="text-center"&gt;
+            &lt;div class="text-h2-mobile md:text-h2-tablet font-playfair font-bold text-rhodochrosite-rose-700 mb-2"&gt;6mo&lt;/div&gt;
+            &lt;p class="font-montserrat text-small text-grey-700"&gt;Project Timeline&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        
+        &lt;div class="space-y-6"&gt;
+          &lt;button class="w-full sm:w-auto bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm"&gt;
+            Read Full Case Study
+          &lt;/button&gt;
+          &lt;p class="font-montserrat text-small text-grey-600"&gt;
+            10 minute read • Includes methodology and outcomes
+          &lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      
+      &lt;div class="relative"&gt;
+        &lt;img
+          src="/path/to/case-study-image.jpg"
+          alt="Dashboard showing trauma-informed interface design with calming colors and intuitive navigation"
+          class="rounded-lg shadow-soft w-full h-auto"
+        /&gt;
+        &lt;div class="absolute bottom-4 right-4 bg-selenite-white-50 bg-opacity-90 rounded px-3 py-2"&gt;
+          &lt;p class="text-small font-montserrat text-grey-700"&gt;
+            Trauma-informed dashboard design
+          &lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trauma-Informed Guidelines -->
+      <section aria-labelledby="guidelines-heading">
+        <h2
+          id="guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Trauma-Informed Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-6">
+              <div
+                class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+                >
+                  Language & Messaging
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Use empathetic, supportive language</li>
+                  <li>• Avoid urgency or pressure tactics</li>
+                  <li>• Frame learning as a journey, not a race</li>
+                  <li>• Include messages of safety and control</li>
+                  <li>• Provide clear context for all actions</li>
+                </ul>
+              </div>
+              <div
+                class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-chrysocolla-green-800 mb-3"
+                >
+                  Visual Design & Spacing
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Follow 8px grid system for consistency</li>
+                  <li>• Use responsive padding: py-20 md:py-24 lg:py-32</li>
+                  <li>• Generous whitespace for breathing room</li>
+                  <li>• Soft color gradients over harsh contrasts</li>
+                  <li>• Rounded corners for gentleness</li>
+                </ul>
+              </div>
+              <div
+                class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-rhodochrosite-rose-700 mb-3"
+                >
+                  Content Structure
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Use proper heading hierarchy (h1, h2, h3)</li>
+                  <li>• Limit cognitive load with clear sections</li>
+                  <li>• Provide multiple content format options</li>
+                  <li>• Include search and filtering capabilities</li>
+                </ul>
+              </div>
+            </div>
+            <div class="space-y-6">
+              <div
+                class="bg-sunstone-orange-50 border border-sunstone-orange-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-sunstone-orange-800 mb-3"
+                >
+                  Interactive Elements
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• No autoplay videos or animations</li>
+                  <li>• Clear, predictable hover states (300ms duration)</li>
+                  <li>• Multiple pathways to information</li>
+                  <li>• Obvious exit/skip options</li>
+                  <li>• Touch-friendly targets (minimum 44px)</li>
+                </ul>
+              </div>
+              <div
+                class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+                >
+                  Hero Section Patterns
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Services: Grid layout with clear categorization</li>
+                  <li>• Resources: Search-first with topic filtering</li>
+                  <li>• Case Studies: Impact metrics with storytelling</li>
+                  <li>• Courses: Video thumbnails with manual triggers</li>
+                </ul>
+              </div>
+              <div
+                class="bg-grey-50 border border-grey-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-grey-800 mb-3"
+                >
+                  Accessibility & Safety
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Alt text for all images with descriptive context</li>
+                  <li>• Keyboard navigation support</li>
+                  <li>• Content warnings when needed</li>
+                  <li>• Emergency exit always visible</li>
+                  <li>• Focus indicators with trauma-informed colors</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Implementation Best Practices -->
+          <div class="border-t border-grey-200 pt-8">
+            <h3 class="font-playfair font-bold text-h3-mobile md:text-h3-tablet text-azurite-blue-900 mb-6">
+              Implementation Best Practices
+            </h3>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div class="space-y-3">
+                <h4 class="font-montserrat font-medium text-azurite-blue-800">Spacing System</h4>
+                <div class="bg-selenite-white-50 rounded p-3 text-small font-mono">
+                  <code>mb-8</code> (32px) for headlines<br/>
+                  <code>mb-12</code> (48px) for body text<br/>
+                  <code>gap-16</code> (64px) for grid layouts<br/>
+                  <code>space-y-8</code> (32px) for content blocks
+                </div>
+              </div>
+              <div class="space-y-3">
+                <h4 class="font-montserrat font-medium text-chrysocolla-green-800">Button Patterns</h4>
+                <div class="bg-selenite-white-50 rounded p-3 text-small font-mono">
+                  Primary: <code>bg-chrysocolla-green</code><br/>
+                  Secondary: <code>border-chrysocolla-green</code><br/>
+                  Tertiary: <code>text-azurite-blue underline</code><br/>
+                  Emergency: <code>bg-rhodochrosite-rose</code>
+                </div>
+              </div>
+              <div class="space-y-3">
+                <h4 class="font-montserrat font-medium text-sunstone-orange-800">Color Gradients</h4>
+                <div class="bg-selenite-white-50 rounded p-3 text-small font-mono">
+                  Services: <code>chrysocolla-green-50</code><br/>
+                  Resources: <code>azurite-blue-50</code><br/>
+                  Case Studies: <code>sunstone-orange-50</code><br/>
+                  Courses: <code>selenite-white-50</code>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-24 border-t border-grey-200 pt-12 max-w-4xl mx-auto">
+      <div class="flex items-center justify-between flex-col md:flex-row gap-4">
+        <p class="font-montserrat text-sm text-grey-600">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab logomark"
+          class="h-12 w-auto"
+        />
+      </div>
+    </footer>
+  </body>
+</html>

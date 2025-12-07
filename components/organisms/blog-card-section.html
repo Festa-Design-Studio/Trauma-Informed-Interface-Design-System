@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/output.css" />
+    <title>Blog Card Section - Organism Components</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;900&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+  </head>
+  <body class="bg-selenite-white-50 min-h-screen p-8">
+    <!-- Emergency Safe Space Button -->
+    <div class="safe-space-button fixed bottom-6 right-6 z-50">
+      <button
+        id="emergencySafeSpace"
+        class="bg-rhodochrosite-rose text-selenite-white-50 font-medium py-4 px-8 sm:py-3 sm:px-6 rounded-md transition-all duration-300 hover:bg-rhodochrosite-rose-600 focus:outline-none focus:ring-4 focus:ring-rhodochrosite-rose-200 active:bg-rhodochrosite-rose-700 shadow-gentle text-lg sm:text-base"
+        aria-label="Emergency Safe Space - Exit to immediate interface simplification when feeling overwhelmed"
+      >
+        Exit to Safe Space ✕
+      </button>
+    </div>
+
+    <!-- Header Structure -->
+    <header class="max-w-4xl mx-auto mb-8">
+      <!-- Logo and Brand Section -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="/src/index.html" class="flex items-center space-x-2">
+          <img
+            src="/src/assets/dgl-logomark.svg"
+            alt="Dr. G's Lab Logo"
+            class="h-20 w-auto md:h-28"
+            aria-label="Dr. G's Lab Logo"
+          />
+        </a>
+        <nav>
+          <a
+            href="/src/index.html"
+            class="text-azurite-blue bg-transparent font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-base sm:text-sm underline underline-offset-2"
+          >
+            ← Back to Main
+          </a>
+        </nav>
+      </div>
+
+      <!-- Page Title Section -->
+      <div class="max-w-xl">
+        <h1
+          class="font-playfair font-bold text-azurite-blue-900 text-h1-mobile md:text-h1-tablet lg:text-h1-desktop mb-4"
+        >
+          Blog Card Section
+        </h1>
+        <p class="font-montserrat text-grey-800 text-body mb-4 max-w-xl">
+          Share insights and resources through blog cards that support learning
+          and healing with transparent dates, clear authorship, and calming
+          imagery.
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-2xl inline-block bg-selenite-white-100 rounded-md shadow-soft p-2"
+    >
+      <ol
+        class="flex items-center space-x-2 text-sm font-montserrat text-grey-700"
+      >
+        <li>
+          <a
+            href="/src/components/atomic-structure.html"
+            class="hover:underline text-azurite-blue-600"
+            >Interface Design Structure</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a
+            href="/src/components/organisms/narrative-sections.html"
+            class="hover:underline text-azurite-blue-600"
+            >Narrative Sections</a
+          >
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-grey-500" aria-current="page">Blog Card Section</li>
+      </ol>
+    </nav>
+
+    <!-- Main content -->
+    <main class="max-w-7xl mx-auto space-y-16">
+      <!-- Component System Overview -->
+      <section aria-labelledby="overview-heading">
+        <h2
+          id="overview-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Blog Card Section Overview
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8">
+          <p class="font-montserrat text-grey-800 text-body mb-8">
+            Blog Card Sections present articles and resources in an accessible
+            format that encourages exploration without overwhelming readers.
+            Each card provides context through clear dates, authorship, and
+            categories while maintaining trauma-informed principles through
+            supportive headlines and appropriate imagery.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div
+              class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-6"
+            >
+              <h3
+                class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+              >
+                Supportive Headlines
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Headlines that encourage learning and healing rather than
+                sensationalism
+              </p>
+            </div>
+            <div
+              class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-6"
+            >
+              <h3
+                class="font-montserrat font-medium text-chrysocolla-green-800 mb-3"
+              >
+                Clear Metadata
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Transparent dates, authors, and categories build trust and
+                context
+              </p>
+            </div>
+            <div
+              class="bg-sunstone-orange-50 border border-sunstone-orange-200 rounded-md p-6"
+            >
+              <h3
+                class="font-montserrat font-medium text-sunstone-orange-800 mb-3"
+              >
+                Calming Imagery
+              </h3>
+              <p class="font-montserrat text-small text-grey-700">
+                Thoughtful image selection avoids triggering content and
+                supports the message
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blog Card Variations Section -->
+      <section aria-labelledby="variations-heading">
+        <h2
+          id="variations-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Blog Card Variations
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-12">
+          <!-- Equal-size Cards Grid -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Equal-Size Cards Grid
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-8"
+            >
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Blog Card 1 -->
+                <article
+                  class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft group hover:shadow-gentle transition-shadow duration-300"
+                >
+                  <!-- Card Header -->
+                  <div class="p-5 border-b border-grey-200">
+                    <div class="flex items-center justify-between mb-2">
+                      <span
+                        class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-azurite-blue-50 text-azurite-blue-800 border border-azurite-blue-100"
+                      >
+                        Design Theory
+                      </span>
+                      <span
+                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-chrysocolla-green-100 text-chrysocolla-green-800"
+                      >
+                        5 min read
+                      </span>
+                    </div>
+                    <h3
+                      class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
+                    >
+                      Creating Safe Digital Spaces: A Beginner's Guide
+                    </h3>
+                    <p class="font-montserrat text-small text-grey-600">
+                      Dr. Sarah Chen • Jan 15, 2025
+                    </p>
+                  </div>
+                  
+                  <!-- Card Body -->
+                  <div class="p-5 space-y-4">
+                    <img
+                      src="/api/placeholder/400/250"
+                      alt="Peaceful workspace with natural light"
+                      class="w-full h-40 object-cover rounded-lg"
+                    />
+                    <p class="font-montserrat text-body text-grey-800">
+                      Learn fundamental principles for designing interfaces that
+                      prioritize emotional safety and user wellbeing from the
+                      ground up.
+                    </p>
+                  </div>
+                  
+                  <!-- Card Footer -->
+                  <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                    <button
+                      class="w-full bg-azurite-blue text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-azurite-blue-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-700 text-small"
+                    >
+                      Read Article
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Blog Card 2 -->
+                <article
+                  class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft group hover:shadow-gentle transition-shadow duration-300"
+                >
+                  <!-- Card Header -->
+                  <div class="p-5 border-b border-grey-200">
+                    <div class="flex items-center justify-between mb-2">
+                      <span
+                        class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-chrysocolla-green-50 text-chrysocolla-green-800 border border-chrysocolla-green-100"
+                      >
+                        Research Methods
+                      </span>
+                      <span
+                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-sunstone-orange-100 text-sunstone-orange-800"
+                      >
+                        8 min read
+                      </span>
+                    </div>
+                    <h3
+                      class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
+                    >
+                      Research Methods That Honor Participant Wellbeing
+                    </h3>
+                    <p class="font-montserrat text-small text-grey-600">
+                      Dr. Marcus Johnson • Jan 12, 2025
+                    </p>
+                  </div>
+                  
+                  <!-- Card Body -->
+                  <div class="p-5 space-y-4">
+                    <img
+                      src="/api/placeholder/400/250"
+                      alt="Collaborative design session"
+                      class="w-full h-40 object-cover rounded-lg"
+                    />
+                    <p class="font-montserrat text-body text-grey-800">
+                      Ethical approaches to user research that protect
+                      vulnerable participants while gathering meaningful
+                      insights.
+                    </p>
+                  </div>
+                  
+                  <!-- Card Footer -->
+                  <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                    <button
+                      class="w-full bg-azurite-blue text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-azurite-blue-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-700 text-small"
+                    >
+                      Read Article
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Blog Card 3 -->
+                <article
+                  class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft group hover:shadow-gentle transition-shadow duration-300"
+                >
+                  <!-- Card Header -->
+                  <div class="p-5 border-b border-grey-200">
+                    <div class="flex items-center justify-between mb-2">
+                      <span
+                        class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-sunstone-orange-50 text-sunstone-orange-800 border border-sunstone-orange-100"
+                      >
+                        Visual Design
+                      </span>
+                      <span
+                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-montserrat font-medium bg-grey-100 text-grey-700"
+                      >
+                        6 min read
+                      </span>
+                    </div>
+                    <h3
+                      class="font-montserrat font-bold text-h4-mobile md:text-h4-tablet text-azurite-blue-900 mb-1"
+                    >
+                      Color Choices That Support Emotional Regulation
+                    </h3>
+                    <p class="font-montserrat text-small text-grey-600">
+                      Maria Rodriguez • Jan 8, 2025
+                    </p>
+                  </div>
+                  
+                  <!-- Card Body -->
+                  <div class="p-5 space-y-4">
+                    <img
+                      src="/api/placeholder/400/250"
+                      alt="Accessible interface design elements"
+                      class="w-full h-40 object-cover rounded-lg"
+                    />
+                    <p class="font-montserrat text-body text-grey-800">
+                      How thoughtful color palettes can create calming digital
+                      environments that support users in distress.
+                    </p>
+                  </div>
+                  
+                  <!-- Card Footer -->
+                  <div class="px-5 py-4 bg-grey-50 border-t border-grey-200">
+                    <button
+                      class="w-full bg-azurite-blue text-selenite-white-50 font-medium py-sm px-md rounded-md transition-all duration-300 hover:bg-azurite-blue-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-700 text-small"
+                    >
+                      Read Article
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"&gt;
+  &lt;article class="bg-selenite-white-100 rounded-lg shadow-soft hover:shadow-medium transition-shadow duration-300"&gt;
+    &lt;img 
+      src="/path/to/image.jpg" 
+      alt="Peaceful workspace with natural light"
+      class="w-full h-48 object-cover rounded-t-lg"
+    /&gt;
+    &lt;div class="p-6 space-y-4"&gt;
+      &lt;div class="flex items-center space-x-2 text-small text-grey-600 font-montserrat"&gt;
+        &lt;time datetime="2025-01-15"&gt;Jan 15, 2025&lt;/time&gt;
+        &lt;span&gt;•&lt;/span&gt;
+        &lt;span&gt;5 min read&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;h3 class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900"&gt;
+        Creating Safe Digital Spaces: A Beginner's Guide
+      &lt;/h3&gt;
+      &lt;p class="font-montserrat text-body text-grey-700"&gt;
+        Learn fundamental principles for designing interfaces that prioritize emotional safety and user wellbeing from the ground up.
+      &lt;/p&gt;
+      &lt;div class="flex items-center justify-between"&gt;
+        &lt;span class="text-small text-grey-600 font-montserrat"&gt;
+          Dr. Sarah Chen
+        &lt;/span&gt;
+        &lt;a 
+          href="#"
+          class="text-azurite-blue bg-transparent font-medium py-2 px-4 sm:py-1 sm:px-2 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-sm underline underline-offset-2"
+        &gt;
+          Read More
+        &lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+  &lt;!-- Additional blog cards... --&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Featured Blog Card -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Featured Blog Card
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft"
+            >
+              <article
+                class="bg-gradient-to-r from-selenite-white-100 to-azurite-blue-50 rounded-lg p-8"
+              >
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                  <div>
+                    <img
+                      src="https://images.unsplash.com/photo-1583847323635-7ad5b93640ad?q=80&w=2944&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                      alt="Trauma-informed design workshop in progress"
+                      class="w-full h-full object-cover rounded-lg shadow-medium"
+                    />
+                  </div>
+                  <div class="space-y-6">
+                    <div class="flex items-center space-x-4">
+                      <span
+                        class="inline-block px-3 py-1 bg-sunstone-orange text-selenite-white-50 rounded-full text-sm font-montserrat font-medium"
+                      >
+                        Featured Article
+                      </span>
+                      <time
+                        datetime="2025-01-10"
+                        class="text-small text-grey-600 font-montserrat"
+                      >
+                        Jan 10, 2025
+                      </time>
+                    </div>
+                    <h2
+                      class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900"
+                    >
+                      Building a Trauma-Informed Design Practice: Lessons from
+                      the Field
+                    </h2>
+                    <p class="font-montserrat text-body text-grey-800">
+                      After three years of implementing trauma-informed
+                      principles in our design work, we've learned valuable
+                      lessons about creating genuinely supportive digital
+                      experiences. This comprehensive guide shares our journey,
+                      challenges, and breakthroughs.
+                    </p>
+                    <div
+                      class="flex items-center space-x-2 text-body text-grey-700 font-montserrat"
+                    >
+                      <img
+                        src="/api/placeholder/40/40"
+                        alt="Dr. G"
+                        class="w-10 h-10 rounded-full"
+                      />
+                      <div>
+                        <p class="font-medium">Dr. G</p>
+                        <p class="text-small text-grey-600">15 min read</p>
+                      </div>
+                    </div>
+                    <button
+                      class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm"
+                    >
+                      Read Full Article
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;article class="bg-gradient-to-r from-selenite-white-100 to-azurite-blue-50 rounded-lg p-8"&gt;
+  &lt;div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center"&gt;
+    &lt;div&gt;
+      &lt;img 
+        src="/path/to/featured-image.jpg" 
+        alt="Trauma-informed design workshop in progress"
+        class="w-full h-full object-cover rounded-lg shadow-medium"
+      /&gt;
+    &lt;/div&gt;
+    &lt;div class="space-y-6"&gt;
+      &lt;div class="flex items-center space-x-4"&gt;
+        &lt;span class="inline-block px-3 py-1 bg-sunstone-orange text-selenite-white-50 rounded-full text-sm font-montserrat font-medium"&gt;
+          Featured Article
+        &lt;/span&gt;
+        &lt;time datetime="2025-01-10" class="text-small text-grey-600 font-montserrat"&gt;
+          Jan 10, 2025
+        &lt;/time&gt;
+      &lt;/div&gt;
+      &lt;h2 class="font-playfair font-bold text-h2-mobile md:text-h2-tablet lg:text-h2-desktop text-azurite-blue-900"&gt;
+        Building a Trauma-Informed Design Practice: Lessons from the Field
+      &lt;/h2&gt;
+      &lt;p class="font-montserrat text-body text-grey-800"&gt;
+        After three years of implementing trauma-informed principles in our design work, we've learned valuable lessons about creating genuinely supportive digital experiences. This comprehensive guide shares our journey, challenges, and breakthroughs.
+      &lt;/p&gt;
+      &lt;div class="flex items-center space-x-2 text-body text-grey-700 font-montserrat"&gt;
+        &lt;img 
+          src="/path/to/author.jpg" 
+          alt="Dr. G"
+          class="w-10 h-10 rounded-full"
+        /&gt;
+        &lt;div&gt;
+          &lt;p class="font-medium"&gt;Dr. G&lt;/p&gt;
+          &lt;p class="text-small text-grey-600"&gt;15 min read&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;button class="bg-chrysocolla-green text-selenite-white-50 font-medium py-3 px-6 sm:py-2 sm:px-4 rounded-md transition-all duration-300 hover:bg-chrysocolla-green-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-chrysocolla-green-700 shadow-gentle text-base sm:text-sm"&gt;
+        Read Full Article
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+            </details>
+          </div>
+
+          <!-- Tabs by Category -->
+          <div class="space-y-4">
+            <h3
+              class="font-playfair font-bold text-h3-mobile md:text-h3-tablet lg:text-h3-desktop text-azurite-blue-900"
+            >
+              Tabs by Category
+            </h3>
+            <div
+              class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft p-8"
+            >
+              <div x-data="{ activeTab: 'design' }">
+                <!-- Tab Navigation -->
+                <div class="flex flex-wrap gap-2 mb-6 border-b border-grey-200">
+                  <button
+                    @click="activeTab = 'design'"
+                    :class="activeTab === 'design' ? 'border-b-2 border-azurite-blue text-azurite-blue' : 'text-grey-600 hover:text-grey-800'"
+                    class="font-montserrat font-medium pb-3 px-4 transition-colors"
+                  >
+                    Design Practice
+                  </button>
+                  <button
+                    @click="activeTab = 'research'"
+                    :class="activeTab === 'research' ? 'border-b-2 border-azurite-blue text-azurite-blue' : 'text-grey-600 hover:text-grey-800'"
+                    class="font-montserrat font-medium pb-3 px-4 transition-colors"
+                  >
+                    Research Methods
+                  </button>
+                  <button
+                    @click="activeTab = 'case-studies'"
+                    :class="activeTab === 'case-studies' ? 'border-b-2 border-azurite-blue text-azurite-blue' : 'text-grey-600 hover:text-grey-800'"
+                    class="font-montserrat font-medium pb-3 px-4 transition-colors"
+                  >
+                    Case Studies
+                  </button>
+                  <button
+                    @click="activeTab = 'resources'"
+                    :class="activeTab === 'resources' ? 'border-b-2 border-azurite-blue text-azurite-blue' : 'text-grey-600 hover:text-grey-800'"
+                    class="font-montserrat font-medium pb-3 px-4 transition-colors"
+                  >
+                    Resources
+                  </button>
+                </div>
+
+                <!-- Tab Content -->
+                <div x-show="activeTab === 'design'" x-transition>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <article
+                      class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft group hover:shadow-gentle transition-shadow duration-300"
+                    >
+                      <!-- Card Header -->
+                      <div class="p-4 border-b border-grey-200">
+                        <div class="flex items-center justify-between mb-2">
+                          <span
+                            class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-azurite-blue-50 text-azurite-blue-800 border border-azurite-blue-100"
+                          >
+                            Typography
+                          </span>
+                          <time
+                            datetime="2025-01-14"
+                            class="text-xs font-montserrat text-grey-600"
+                          >
+                            Jan 14, 2025
+                          </time>
+                        </div>
+                        <h4
+                          class="font-montserrat font-bold text-base text-azurite-blue-900 mb-1"
+                        >
+                          Typography That Supports Readability Under Stress
+                        </h4>
+                      </div>
+                      
+                      <!-- Card Body -->
+                      <div class="p-4 space-y-3">
+                        <p class="font-montserrat text-body text-grey-800">
+                          How font choices and spacing can reduce cognitive load
+                          for users experiencing trauma responses.
+                        </p>
+                      </div>
+                      
+                      <!-- Card Footer -->
+                      <div class="px-4 py-3 bg-grey-50 border-t border-grey-200">
+                        <button
+                          class="w-full bg-azurite-blue text-selenite-white-50 font-medium py-2 px-3 rounded-md transition-all duration-300 hover:bg-azurite-blue-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-700 text-sm"
+                        >
+                          Read Article
+                        </button>
+                      </div>
+                    </article>
+                    <article
+                      class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft group hover:shadow-gentle transition-shadow duration-300"
+                    >
+                      <!-- Card Header -->
+                      <div class="p-4 border-b border-grey-200">
+                        <div class="flex items-center justify-between mb-2">
+                          <span
+                            class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-chrysocolla-green-50 text-chrysocolla-green-800 border border-chrysocolla-green-100"
+                          >
+                            Navigation
+                          </span>
+                          <time
+                            datetime="2025-01-11"
+                            class="text-xs font-montserrat text-grey-600"
+                          >
+                            Jan 11, 2025
+                          </time>
+                        </div>
+                        <h4
+                          class="font-montserrat font-bold text-base text-azurite-blue-900 mb-1"
+                        >
+                          Navigation Patterns for Emotional Safety
+                        </h4>
+                      </div>
+                      
+                      <!-- Card Body -->
+                      <div class="p-4 space-y-3">
+                        <p class="font-montserrat text-body text-grey-800">
+                          Design navigation that gives users control and clear
+                          exits without creating anxiety or confusion.
+                        </p>
+                      </div>
+                      
+                      <!-- Card Footer -->
+                      <div class="px-4 py-3 bg-grey-50 border-t border-grey-200">
+                        <button
+                          class="w-full bg-azurite-blue text-selenite-white-50 font-medium py-2 px-3 rounded-md transition-all duration-300 hover:bg-azurite-blue-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-700 text-sm"
+                        >
+                          Read Article
+                        </button>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+
+                <div x-show="activeTab === 'research'" x-transition>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <article
+                      class="border border-grey-200 rounded-lg overflow-hidden bg-selenite-white-50 shadow-soft group hover:shadow-gentle transition-shadow duration-300"
+                    >
+                      <!-- Card Header -->
+                      <div class="p-4 border-b border-grey-200">
+                        <div class="flex items-center justify-between mb-2">
+                          <span
+                            class="inline-flex items-center px-sm py-xs rounded-md text-xs font-montserrat bg-sunstone-orange-50 text-sunstone-orange-800 border border-sunstone-orange-100"
+                          >
+                            Research Ethics
+                          </span>
+                          <time
+                            datetime="2025-01-13"
+                            class="text-xs font-montserrat text-grey-600"
+                          >
+                            Jan 13, 2025
+                          </time>
+                        </div>
+                        <h4
+                          class="font-montserrat font-bold text-base text-azurite-blue-900 mb-1"
+                        >
+                          Consent-Based Research Protocols
+                        </h4>
+                      </div>
+                      
+                      <!-- Card Body -->
+                      <div class="p-4 space-y-3">
+                        <p class="font-montserrat text-body text-grey-800">
+                          Building ongoing consent into every stage of user
+                          research with vulnerable populations.
+                        </p>
+                      </div>
+                      
+                      <!-- Card Footer -->
+                      <div class="px-4 py-3 bg-grey-50 border-t border-grey-200">
+                        <button
+                          class="w-full bg-azurite-blue text-selenite-white-50 font-medium py-2 px-3 rounded-md transition-all duration-300 hover:bg-azurite-blue-600 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-700 text-sm"
+                        >
+                          Read Article
+                        </button>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+
+                <!-- Additional tab content sections would follow the same pattern -->
+              </div>
+            </div>
+            <details class="bg-grey-50 rounded p-4">
+              <summary
+                class="font-montserrat font-medium text-sm text-grey-800 cursor-pointer"
+              >
+                View Code
+              </summary>
+              <pre
+                class="bg-grey-900 text-grey-100 p-4 rounded mt-2 text-xs overflow-x-auto"
+              ><code>&lt;div x-data="{ activeTab: 'design' }"&gt;
+  &lt;!-- Tab Navigation --&gt;
+  &lt;div class="flex flex-wrap gap-2 mb-6 border-b border-grey-200"&gt;
+    &lt;button 
+      @click="activeTab = 'design'"
+      :class="activeTab === 'design' ? 'border-b-2 border-azurite-blue text-azurite-blue' : 'text-grey-600 hover:text-grey-800'"
+      class="font-montserrat font-medium pb-3 px-4 transition-colors"
+    &gt;
+      Design Practice
+    &lt;/button&gt;
+    &lt;!-- Additional tab buttons... --&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Tab Content --&gt;
+  &lt;div x-show="activeTab === 'design'" x-transition&gt;
+    &lt;div class="grid grid-cols-1 md:grid-cols-2 gap-6"&gt;
+      &lt;article class="bg-selenite-white-100 rounded-lg p-6 shadow-soft"&gt;
+        &lt;div class="space-y-3"&gt;
+          &lt;time datetime="2025-01-14" class="text-small text-grey-600 font-montserrat"&gt;
+            Jan 14, 2025
+          &lt;/time&gt;
+          &lt;h4 class="font-playfair font-bold text-h4-mobile md:text-h4-tablet lg:text-h4-desktop text-azurite-blue-900"&gt;
+            Typography That Supports Readability Under Stress
+          &lt;/h4&gt;
+          &lt;p class="font-montserrat text-body text-grey-700"&gt;
+            How font choices and spacing can reduce cognitive load for users experiencing trauma responses.
+          &lt;/p&gt;
+          &lt;a 
+            href="#"
+            class="inline-block text-azurite-blue bg-transparent font-medium py-2 px-4 sm:py-1 sm:px-2 rounded-md transition-all duration-300 hover:bg-azurite-blue-50 hover:text-azurite-blue-700 focus:outline-none focus:ring-4 focus:ring-azurite-blue-200 active:bg-azurite-blue-100 text-sm underline underline-offset-2"
+          &gt;
+            Read More →
+          &lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+      &lt;!-- Additional articles... --&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trauma-Informed Guidelines -->
+      <section aria-labelledby="guidelines-heading">
+        <h2
+          id="guidelines-heading"
+          class="font-playfair font-bold text-azurite-blue-900 text-h2-mobile md:text-h2-tablet lg:text-h2-desktop mb-6"
+        >
+          Trauma-Informed Implementation Guidelines
+        </h2>
+        <div class="bg-selenite-white-100 rounded-lg p-8 space-y-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-6">
+              <div
+                class="bg-azurite-blue-50 border border-azurite-blue-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-azurite-blue-800 mb-3"
+                >
+                  Content Guidelines
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Headlines that support, not sensationalize</li>
+                  <li>• Clear content warnings when needed</li>
+                  <li>• Focus on healing and growth</li>
+                  <li>• Avoid triggering language</li>
+                </ul>
+              </div>
+              <div
+                class="bg-chrysocolla-green-50 border border-chrysocolla-green-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-chrysocolla-green-800 mb-3"
+                >
+                  Visual Selection
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Calming, non-triggering imagery</li>
+                  <li>• Authentic representation</li>
+                  <li>• Nature and abstract visuals</li>
+                  <li>• Consistent image treatment</li>
+                </ul>
+              </div>
+            </div>
+            <div class="space-y-6">
+              <div
+                class="bg-sunstone-orange-50 border border-sunstone-orange-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-sunstone-orange-800 mb-3"
+                >
+                  Information Architecture
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Clear publish dates for context</li>
+                  <li>• Author attribution for trust</li>
+                  <li>• Reading time estimates</li>
+                  <li>• Logical categorization</li>
+                </ul>
+              </div>
+              <div
+                class="bg-rhodochrosite-rose-50 border border-rhodochrosite-rose-200 rounded-md p-6"
+              >
+                <h3
+                  class="font-montserrat font-medium text-rhodochrosite-rose-700 mb-3"
+                >
+                  Interaction Patterns
+                </h3>
+                <ul class="font-montserrat text-small text-grey-700 space-y-2">
+                  <li>• Gentle hover states</li>
+                  <li>• Clear navigation paths</li>
+                  <li>• No infinite scroll</li>
+                  <li>• Predictable layouts</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-24 border-t border-grey-200 pt-12 max-w-4xl mx-auto">
+      <div class="flex items-center justify-between flex-col md:flex-row gap-4">
+        <p class="font-montserrat text-sm text-grey-600">
+          Trauma-informed interfaces is a project of Dr. G's Lab in
+          collaboration with Festa Design Studio
+        </p>
+        <img
+          src="/src/assets/dgl-logomark.svg"
+          alt="Dr. G's Lab logomark"
+          class="h-12 w-auto"
+        />
+      </div>
+    </footer>
+  </body>
+</html>
